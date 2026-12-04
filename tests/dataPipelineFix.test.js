@@ -1,6 +1,8 @@
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {JSDOM} from 'jsdom';
 import {dailyAsiaDecision} from '../scripts/lib/dailyAsiaObservation.js';
 import {collectDivisionBatch} from '../scripts/lib/divisionBatch.js';
@@ -14,6 +16,7 @@ import {collectOfficialPatchNotes} from '../scripts/collect-official-patch-notes
 import {normalizeOfficialPatches,selectCurrentPatchNote,latestHeroPatch} from '../src/models/officialPatchModel.js';
 import {validatePatchUpdate} from '../scripts/lib/patchPublication.js';
 const read=async file=>JSON.parse(await fs.readFile(file,'utf8'));
+async function temporaryDirectory(prefix){const parent=tmpdir();await fs.mkdir(parent,{recursive:true});return fs.mkdtemp(join(parent,prefix));}
 test('daily Asia cutoff, same-day reuse, failure budget and Retry-After',()=>{
  const now=Date.parse('2026-12-04T01:00:00Z');assert.equal(dailyAsiaDecision({now:now-1}).reason,'before-daily-cutoff');assert(dailyAsiaDecision({now}).collect);
  assert.equal(dailyAsiaDecision({now:now+3600000,observations:[{collectedAt:new Date(now).toISOString()}]}).reason,'daily-already-preserved');
@@ -39,15 +42,16 @@ test('empty 7-day history offers 30-day control, distinct from corrupt/load fail
 test('announcement survives detail parser failure and never replaces a hero-specific verified change',async()=>{
  const base=await read('tests/fixtures/official-patch-baseline.json'),html=locale=>`<div class="PatchNotes-patch PatchNotes-live"><span class="anchor" id="patch-2026-12-03"></span><h3 class="PatchNotes-patchTitle">${locale==='ko-kr'?'공식 패치 노트':'Official patch notes'}</h3><div class="PatchNotesHeroUpdate"></div></div>`;
  assert.equal(extractOfficialAnnouncements(html('ko-kr'),{locale:'ko-kr',sourceUrl:'https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/'})[0].publishedDate,'2026-12-03');
- const dir=await fs.mkdtemp(new URL('../node_modules/.cache/announcement-test-',import.meta.url)),target=dir+'/notes.json';try{await fs.writeFile(target,JSON.stringify(base));const fetcher=async url=>({ok:true,text:async()=>html(url.includes('ko-kr')?'ko-kr':'en-us')});const first=await collectOfficialPatchNotes({target,apply:true,fetcher});assert(first.applied);assert(first.analysisErrors.length);const next=normalizeOfficialPatches(await read(target));validatePatchUpdate(base,next);assert.equal(selectCurrentPatchNote(next).analysisStatus,'pending');assert.equal(selectCurrentPatchNote(next).sourceId,'patch-2026-12-03');assert.deepEqual(latestHeroPatch(next,'ana'),latestHeroPatch(base,'ana'));assert.deepEqual(next.patches,base.patches);assert.equal((await collectOfficialPatchNotes({target,apply:true,fetcher})).applied,false);
+ const dir=await temporaryDirectory('how-announcement-test-'),target=join(dir,'notes.json');try{await fs.writeFile(target,JSON.stringify(base));const fetcher=async url=>({ok:true,text:async()=>html(url.includes('ko-kr')?'ko-kr':'en-us')});const first=await collectOfficialPatchNotes({target,apply:true,fetcher});assert(first.applied);assert(first.analysisErrors.length);const next=normalizeOfficialPatches(await read(target));validatePatchUpdate(base,next);assert.equal(selectCurrentPatchNote(next).analysisStatus,'pending');assert.equal(selectCurrentPatchNote(next).sourceId,'patch-2026-12-03');assert.deepEqual(latestHeroPatch(next,'ana'),latestHeroPatch(base,'ana'));assert.deepEqual(next.patches,base.patches);assert.equal((await collectOfficialPatchNotes({target,apply:true,fetcher})).applied,false);
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
 import {collectGraphObservations} from '../scripts/lib/graphCollection.js';
 import {verifyRoleMeanPublication} from '../scripts/lib/graphArchive.js';
 test('daily graph integration preserves full batch and appends three-rank day only; failed day is withheld',async()=>{
- const dir=await fs.mkdtemp(new URL('../node_modules/.cache/daily-test-',import.meta.url)),root=dir+'/snapshots';await fs.mkdir(root);await fs.writeFile(root+'/index.json',JSON.stringify({schemaVersion:1,snapshots:[]}));let clock=Date.parse('2026-12-04T01:00:00Z'),calls=0,fail=false;
- const options={root,ledgerPath:dir+'/ledger.json',plan:{regions:['asia'],dailyAsia:true},heroKeys:['ana'],heroesService:{async getHeroes(){return {heroes:[{key:'ana'}]};}},now:()=>clock,dryRun:false,service:{async getStatistics(filters){calls++;if(fail&&filters.division==='master')throw Error('503');return {filters,fetchedAt:new Date(clock).toISOString(),records:normalizeStatistics([{hero:'ana',winrate:51,pickrate:8,banrate:0}])};}}};
- try{assert.equal((await collectGraphObservations(options)).updated,1);assert.equal(calls,9);assert.equal((await collectGraphObservations(options)).updated,0);clock+=86400000;assert.equal((await collectGraphObservations(options)).updated,1);assert.equal(calls,12);assert.equal((await collectGraphObservations(options)).updated,0);const before=await fs.readFile(root+'/index.json','utf8');clock+=86400000;fail=true;assert.equal((await collectGraphObservations(options)).failures,1);assert.equal(await fs.readFile(root+'/index.json','utf8'),before);
+ const dir=await temporaryDirectory('how-daily-test-'),root=join(dir,'snapshots');
+ try{await fs.mkdir(root);await fs.writeFile(join(root,'index.json'),JSON.stringify({schemaVersion:1,snapshots:[]}));let clock=Date.parse('2026-12-04T01:00:00Z'),calls=0,fail=false;
+ const options={root,ledgerPath:join(dir,'ledger.json'),plan:{regions:['asia'],dailyAsia:true},heroKeys:['ana'],heroesService:{async getHeroes(){return {heroes:[{key:'ana'}]};}},now:()=>clock,dryRun:false,service:{async getStatistics(filters){calls++;if(fail&&filters.division==='master')throw Error('503');return {filters,fetchedAt:new Date(clock).toISOString(),records:normalizeStatistics([{hero:'ana',winrate:51,pickrate:8,banrate:0}])};}}};
+ assert.equal((await collectGraphObservations(options)).updated,1);assert.equal(calls,9);assert.equal((await collectGraphObservations(options)).updated,0);clock+=86400000;assert.equal((await collectGraphObservations(options)).updated,1);assert.equal(calls,12);assert.equal((await collectGraphObservations(options)).updated,0);const before=await fs.readFile(join(root,'index.json'),'utf8');clock+=86400000;fail=true;assert.equal((await collectGraphObservations(options)).failures,1);assert.equal(await fs.readFile(join(root,'index.json'),'utf8'),before);
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
 test('derived role publication verification rejects stale and missing public JSON',async()=>{
