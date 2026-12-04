@@ -11,6 +11,7 @@ export function publicationRevisionMode({expected,head,remote,parent,paths=[],cu
 }
 export function validatePatchUpdate(before,after){
  normalizeOfficialPatches(before);normalizeOfficialPatches(after);
+ for(const old of before.announcements??[])if(!(after.announcements??[]).some(a=>a.patchId===old.patchId&&a.sourceHash===old.sourceHash&&a.sourceHashEn===old.sourceHashEn))throw Error('Previous announcement lost');
  const keys=new Set(heroes.map(h=>h.key));
  for(const p of after.patches){
   if(p.coverage&&(!Number.isInteger(p.coverage.pending)||p.coverage.pending<0||p.coverage.verified!==p.changes.length||p.coverage.sourceCandidates!==p.coverage.verified+p.coverage.pending))throw Error('패치 부분 반영/검토 건수 불일치');

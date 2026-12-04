@@ -2,7 +2,7 @@
 name: Preserve and publish graph observations
 on:
   schedule:
-    - cron: '17 * * * *' # Policy decides D+1/3/7/14, then weekly; no backfill.
+    - cron: '17 * * * *' # v3 patch D+1/7/14 only; daily lightweight collection belongs to daily-ranks.
   workflow_dispatch:
     inputs:
       bootstrap:
@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: vars.HOW_GRAPH_ARCHIVE_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    if: vars.HOW_GRAPH_ARCHIVE_ENABLED == 'true' && github.ref == 'refs/heads/main' && (vars.HOW_RANKS_ENABLED != 'true' || inputs.bootstrap == true)
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -51,7 +51,7 @@ jobs:
           PATCH_ID: ${{ vars.HOW_GRAPH_PATCH_ID }}
         run: |
           mkdir -p .artifacts
-          node --input-type=module -e "import {writeFileSync} from 'node:fs'; import {PATCH_CATALOG} from './src/data/patchCatalog.js'; const url=new URL(process.env.HOW_GRAPH_PUBLIC_URL); if(url.protocol!=='https:'||!url.pathname.endsWith('/'))throw Error('HOW_GRAPH_PUBLIC_URL must be an HTTPS directory ending in /'); const patchId=process.env.PATCH_ID||null; if(patchId&&!PATCH_CATALOG.some(p=>p.id===patchId))throw Error('Unknown reviewed HOW_GRAPH_PATCH_ID'); writeFileSync('.artifacts/graph-plan.json',JSON.stringify({patchId,regions:['asia','europe','americas']}));"
+          node --input-type=module -e "import {writeFileSync} from 'node:fs'; import {PATCH_CATALOG} from './src/data/patchCatalog.js'; const url=new URL(process.env.HOW_GRAPH_PUBLIC_URL); if(url.protocol!=='https:'||!url.pathname.endsWith('/'))throw Error('HOW_GRAPH_PUBLIC_URL must be an HTTPS directory ending in /'); const patchId=process.env.PATCH_ID||null; if(patchId&&!PATCH_CATALOG.some(p=>p.id===patchId))throw Error('Unknown reviewed HOW_GRAPH_PATCH_ID'); writeFileSync('.artifacts/graph-plan.json',JSON.stringify({version:3,patchId}));"
       - name: Existing policy and original batch collector
         id: collection
         continue-on-error: true # Only to preserve completed regions and retry ledger below.

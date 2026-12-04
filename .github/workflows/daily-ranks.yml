@@ -1,4 +1,4 @@
-# Local implementation; remains disabled until HOW_RANKS_ENABLED=true.
+# v3 daily ranks/HOT/means share one three-rank batch; approval gates remain disabled by default.
 name: Lightweight daily role ranks
 on:
   workflow_dispatch:
@@ -11,11 +11,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: vars.HOW_RANKS_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    if: vars.HOW_RANKS_ENABLED == 'true' && vars.HOW_GRAPH_ARCHIVE_ENABLED == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      contents: read
+      contents: write # Dedicated archive branch only; no main commits.
       pages: write
       id-token: write
     environment:
@@ -36,14 +36,29 @@ jobs:
       - name: Restore successful publication and compute in memory
         env:
           RANKS_URL: ${{ vars.HOW_RANKS_URL }}
+          HOW_GRAPH_ARCHIVE_ENABLED: ${{ vars.HOW_GRAPH_ARCHIVE_ENABLED }}
         run: node scripts/collect-daily-ranks.js --apply --restore-url "$RANKS_URL"
+      - name: Preserve daily light archive and patch observations before deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOW_GRAPH_ARCHIVE_ENABLED: ${{ vars.HOW_GRAPH_ARCHIVE_ENABLED }}
+        run: node scripts/graph-archive.js persist --apply
+      - name: Skip identical publication or recover a failed deployment
+        id: publication
+        env:
+          HOW_GRAPH_PUBLIC_URL: ${{ vars.HOW_GRAPH_PUBLIC_URL }}
+        run: node scripts/graph-archive.js publication-needed
       - run: npm test
+        if: steps.publication.outputs.needed == 'true'
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+        if: steps.publication.outputs.needed == 'true'
         id: pages
       - run: npm run build
+        if: steps.publication.outputs.needed == 'true'
         env:
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
       - run: npm run verify:pages
+        if: steps.publication.outputs.needed == 'true'
         env:
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
       - name: Refuse publication if main changed during collection
@@ -51,17 +66,29 @@ jobs:
           git fetch origin main
           test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        if: steps.publication.outputs.needed == 'true'
         with:
           path: dist
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        if: steps.publication.outputs.needed == 'true'
         id: deployment
       - name: Record confirmed publication time only after successful deployment
+        if: steps.publication.outputs.needed == 'true'
         env:
           DEPLOYED_URL: ${{ steps.deployment.outputs.page_url }}
           RANKS_URL: ${{ vars.HOW_RANKS_URL }}
         run: node scripts/verify-rank-publication.js
       - uses: actions/upload-artifact@v4
+        if: steps.publication.outputs.needed == 'true'
         with:
           name: confirmed-rank-publication
           path: rank-publication.json
           retention-days: 7
+      - name: Retain collection diagnostics separately from publication receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-collection-v3-diagnostics
+          path: .artifacts/data-collection-v3.json
+          if-no-files-found: ignore
+          retention-days: 14

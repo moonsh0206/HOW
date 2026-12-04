@@ -1,3 +1,5 @@
+import {createDailyRankService} from './services/dailyRankService.js';
+import {createHeroMapArchiveSource} from './services/heroMapArchiveSource.js';
 import {createHeroMapRecommendationService} from './services/heroMapRecommendationService.js';
 import {validateFilters,statisticsQuery} from './models/statisticsModel.js';
 import {getLanguage} from './i18n/i18n.js';
@@ -56,19 +58,20 @@ document.querySelector('#hero-search').value=model.state.query;
 languagePicker({model,base:import.meta.env.BASE_URL});
 const detailView = createHeroDetailView();
 const patchModel=createOfficialPatchModel();
-const snapshots = createSnapshotService({ base: import.meta.env.BASE_URL });
+const dailyRankService=createDailyRankService({base:import.meta.env.BASE_URL});
+const snapshots = createSnapshotService({ base: import.meta.env.BASE_URL,dailyService:dailyRankService });
 const statisticsService=createStatisticsService();
 const counterService=createCounterService();
 const mapService=createMapService();
-const dashboardController=createMetaDashboardController({model,snapshotService:snapshots,statisticsService,counterService,mapService,roleMeanService:createRoleMeanService({base:import.meta.env.BASE_URL})});
+const dashboardController=createMetaDashboardController({model,snapshotService:snapshots,statisticsService,counterService,mapService,roleMeanService:createRoleMeanService({base:import.meta.env.BASE_URL,dailyService:dailyRankService})});
 brandIntro.mount(document.querySelector('.site-header .header-brand'));
 const mapStatisticsController=createMapStatisticsController({statisticsService,onChange:()=>router.refresh()});
-const router = createRoutingController({ model, detailService: createHeroDetailService(), detailView, historyService: snapshots, heroMapService:createHeroMapRecommendationService({statisticsService,mapService}), mapStatisticsController,perkStatisticsService:createPerkStatisticsService({base:import.meta.env.BASE_URL}),patchModel,counterService,dashboardController });
+const router = createRoutingController({ model, detailService: createHeroDetailService(), detailView, historyService: snapshots, heroMapService:createHeroMapRecommendationService({statisticsService,mapService,archiveSource:createHeroMapArchiveSource({base:import.meta.env.BASE_URL})}), mapStatisticsController,perkStatisticsService:createPerkStatisticsService({base:import.meta.env.BASE_URL}),patchModel,counterService,dashboardController });
 const insights = createInsightView({patchModel});
 createOfficialPatchService({base:import.meta.env.BASE_URL}).getNotes().then(data=>{patchModel.set(data);router.refresh();insights.render(model);}).catch(error=>{patchModel.fail(error);insights.render(model);});
 if (!saved.available) view.notify('저장된 즐겨찾기를 읽지 못했습니다. 이번 방문에서 새로 선택할 수 있습니다.');
 router.start();
-const controller=createHeroController({ model, view, service: createOverfastService(), statisticsService, snapshotService: snapshots,mapService, storage,filterStorage,
+const controller=createHeroController({ model, view, service: createOverfastService(), statisticsService, snapshotService: snapshots,mapService,dailyRankService, storage,filterStorage,
   onStateChange() { router.refresh(); insights.render(model); },
   onHeroSelect(key) { location.hash = `/heroes/${key}`; },
 });

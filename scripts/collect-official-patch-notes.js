@@ -2,7 +2,7 @@ import * as fs from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {randomUUID} from 'node:crypto';
-import {extractOfficialPatches} from './lib/officialPatchParser.js';
+import {extractOfficialPatches,extractOfficialAnnouncements} from './lib/officialPatchParser.js';
 import {normalizeOfficialPatches} from '../src/models/officialPatchModel.js';
 import {pairAutomaticChange,PATCH_NORMALIZATION_VERSION} from './lib/patchChangeRules.js';
 import abilityNames from '../src/data/patchAbilityNames.json' with {type:'json'};
@@ -55,24 +55,37 @@ async function collectInternal({apply=false,review=null,report=null,target=resol
  const heroes=JSON.parse(await fs.readFile(new URL('../src/data/patchHeroNames.json',import.meta.url),'utf8'));
  let existing={schemaVersion:1,patches:[]};try{existing=JSON.parse(await io.readFile(target,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
  normalizeOfficialPatches(existing);
- const pages=[];
+ const pages=[],announcements=[],analysisErrors=[];
+ function parse(html,options){const metadata=extractOfficialAnnouncements(html,options);announcements.push(...metadata);try{return extractOfficialPatches(html,options);}catch(error){analysisErrors.push({locale:options.locale,url:options.sourceUrl,error:error.message});return {patches:[],announcements:metadata};}}
  for(const locale of ['ko-kr','en-us']){
   async function get(url){const r=await fetcher(url,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw new Error(`공식 패치 요청 실패 (${r.status})`);const html=await r.text();if(html.length>2000000)throw new Error('공식 HTML 크기 제한 초과');return html;}
-  const url=`https://overwatch.blizzard.com/${locale}/news/patch-notes/live/`,first=extractOfficialPatches(await get(url),{locale,sourceUrl:url,heroes});
+  const url=`https://overwatch.blizzard.com/${locale}/news/patch-notes/live/`,first=parse(await get(url),{locale,sourceUrl:url,heroes});
   // Check current notes plus the two most recent stored months. This handles a
   // month boundary and recent corrections without crawling the entire archive.
   const recent=[...new Set(existing.patches.map(p=>p.publishedDate.slice(0,7)))].sort().reverse().slice(0,2);
-  const months=[...new Set([...first.patches.map(p=>p.publishedDate.slice(0,7)),...recent])];
+  const months=[...new Set([...(first.announcements??first.patches).map(p=>p.publishedDate.slice(0,7)),...recent])];
   if(months.length>3)throw new Error('공식 월별 확인 범위 초과 · 검토 필요');
   const combined=new Map();
-  for(const month of months){const monthly=`${url}${month.replace('-','/')}/`,page=extractOfficialPatches(await get(monthly),{locale,sourceUrl:monthly,heroes});for(const p of page.patches)combined.set(p.patchId,p);}
+  for(const month of months){const monthly=`${url}${month.replace('-','/')}/`,page=parse(await get(monthly),{locale,sourceUrl:monthly,heroes});for(const p of page.patches)combined.set(p.patchId,p);}
   if(!first.patches.every(p=>combined.has(p.patchId)))throw new Error('공식 월별 고정 링크 검증 실패');pages.push({...first,patches:[...combined.values()]});
  }
  const result=reviewOfficialPatches(pages[0],pages[1],review,existing,{automatic:true});
- if(report){await io.mkdir(dirname(report),{recursive:true});await io.writeFile(report,JSON.stringify({checkedAt:new Date().toISOString(),detected:pages[0],english:pages[1],added:result.added,updated:result.updated,skipped:result.skipped,pending:result.pending,partial:result.archive.patches.filter(p=>p.coverage?.pending>0).map(p=>({patchId:p.patchId,verified:p.changes.length,pending:p.coverage.pending}))},null,2)+'\n');}
- const changed=result.added.length+result.updated.length;
+ const preserved=[...(existing.announcements??[])],announced=[];
+ for(const item of announcements.filter(a=>a.locale==='ko-kr'&&a.sourceUrl.includes('/live/'+a.publishedDate.slice(0,7).replace('-','/')+'/#'))){
+  const en=announcements.find(a=>a.locale==='en-us'&&a.patchId===item.patchId&&a.sourceUrl.includes('/live/'+a.publishedDate.slice(0,7).replace('-','/')+'/#'));
+  const verified=result.archive.patches.find(p=>p.patchId===item.patchId&&p.sourceHash===item.sourceHash&&p.sourceHashEn===en?.sourceHash);
+  if(verified&&!preserved.some(a=>a.patchId===item.patchId&&a.sourceHash===item.sourceHash&&a.sourceHashEn===en?.sourceHash))continue;
+  const row={...item,verificationStatus:'official-announcement',analysisStatus:verified?(verified.reviewStatus??'complete'):'pending',...(en?{sourceUrlEn:en.sourceUrl,sourceHashEn:en.sourceHash}:{} )};
+  const index=preserved.findIndex(a=>a.patchId===row.patchId&&a.sourceHash===row.sourceHash&&a.sourceHashEn===row.sourceHashEn);
+  if(index<0){preserved.push(row);announced.push(row.patchId);}else if(JSON.stringify(preserved[index])!==JSON.stringify(row)){preserved[index]=row;announced.push(row.patchId);}
+ }
+ if(preserved.length)result.archive.announcements=preserved;
+ normalizeOfficialPatches(result.archive);
+
+ if(report){await io.mkdir(dirname(report),{recursive:true});await io.writeFile(report,JSON.stringify({checkedAt:new Date().toISOString(),detected:pages[0],english:pages[1],added:result.added,updated:result.updated,skipped:result.skipped,announced,analysisErrors,pending:result.pending,partial:result.archive.patches.filter(p=>p.coverage?.pending>0).map(p=>({patchId:p.patchId,verified:p.changes.length,pending:p.coverage.pending}))},null,2)+'\n');}
+ const changed=JSON.stringify(result.archive)!==JSON.stringify(existing);
  if(apply&&changed)await atomicWrite(target,result.archive,io);
- return {applied:!!(apply&&changed),detected:pages[0].patches.map(p=>p.patchId),added:result.added,updated:result.updated,skipped:result.skipped,pending:result.pending.map(p=>p.patchId),pendingChanges:result.pending.reduce((n,p)=>n+p.candidates.length,0),pendingSystemChanges:result.pending.reduce((n,p)=>n+(p.systemCandidates?.length??0),0),pendingPatches:result.pending.length,heroChanges:result.archive.patches.reduce((n,p)=>n+p.changes.length,0),systemChanges:result.archive.patches.reduce((n,p)=>n+(p.systemChanges?.length??0),0)};
+ return {applied:!!(apply&&changed),detected:[...new Set(announcements.filter(a=>a.locale==='ko-kr').map(a=>a.patchId))],announced,analysisErrors,added:result.added,updated:result.updated,skipped:result.skipped,pending:result.pending.map(p=>p.patchId),pendingChanges:result.pending.reduce((n,p)=>n+p.candidates.length,0),pendingSystemChanges:result.pending.reduce((n,p)=>n+(p.systemCandidates?.length??0),0),pendingPatches:result.pending.length,heroChanges:result.archive.patches.reduce((n,p)=>n+p.changes.length,0),systemChanges:result.archive.patches.reduce((n,p)=>n+(p.systemChanges?.length??0),0)};
 }
 export async function collectOfficialPatchNotes(options={}){
  const target=options.target??resolve('public/data/patches/notes.json'),io=options.io??fs;

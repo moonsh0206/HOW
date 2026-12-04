@@ -82,3 +82,10 @@ test('all publishers restore durable history and share lock; permanent write pre
  assert.equal(steps.find(s=>s.id==='deployment').if,"steps.publication.outputs.needed == 'true'");
  assert(steps.find(s=>s.id==='publication').run.includes('publication-needed'));
 });
+test('v3 durable daily companion survives a failed Pages publication, is idempotent and cannot be lost by an older restore',async()=>{
+ const daily=JSON.parse(await readFile('public/data/ranks/current.json','utf8')),git=fakeGit(),repository=createGraphRepository({repo:'test/HOW',token:'fixture',fetcher:git.fetcher}),initial=await repository.read({bootstrap:true});
+ const sha=await repository.persist(initial,empty(),[],daily),restored=await repository.read();assert.equal(restored.sha,sha);assert.deepEqual(restored.daily,daily);assert.equal(await repository.persist(restored,empty(),[],daily),sha);
+ // A failed public deploy leaves the source data commit available for the next run.
+ await assert.rejects(verifyGraphPublication({base:'https://example.test/data/snapshots/',expected:empty(),attempts:1,fetcher:async()=>({ok:false,status:503})}));assert.deepEqual((await repository.read()).daily,daily);
+ git.failRef();await assert.rejects(repository.persist(restored,empty(),[{region:'asia',at:'2026-12-04T12:00:00Z'}],daily));assert.equal((await repository.read()).sha,sha);
+});

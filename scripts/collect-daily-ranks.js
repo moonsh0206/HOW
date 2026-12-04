@@ -1,20 +1,37 @@
-// Rates exist in memory and are never written as daily snapshots.
-import {readFile,mkdir,open,unlink} from 'node:fs/promises';
+import {normalizeOfficialPatches} from '../src/models/officialPatchModel.js';
+// No remote side effects. Rates are kept only in the bounded HOT store or patch milestones.
+import {readFile,mkdir,open,unlink,writeFile} from 'node:fs/promises';
 import {restorePublishedRanks,writeRankArchive} from './lib/rankFiles.js';
 import {createStatisticsService} from '../src/services/statisticsService.js';
 import {createOverfastService} from '../src/services/heroService.js';
-import {validateRankArchive} from '../src/models/rankArchiveModel.js';
+import {validateRankArchive,mergeRankArchives} from '../src/models/rankArchiveModel.js';
 import {collectDailyRanks} from './lib/dailyRanks.js';
+import {collectDailyV3} from './lib/dailyCollectionV3.js';
+import {collectPatchV3} from './lib/patchCollectionV3.js';
+import {officialPatchEvents} from '../src/models/patchObservationV3Model.js';
+import {PATCH_CATALOG} from '../src/data/patchCatalog.js';
+import {deriveRoleMeans} from './derive-role-means.js';
 const args=process.argv.slice(2),file=new URL('../public/data/ranks/current.json',import.meta.url);
-if(!args.includes('--apply')){console.log('Dry-run: no requests or writes. Use --apply; optionally --restore-url HTTPS_URL.');}else{
- await mkdir(new URL('../public/data/ranks/',import.meta.url),{recursive:true});
- const lockFile=new URL('collector.lock',file),lock=await open(lockFile,'wx');
- try {
- let previous=validateRankArchive(JSON.parse(await readFile(file,'utf8')));
- const at=args.indexOf('--restore-url');
- if(at>=0)previous=await restorePublishedRanks(args[at+1]);
- let archive=previous;
- if(!args.includes('--restore-only')){const {heroes}=await createOverfastService({locale:()=> 'ko-kr'}).getHeroes();const result=await collectDailyRanks({service:createStatisticsService(),heroes,previous});console.log(JSON.stringify({requests:result.requests,updated:result.updated,failures:result.failures}));if(!result.updated&&result.failures.length)throw Error('No successful update; existing archive preserved');archive=result.updated?result.archive:previous;}
- if(JSON.stringify(archive)!==JSON.stringify(JSON.parse(await readFile(file,'utf8'))))await writeRankArchive(file,archive);
- }finally{await lock.close();await unlink(lockFile);}
+if(!args.includes('--apply'))console.log('Dry-run v3: default Asia PC competitive diamond_plus; 3 original API calls shared by ranks, HOT and means. Patch details only at verified D+1/7/14; no requests or writes.');
+else{
+ await mkdir(new URL('../public/data/ranks/',import.meta.url),{recursive:true});const lockFile=new URL('collector.lock',file),lock=await open(lockFile,'wx');
+ try{
+  let previous=validateRankArchive(JSON.parse(await readFile(file,'utf8')));const at=args.indexOf('--restore-url');if(at>=0)previous=mergeRankArchives(previous,await restorePublishedRanks(args[at+1]));let archive=previous;
+  if(!args.includes('--restore-only')){
+   const {heroes}=await createOverfastService({locale:()=> 'ko-kr'}).getHeroes(),service=createStatisticsService();
+   if(args.includes('--legacy')){const result=await collectDailyRanks({service,heroes,previous});if(!result.updated&&result.failures.length)throw Error('No successful update');archive=result.archive;console.log(JSON.stringify({mode:'legacy',requests:result.requests,updated:result.updated,failures:result.failures}));}
+   else{
+    const result=await collectDailyV3({service,heroes,previous});archive=result.archive;const report={mode:'v3',daily:{reason:result.reason,updated:result.updated,plannedRequests:result.requests},patch:{updated:0,reason:'archive-not-enabled'}};
+    if(process.env.HOW_GRAPH_ARCHIVE_ENABLED==='true'){
+     const ledger='node_modules/.cache/how-adaptive-attempts.json';let attempts=[];try{attempts=JSON.parse(await readFile(ledger,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
+     const notes=normalizeOfficialPatches(JSON.parse(await readFile('public/data/patches/notes.json','utf8')));
+     let patchLock;try{patchLock=await open('public/data/snapshots/snapshot-collector.lock','wx');report.patch=await collectPatchV3({root:'public/data/snapshots',events:officialPatchEvents(notes,PATCH_CATALOG),service,heroes,dryRun:false,attempts,saveAttempts:async rows=>{await mkdir('node_modules/.cache',{recursive:true});await writeFile(ledger,JSON.stringify(rows)+'\n');}});if(report.patch.updated)await deriveRoleMeans({apply:true});}
+     catch(error){report.patch={updated:0,reason:'failed',error:error.message};console.log('::warning title=Patch observation withheld::'+error.message);}
+     finally{if(patchLock){await patchLock.close();await unlink('public/data/snapshots/snapshot-collector.lock');}}
+    }
+    await mkdir('.artifacts',{recursive:true});await writeFile('.artifacts/data-collection-v3.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+   }
+  }
+  if(JSON.stringify(archive)!==JSON.stringify(JSON.parse(await readFile(file,'utf8'))))await writeRankArchive(file,archive);
+ }catch(error){await mkdir('.artifacts',{recursive:true});await writeFile('.artifacts/data-collection-v3.json',JSON.stringify({mode:'v3',status:'failed',error:error.message,remotePublicationAttempted:false},null,2)+'\n');throw error;}finally{await lock.close();await unlink(lockFile);}
 }

@@ -37,8 +37,8 @@ test('A/E no new patch and repeated candidate: identical bytes/mtime, no publica
  const candidate=await fs.readFile(paths.target);const second=await prepareOfficialPatchUpdate({...paths,fetcher:fetchPage(future)});assert.equal(second.changed,false);assert((await fs.readFile(paths.target)).equals(candidate));
 }));
 
-test('B/C verified partial candidate updates shared main/hero source, uncertain-only patch is withheld; all 65 facts survive',async()=>isolated(async paths=>{
- const pending=await prepareOfficialPatchUpdate({...paths,fetcher:fetchPage(locale=>future(locale,{uncertainOnly:true}))});assert.equal(pending.changed,false);assert.equal(pending.collection.pendingChanges,1);
+test('B/C verified partial candidate updates shared main/hero source, uncertain-only details are withheld but official announcement is published; all 65 facts survive',async()=>isolated(async paths=>{
+ const pending=await prepareOfficialPatchUpdate({...paths,fetcher:fetchPage(locale=>future(locale,{uncertainOnly:true}))});assert.equal(pending.changed,true);assert.equal(pending.collection.pendingChanges,1);assert.equal(selectCurrentPatchNote(JSON.parse(await fs.readFile(paths.target))).analysisStatus,'pending');
  const result=await prepareOfficialPatchUpdate({...paths,fetcher:fetchPage(future)}),next=JSON.parse(await fs.readFile(paths.target));
  assert(result.changed);validatePatchUpdate(seed,next);assert.equal(next.patches.flatMap(p=>p.changes).length,66);assert.equal(latestHeroPatch(next,'genji').patch.patchId,'patch-2026-11-03');assert.equal(latestHeroPatch(next,'ana').patch.patchId,'patch-2026-11-07');
  assert.equal(next.patches.find(p=>p.patchId==='patch-2026-11-07').reviewStatus,'partial');
@@ -71,10 +71,10 @@ test('publication artifact digest matches the exact candidate; install never tou
  assert.equal((await installPatchCandidate({candidate,target:paths.target,expectedDigest:result.candidateDigest})).changed,true);assert.equal(patchDigest(await fs.readFile(paths.target)),result.candidateDigest);assert.equal(await fs.readFile(protectedFile,'utf8'),'unchanged');assert.equal((await installPatchCandidate({candidate,target:paths.target,expectedDigest:result.candidateDigest})).changed,false);
 }));
 
-test('workflow YAML: once-daily KST schedule, no-change gates, narrow permissions/path, main SHA and same-run Pages serialization',async()=>{
+test('workflow YAML: six-hour KST schedule, no-change gates, narrow permissions/path, main SHA and same-run Pages serialization',async()=>{
  const load=async file=>{const doc=parseDocument(await fs.readFile(new URL(file,import.meta.url),'utf8'),{uniqueKeys:true});assert.deepEqual(doc.errors,[]);return doc.toJS();};
  const workflow=await load('../.github/workflows/official-patch-notes.yml'),pages=await load('../.github/workflows/pages.yml');
- assert.deepEqual(workflow.on.schedule,[{cron:'0 1 * * *'}]);assert(Object.hasOwn(workflow.on,'workflow_dispatch'));assert.equal(new Date('2026-11-09T01:00:00Z').toLocaleString('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false}),'10:00');
+ assert.deepEqual(workflow.on.schedule,[{cron:'0 1,7,13,19 * * *'}]);assert(Object.hasOwn(workflow.on,'workflow_dispatch'));assert.equal(new Date('2026-11-09T01:00:00Z').toLocaleString('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false}),'10:00');
  assert.equal(workflow.concurrency.group,pages.concurrency.group);assert.equal(workflow.concurrency['cancel-in-progress'],false);assert.deepEqual(workflow.permissions,{contents:'read'});
  const {prepare,publish}=workflow.jobs;assert.equal(publish.needs,'prepare');assert.match(publish.if,/changed == 'true'/);assert.deepEqual(publish.permissions,{contents:'write',pages:'write','id-token':'write'});
  for(const step of prepare.steps.filter(s=>s.run&&/npm test|npm run build|npm run verify:pages/.test(s.run)))assert.equal(step.if,"steps.patch.outputs.changed == 'true'");

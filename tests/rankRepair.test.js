@@ -39,7 +39,7 @@ test('KO/EN/JA desktop/mobile: live rank and daily delta remain distinct with vi
    const note=document.querySelector('#rank-comparison-note');assert.equal(note.hidden,false);assert.equal(note.textContent,t('rank.dailyBasis'));
    for(const selector of ['#hero-rows','#hero-cards']){const marker=document.querySelector(`${selector} [data-ordinal="3"] .rank-change`);assert.equal(marker.textContent,'▲2');assert.match(marker.title,/3.*1/);assert.match(marker.title,/KST/);assert.match(marker.getAttribute('aria-label'),/\+2/);}
    m.state.statistics=frame(today);view.render(m);assert.equal(document.querySelector('#hero-rows [data-ordinal="1"] .rank-change').textContent,'▲2');
-   m.state.dailyRankArchive={schemaVersion:1,cohorts:[]};view.render(m);assert.equal(document.querySelectorAll('.rank-change').length,0);assert.equal(note.textContent,t('rank.pending'));
+   m.state.dailyRankArchive={schemaVersion:1,cohorts:[]};view.render(m);assert.equal(document.querySelectorAll('.rank-change').length,0);assert.equal(note.textContent,t('rank.archiveEmpty'));
    m.state.role='all';view.render(m);assert(note.hidden);
   }finally{dom.window.close();Object.assign(globalThis,saved);setLanguage('ko');}
  }

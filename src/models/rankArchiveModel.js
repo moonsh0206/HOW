@@ -1,3 +1,4 @@
+import {normalizeDailyLight,mergeDailyLight} from './dailyLightModel.js';
 import {createHeroModel} from './heroModel.js';
 import {RANK_POLICY_ID,rankDay} from './dailyRankModel.js';
 import {RECOMMENDATION_POLICY} from '../domain/recommendationPolicy.js';
@@ -11,7 +12,8 @@ const onlyKeys=(value,allowed)=>value&&typeof value==='object'&&!Array.isArray(v
 export const rankRoster=heroes=>Object.fromEntries(RANK_ROLES.map(role=>[role,heroes.filter(h=>h.role===role).map(h=>h.key).sort()]));
 export function validateRankArchive(raw){
  if(raw?.schemaVersion!==1||!Array.isArray(raw.cohorts))throw Error('Invalid rank archive');
- if(Object.keys(raw).some(k=>!['schemaVersion','generatedAt','cohorts'].includes(k)))throw Error('Unexpected archive field');
+ if(Object.keys(raw).some(k=>!['schemaVersion','generatedAt','cohorts','daily'].includes(k)))throw Error('Unexpected archive field');
+ if(raw.daily!==undefined)normalizeDailyLight(raw.daily);
  const seen=new Set();
  for(const row of raw.cohorts){
   if(Object.keys(row).some(k=>!['date','collectedAt','filters','policyId','metaPolicyId','recommendationPolicyId','roster','ranks','patch','statisticsWindow','comparison','cache'].includes(k)))throw Error('Unexpected rank field');
@@ -64,4 +66,11 @@ export function storedRankChanges(input){
  const {archive,filters,role,sorted}=input;
  const row=archive.cohorts.find(r=>statisticsQuery(r.filters)===statisticsQuery(filters));
  return new Map(sorted.map((h,i)=>{const currentRank=row.ranks[role].indexOf(h.key)+1,delta=row.comparison.deltas[role][h.key];return [h.key,{delta,currentRank,previousRank:currentRank+delta,liveRank:i+1,basis:'daily-observation',currentAt:row.collectedAt,previousAt:row.comparison.collectedAt}];}));
+}
+
+// Restore latest per cohort without losing an unpublished durable daily baseline.
+export function mergeRankArchives(a,b){
+ validateRankArchive(a);validateRankArchive(b);const cohorts=new Map(a.cohorts.map(r=>[statisticsQuery(r.filters),r]));
+ for(const row of b.cohorts){const key=statisticsQuery(row.filters),old=cohorts.get(key);if(!old||row.collectedAt>old.collectedAt)cohorts.set(key,row);else if(row.collectedAt===old.collectedAt&&JSON.stringify(row)!==JSON.stringify(old))throw Error('Rank observation conflict');}
+ return validateRankArchive({schemaVersion:1,generatedAt:[a.generatedAt,b.generatedAt].filter(Boolean).sort().at(-1)??null,cohorts:[...cohorts.values()],...(a.daily||b.daily?{daily:mergeDailyLight(a.daily,b.daily)}:{})});
 }

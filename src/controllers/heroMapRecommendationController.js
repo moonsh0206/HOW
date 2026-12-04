@@ -10,11 +10,11 @@ export function createHeroMapRecommendationController({service,onChange=()=>{},n
  function start(entry){
   cancel();const token=generation,abort=new AbortController();request=abort;
   entry.refreshing=!!entry.recommendation?.rows.length;entry.status=entry.refreshing?'ready':'loading';entry.refreshError=false;
-  Promise.resolve().then(()=>service.get(entry.filters,{signal:abort.signal})).then(batch=>{
+  Promise.resolve().then(()=>service.get(entry.filters,{signal:abort.signal,onProgress(progress){if(!progress.cached||token!==generation||current!==entry||abort.signal.aborted)return;const recommendation=recommendHeroMaps(progress.cached,entry.heroKey,entry.filters,{now:now(),allowStale:true});if(recommendation.rows.length){entry.batch=progress.cached;entry.recommendation=recommendation;entry.stale=true;entry.refreshing=true;entry.status='ready';onChange();}}})).then(batch=>{
    if(token!==generation||current!==entry||abort.signal.aborted)return;
    const calculationStarted=globalThis.performance?.now?.()??0,recommendation=recommendHeroMaps(batch,entry.heroKey,entry.filters,{now:now()});
    mapPerformanceEnd(batch.traceId,'top3-calculated',{hero:entry.heroKey,calculationMs:(globalThis.performance?.now?.()??0)-calculationStarted});
-   if(recommendation.rows.length||!entry.recommendation?.rows.length||!recommendation.partial){entry.batch=batch;entry.recommendation=recommendation;entry.stale=false;}
+   if(!entry.recommendation?.rows.length||!recommendation.partial){entry.batch=batch;entry.recommendation=recommendation;entry.stale=false;}
    else{entry.stale=true;entry.refreshError=true;}
    entry.status=entry.recommendation?.rows.length?'ready':recommendation.status;
    const expires=Math.min(batch.expiresAt??Infinity,...(batch.frames??[]).map(frame=>frame.expiresAt));
@@ -29,6 +29,7 @@ export function createHeroMapRecommendationController({service,onChange=()=>{},n
    if(!service)return null;
    const cohort={...filters,map:'all'},key=JSON.stringify(['overfast',HERO_MAP_POLICY.version,heroKey,statisticsQuery(cohort)]);
    if(current?.key!==key){cancel();current=observations.get(key)??{key,heroKey,filters:cohort,status:'idle',expiresAt:0};observations.set(key,current);if(observations.size>50)observations.delete(observations.keys().next().value);}
+   if(!current.recommendation){const batch=service.peek?.(cohort);if(batch&&!batch.partial){const recommendation=recommendHeroMaps(batch,heroKey,cohort,{now:now(),allowStale:true});if(recommendation.rows.length){current.batch=batch;current.recommendation=recommendation;current.status='ready';current.stale=!!recommendation.stale;current.expiresAt=batch.expiresAt??0;}}}
    if(!request&&current.expiresAt<=now()){if(current.recommendation?.rows.length)current.stale=true;start(current);}
    return this.getState();
   },

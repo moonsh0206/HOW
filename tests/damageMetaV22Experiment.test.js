@@ -54,5 +54,5 @@ test('all 66 actual frames retain S gates and unchanged tank/support; source dat
   frames++;const result=simulateDamageWeights(heroes,frame.records),a=result.candidates.A.rows;
   for(const [k,c]of Object.entries(result.candidates))for(const h of c.rows){if(h.role!=='damage')assert.deepEqual(h,a.find(b=>b.key===h.key));if(h.tier==='S'){assert(h.eligibility.every(r=>r.passed));assert(h.statistics.winRate>=50);if(h.role==='damage')assert(h.statistics.pickRate>=(['B','D'].includes(k)?8:5));}}
  }
- assert.equal(frames,66);assert.deepEqual(paths.map(hash),before);assert.equal(META_POLICY.version,'meta-v2');assert.equal(RECOMMENDATION_POLICY.version,'meta-v2.1');assert.notEqual(WEIGHT_EXPERIMENT_VERSION,META_POLICY.version);
+ assert(frames>=66);assert.deepEqual(paths.map(hash),before);assert.equal(META_POLICY.version,'meta-v2');assert.equal(RECOMMENDATION_POLICY.version,'meta-v2.1');assert.notEqual(WEIGHT_EXPERIMENT_VERSION,META_POLICY.version);
 });

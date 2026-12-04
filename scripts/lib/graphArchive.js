@@ -1,7 +1,9 @@
+import {validateRankArchive,mergeRankArchives} from '../../src/models/rankArchiveModel.js';
 import {readFile,writeFile,mkdir,rename,unlink,readdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {expandSnapshotFile,stableJSON} from '../../src/models/snapshotV2Model.js';
 import {statisticsQuery} from '../../src/models/statisticsModel.js';
+import {normalizeRoleMeanArchive} from '../../src/models/roleMeanModel.js';
 import {isObservationTime} from '../../src/models/snapshotModel.js';
 export const GRAPH_BRANCH='how-graph-archive';
 const safe=name=>/^\d{4}-\d{2}-\d{2}T[\dZ.-]+\.json$/.test(name);
@@ -67,25 +69,28 @@ export function createGraphRepository({repo,token,fetcher=fetch}){
   const response=await fetcher(`https://api.github.com/repos/${repo}/${path}`,{method,headers:{...headers,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(20000)});
   if(!response.ok){const error=Error(`Graph repository ${method} ${path}: HTTP ${response.status}`);error.status=response.status;throw error;}return response.json();
  }
- async function raw(sha,file){const response=await fetcher(`https://raw.githubusercontent.com/${repo}/${sha}/${file}`,{headers,cache:'no-cache',signal:AbortSignal.timeout(20000)});if(!response.ok)throw Error(`Graph archive file HTTP ${response.status}`);return response.text();}
+ async function raw(sha,file,{optional=false}={}){const response=await fetcher(`https://raw.githubusercontent.com/${repo}/${sha}/${file}`,{headers,cache:'no-cache',signal:AbortSignal.timeout(20000)});if(optional&&response.status===404)return null;if(!response.ok)throw Error(`Graph archive file HTTP ${response.status}`);return response.text();}
  return {
   async read({bootstrap=false}={}){
    let ref;try{ref=await api(`git/ref/heads/${GRAPH_BRANCH}`);}catch(error){if(error.status===404&&bootstrap)return {sha:null,bundle:{index:{schemaVersion:1,snapshots:[]},files:new Map()},attempts:[]};throw error;}
    const sha=ref.object.sha,index=JSON.parse(await raw(sha,'index.json')),files=new Map();
    for(const entry of index.snapshots){if(!safe(entry.file))throw Error('Unsafe remote graph filename');if(!files.has(entry.file))files.set(entry.file,await raw(sha,entry.file));}
    const attempts=JSON.parse(await raw(sha,'attempts.json'));if(!Array.isArray(attempts))throw Error('Invalid graph attempts');
+   const dailyBytes=await raw(sha,'daily.json',{optional:true}),daily=dailyBytes?validateRankArchive(JSON.parse(dailyBytes)):null;
    const commit=await api(`git/commits/${sha}`);
-   return {sha,treeSha:commit.tree.sha,bundle:validateGraphBundle({index,files}),attempts:mergeGraphAttempts(attempts)};
+   return {sha,treeSha:commit.tree.sha,daily,bundle:validateGraphBundle({index,files}),attempts:mergeGraphAttempts(attempts)};
   },
-  async persist(previous,bundle,attempts){
+  async persist(previous,bundle,attempts,daily){
    if(!token)throw Error('Graph archive write token required');
    const merged=mergeGraphBundles(previous.bundle,bundle),tree=[];
    const ledger=mergeGraphAttempts(previous.attempts??[],attempts);
-   if(previous.sha&&stableJSON(merged.index)===stableJSON(previous.bundle.index)&&merged.files.size===previous.bundle.files.size&&stableJSON(ledger)===stableJSON(previous.attempts))return previous.sha;
+   const combinedDaily=daily?mergeRankArchives(previous.daily??{schemaVersion:1,generatedAt:null,cohorts:[]},daily):previous.daily,dailyChanged=!!combinedDaily&&stableJSON(combinedDaily)!==stableJSON(previous.daily??null);
+   if(previous.sha&&!dailyChanged&&stableJSON(merged.index)===stableJSON(previous.bundle.index)&&merged.files.size===previous.bundle.files.size&&stableJSON(ledger)===stableJSON(previous.attempts))return previous.sha;
    // Reuse the preceding Git tree: long-lived archives upload only new blobs.
    const files=new Map([...merged.files].filter(([name])=>!previous.bundle.files.has(name)));
    if(!previous.sha||stableJSON(merged.index)!==stableJSON(previous.bundle.index))files.set('index.json',JSON.stringify(merged.index,null,2)+'\n');
    if(!previous.sha||stableJSON(ledger)!==stableJSON(previous.attempts))files.set('attempts.json',JSON.stringify(ledger)+'\n');
+   if(dailyChanged)files.set('daily.json',JSON.stringify(combinedDaily)+'\n');
    for(const [path,content] of files){const blob=await api('git/blobs',{content,encoding:'utf-8'});tree.push({path,mode:'100644',type:'blob',sha:blob.sha});}
    const result=await api('git/trees',{...(previous.sha?{base_tree:previous.treeSha}:{}),tree});
    const commit=await api('git/commits',{message:'Preserve validated graph observations',tree:result.sha,parents:previous.sha?[previous.sha]:[]});
@@ -95,4 +100,15 @@ export function createGraphRepository({repo,token,fetcher=fetch}){
    return commit.sha;
   },
  };
+}
+
+// A successful source deployment is insufficient if the derived graph JSON is stale.
+export async function verifyRoleMeanPublication({base,expected,fetcher=fetch}){
+ normalizeRoleMeanArchive(expected);const url=new URL('../role-means/observations.json',base);
+ if(url.protocol!=='https:')throw Error('HTTPS role archive URL required');
+ const response=await fetcher(url,{cache:'no-cache',signal:AbortSignal.timeout(20000)});
+ if(!response.ok)throw Error('Public role archive unavailable');
+ const actual=normalizeRoleMeanArchive(await response.json());
+ if(stableJSON(actual)!==stableJSON(expected))throw Error('Public role means differ from built candidate');
+ return {observations:actual.observations.length};
 }

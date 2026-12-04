@@ -1,10 +1,12 @@
+import {buildPatchObservationGroups} from '../models/patchObservationV3Model.js';
+import {expandDailyLight} from '../models/dailyLightModel.js';
 import { statisticsQuery,isCompositeDivision,divisionMembers } from '../models/statisticsModel.js';
 import {combineDivisionHistory} from '../models/compositeHistoryModel.js';
 import { normalizeSnapshot, isObservationTime } from '../models/snapshotModel.js';
 import {expandSnapshotFile} from '../models/snapshotV2Model.js';
 import { INSIGHT_POLICY,hotHeroes } from '../domain/insights.js';
 
-export function createSnapshotService({ base = '/', fetcher = globalThis.fetch, now = Date.now } = {}) {
+export function createSnapshotService({ base = '/', fetcher = globalThis.fetch, now = Date.now,dailyService } = {}) {
   let manifest, expires = 0, pending;
   const cache = new Map();
   const filePending = new Map();
@@ -62,10 +64,19 @@ export function createSnapshotService({ base = '/', fetcher = globalThis.fetch, 
       }
       return { snapshots, warnings, gaps, observedUntil: new Date(end).toISOString() };
     },
+    async getPatchHistory(filters,events){const history=await service.getHistory(filters,{days:30,scope:'patch'});return {...history,groups:buildPatchObservationGroups({snapshots:history.snapshots,events,filters})};},
     async getPreviousResult(filters,currentAt,current) {
+      // The bounded daily archive is the primary HOT source; avoid downloading an
+      // ever-growing patch archive when a compatible lightweight baseline exists.
+      let dailyArchive;
+      if(dailyService){try{dailyArchive=await dailyService.get();const candidates=(dailyArchive.daily?.frames??[]).filter(f=>statisticsQuery(f.filters)===statisticsQuery(filters)&&Date.parse(f.collectedAt)<Date.parse(currentAt)).map(expandDailyLight).sort((a,b)=>Date.parse(b.collectedAt)-Date.parse(a.collectedAt));
+       for(const snapshot of candidates){const elapsed=Date.parse(currentAt)-Date.parse(snapshot.collectedAt);if(elapsed<INSIGHT_POLICY.minComparisonMs||elapsed>INSIGHT_POLICY.maxComparisonMs)continue;const check=current?hotHeroes([],current,snapshot):{available:true};if(check.available)return {snapshot,status:'ready',reason:'ready',latestAt:candidates[0]?.collectedAt,warnings:[],rejected:[],source:'daily-light-v3'};}
+      }catch{}}
       // Compare against the current observation, never the wall clock. In particular,
       // a cached composite observation can still have a valid seven-day baseline.
-      const history=await service.getHistory(filters,{days:7,scope:'compare'});
+      let history,error;try{history=await service.getHistory(filters,{days:7,scope:'compare'});}catch(e){error=e;history={snapshots:[],warnings:[]};}
+      if(dailyService){try{const archive=dailyArchive??await dailyService.get();const light=(archive.daily?.frames??[]).filter(f=>statisticsQuery(f.filters)===statisticsQuery(filters)).map(expandDailyLight);const merged=new Map(light.map(f=>[f.collectedAt,f]));for(const f of history.snapshots)merged.set(f.collectedAt,f);history.snapshots=[...merged.values()];if(light.length)error=null;}catch(e){if(!history.snapshots.length)error??=e;}}
+      if(error)throw error;
       const past=history.snapshots.filter(s=>Date.parse(s.collectedAt)<Date.parse(currentAt)).sort((a,b)=>Date.parse(b.collectedAt)-Date.parse(a.collectedAt));
       const eligible=past.filter(s=>{const delta=Date.parse(currentAt)-Date.parse(s.collectedAt);return delta>=INSIGHT_POLICY.minComparisonMs&&delta<=INSIGHT_POLICY.maxComparisonMs;});
       const rejected=[];

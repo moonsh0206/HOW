@@ -29,5 +29,5 @@ export async function collectDailyRanks({service,heroes,previous,now=Date.now}){
    }catch(error){failures.push({region,division,error:error.message});}
   }
  }
- const archive=validateRankArchive({schemaVersion:1,generatedAt:new Date(now()).toISOString(),cohorts:[...cohorts.values()]});return {archive,requests,updated,failures};
+ const archive=validateRankArchive({schemaVersion:1,generatedAt:new Date(now()).toISOString(),cohorts:[...cohorts.values()],...(previous.daily?{daily:previous.daily}:{})});return {archive,requests,updated,failures};
 }

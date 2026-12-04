@@ -149,3 +149,9 @@
 @media(max-width:360px){.site-header,body:has(#list-page:not([hidden])) .site-header{gap:5px}}
 /* Japanese filter labels need slightly denser type in the compact roster. */
 @media(max-width:767px){html[lang=ja] #heroes .statistics-filters .filter-combobox-trigger,html[lang=ja] .player-role-filter .filter-combobox-trigger{font-size:14px}}
+
+/* Announcements have their own row; never stack two summaries in grid row 2. */
+@media(max-width:767px){
+ #heroes>#current-patch-note .patch-note-official-title{grid-column:1/-1;grid-row:3;margin:0 0 4px;font-size:11px;line-height:1.45;color:var(--muted)}
+ #heroes>#current-patch-note:has(.patch-note-official-title) .patch-note-info{grid-row:4}
+}

@@ -2,8 +2,8 @@ import {createDailyRankService} from '../services/dailyRankService.js';
 import {routeHash} from '../i18n/routes.js';
 import { validateFilters, statisticsQuery } from '../models/statisticsModel.js';
 
-export function createHeroController({ model, view, service, statisticsService, snapshotService, mapService,storage,filterStorage, autoRefresh = true, onStateChange, onHeroSelect }) {
-  const dailyRanks=createDailyRankService({base:import.meta.env?.BASE_URL??'/'});
+export function createHeroController({ model, view, service, statisticsService, snapshotService, mapService,storage,filterStorage, autoRefresh = true, onStateChange, onHeroSelect,dailyRankService }) {
+  const dailyRanks=dailyRankService??createDailyRankService({base:import.meta.env?.BASE_URL??'/'});
   let loading = false,heroGeneration=0;
   let statsGeneration = 0;
   let statsTimer;

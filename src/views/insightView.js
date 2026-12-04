@@ -13,6 +13,7 @@ function recommendation(hero, hot = false, category = '', mobile = false) {
   const text = node('span'); text.append(node('strong', hero.name));
   const field = { highWinRate: ['winRate', t("승률")], popularPicks: ['pickRate', t("픽률")], contestedPicks: ['banRate', t("밴률")] }[category];
   text.append(node('small', mobile && field ? `${field[1]} ${hero.statistics[field[0]] == null ? t("미제공") : hero.statistics[field[0]].toFixed(1) + '%'}` : mobile&&hot ? t("message.9ba1e0cc6bfd",{"0":(hero.pickDelta.toFixed(1))}) : mobile ? t("message.682ff86a9fbd",{"0":(hero.statistics.winRate == null ? t("미제공") : hero.statistics.winRate.toFixed(1)+'%')}) : hot ? t("message.7ee8f86cfda2",{"0":(hero.pickDelta.toFixed(1)),"1":(hero.winDelta >= 0 ? '+' : ''),"2":(hero.winDelta.toFixed(1))}) : category === 'contestedPicks' ? t("message.98519e3f6e6b",{"0":(hero.statistics.banRate.toFixed(1))}) : t("message.462260ef913b",{"0":(hero.statistics.winRate == null ? t("미제공") : hero.statistics.winRate.toFixed(1) + '%'),"1":(hero.statistics.pickRate == null ? t("미제공") : hero.statistics.pickRate.toFixed(1) + '%')})));
+  if(hot&&Number.isFinite(hero.previousPickRate))text.append(node('small',`${t('픽률')} ${hero.previousPickRate.toFixed(1)}% → ${hero.statistics.pickRate.toFixed(1)}%`));
   link.append(text); return link;
 }
 export function createInsightView({patchModel}={}) {

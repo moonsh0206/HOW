@@ -29,6 +29,7 @@ export function hotHeroes(heroes, current, previous, policy = INSIGHT_POLICY) {
   if(current.stale||!currentOrigin||!previousOrigin||currentOrigin.kind!==previousOrigin.kind||currentOrigin.version!==previousOrigin.version||!Array.isArray(previous.records))return {available:false,reason:'출처 또는 파생 계산 정책을 확인할 수 없어 비교를 보류합니다.',heroes:[]};
   try { if (statisticsQuery(current.filters) !== statisticsQuery(previous.filters)) return { available: false, reason: '비교 조건이 다릅니다.', heroes: [] }; }
   catch { return { available: false, reason: '비교 조건을 확인할 수 없습니다.', heroes: [] }; }
+  if(previous.lightweight&&Array.isArray(current.records)&&JSON.stringify(current.records.map(r=>r.hero).sort())!==JSON.stringify(previous.records.map(r=>r.hero).sort()))return {available:false,reason:'영웅 목록이 달라 HOT 비교를 보류합니다.',heroes:[]};
   const a=verifiedPatch(current),b=verifiedPatch(previous);
   const windowA=current.statisticsWindow??'unverified-patch-window',windowB=previous.statisticsWindow??'unverified-patch-window';
   if(Boolean(a)!==Boolean(b)||a&&a.id!==b.id||windowA!==windowB||!a&&windowA==='since-patch-start'||current.patch!==previous.patch&&(current.patch||previous.patch))return {available:false,reason:'패치 또는 통계 집계 기간이 달라 HOT 비교를 보류합니다.',heroes:[]};
@@ -45,7 +46,7 @@ export function hotHeroes(heroes, current, previous, policy = INSIGHT_POLICY) {
     if (![old?.winRate, old?.pickRate, now?.winRate, now?.pickRate].every(Number.isFinite)){qualityExcluded++;continue;}
     usableHeroes++;
     const pickDelta = now.pickRate - old.pickRate, winDelta = now.winRate - old.winRate;
-    if (pickDelta + 1e-9 >= policy.hotPickDelta && winDelta + 1e-9 >= policy.hotWinDelta && now.pickRate >= policy.minPickRate) selected.push({ ...hero, pickDelta, winDelta });
+    if (pickDelta + 1e-9 >= policy.hotPickDelta && winDelta + 1e-9 >= policy.hotWinDelta && now.pickRate >= policy.minPickRate) selected.push({ ...hero, previousPickRate:old.pickRate,previousWinRate:old.winRate, pickDelta, winDelta });
   }
   selected.sort((a, b) => b.winDelta - a.winDelta || b.pickDelta - a.pickDelta || a.key.localeCompare(b.key, 'en'));
   return { available: true, reason: 'HOW 수집 시점 간 비교 · 패치 변화 또는 인과관계를 뜻하지 않습니다.',warning:a?'':'패치 집계창 미확인 · 일반 관측값 비교이며 패치 효과를 뜻하지 않습니다.', heroes: selected.slice(0, policy.maxHotHeroes), usableHeroes, qualityExcluded, previousAt: previous.collectedAt, currentAt: current.fetchedAt };

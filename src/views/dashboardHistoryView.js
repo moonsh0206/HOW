@@ -27,7 +27,7 @@ function roleLegend(data){
 export function dashboardHistoryChart(data){
  const root=node('div',undefined,'dashboard-history-chart');
  const hasPoint=data?.series?.some(s=>s.points.some(p=>Number.isFinite(p.value)));
- if(!hasPoint){root.append(node('p',t('dashboard.historyEmpty'),'dashboard-empty'),roleLegend(data));return root;}
+ if(!hasPoint){root.append(node('p',t('dashboard.historyEmpty'),'dashboard-empty'),roleLegend(data));if(data?.days===7&&data.hasOlderObservations){const more=node('button',t('dashboard.view30Days'),'secondary-button');more.type='button';more.dataset.dashboardHistoryExpand='';root.append(more);}return root;}
  if(!data.available)root.append(node('p',t('dashboard.singleObservation'),'dashboard-caption'));
  const points=data.series.flatMap(s=>s.points.filter(p=>p.value!==null));
  const minDay=Math.min(...points.map(p=>dayIndex(p.day))),maxDay=Math.max(...points.map(p=>dayIndex(p.day)));
@@ -42,7 +42,7 @@ export function dashboardHistoryChart(data){
  const traces=svgNode('g',{'clip-path':'url(#dashboard-history-reveal)'});
  for(const patch of PATCH_CATALOG){const day=patch.publishedDate??patch.date;if(dayIndex(day)<minDay||dayIndex(day)>maxDay)continue;const marker=svgNode('line',{x1:x({day}),x2:x({day}),y1:25,y2:175,class:'dashboard-patch-marker'});const hint=svgNode('title');hint.textContent=`${day} · ${patch.id} · ${t('dashboard.patchBoundary')}`;marker.append(hint);svg.append(marker);}
  const table=node('table'),accessible=node('div',undefined,'sr-only');accessible.append(table);table.append(node('caption',t('dashboard.graphLabel')));
- for(const series of data.series){let last=null,d='';for(const p of series.points){if(p.value===null){last=null;continue;}const contiguous=last&&p.connectPrevious!==false&&dayIndex(p.day)-dayIndex(last.day)===1;d+=`${contiguous?'L':'M'}${x(p).toFixed(2)},${y(p).toFixed(2)} `;last=p;
+ for(const series of data.series){let last=null,d='';for(const p of series.points){if(p.value===null){last=null;continue;}const contiguous=last&&p.connectPrevious!==false;d+=`${contiguous?'L':'M'}${x(p).toFixed(2)},${y(p).toFixed(2)} `;last=p;
    const dot=svgNode('circle',{cx:x(p),cy:y(p),r:3,tabindex:0,role:'img',class:'dashboard-dot dashboard-'+series.role});const hint=svgNode('title');hint.textContent=`${roleName(series.role)} · ${p.day} · ${p.value.toFixed(2)}% · ${t('dashboard.meanCoverage',{count:p.count,total:p.targetCount??p.count})} · ${p.observedAt??p.day}`;hint.textContent+=verifiedPatch(p)?` · ${p.patch}`:t(' · 패치 미확인');dot.setAttribute('aria-label',hint.textContent);dot.append(hint);traces.append(dot);
    const row=node('tr');row.append(node('th',roleName(series.role)+' · '+p.day),node('td',p.value.toFixed(2)+'% · '+t('dashboard.meanCoverage',{count:p.count,total:p.targetCount??p.count})));table.append(row);
   }const path=svgNode('path',{d,fill:'none',class:'dashboard-line dashboard-'+series.role});traces.prepend(path);

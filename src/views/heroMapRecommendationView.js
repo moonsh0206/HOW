@@ -1,7 +1,7 @@
 import {t,formatLocale} from '../i18n/i18n.js';import {MAP_NAMES} from '../models/mapModel.js';import {filterLabel} from '../models/statisticsModel.js';import {node,image} from './dom.js';
 export function renderHeroMapRecommendations(result,batch){
  const root=node('section',undefined,'hero-map-recommendations');root.id='hero-map-recommendations';root.dataset.swipeIgnore='';root.setAttribute('aria-label',t('heroMaps.title'));
- const heading=node('div',undefined,'hero-maps-heading'),help=node('details',undefined,'hero-maps-help'),toggle=node('summary','ⓘ');toggle.setAttribute('aria-label',t('heroMaps.infoLabel'));help.append(toggle,node('p',t('heroMaps.info')));heading.append(node('h2',t('heroMaps.title')),help);root.append(heading);
+ const heading=node('div',undefined,'hero-maps-heading'),help=node('details',undefined,'hero-maps-help'),toggle=node('summary','ⓘ');toggle.setAttribute('aria-label',t('heroMaps.infoLabel'));help.append(toggle,node('p',t('heroMaps.info')));heading.append(node('h2',t('heroMaps.title')),help);if(result.partial)heading.append(node('small',t('heroMaps.partialBadge'),'hero-maps-partial'));root.append(heading);
  if(result.status==='loading'||result.status==='idle'){const p=node('p',t('heroMaps.loading'),'hero-maps-status');p.setAttribute('role','status');root.append(p);return root;}
  if(result.status!=='ready'){root.append(node('p',t('heroMaps.empty'),'hero-maps-status'));const retry=node('button',t('heroMaps.retry'),'dashboard-retry');retry.type='button';retry.dataset.heroMapsRetry='';root.append(retry);return root;}
  const list=node('div',undefined,'hero-map-cards');

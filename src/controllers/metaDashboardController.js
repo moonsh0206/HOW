@@ -6,7 +6,7 @@ import {createDashboardCycle} from './dashboardCycle.js';
 export function createMetaDashboardController({model,snapshotService,statisticsService,counterService,mapService,roleMeanService,root=document.querySelector('#dashboard-page')}) {
  const view=createMetaDashboardView(root);
  const local={role:'all',metric:'pickRate',days:7,historyDivision:'diamond_plus',mapKey:'busan',history:{status:'idle'},map:{status:'idle'},maps:[],counter:null};
- let active=false,historyKey='',mapKey='',context='',historyToken=0,mapToken=0,stopped=false;
+ let active=false,historyKey='',mapKey='',context='',historyToken=0,mapToken=0,stopped=false,historyLoadedAt=0;
  const cycle=createDashboardCycle({document:root?.ownerDocument,window:root?.ownerDocument.defaultView,onMetric(metric){local.metric=metric;return draw();},onState(state){local.cycle=state;view.updateCycle?.(state);}});
  let metadataStarted=false;
  function draw(){if(!active||stopped)return;local.cycle=cycle.state();const data=dashboardSelection(model,local.role,local.metric);
@@ -24,11 +24,11 @@ export function createMetaDashboardController({model,snapshotService,statisticsS
    if(model.state.status==='ready'){
     const historyFilters={...filters,division:filters.gamemode==='quickplay'?'all':local.historyDivision};local.historyFilters=historyFilters;
     const key=statisticsQuery(historyFilters)+':'+local.days+':'+model.state.heroes.map(h=>h.key+':'+h.role).sort().join(',');
-    if(historyKey!==key){historyKey=key;const token=++historyToken;local.history={status:'loading'};
+    if(historyKey!==key||local.history.status!=='loading'&&Date.now()-historyLoadedAt>=600000){historyKey=key;historyLoadedAt=Date.now();const token=++historyToken;local.history={status:'loading'};
      const days=local.days,heroes=model.state.heroes;
      Promise.resolve().then(async()=>{
       if(roleMeanService){try{return {means:await roleMeanService.getHistory(historyFilters,{days,heroes})};}catch{}}
-      return {result:await snapshotService.getHistory(historyFilters,{days,scope:'range'})};
+      const result=await snapshotService.getHistory(historyFilters,{days,scope:'range'});if(!result.snapshots?.length&&result.warnings?.length)throw Error(result.warnings.join('; '));return {result};
      }).then(result=>{if(token===historyToken&&!stopped)local.history={status:'ready',...result};}).catch(error=>{if(token===historyToken&&!stopped)local.history={status:'error',error:error.message};}).finally(()=>{if(token===historyToken)draw();});
     }
     const mapFilters={...filters,map:local.mapKey},nextKey=statisticsQuery(mapFilters);
@@ -42,6 +42,7 @@ export function createMetaDashboardController({model,snapshotService,statisticsS
   const role=event.target.closest('[data-dashboard-role]')?.dataset.dashboardRole;
   if(['all','tank','damage','support'].includes(role)){local.role=role;draw();}
   if(event.target.closest('[data-dashboard-cycle]'))cycle.toggle();
+  if(event.target.closest('[data-dashboard-history-expand]')){local.days=30;load();}
   const retry=event.target.closest('[data-dashboard-retry]')?.dataset.dashboardRetry;
   if(retry==='history'){historyKey='';load();}if(retry==='map'){mapKey='';load();}
   if(retry==='current')document.querySelector(model.state.status==='error'?'[data-action="retry"]':'[data-action="stats-refresh"]')?.click();

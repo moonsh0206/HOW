@@ -1,0 +1,4 @@
+﻿// Convert a verified captured complete scan; no API, workflow or remote side effects.
+import fs from 'node:fs/promises';import {buildHeroMapArchive} from './lib/heroMapArchive.js';
+const input=process.argv[2];if(!input)throw Error('Usage: node scripts/prepare-hero-map-archive.js capture.json [--apply]');const capture=JSON.parse(await fs.readFile(input,'utf8'));
+const raw=buildHeroMapArchive(capture.batch,capture.filters,{now:Date.parse(capture.collectedAt)}),target='public/data/hero-map-recommendations/asia-pc-competitive-diamond_plus.json';if(process.argv.includes('--apply')){await fs.mkdir('public/data/hero-map-recommendations',{recursive:true});await fs.writeFile(target,JSON.stringify(raw)+'\n');}console.log(JSON.stringify({applied:process.argv.includes('--apply'),maps:raw.maps.length,observations:raw.frames.length,bytes:Buffer.byteLength(JSON.stringify(raw)),target}));

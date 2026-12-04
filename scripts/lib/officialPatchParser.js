@@ -80,3 +80,16 @@ export function extractOfficialPatches(html,{locale,sourceUrl,heroes}){
  if(new Set(patches.map(p=>p.patchId)).size!==patches.length)throw new Error('공식 패치 ID 중복');
  return {patches,rssAdvertised:!!doc.querySelector('link[type="application/rss+xml"],link[type="application/atom+xml"]')};
 }
+
+// Announcement identity is independently readable even when detailed section parsing fails.
+export function extractOfficialAnnouncements(html,{locale,sourceUrl}){
+ const doc=new JSDOM(html).window.document,blocks=[...doc.querySelectorAll('.PatchNotes-patch.PatchNotes-live')];
+ if(!blocks.length)throw Error('Official announcement structure unavailable');
+ const seen=new Set();return blocks.map(block=>{
+  const patchId=block.querySelector(':scope > .anchor[id]')?.id,officialTitle=clean(block.querySelector('.PatchNotes-patchTitle')?.textContent??'');
+  if(!/^patch-\d{4}-\d{2}-\d{2}$/.test(patchId??'')||!officialTitle||seen.has(patchId))throw Error('Invalid official announcement identity');seen.add(patchId);
+  const publishedDate=patchId.slice(6),headings=[...block.querySelectorAll('.PatchNotes-sectionTitle')].map(h=>clean(h.textContent));
+  const type=headings.some(h=>/^(핫픽스 업데이트|Hotfix Update)$/.test(h))?'hotfix':block.querySelector('.PatchNotesHeroUpdate')?'balance':headings.some(h=>/^(버그 수정|Bug Fixes)$/.test(h))?'bugfix':'adjustment';
+  return {patchId,publishedDate,officialTitle,sourceUrl:new URL('#'+patchId,sourceUrl).href,sourceHash:digest(clean(block.textContent)),type,locale};
+ });
+}

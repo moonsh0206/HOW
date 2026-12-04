@@ -1458,5 +1458,59 @@
         "pending": 0
       }
     }
+  ],
+  "announcements": [
+    {
+      "patchId": "patch-2026-12-03",
+      "publishedDate": "2026-12-03",
+      "officialTitle": "Overwatch Retail Patch Notes – December 3, 2026",
+      "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-03",
+      "sourceHash": "f0a60699f2266720838a8aa49a961121202d82ca6f717813e704a92e9e8a0536",
+      "type": "hotfix",
+      "locale": "ko-kr",
+      "verificationStatus": "official-announcement",
+      "analysisStatus": "pending",
+      "sourceUrlEn": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-03",
+      "sourceHashEn": "71fb5ff36597a13c842f9ad1f01efbfa626f5954ba59685277b660264fee15d0"
+    },
+    {
+      "patchId": "patch-2026-11-16",
+      "publishedDate": "2026-11-16",
+      "officialTitle": "오버워치 패치 노트 - 2026년 11월 17일",
+      "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/11/#patch-2026-11-16",
+      "sourceHash": "d2c67f2078ebdb68317f98159a292a9206d5e8ac9dcee1706f61007c545c7cdc",
+      "type": "hotfix",
+      "locale": "ko-kr",
+      "verificationStatus": "official-announcement",
+      "analysisStatus": "complete",
+      "sourceUrlEn": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/11/#patch-2026-11-16",
+      "sourceHashEn": "bece6538bdb7f6628d724146ca72eb4d846326641d1d9c28b71ce0fe2c43f13b"
+    },
+    {
+      "patchId": "patch-2026-11-05",
+      "publishedDate": "2026-11-05",
+      "officialTitle": "오버워치 패치 노트 - 2026년 11월 6일",
+      "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/11/#patch-2026-11-05",
+      "sourceHash": "8a27fac2932cc9550f33d19892315d1806d5ed5add66cf5821a62818514606b7",
+      "type": "hotfix",
+      "locale": "ko-kr",
+      "verificationStatus": "official-announcement",
+      "analysisStatus": "complete",
+      "sourceUrlEn": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/11/#patch-2026-11-05",
+      "sourceHashEn": "02b88c8f8b685be0a61fd80603fe3479dc770c4068c18822a9008ec040481a46"
+    },
+    {
+      "patchId": "patch-2026-11-03",
+      "publishedDate": "2026-11-03",
+      "officialTitle": "오버워치 패치 노트 - 2026년 11월 4일",
+      "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/11/#patch-2026-11-03",
+      "sourceHash": "432beaa4c308d6d7b1cea0a16a47ca57eedadb00ea590a1367580130af9a8840",
+      "type": "balance",
+      "locale": "ko-kr",
+      "verificationStatus": "official-announcement",
+      "analysisStatus": "complete",
+      "sourceUrlEn": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/11/#patch-2026-11-03",
+      "sourceHashEn": "dbcfc9892637c439f20b49bc1575b981a6b4a412f3080c3219873f2132ae8bad"
+    }
   ]
 }

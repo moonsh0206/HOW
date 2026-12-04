@@ -661,6 +661,78 @@
       "milestones": [
         "ordinary-weekly"
       ]
+    },
+    {
+      "file": "2026-12-04T00-40-17.757Z.json",
+      "schemaVersion": 2,
+      "collectedAt": "2026-12-04T00:40:17.158Z",
+      "filters": {
+        "platform": "pc",
+        "gamemode": "competitive",
+        "region": "asia",
+        "division": "diamond",
+        "map": "all"
+      },
+      "observationDate": "2026-12-04",
+      "reviewStatus": "pending",
+      "preserveTags": [],
+      "observationPlan": {
+        "milestone": "manual-verified-live-observation",
+        "targetPatch": null,
+        "patchVerified": false,
+        "policyVersion": "daily-asia-diamond-plus-v1"
+      },
+      "milestones": [
+        "manual-verified-live-observation"
+      ]
+    },
+    {
+      "file": "2026-12-04T00-40-17.757Z.json",
+      "schemaVersion": 2,
+      "collectedAt": "2026-12-04T00:40:17.459Z",
+      "filters": {
+        "platform": "pc",
+        "gamemode": "competitive",
+        "region": "asia",
+        "division": "master",
+        "map": "all"
+      },
+      "observationDate": "2026-12-04",
+      "reviewStatus": "pending",
+      "preserveTags": [],
+      "observationPlan": {
+        "milestone": "manual-verified-live-observation",
+        "targetPatch": null,
+        "patchVerified": false,
+        "policyVersion": "daily-asia-diamond-plus-v1"
+      },
+      "milestones": [
+        "manual-verified-live-observation"
+      ]
+    },
+    {
+      "file": "2026-12-04T00-40-17.757Z.json",
+      "schemaVersion": 2,
+      "collectedAt": "2026-12-04T00:40:17.757Z",
+      "filters": {
+        "platform": "pc",
+        "gamemode": "competitive",
+        "region": "asia",
+        "division": "grandmaster",
+        "map": "all"
+      },
+      "observationDate": "2026-12-04",
+      "reviewStatus": "pending",
+      "preserveTags": [],
+      "observationPlan": {
+        "milestone": "manual-verified-live-observation",
+        "targetPatch": null,
+        "patchVerified": false,
+        "policyVersion": "daily-asia-diamond-plus-v1"
+      },
+      "milestones": [
+        "manual-verified-live-observation"
+      ]
     }
   ]
 }

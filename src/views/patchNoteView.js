@@ -7,6 +7,7 @@ export function renderPatchNote(note=null){
   const system=note.heroChangeCount===0&&note.systemChanges?.find(c=>c.ruleKey==='champion-group-width');
   const summary=system?t('patch.competitiveWidth',{before:system.before,after:system.after}):translateLabel(note.summary);
   card.append(title,node('p',`${note.dateKo?note.dateKo.replaceAll('-','.')+' · ':''}${translateLabel(note.label)}`,'patch-note-date'),node('p',summary,'patch-note-summary'));
+  if(note.analysisStatus==='pending'&&note.officialTitle)card.append(node('p',note.officialTitle,'patch-note-official-title'));
   if(note.heroChangeCount!==0&&note.changes.length){const details=node('details');details.append(node('summary',t("주요 변경 보기")));const list=node('ul');for(const change of note.changes)list.append(node('li',translateLabel(change)));details.append(list);card.append(details);}
   const link=node('a',t("공식 패치노트 보기 ↗"),'patch-note-link');link.href=officialLink(note.sourceUrl);link.target='_blank';link.rel='noopener noreferrer';card.append(link);
   const info=node('small',t("통계 집계 패치와 별도"),'patch-note-info');info.title=t("패치노트 날짜만으로 현재 통계의 집계 구간을 확정하지 않습니다.");card.append(info);return card;

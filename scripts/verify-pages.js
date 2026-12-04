@@ -1,3 +1,4 @@
+import {normalizeHeroMapArchive} from '../src/services/heroMapArchiveSource.js';
 import {validateRankArchive} from '../src/models/rankArchiveModel.js';
 import {LANGUAGES} from '../src/i18n/i18n.js';
 import assert from 'node:assert/strict';
@@ -61,7 +62,8 @@ assert.deepEqual(await readdir(path.join(root,'data/ranks')),['current.json']);
 validateRankArchive(JSON.parse(await readFile(path.join(root,'data/ranks/current.json'),'utf8')));
 const manifest = JSON.parse(await readFile(path.join(root, 'data/snapshots/index.json'), 'utf8'));
 assert.equal(manifest.schemaVersion, 1);
-assert.deepEqual((await readdir(path.join(root, 'data'))).sort(), ['patches','perks','ranks','role-means','snapshots']);
+assert.deepEqual((await readdir(path.join(root, 'data'))).sort(), ['hero-map-recommendations','patches','perks','ranks','role-means','snapshots']);
+const mapArchiveFile='asia-pc-competitive-diamond_plus.json';assert.deepEqual(await readdir(path.join(root,'data/hero-map-recommendations')),[mapArchiveFile]);const mapArchive=JSON.parse(await readFile(path.join(root,'data/hero-map-recommendations',mapArchiveFile),'utf8'));normalizeHeroMapArchive(mapArchive,mapArchive.filters,{now:Date.parse(mapArchive.generatedAt)+1000});local.add(`${base}data/hero-map-recommendations/${mapArchiveFile}`);
 assert.deepEqual(await readdir(path.join(root,'data/role-means')),['observations.json']);
 normalizeRoleMeanArchive(JSON.parse(await readFile(path.join(root,'data/role-means/observations.json'),'utf8')));
 const roleCheck=await deriveRoleMeans({directory:path.join(root,'data/snapshots'),output:path.join(root,'data/role-means/observations.json')});

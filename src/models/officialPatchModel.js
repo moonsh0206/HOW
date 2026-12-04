@@ -3,6 +3,10 @@ const date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinit
 export function officialPatchUrl(value,id){try{const u=new URL(value);return u.origin==='https://overwatch.blizzard.com'&&/^\/(ko-kr|en-us)\/news\/patch-notes\/live\/\d{4}\/\d{2}\/$/.test(u.pathname)&&u.hash==='#'+id;}catch{return false;}}
 export function normalizeOfficialPatches(raw){
  if(!raw||raw.schemaVersion!==1||!Array.isArray(raw.patches))throw new Error('공식 패치 JSON 형식이 변경되었습니다.');
+ if(raw.announcements!==undefined){
+  if(!Array.isArray(raw.announcements))throw Error('Invalid patch announcements');const seen=new Set();
+  for(const a of raw.announcements){const key=a.patchId+':'+a.sourceHash+':'+(a.sourceHashEn??'');if(!date(a.publishedDate)||a.patchId!=='patch-'+a.publishedDate||!officialPatchUrl(a.sourceUrl,a.patchId)||a.locale!=='ko-kr'||!a.officialTitle||typeof a.officialTitle!=='string'||!['balance','hotfix','bugfix','adjustment'].includes(a.type)||a.verificationStatus!=='official-announcement'||!['pending','partial','complete'].includes(a.analysisStatus)||!/^[a-f0-9]{64}$/.test(a.sourceHash??'')||a.sourceUrlEn&&(!officialPatchUrl(a.sourceUrlEn,a.patchId)||!/^[a-f0-9]{64}$/.test(a.sourceHashEn??''))||seen.has(key))throw Error('Invalid official announcement');seen.add(key);}
+ }
  const revisions=new Set();
  for(const p of raw.patches){
   if(p.highlightsKo!==undefined&&(!Array.isArray(p.highlightsKo)||p.highlightsKo.length>3))throw new Error('패치 요약 목록 오류');
@@ -24,7 +28,10 @@ export function normalizeOfficialPatches(raw){
 }
 const newest=patches=>patches.filter(p=>p.verificationStatus==='verified').reverse().sort((a,b)=>b.publishedDate.localeCompare(a.publishedDate)||b.reviewedAt.localeCompare(a.reviewedAt));
 export function selectCurrentPatchNote(archive){
- const p=newest(archive?.patches??[])[0];if(!p)return null;
+ const p=newest(archive?.patches??[])[0];
+ const announcement=[...(archive?.announcements??[])].reverse().sort((a,b)=>b.publishedDate.localeCompare(a.publishedDate))[0];
+ if(announcement&&(!p||announcement.publishedDate>p.publishedDate||announcement.publishedDate===p.publishedDate&&announcement.sourceHash!==p.sourceHash))return {officialTitle:announcement.officialTitle,dateKo:announcement.publishedDate,label:'patch.announcement',summary:'patch.analysisPending',changes:[],heroChangeCount:0,sourceUrl:announcement.sourceUrl,sourceId:announcement.patchId,type:announcement.type,analysisStatus:announcement.analysisStatus,statisticsWindowStatus:'unverified'};
+ if(!p)return null;
  return {officialTitle:p.officialTitle,dateKo:p.publishedDate,localizedTitleDate:p.localizedTitleDate,label:{hotfix:'라이브 핫픽스',balance:'라이브 밸런스 패치',bugfix:'버그 수정',adjustment:'공식 패치 조정'}[p.type],type:p.type,summary:p.summaryKo,systemChanges:p.systemChanges??[],heroChangeCount:p.changes.length,changes:p.highlightsKo??[...p.changes.filter(c=>c.gameMode==='live-5v5'),...(p.systemChanges??[])].slice(0,3).map(c=>c.summaryKo),sourceUrl:p.sourceUrl,sourceId:p.patchId,reviewedAt:p.reviewedAt,statisticsWindowStatus:p.statisticsWindowStatus};
 }
 export function latestHeroPatch(archive,key,gameMode='live-5v5'){

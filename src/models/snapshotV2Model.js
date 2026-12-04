@@ -47,5 +47,7 @@ export function expandSnapshotFile(raw,{includeDerived=false}={}){
  if(raw?.schemaVersion===1)return [normalizeSnapshot(raw)];
  const records=originals(raw),computed=buildV2Derived(raw,records);
  if(raw.derived!==undefined&&stableJSON(raw.derived)!==stableJSON(computed.derived))throw new Error('Derived/original integrity mismatch');
- return includeDerived?[...records,...computed.frames]:records;
+ const frames=includeDerived?[...records,...computed.frames]:records;
+ if(raw.observationPlan?.policyVersion==='patch-observations-v3'){if(!raw.heroRoles||raw.heroes.some(key=>!['tank','damage','support'].includes(raw.heroRoles[key])))throw Error('Patch observation role metadata missing');return frames.map(frame=>({...frame,observationPlan:raw.observationPlan,heroRoles:raw.heroRoles}));}
+ return frames;
 }

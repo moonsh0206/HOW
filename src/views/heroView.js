@@ -1,3 +1,4 @@
+import {rankDiagnosticText} from './rankDiagnosticView.js';
 import {rankChangeMarker} from './rankChangeView.js';
 import {errorText} from '../i18n/i18n.js';
 import {roleIcon,roleBadge,roleName} from './roleIcon.js';
@@ -133,7 +134,7 @@ export function createHeroView() {
       let rankNote=document.querySelector('#rank-comparison-note');
       if(!rankNote){rankNote=element('p',undefined,'rank-comparison-note');rankNote.id='rank-comparison-note';rankNote.setAttribute('role','status');document.querySelector('#heroes .list-meta').after(rankNote);}
       rankNote.hidden=state.role==='all'||state.sort!=='tier-desc';
-      rankNote.textContent=selection.changes.size?t('rank.dailyBasis'):['no-consecutive-baseline','incomplete-role-baseline'].includes(selection.rankDiagnostic)?t('rank.noBaseline'):selection.rankDiagnostic==='reporting-day-mismatch'?t('rank.todayPending'):t('rank.pending');
+      rankNote.textContent=rankDiagnosticText(selection.rankDiagnostic);
       for(const container of [rows,cards]){container.dataset.rankStatus=selection.rankDiagnostic??'unknown';container.dataset.rankError=state.dailyRankError??'';}
       const heroes = selection.heroes;
       document.querySelector('#ordinal-heading').title=selection.label;
