@@ -2,6 +2,8 @@
 import {validatedProvenance,OBSERVATION_TOLERANCE_MS} from './statisticsProvenance.js';
 import {meanRoleRecords,roleRoster,ROLE_MEAN_VERSION} from './roleMeanModel.js';
 import {rateStatus} from './statisticsQuality.js';
+import {combineDivisionStatistics} from './compositeStatisticsModel.js';
+import {derivedProvenance} from './statisticsProvenance.js';
 export const DAILY_LIGHT_VERSION='daily-light-v3';
 export const DAILY_HOT_RETENTION_DAYS=14;
 const stable=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v),day=at=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(at));
@@ -37,4 +39,20 @@ export function mergeDailyLight(a=emptyDailyLight(),b=emptyDailyLight()){
  normalizeDailyLight(a);normalizeDailyLight(b);const rosters={...a.rosters};for(const [key,value]of Object.entries(b.rosters)){if(rosters[key]&&stable(rosters[key])!==stable(value))throw Error('Daily roster conflict');rosters[key]=value;}
  const merge=(left,right)=>{const map=new Map(left.map(r=>[r.id,r]));for(const row of right){if(map.has(row.id)&&stable(map.get(row.id))!==stable(row))throw Error('Daily archive conflict');map.set(row.id,row);}return [...map.values()].sort((x,y)=>x.collectedAt.localeCompare(y.collectedAt)||x.id.localeCompare(y.id));};
  const frames=merge(a.frames,b.frames),latest=Math.max(-Infinity,...frames.map(f=>Date.parse(f.collectedAt)));return normalizeDailyLight({version:DAILY_LIGHT_VERSION,rosters,frames:frames.filter(f=>Date.parse(f.collectedAt)>latest-DAILY_HOT_RETENTION_DAYS*86400000),means:merge(a.means,b.means)});
+}
+
+// Keep the three already-fetched originals and derive the second composite within
+// the same collection boundary. Legacy archives cannot be inverted into originals.
+export function appendDailyBatch(previous,current,heroes,options={}){
+ const parts=current.components??[];
+ if(current.filters.division!=='diamond_plus'||!parts.some(c=>Array.isArray(c.records)))return appendDailyLight(previous,current,heroes,options);
+ const divisions=['diamond','master','grandmaster'];
+ if(parts.length!==3||divisions.some(d=>parts.filter(c=>c.filters?.division===d).length!==1)||parts.some(c=>!Array.isArray(c.records)||statisticsQuery(c.filters)!==statisticsQuery({...current.filters,division:c.filters.division})))throw Error('Incomplete daily original batch');
+ const times=parts.map(c=>Date.parse(c.fetchedAt));
+ if(times.some(t=>!Number.isFinite(t))||Math.max(...times)-Math.min(...times)>OBSERVATION_TOLERANCE_MS||new Set(times.map(t=>day(new Date(t).toISOString()))).size!==1||new Set(parts.map(c=>c.statisticsWindow??'unverified-patch-window')).size!==1||new Set(parts.map(c=>c.patch??null)).size!==1)throw Error('Incompatible daily original batch');
+ let next=appendDailyLight(previous,current,heroes,options);
+ for(const part of parts)next=appendDailyLight(next,part,heroes,options);
+ const filters={...current.filters,division:'master_plus'},members=parts.filter(c=>c.filters.division!=='diamond'),at=Math.max(...members.map(c=>Date.parse(c.fetchedAt)));
+ const master={...current,filters,provenance:derivedProvenance(filters),components:members,records:combineDivisionStatistics(filters,members),fetchedAt:new Date(at).toISOString(),observationStart:new Date(Math.min(...members.map(c=>Date.parse(c.fetchedAt)))).toISOString()};
+ return appendDailyLight(next,master,heroes,options);
 }

@@ -1,0 +1,358 @@
+[
+ {
+  "id": "opening",
+  "group": "play",
+  "weights": {
+   "initiative": 1
+  },
+  "traits": [
+   {
+    "initiative": 0
+   },
+   {
+    "initiative": 33
+   },
+   {
+    "initiative": 67
+   },
+   {
+    "initiative": 100
+   }
+  ]
+ },
+ {
+  "id": "space",
+  "group": "play",
+  "weights": {
+   "range": 1
+  },
+  "traits": [
+   {
+    "range": 0
+   },
+   {
+    "range": 33
+   },
+   {
+    "range": 67
+   },
+   {
+    "range": 100
+   }
+  ]
+ },
+ {
+  "id": "movement",
+  "group": "play",
+  "weights": {
+   "mobility": 1
+  },
+  "traits": [
+   {
+    "mobility": 0
+   },
+   {
+    "mobility": 33
+   },
+   {
+    "mobility": 67
+   },
+   {
+    "mobility": 100
+   }
+  ]
+ },
+ {
+  "id": "focus",
+  "group": "play",
+  "weights": {
+   "precision": 1
+  },
+  "traits": [
+   {
+    "precision": 0
+   },
+   {
+    "precision": 33
+   },
+   {
+    "precision": 67
+   },
+   {
+    "precision": 100
+   }
+  ]
+ },
+ {
+  "id": "help",
+  "group": "play",
+  "weights": {
+   "support": 1
+  },
+  "traits": [
+   {
+    "support": 0
+   },
+   {
+    "support": 33
+   },
+   {
+    "support": 67
+   },
+   {
+    "support": 100
+   }
+  ]
+ },
+ {
+  "id": "tempo",
+  "group": "play",
+  "weights": {
+   "aggression": 1
+  },
+  "traits": [
+   {
+    "aggression": 0
+   },
+   {
+    "aggression": 33
+   },
+   {
+    "aggression": 67
+   },
+   {
+    "aggression": 100
+   }
+  ]
+ },
+ {
+  "id": "lead",
+  "group": "play",
+  "weights": {
+   "initiative": 1
+  },
+  "traits": [
+   {
+    "initiative": 0
+   },
+   {
+    "initiative": 33
+   },
+   {
+    "initiative": 67
+   },
+   {
+    "initiative": 100
+   }
+  ]
+ },
+ {
+  "id": "route",
+  "group": "play",
+  "weights": {
+   "mobility": 1
+  },
+  "traits": [
+   {
+    "mobility": 0
+   },
+   {
+    "mobility": 33
+   },
+   {
+    "mobility": 67
+   },
+   {
+    "mobility": 100
+   }
+  ]
+ },
+ {
+  "id": "practice",
+  "group": "play",
+  "weights": {
+   "precision": 1
+  },
+  "traits": [
+   {
+    "precision": 0
+   },
+   {
+    "precision": 33
+   },
+   {
+    "precision": 67
+   },
+   {
+    "precision": 100
+   }
+  ]
+ },
+ {
+  "id": "priority",
+  "group": "play",
+  "weights": {
+   "support": 1
+  },
+  "traits": [
+   {
+    "support": 0
+   },
+   {
+    "support": 33
+   },
+   {
+    "support": 67
+   },
+   {
+    "support": 100
+   }
+  ]
+ },
+ {
+  "id": "cooperate",
+  "group": "behavior",
+  "weights": {
+   "cooperation": 1
+  },
+  "traits": [
+   {
+    "cooperation": 0
+   },
+   {
+    "cooperation": 33
+   },
+   {
+    "cooperation": 67
+   },
+   {
+    "cooperation": 100
+   }
+  ]
+ },
+ {
+  "id": "plan",
+  "group": "behavior",
+  "weights": {
+   "planning": 1
+  },
+  "traits": [
+   {
+    "planning": 0
+   },
+   {
+    "planning": 33
+   },
+   {
+    "planning": 67
+   },
+   {
+    "planning": 100
+   }
+  ]
+ },
+ {
+  "id": "notice",
+  "group": "behavior",
+  "weights": {
+   "awareness": 1
+  },
+  "traits": [
+   {
+    "awareness": 0
+   },
+   {
+    "awareness": 33
+   },
+   {
+    "awareness": 67
+   },
+   {
+    "awareness": 100
+   }
+  ]
+ },
+ {
+  "id": "challenge",
+  "group": "behavior",
+  "weights": {
+   "challenge": 1
+  },
+  "traits": [
+   {
+    "challenge": 0
+   },
+   {
+    "challenge": 33
+   },
+   {
+    "challenge": 67
+   },
+   {
+    "challenge": 100
+   }
+  ]
+ },
+ {
+  "id": "risk",
+  "group": "behavior",
+  "weights": {
+   "risk": 1
+  },
+  "traits": [
+   {
+    "risk": 0
+   },
+   {
+    "risk": 33
+   },
+   {
+    "risk": 67
+   },
+   {
+    "risk": 100
+   }
+  ]
+ },
+ {
+  "id": "adapt",
+  "group": "behavior",
+  "weights": {
+   "planning": 1,
+   "cooperation": 0.5,
+   "awareness": 0.5,
+   "challenge": 0.5,
+   "risk": 0.35
+  },
+  "traits": [
+   {
+    "planning": 100,
+    "cooperation": 33,
+    "awareness": 33,
+    "challenge": 0,
+    "risk": 10
+   },
+   {
+    "planning": 67,
+    "cooperation": 100,
+    "awareness": 67,
+    "challenge": 33,
+    "risk": 30
+   },
+   {
+    "planning": 67,
+    "cooperation": 67,
+    "awareness": 100,
+    "challenge": 67,
+    "risk": 60
+   },
+   {
+    "planning": 0,
+    "cooperation": 0,
+    "awareness": 33,
+    "challenge": 100,
+    "risk": 95
+   }
+  ]
+ }
+]

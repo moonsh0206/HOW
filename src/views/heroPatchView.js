@@ -1,6 +1,6 @@
 import {t,label as translateLabel,getLanguage,officialLink} from '../i18n/i18n.js';
 import {node} from './dom.js';
-import {latestHeroPatch} from '../models/officialPatchModel.js';
+import {latestHeroPatch,heroPatchCardState} from '../models/officialPatchModel.js';
 import {addPatchDisclosure} from './patchDisclosure.js';
 const labels={get buff(){return t('버프');},get nerf(){return t('너프');},get mixed(){return t('복합 조정');},get adjustment(){return t('조정');},get bugfix(){return t('버그 수정');}};
 const modeLabels={get 'live-5v5'(){return t('일반 라이브 5v5');},get 'live-6v6'(){return t('6v6 전용');},get stadium(){return t('스타디움 전용');}};
@@ -11,15 +11,20 @@ function contents(result){const fragment=document.createDocumentFragment();
  const changes=ordered(result.changes);for(const c of changes.slice(0,3))fragment.append(item(c));
  if(changes.length>3){const more=node('details',undefined,'hero-patch-more');more.dataset.patchDetail=`${result.gameMode}:${result.patch.patchId}:more`;more.append(node('summary',t("message.b67d2f151f5a",{"0":(changes.length-3)})));for(const c of changes.slice(3))more.append(item(c));fragment.append(more);}return fragment;
 }
-export function renderHeroPatch(archive,key){
- const results=['live-5v5','live-6v6','stadium'].map(mode=>latestHeroPatch(archive,key,mode)).filter(Boolean),result=results.shift();if(!result)return null;
+function modeGroup(other){const group=node('details',undefined,'hero-patch-mode');group.dataset.patchDetail=`${other.gameMode}:${other.patch.patchId}`;group.append(node('summary',t('message.63a12fe0a4f8',{'0':translateLabel(modeLabels[other.gameMode]),'1':other.changes.length})),node('small',other.patch.publishedDate.replaceAll('-','.')),contents(other));const source=node('a',t('이 모드 공식 패치노트 ↗'));source.href=officialLink(getLanguage()==='en'?other.patch.sourceUrlEn:other.patch.sourceUrl);source.target='_blank';source.rel='noopener noreferrer';group.append(source);return group;}
+export function renderHeroPatch(archive,key,options={}){
+ const state=heroPatchCardState(archive,key,options),result=state.result;
+ const results=['live-5v5','live-6v6','stadium'].filter(mode=>mode!==result?.gameMode).map(mode=>latestHeroPatch(archive,key,mode)).filter(Boolean);
+ if(!result){const section=node('section',undefined,'hero-patch-panel');section.dataset.heroKey=key;section.dataset.patchState=state.status;section.dataset.primaryCount='0';section.setAttribute('aria-label',t('최근 패치 변경사항'));section.append(node('h2',t('최근 패치 변경사항')),node('p',t(state.status==='error'?'patch.heroError':state.status==='loading'?'patch.heroLoading':'patch.heroEmpty'),'hero-patch-status'));return section;}
  const {patch,changeType}=result,section=node('section',undefined,'hero-patch-panel');section.setAttribute('aria-label',t("최근 패치 변경사항"));
  section.dataset.heroKey=key;
+ section.dataset.patchState=state.status;
  const changes=ordered(result.changes),representative=item(changes[0]);representative.classList.add('hero-patch-primary');section.dataset.representativeId=changes[0].id;section.dataset.representativePolicy='existing-display-priority';
  const header=node('div',undefined,'hero-patch-heading');header.append(node('h2',t("최근 패치 변경사항")),node('span',translateLabel(labels[changeType]),`patch-change-tag patch-${changeType}`));section.append(header,node('small',t("message.8de92593187b",{"0":(patch.publishedDate.replaceAll('-','.')),"1":(translateLabel(modeLabels[result.gameMode]))})),representative);for(const c of changes.slice(1))section.append(item(c));
- for(const other of results){const group=node('details',undefined,'hero-patch-mode');group.dataset.patchDetail=`${other.gameMode}:${other.patch.patchId}`;group.append(node('summary',t("message.63a12fe0a4f8",{"0":(translateLabel(modeLabels[other.gameMode])),"1":(other.changes.length)})),node('small',other.patch.publishedDate.replaceAll('-','.')),contents(other));const source=node('a',t("이 모드 공식 패치노트 ↗"));source.href=officialLink(getLanguage()==='en'?other.patch.sourceUrlEn:other.patch.sourceUrl);source.target='_blank';source.rel='noopener noreferrer';group.append(source);section.append(group);}
+ for(const other of results)section.append(modeGroup(other));
  const link=node('a',t("공식 패치노트 ↗"));link.href=officialLink(getLanguage()==='en'?patch.sourceUrlEn:patch.sourceUrl);link.target='_blank';link.rel='noopener noreferrer';
  const date=section.querySelector(':scope>small'),meta=node('div',undefined,'hero-patch-meta');date.replaceWith(meta);meta.append(date,link);
+ if(state.error)meta.after(node('p',t('patch.heroError'),'hero-patch-status'));
  const all=[result,...results],total=all.reduce((sum,row)=>sum+row.changes.length,0),other=total-result.changes.length;
  section.dataset.changeCount=String(total);section.dataset.primaryCount=String(result.changes.length);
  const count=node('p',t('patch.primaryCount',{mode:translateLabel(modeLabels[result.gameMode]),count:result.changes.length})+(other?t('patch.otherCount',{count:other}):''),'hero-patch-count');meta.after(count);

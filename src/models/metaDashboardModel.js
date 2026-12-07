@@ -41,7 +41,8 @@ export function dashboardSelection(model,role='all',metric='pickRate') {
     deltas.sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)||a.hero.key.localeCompare(b.hero.key)||a.metric.localeCompare(b.metric));
   }
   const rankDiagnostic=state.metaPolicy.version!==DEFAULT_META_POLICY.version?'policy-mismatch':state.dailyRankStatus&&state.dailyRankStatus!=='ready'?state.dailyRankStatus:rankChangeDiagnostic({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role,sorted});
-  return {heroes,sorted,current,rankDiagnostic,leaders:pickLeaders(current?heroes:[],metric),hot,spotlight,changes,deltas:deltas.slice(0,3)};
+  const recentChangesStatus=deltas.length?'ready':state.statsStatus==='error'||state.snapshotStatus==='error'?'error':state.statsStatus==='loading'||state.snapshotStatus==='loading'?'loading':!hot.available||hot.usableHeroes===0?'insufficient':'unchanged';
+  return {heroes,sorted,current,rankDiagnostic,leaders:pickLeaders(current?heroes:[],metric),hot,spotlight,changes,deltas:deltas.slice(0,3),recentChangesStatus};
 }
 const dayKey=time=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(time));
 export function compatibleDashboardObservation(a,b,filters) {

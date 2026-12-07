@@ -38,5 +38,11 @@ export function latestHeroPatch(archive,key,gameMode='live-5v5'){
  for(const patch of newest(archive?.patches??[])){const changes=patch.changes.filter(c=>c.heroKey===key&&c.gameMode===gameMode&&c.verificationStatus==='verified'&&c.timing!=='previous-update');if(changes.length)return {patch,changes,gameMode,changeType:aggregateChangeType(changes)};}
  return null;
 }
+// Per-hero history only: no global latest/last-change hybrid policy.
+export function heroPatchCardState(archive,key,{status='loading'}={}){
+ if(!archive)return {status:status==='error'?'error':'loading',result:null};
+ const result=['live-5v5','live-6v6','stadium'].map(mode=>latestHeroPatch(archive,key,mode)).find(Boolean)??null;
+ return {status:status==='error'?'error':result?'ready':'empty',result,error:status==='error'};
+}
 export function aggregateChangeType(changes){const relevant=changes.filter(c=>c.changeType!=='bugfix'&&!['quality-of-life','cosmetic'].includes(c.category));const types=new Set((relevant.length?relevant:changes).map(c=>c.changeType));return types.size===1?[...types][0]:types.has('mixed')||types.has('buff')&&types.has('nerf')?'mixed':'adjustment';}
 export function createOfficialPatchModel(){const state={status:'loading',data:null,error:''};return {state,set(data){state.data=normalizeOfficialPatches(data);state.status='ready';state.error='';},fail(error){state.status='error';state.error=error.message;},current(){return selectCurrentPatchNote(state.data)??(state.status==='error'?{dateKo:null,label:'공식 패치 자료 연결 실패',summary:'패치 정보를 불러오지 못했습니다.',changes:[],sourceUrl:'https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/'}:null);}};}

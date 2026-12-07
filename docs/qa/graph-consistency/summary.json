@@ -1,0 +1,354 @@
+{
+  "date": "2026-12-07",
+  "localPublicEqual": true,
+  "providerRequestsAdded": 0,
+  "originalSnapshotFilesPreserved": 7,
+  "bytes": {
+    "oldDay": 5523,
+    "fiveGradeDay": 18735,
+    "extraMeanBytes": 4233
+  },
+  "series": [
+    {
+      "division": "diamond",
+      "days": 7,
+      "dates": [
+        "2026-12-04"
+      ],
+      "values": {
+        "tank": [
+          48.94666666666667
+        ],
+        "damage": [
+          49.939130434782626
+        ],
+        "support": [
+          49.306250000000006
+        ]
+      },
+      "dots": 3
+    },
+    {
+      "division": "diamond",
+      "days": 30,
+      "dates": [
+        "2026-11-20",
+        "2026-12-04"
+      ],
+      "values": {
+        "tank": [
+          48.99999999999999,
+          48.94666666666667
+        ],
+        "damage": [
+          49.86086956521739,
+          49.939130434782626
+        ],
+        "support": [
+          49.2375,
+          49.306250000000006
+        ]
+      },
+      "dots": 6
+    },
+    {
+      "division": "master",
+      "days": 7,
+      "dates": [
+        "2026-12-04"
+      ],
+      "values": {
+        "tank": [
+          48.88
+        ],
+        "damage": [
+          49.86521739130435
+        ],
+        "support": [
+          48.85000000000001
+        ]
+      },
+      "dots": 3
+    },
+    {
+      "division": "master",
+      "days": 30,
+      "dates": [
+        "2026-11-20",
+        "2026-12-04"
+      ],
+      "values": {
+        "tank": [
+          48.98,
+          48.88
+        ],
+        "damage": [
+          49.95217391304348,
+          49.86521739130435
+        ],
+        "support": [
+          48.85625,
+          48.85000000000001
+        ]
+      },
+      "dots": 6
+    },
+    {
+      "division": "grandmaster",
+      "days": 7,
+      "dates": [
+        "2026-12-04"
+      ],
+      "values": {
+        "tank": [
+          48.75333333333332
+        ],
+        "damage": [
+          49.21304347826087
+        ],
+        "support": [
+          48.26875
+        ]
+      },
+      "dots": 3
+    },
+    {
+      "division": "grandmaster",
+      "days": 30,
+      "dates": [
+        "2026-11-20",
+        "2026-12-04"
+      ],
+      "values": {
+        "tank": [
+          48.839999999999996,
+          48.75333333333332
+        ],
+        "damage": [
+          49.05217391304347,
+          49.21304347826087
+        ],
+        "support": [
+          48.0375,
+          48.26875
+        ]
+      },
+      "dots": 6
+    },
+    {
+      "division": "diamond_plus",
+      "days": 7,
+      "dates": [
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "values": {
+        "tank": [
+          48.85999999999999,
+          48.86666666666667,
+          48.86666666666667
+        ],
+        "damage": [
+          49.672463768115946,
+          49.66376811594203,
+          49.66376811594203
+        ],
+        "support": [
+          48.80833333333334,
+          48.81458333333334,
+          48.81458333333334
+        ]
+      },
+      "dots": 9
+    },
+    {
+      "division": "diamond_plus",
+      "days": 30,
+      "dates": [
+        "2026-11-20",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06"
+      ],
+      "values": {
+        "tank": [
+          48.940000000000005,
+          48.85999999999999,
+          48.86666666666667,
+          48.86666666666667
+        ],
+        "damage": [
+          49.62173913043479,
+          49.672463768115946,
+          49.66376811594203,
+          49.66376811594203
+        ],
+        "support": [
+          48.71041666666666,
+          48.80833333333334,
+          48.81458333333334,
+          48.81458333333334
+        ]
+      },
+      "dots": 12
+    },
+    {
+      "division": "master_plus",
+      "days": 7,
+      "dates": [
+        "2026-12-04"
+      ],
+      "values": {
+        "tank": [
+          48.816666666666656
+        ],
+        "damage": [
+          49.53913043478262
+        ],
+        "support": [
+          48.559375
+        ]
+      },
+      "dots": 3
+    },
+    {
+      "division": "master_plus",
+      "days": 30,
+      "dates": [
+        "2026-11-20",
+        "2026-12-04"
+      ],
+      "values": {
+        "tank": [
+          48.91,
+          48.816666666666656
+        ],
+        "damage": [
+          49.502173913043485,
+          49.53913043478262
+        ],
+        "support": [
+          48.446875,
+          48.559375
+        ]
+      },
+      "dots": 6
+    }
+  ],
+  "browser": [
+    {
+      "width": 320,
+      "language": "ko",
+      "graphChecks": 10,
+      "patchStates": [
+        "ready",
+        "fallback",
+        "empty",
+        "pending"
+      ],
+      "errors": []
+    },
+    {
+      "width": 320,
+      "language": "en",
+      "graphChecks": 10,
+      "patchStates": [
+        "ready",
+        "fallback",
+        "empty",
+        "pending"
+      ],
+      "errors": []
+    },
+    {
+      "width": 320,
+      "language": "ja",
+      "graphChecks": 10,
+      "patchStates": [
+        "ready",
+        "fallback",
+        "empty",
+        "pending"
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "language": "ko",
+      "graphChecks": 10,
+      "patchStates": [
+        "ready",
+        "fallback",
+        "empty",
+        "pending"
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "graphChecks": 10,
+      "patchStates": [
+        "ready",
+        "fallback",
+        "empty",
+        "pending"
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "language": "ja",
+      "graphChecks": 10,
+      "patchStates": [
+        "ready",
+        "fallback",
+        "empty",
+        "pending"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "language": "ko",
+      "graphChecks": 10,
+      "patchStates": [
+        "ready",
+        "fallback",
+        "empty",
+        "pending"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "language": "en",
+      "graphChecks": 10,
+      "patchStates": [
+        "ready",
+        "fallback",
+        "empty",
+        "pending"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "language": "ja",
+      "graphChecks": 10,
+      "patchStates": [
+        "ready",
+        "fallback",
+        "empty",
+        "pending"
+      ],
+      "errors": []
+    }
+  ],
+  "tests": 526,
+  "build": "passed",
+  "pages": "passed",
+  "remoteWrites": false,
+  "artifacts": ".artifacts/graph-consistency"
+}

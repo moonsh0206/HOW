@@ -23,6 +23,7 @@ import './styles/mobileRebuild.css';
 import './styles/panelEffects.css';
 import './styles/heroMatch.css';
 import './styles/heroMatchStage.css';
+import './styles/navigationPolish.css';
 import {createBrandIntro} from './controllers/brandIntro.js';
 import {createMetaDashboardController} from './controllers/metaDashboardController.js';
 import {createCounterService} from './services/counterService.js';
@@ -70,7 +71,7 @@ brandIntro.mount(document.querySelector('.site-header .header-brand'));
 const mapStatisticsController=createMapStatisticsController({statisticsService,onChange:()=>router.refresh()});
 const router = createRoutingController({ model, detailService: createHeroDetailService(), detailView, historyService: snapshots, heroMapService:createHeroMapRecommendationService({statisticsService,mapService,archiveSource:createHeroMapArchiveSource({base:import.meta.env.BASE_URL})}), mapStatisticsController,perkStatisticsService:createPerkStatisticsService({base:import.meta.env.BASE_URL}),patchModel,counterService,dashboardController });
 const insights = createInsightView({patchModel});
-createOfficialPatchService({base:import.meta.env.BASE_URL}).getNotes().then(data=>{patchModel.set(data);router.refresh();insights.render(model);}).catch(error=>{patchModel.fail(error);insights.render(model);});
+createOfficialPatchService({base:import.meta.env.BASE_URL}).getNotes().then(data=>{patchModel.set(data);router.refresh();insights.render(model);}).catch(error=>{patchModel.fail(error);router.refresh();insights.render(model);});
 if (!saved.available) view.notify('저장된 즐겨찾기를 읽지 못했습니다. 이번 방문에서 새로 선택할 수 있습니다.');
 router.start();
 const controller=createHeroController({ model, view, service: createOverfastService(), statisticsService, snapshotService: snapshots,mapService,dailyRankService, storage,filterStorage,

@@ -2,6 +2,11 @@
 import {ja as extras} from './extras.js';
 import {ja as dashboard} from './dashboard.js';
 export default {
+ 'dashboard.changesInsufficient':"比較できる観測データが不足しています。",
+ 'dashboard.changesLoadFailed':"変化の比較データを読み込めませんでした。",
+ 'patch.heroError':"パッチ変更を読み込めませんでした。",
+ 'patch.heroLoading':'パッチ履歴を確認中',
+ 'patch.heroEmpty':'確認済みのパッチ変更はありません。',
  'role.tank':'タンク','role.damage':'ダメージ','role.support':'サポート',
  'patch.competitiveWidth':'6対6オープンキュー：チャンピオンを含むグループの最大ランク幅が{before}から{after}に縮小。',
  ...dashboard,

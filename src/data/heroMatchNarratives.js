@@ -1,0 +1,31 @@
+// Complete sentences: never concatenate response labels with grammatical particles.
+const rows={
+ aggression:[['기회가 무르익을 때까지 차분하게 기다리는 편입니다.','기다리기보다 먼저 압박하며 기회를 만들어 갑니다.'],['You prefer to wait calmly for an opening.','You create openings by applying pressure first.'],['機会が整うまで落ち着いて待つ傾向があります。','先に圧力をかけて機会を作ることを好みます。']],
+ initiative:[['주변의 흐름을 파악한 뒤 자신이 할 일을 찾습니다.','방향이 정해지지 않았을 때 먼저 의견을 내고 시작합니다.'],['You read the situation before choosing where to contribute.','You propose a direction and get things started.'],['周囲の流れを把握してから自分の役割を見つけます。','方針が決まらないときは自分から提案して動き始めます。']],
+ mobility:[['안정적인 위치를 확보하고 그곳에서 기회를 살핍니다.','위치를 유연하게 바꾸며 새로운 선택지를 찾습니다.'],['You secure a steady position and look for opportunities from there.','You reposition flexibly to discover new options.'],['安定した位置を確保し、そこから機会を探ります。','柔軟に位置を変えて新しい選択肢を探します。']],
+ range:[['상황에 가까이 다가가 직접 대응하는 방식을 선호합니다.','거리를 유지하며 넓은 시야로 상황을 살피는 편입니다.'],['You prefer to engage directly at close range.','You keep some distance to maintain a wider view.'],['状況に近づいて直接対応することを好みます。','距離を保ち、広い視野で状況を見る傾向があります。']],
+ precision:[['세부 조작보다 전체 흐름에 주의를 기울이는 편입니다.','작은 차이를 다듬고 세밀한 동작을 완성하는 데 집중합니다.'],['You focus on the overall flow rather than fine execution.','You concentrate on refining small details and precise movements.'],['細かな操作よりも全体の流れに注意を向けます。','小さな違いを磨き、精密な動作を仕上げることに集中します。']],
+ support:[['자신이 맡은 목표에 집중하며 기여하는 방식을 선호합니다.','아군이 활동하기 좋은 여건을 만들며 기여하고 싶어 합니다.'],['You prefer to contribute by focusing on your own objective.','You like to contribute by helping allies act effectively.'],['自分が担う目標に集中して貢献することを好みます。','味方が動きやすい環境を作って貢献したいと考えます。']],
+ cooperation:[['각자의 역할을 나누고 맡은 일을 독립적으로 진행하는 편입니다.','서로 의견을 나누고 발맞추며 함께 진행하는 것을 선호합니다.'],['You prefer clearly divided roles and room to work independently.','You prefer to exchange ideas and coordinate closely with others.'],['役割を分担し、任されたことを自分で進める傾向があります。','意見を交わし、歩調を合わせて進めることを好みます。']],
+ planning:[['상황이 달라지면 계획을 유연하게 조정하며 해결책을 찾습니다.','미리 순서를 정하고 준비를 갖춘 뒤 행동하는 편입니다.'],['You adjust plans as situations change and look for a workable solution.','You prefer to prepare a sequence before taking action.'],['状況が変われば計画を柔軟に調整して解決策を探します。','手順を決め、準備を整えてから行動する傾向があります。']],
+ awareness:[['눈앞의 과제에 주의를 모아 한 가지씩 처리하는 편입니다.','주변의 변화도 함께 살피며 대응할 시점을 찾습니다.'],['You concentrate on the task at hand and work through it step by step.','You watch surrounding changes to find the right moment to respond.'],['目の前の課題に注意を向け、一つずつ進める傾向があります。','周囲の変化にも目を配り、対応するタイミングを探します。']],
+ challenge:[['익숙한 방법을 다듬으며 차근차근 경험을 쌓는 편입니다.','새로운 방법을 시도하며 아직 모르는 가능성을 탐색합니다.'],['You build experience by steadily refining familiar methods.','You explore new possibilities by trying unfamiliar approaches.'],['慣れた方法を磨きながら着実に経験を重ねます。','新しい方法を試し、未知の可能性を探ります。']],
+ risk:[['불확실한 요소를 줄이고 충분히 살핀 뒤 결정합니다.','불확실성이 남아 있어도 가치 있는 기회라면 시도합니다.'],['You reduce uncertainty and review the situation before deciding.','You will try a worthwhile opportunity even when uncertainty remains.'],['不確実な要素を減らし、十分に確かめてから決めます。','不確実さが残っていても価値のある機会なら挑戦します。']]
+};
+const mids={ko:'한 가지 방식에 고정되기보다 상황에 맞춰 접근을 조절합니다.',en:'You adapt your approach to the situation rather than favoring either extreme.',ja:'一つの方法に固定せず、状況に合わせて対応を調整します。'};
+const middleSentences={"aggression":["기다릴 때와 압박할 때를 상황에 맞춰 나누는 편입니다.","You balance patience and pressure according to the situation.","状況に合わせて待つことと圧力をかけることを使い分けます。"],"initiative":["주변의 제안을 듣기도 하고 필요하면 먼저 의견을 냅니다.","You listen to others and also offer a direction when needed.","周囲の提案を聞きつつ、必要なら自分からも意見を出します。"],"mobility":["한곳을 지키는 것과 이동하는 것 사이에서 상황에 맞게 선택합니다.","You choose between holding position and moving as the situation changes.","状況に合わせて位置を保つか移動するかを選びます。"],"range":["가까이 대응할지 거리를 둘지 상황에 따라 조절합니다.","You adapt your preferred distance to the situation.","近づくか距離を取るかを状況に合わせて調整します。"],"precision":["세부 동작과 전체 흐름에 주의를 나누는 편입니다.","You divide attention between fine execution and the overall flow.","細かな動作と全体の流れの両方に注意を向けます。"],"support":["자신의 목표와 아군을 돕는 일 사이에서 우선순위를 조절합니다.","You adjust priorities between your objective and supporting allies.","自分の目標と味方の支援の間で優先順位を調整します。"],"cooperation":["독립적으로 진행할 때와 함께 조율할 때를 구분합니다.","You balance independent work with coordination when appropriate.","自分で進める場面と協力して調整する場面を使い分けます。"],"planning":["준비를 바탕으로 시작하되 상황이 달라지면 계획도 조절합니다.","You begin with some preparation while leaving room to adjust plans.","準備をして始めつつ、状況が変われば計画も調整します。"],"awareness":["눈앞의 과제를 진행하면서 필요할 때 주변도 살핍니다.","You focus on the task while checking your surroundings when needed.","目の前の課題を進めながら、必要に応じて周囲も確かめます。"],"challenge":["익숙한 방법을 활용하면서 새로운 시도도 검토합니다.","You use familiar methods while remaining open to new approaches.","慣れた方法を生かしながら新しい試みも検討します。"],"risk":["기회의 가치와 불확실성을 함께 고려해 선택합니다.","You weigh the opportunity alongside its uncertainty.","機会の価値と不確実さの両方を考えて選びます。"]};
+export function traitSentence(key,value,lang='ko'){return value>35&&value<65?middleSentences[key][{ko:0,en:1,ja:2}[lang]??1]:rows[key][{ko:0,en:1,ja:2}[lang]??1][value>=65?1:0];}
+
+const featureNames={
+ aggression:['차분한 기다림','적극적인 압박','Patient timing','Active pressure','落ち着いた待機','積極的な圧力'],
+ initiative:['흐름을 읽는 합류','먼저 여는 시작','Considered participation','Taking initiative','流れを読む参加','自分から始める'],
+ mobility:['안정적인 자리','유연한 이동','Stable positioning','Flexible movement','安定した位置','柔軟な移動'],
+ range:['가까운 거리의 대응','넓은 시야의 관찰','Close engagement','A wider view','近距離の対応','広い視野'],
+ precision:['전체 흐름에 집중','세밀한 완성','The bigger picture','Precise execution','全体への集中','精密な仕上げ'],
+ support:['목표에 집중하는 기여','아군을 돕는 기여','Objective-focused contribution','Enabling allies','目標に集中する貢献','味方を支える貢献'],
+ cooperation:['독립적인 역할 수행','함께 맞추는 호흡','Independent contribution','Close coordination','独立した役割遂行','歩調を合わせる協力'],
+ planning:['유연한 판단','준비된 선택','Flexible decisions','Prepared choices','柔軟な判断','準備した選択'],
+ awareness:['눈앞의 과제에 집중','주변 변화를 포착','Focused attention','Watching for change','目の前への集中','周囲への気配り'],
+ challenge:['익숙한 방식의 발전','새로운 가능성 탐색','Refining the familiar','Exploring possibilities','慣れた方法の進化','新しい可能性の探索'],
+ risk:['신중한 선택','기회를 향한 도전','Considered choices','Taking opportunities','慎重な選択','機会への挑戦']};
+export function traitFeatureName(key,value,lang='ko'){if(value>35&&value<65)return {ko:'상황에 맞는 균형',en:'Situational balance',ja:'状況に合ったバランス'}[lang]??'Situational balance';return featureNames[key][({ko:0,en:2,ja:4}[lang]??2)+(value>=65?1:0)];}

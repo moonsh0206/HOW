@@ -5,6 +5,11 @@ import {en as templates} from './templates.js';
 import common from './common.js';
 import {en as extras} from './extras.js';
 export default {
+ 'dashboard.changesInsufficient':"Not enough comparable observations.",
+ 'dashboard.changesLoadFailed':"Unable to load the change comparison.",
+ 'patch.heroError':"Unable to load patch changes.",
+ 'patch.heroLoading':'Loading patch history',
+ 'patch.heroEmpty':'No verified patch changes.',
  'role.tank':'Tank','role.damage':'Damage','role.support':'Support',
  'patch.competitiveWidth':'Champion groups in 6v6 Open Queue: maximum rank width reduced from {before} to {after}.',
  ...dashboard,

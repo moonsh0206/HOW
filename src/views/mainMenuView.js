@@ -1,4 +1,5 @@
 import {renderPlayerSearch} from './playerSearchView.js';
+import {decorateMainNavigation} from './mainNavigationAppearance.js';
 export function createMainMenuView(){
  const meta=document.querySelector('#meta-page'),player=document.querySelector('#player-search-page');
  renderPlayerSearch(player);
@@ -20,5 +21,6 @@ export function createMainMenuView(){
    const target=link.getAttribute('href')==='#/find-your-hero'?'find-hero':link.getAttribute('href')==='#/dashboard'?'dashboard':link.getAttribute('href')==='#/player-search'?'player-search':'list';
    if(target===page)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
+  decorateMainNavigation();
  }};
 }

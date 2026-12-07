@@ -10,6 +10,7 @@
     "dev:meta:v21": "node scripts/dev-meta-v22.js --baseline",
     "build": "node scripts/derive-role-means.js --apply && vite build && node scripts/render-localized-pages.js",
     "snapshots:role-means": "node scripts/derive-role-means.js --apply",
+    "data:sync": "node scripts/sync-graph-data.js",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.js",
     "test:live": "node --test tests/live/overfast.integration.js",

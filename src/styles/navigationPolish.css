@@ -1,0 +1,25 @@
+/* Shared navigation: the logo and route mechanics remain untouched. */
+.site-header{column-gap:clamp(12px,2vw,26px)}
+.site-header .desktop-header-link,.main-menu>a{gap:8px;justify-content:center;align-items:center;color:#bac7d9;font-weight:600;transition:background 180ms,color 180ms,border-color 180ms}
+.site-header .desktop-header-link{padding:10px 9px;border-radius:7px;line-height:1.4;white-space:nowrap}
+.main-menu-icon{display:block;width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.site-header .desktop-header-link[aria-current=page],.main-menu>a[aria-current=page]{background:#f7a12b10;color:#ffc174}
+.site-header .desktop-header-link[aria-current=page]::after{left:9px;right:9px;bottom:2px;border-radius:2px}
+.site-header .desktop-header-link:focus-visible,.main-menu>a:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+.site-header .desktop-header-link:active,.main-menu>a:active{background:#f7a12b20}
+@media(hover:hover){.site-header .desktop-header-link:hover,.main-menu>a:hover{background:#829ab712;color:#f3f6fb}}
+@media(max-width:767px){
+ .site-header{column-gap:8px}
+ .main-menu{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px 8px;background:#121b29}
+ .main-menu>a{flex-direction:column;gap:4px;min-height:64px;padding:6px 3px;border-radius:8px;font-size:11px;line-height:1.3}
+ .main-menu-label{display:flex;align-items:center;justify-content:center;min-height:29px;overflow-wrap:anywhere}
+ .main-menu>a[aria-current=page]:after{left:22%;right:22%;bottom:0;border-radius:2px}
+ .main-menu-icon{width:16px;height:16px}
+}
+@media(min-width:768px) and (max-width:1023px){
+ .site-header .desktop-header-link{display:none}
+ .main-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px 20px;background:#121b29}
+ .main-menu>a{min-height:52px;padding:8px 4px;gap:6px;border-radius:8px;font-size:12px}
+ .main-menu>a[aria-current=page]:after{bottom:0;left:18%;right:18%;border-radius:2px}
+}
+@media(prefers-reduced-motion:reduce){.site-header .desktop-header-link,.main-menu>a{transition:none}}

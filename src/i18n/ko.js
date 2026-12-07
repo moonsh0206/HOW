@@ -5,6 +5,9 @@ import {ko as templates} from './templates.js';
 import common from './common.js';
 import {ko as extras} from './extras.js';
 export default {
+ 'dashboard.changesInsufficient':"비교 가능한 관측 데이터가 부족합니다.",
+ 'dashboard.changesLoadFailed':"변화 비교 자료를 불러오지 못했습니다.",
+ 'patch.heroError':"패치 변경사항을 불러오지 못했습니다.",
  'role.tank':'돌격','role.damage':'공격','role.support':'지원',
  'patch.competitiveWidth':'6대6 자유 모드 경쟁전에서 챔피언 포함 그룹의 최대 등급 폭이 {before}에서 {after}으로 감소했습니다.',
  ...dashboard,
@@ -96,6 +99,8 @@ export default {
  'player.timeBarNote':'역할 내 최장 시간 대비 · 영웅별 상세 보기',
  'player.noHeroRecords':'영웅별 경쟁전 정보 없음',
  'patch.primaryCount':'{mode} · 변경 {count}개',
+ 'patch.heroLoading':'패치 이력 확인 중',
+ 'patch.heroEmpty':'확인된 패치 변경사항이 없습니다.',
  'patch.otherCount':' / 다른 모드 {count}개',
  'heroMaps.title':"추천 전장 TOP 3",
  'heroMaps.loading':"전장별 승률 확인 중",
@@ -123,5 +128,5 @@ export default {
  'rank.sortRequired':'HOW 티어순에서 일일 순위 등락을 확인할 수 있습니다.',
  'heroMaps.partialBadge':'일부 전장 기준',
  '영웅 목록이 달라 HOT 비교를 보류합니다.':'영웅 목록이 달라 HOT 비교를 보류합니다.',
- 'nav.findHero':"나의 영웅 찾기",
+ 'nav.findHero':"나만의 영웅 찾기",
 };

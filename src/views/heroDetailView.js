@@ -67,7 +67,7 @@ export function createHeroDetailView() {
     return chart;
   }
   return {
-    render(detailState, model, route, counters = { status: 'empty', counteredBy: [] }, history = { status: 'idle', days: 7 }, mapStatistics = {},synergies={status:'empty',allies:[]},perkStatistics={status:'unavailable',result:null},patchArchive=null,heroMaps=null) {
+    render(detailState, model, route, counters = { status: 'empty', counteredBy: [] }, history = { status: 'idle', days: 7 }, mapStatistics = {},synergies={status:'empty',allies:[]},perkStatistics={status:'unavailable',result:null},patchArchive=null,heroMaps=null,patchStatus=patchArchive?'ready':'loading') {
       const renderStarted=globalThis.performance?.now?.()??0;
       const { state } = model;
       root.setAttribute('aria-busy',String(detailState.status==='loading'));
@@ -140,8 +140,8 @@ export function createHeroDetailView() {
         if(perkFocus)(perkInfo.querySelector('button')??perkInfo.querySelector('a')).focus({preventScroll:true});
       }
       const hero = model.heroByKey(route.key) ?? { ...detailState.result.detail, tier: null, statistics: null, metaScore: null };
-      const nextOverviewKey=JSON.stringify([hero,state.statsFilters,state.statistics,state.metaPolicy,state.favorites.has(route.key),history,counters,synergies,patchArchive,mapStatistics,heroMaps]);
-      const nextLayoutKey=JSON.stringify([hero,state.statsFilters,state.statistics,state.metaPolicy,state.favorites.has(route.key),counters,synergies,patchArchive,heroMaps]);
+      const nextOverviewKey=JSON.stringify([hero,state.statsFilters,state.statistics,state.metaPolicy,state.favorites.has(route.key),history,counters,synergies,patchArchive,patchStatus,mapStatistics,heroMaps]);
+      const nextLayoutKey=JSON.stringify([hero,state.statsFilters,state.statistics,state.metaPolicy,state.favorites.has(route.key),counters,synergies,patchArchive,patchStatus,heroMaps]);
       const existingChart=root.querySelector('#detail-page-statistics .pick-history');
       if(nextOverviewKey!==overviewKey&&chartLayoutKey===nextLayoutKey&&existingChart){
         overviewKey=nextOverviewKey;
@@ -209,7 +209,7 @@ export function createHeroDetailView() {
         icon.addEventListener('error',()=>icon.remove(),{once:true});
       }
       if (!detail.subrole) passive.querySelector('p').textContent = t("확인된 하위 역할 정보가 없습니다.");
-      const patchPanel=renderHeroPatch(patchArchive,route.key);
+      const patchPanel=renderHeroPatch(patchArchive,route.key,{status:patchStatus});
       const previousPatch=stats.querySelector('.hero-patch-panel')??patchCarry;patchCarry=null;
       const patchToggleFocus=previousPatch?.querySelector('.hero-patch-toggle')===document.activeElement;
       const patchDetailFocus=document.activeElement?.matches('.hero-patch-panel summary')?document.activeElement.parentElement.dataset.patchDetail:null;
