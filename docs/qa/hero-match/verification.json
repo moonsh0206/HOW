@@ -1,0 +1,316 @@
+{
+  "dateKST": "2026-12-04",
+  "localApi": {
+    "runtime": "Node.js + real SQLite; Worker business logic shared",
+    "remoteCloudflare": false,
+    "cases": [
+      {
+        "width": 390,
+        "lang": "ko",
+        "complete": true,
+        "posts": 1,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "lang": "en",
+        "complete": true,
+        "posts": 1,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "lang": "ja",
+        "complete": true,
+        "posts": 1,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "lang": "ko",
+        "complete": true,
+        "posts": 1,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "lang": "en",
+        "complete": true,
+        "posts": 1,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "lang": "ja",
+        "complete": true,
+        "posts": 1,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "width": 320,
+        "lang": "ko",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "lang": "en",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "lang": "ja",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      },
+      {
+        "width": 360,
+        "lang": "ko",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      },
+      {
+        "width": 360,
+        "lang": "en",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      },
+      {
+        "width": 360,
+        "lang": "ja",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      },
+      {
+        "width": 430,
+        "lang": "ko",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      },
+      {
+        "width": 430,
+        "lang": "en",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      },
+      {
+        "width": 430,
+        "lang": "ja",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      },
+      {
+        "width": 768,
+        "lang": "ko",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      },
+      {
+        "width": 768,
+        "lang": "en",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      },
+      {
+        "width": 768,
+        "lang": "ja",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      },
+      {
+        "width": 1024,
+        "lang": "ko",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      },
+      {
+        "width": 1024,
+        "lang": "en",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      },
+      {
+        "width": 1024,
+        "lang": "ja",
+        "shared": true,
+        "reduced": true,
+        "overflow": false
+      }
+    ]
+  },
+  "productionDefault": {
+    "apiConfigured": false,
+    "cases": [
+      {
+        "width": 320,
+        "lang": "ko",
+        "allSixImages": true,
+        "keyboard": true,
+        "sharedResult": true,
+        "apiRequests": 0,
+        "overflow": false,
+        "backNavigation": true,
+        "errors": []
+      },
+      {
+        "width": 320,
+        "lang": "en",
+        "allSixImages": true,
+        "keyboard": true,
+        "sharedResult": true,
+        "apiRequests": 0,
+        "overflow": false,
+        "backNavigation": true,
+        "errors": []
+      },
+      {
+        "width": 320,
+        "lang": "ja",
+        "allSixImages": true,
+        "keyboard": true,
+        "sharedResult": true,
+        "apiRequests": 0,
+        "overflow": false,
+        "backNavigation": true,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "lang": "ko",
+        "allSixImages": true,
+        "keyboard": true,
+        "sharedResult": true,
+        "apiRequests": 0,
+        "overflow": false,
+        "backNavigation": true,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "lang": "en",
+        "allSixImages": true,
+        "keyboard": true,
+        "sharedResult": true,
+        "apiRequests": 0,
+        "overflow": false,
+        "backNavigation": true,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "lang": "ja",
+        "allSixImages": true,
+        "keyboard": true,
+        "sharedResult": true,
+        "apiRequests": 0,
+        "overflow": false,
+        "backNavigation": true,
+        "errors": []
+      },
+      {
+        "width": 768,
+        "lang": "ko",
+        "allSixImages": true,
+        "keyboard": true,
+        "sharedResult": true,
+        "apiRequests": 0,
+        "overflow": false,
+        "backNavigation": true,
+        "errors": []
+      },
+      {
+        "width": 768,
+        "lang": "en",
+        "allSixImages": true,
+        "keyboard": true,
+        "sharedResult": true,
+        "apiRequests": 0,
+        "overflow": false,
+        "backNavigation": true,
+        "errors": []
+      },
+      {
+        "width": 768,
+        "lang": "ja",
+        "allSixImages": true,
+        "keyboard": true,
+        "sharedResult": true,
+        "apiRequests": 0,
+        "overflow": false,
+        "backNavigation": true,
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "lang": "ko",
+        "allSixImages": true,
+        "keyboard": true,
+        "sharedResult": true,
+        "apiRequests": 0,
+        "overflow": false,
+        "backNavigation": true,
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "lang": "en",
+        "allSixImages": true,
+        "keyboard": true,
+        "sharedResult": true,
+        "apiRequests": 0,
+        "overflow": false,
+        "backNavigation": true,
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "lang": "ja",
+        "allSixImages": true,
+        "keyboard": true,
+        "sharedResult": true,
+        "apiRequests": 0,
+        "overflow": false,
+        "backNavigation": true,
+        "errors": []
+      }
+    ]
+  },
+  "validation": {
+    "tests": 516,
+    "passed": 516,
+    "failed": 0,
+    "build": "passed",
+    "localizedEntryPoints": 666,
+    "pages": {
+      "result": "passed",
+      "base": "/HOW/",
+      "assets": 26
+    },
+    "warnings": [
+      "Existing Vite chunk size warning; Node SQLite experimental warning in local tests"
+    ]
+  },
+  "evidenceDirectory": ".artifacts/hero-match",
+  "syntheticGlobalScreenshot": "browser/global-populated-TEST-FIXTURE.png is a labeled synthetic UI fixture, never operational data."
+}

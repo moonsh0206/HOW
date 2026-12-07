@@ -1,0 +1,3 @@
+# Server-only secrets. Copy locally after creating your own keys; never commit .dev.vars.
+TURNSTILE_SECRET=REPLACE_WITH_PRIVATE_TURNSTILE_SECRET
+RATE_LIMIT_SALT=REPLACE_WITH_AT_LEAST_32_RANDOM_CHARACTERS

@@ -123,4 +123,5 @@ export default {
  'rank.sortRequired':'HOW 티어순에서 일일 순위 등락을 확인할 수 있습니다.',
  'heroMaps.partialBadge':'일부 전장 기준',
  '영웅 목록이 달라 HOT 비교를 보류합니다.':'영웅 목록이 달라 HOT 비교를 보류합니다.',
+ 'nav.findHero':"나의 영웅 찾기",
 };

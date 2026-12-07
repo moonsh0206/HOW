@@ -49,7 +49,7 @@ test('shared model/filter/insights survive three menus, delayed detail, legacy f
   const filters=document.querySelector('#statistics-filters'),insight=document.querySelector('.meta-insights'),patch=document.querySelector('#current-patch-note'),stats=model.state.statistics;
   Object.assign(model.state,{query:'겐지',role:'damage',sort:'name-asc'});
   const go=async hash=>{location.hash=hash;window.dispatchEvent(new window.HashChangeEvent('hashchange'));await flush();};
-  assert(!document.querySelector('#dashboard-page').hidden);assert(document.querySelector('#list-page').hidden);assert.equal(document.querySelectorAll('.main-menu>a').length,3);
+  assert(!document.querySelector('#dashboard-page').hidden);assert(document.querySelector('#list-page').hidden);assert.equal(document.querySelectorAll('.main-menu>a').length,4);
   await go('#/tiers');assert(!document.querySelector('#list-page').hidden);
   await go('#/meta');assert(!document.querySelector('#meta-page').hidden);assert(document.querySelector('#list-page').hidden);assert.equal(filters.parentElement.id,'meta-filter-host');assert.equal(insight.parentElement.id,'meta-insights-host');assert.equal(patch.parentElement.id,'meta-patch-host');assert.equal(document.querySelector('[data-main-menu=dashboard]').getAttribute('aria-current'),'page');
   await go('#/heroes/genji');await go('#/player-search');finishDetail({detail,fetchedAt:'2026-11-06T00:00:00Z'});await flush();assert(document.querySelector('#hero-detail-page').hidden);assert(!document.querySelector('#player-search-page').hidden);assert.match(document.querySelector('#player-search-page').textContent,/플레이어 전적 검색/);assert(document.querySelector('#player-search-page input'));

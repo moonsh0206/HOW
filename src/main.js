@@ -21,6 +21,8 @@ import './styles/pageFrame.css';
 import './styles/brandIntro.css';
 import './styles/mobileRebuild.css';
 import './styles/panelEffects.css';
+import './styles/heroMatch.css';
+import './styles/heroMatchStage.css';
 import {createBrandIntro} from './controllers/brandIntro.js';
 import {createMetaDashboardController} from './controllers/metaDashboardController.js';
 import {createCounterService} from './services/counterService.js';

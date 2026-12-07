@@ -1,3 +1,8 @@
+/* Keep the original brand slot; the complete SVG includes its own tagline. */
+.site-header .header-brand{width:108px;height:49.273px}
+.site-header .header-brand>.header-logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center}
+.site-header .header-brand>i{visibility:hidden}
+@media(max-width:600px){.site-header .header-brand{width:96px;height:44.532px}}
 .site-header .header-brand{position:relative;overflow:visible}
 .how-brand-logo{display:block;overflow:visible;pointer-events:none;flex-shrink:0;max-height:none}
 .header-brand.how-brand-settled>.how-brand-logo{position:absolute;width:var(--brand-logo-width);max-width:none;height:auto;left:var(--brand-logo-left);top:50%;transform:translateY(var(--brand-logo-center))}

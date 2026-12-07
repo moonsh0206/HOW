@@ -1,0 +1,71 @@
+﻿{
+    "date":  "2026-12-04",
+    "scope":  "start-screen-only",
+    "before":  [
+                   {
+                       "cta":  {
+                                   "x":  85,
+                                   "y":  580.484375,
+                                   "width":  220,
+                                   "height":  54
+                               },
+                       "width":  1440
+                   },
+                   {
+                       "cta":  {
+                                   "x":  85,
+                                   "y":  580.625,
+                                   "width":  220,
+                                   "height":  54
+                               },
+                       "width":  390
+                   }
+               ],
+    "after":  [
+                  {
+                      "cta":  {
+                                  "x":  84,
+                                  "y":  552.984375,
+                                  "width":  260,
+                                  "height":  61
+                              },
+                      "frames":  4,
+                      "width":  1440,
+                      "period":  "22s"
+                  },
+                  {
+                      "cta":  {
+                                  "x":  65,
+                                  "y":  569.625,
+                                  "width":  260,
+                                  "height":  61
+                              },
+                      "frames":  4,
+                      "width":  390,
+                      "period":  "24s"
+                  }
+              ],
+    "browserCases":  23,
+    "languages":  [
+                      "ko",
+                      "en",
+                      "ja"
+                  ],
+    "widths":  [
+                   320,
+                   390,
+                   430,
+                   768,
+                   1024,
+                   1440,
+                   1920
+               ],
+    "fullTests":  521,
+    "focusedTests":  10,
+    "build":  "passed",
+    "pages":  "passed",
+    "physicalDeviceTest":  false,
+    "beforeArtifacts":  ".artifacts/hero-match/cinematic/browser",
+    "afterArtifacts":  ".artifacts/hero-match/polish/browser",
+    "remoteActions":  false
+}

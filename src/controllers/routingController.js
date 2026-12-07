@@ -1,3 +1,4 @@
+import {createHeroMatchController} from './heroMatchController.js';
 import {createPageTransition} from '../views/pageTransition.js';
 import {createMenuSwipe} from '../views/menuSwipe.js';
 import {updateSEO} from '../i18n/seo.js';
@@ -19,6 +20,9 @@ import {createBannerEntrance} from '../views/bannerEntrance.js';
 import {createHeaderEntrance} from '../views/headerEntrance.js';
 import {createHeroMapRecommendationController} from './heroMapRecommendationController.js';
 export function parseRoute(hash) {
+  if(hash==='#/find-your-hero')return {page:'find-hero'};
+  const matchResult=/^#\/find-your-hero\/result\/([0-3]{16})$/.exec(hash);
+  if(matchResult)return {page:'find-hero',code:matchResult[1]};
   const player=/^#\/players\/([^/?#]+)$/.exec(hash);
   if(player){try{const id=decodeURIComponent(player[1]);playerPath(id);return {page:'player',id};}catch{return {page:'not-found'};}}
   const match = /^#\/heroes\/([a-z0-9-]+)(?:\/(overview|abilities|perks))?$/.exec(hash);
@@ -36,7 +40,9 @@ export function createRoutingController({ model, detailService, detailView, coun
   const playerSearch=createPlayerSearchController({root:document.querySelector('#player-search-page'),provider:playerProvider??createOverfastPlayerProvider(),heroes:()=>model.state.heroes,heroDetails:detailService,onNavigate:id=>{location.hash=`/players/${encodeURIComponent(id)}`;}});
   const searchRoot=document.querySelector('#player-search-page');
   const searchEntrance=createHeaderEntrance(searchRoot,{targets:()=>[...searchRoot.querySelectorAll('.player-search-hero>.eyebrow,.player-search-hero>h1,.player-search-hero>.player-guide')],options:i=>({distance:10,duration:460,delay:i*80,easing:'cubic-bezier(0.22, 1, 0.36, 1)'})});
-  let menuSwipe;
+  const matchRoot=document.querySelector('#hero-match-page');
+  const heroMatch=matchRoot?createHeroMatchController({root:matchRoot,heroModel:model}):null;
+  let menuSwipe, pendingPlayerSearch = null;
   const menuMedia=window.matchMedia?.('(max-width: 767px)');
   let currentHash=routeHash(location,import.meta.env?.BASE_URL??'/'),lastMainHash='#/tiers';
   let scrollFrame=null;
@@ -80,7 +86,7 @@ export function createRoutingController({ model, detailService, detailView, coun
   }
   function loadHistory() {
     if (!historyService || detailState.status !== 'ready') return;
-    const filters = { ...model.state.statsFilters }, key = route.key;
+    const filters = { ...model.state.statsFilters, map: 'all' }, key = route.key;
     const signature = `${key}:${statisticsQuery(filters)}:${historyDays}:${historyScope}`;
     if (historyKey === signature) return;
     historyKey = signature; const token = ++historyGeneration, days = historyDays;
@@ -103,6 +109,7 @@ export function createRoutingController({ model, detailService, detailView, coun
     searchEntrance.setActive(route.page==='player-search');
     const mobile=menuMedia?.matches??(window.innerWidth<=767);
     menuView.render(route,lastMainHash,mobile);
+    heroMatch?.setRoute(route.code);heroMatch?.setActive(route.page==='find-hero');
     playerSearch.setActive(route.page==='player-search'||route.page==='player');
     if(route.page==='player-search'||route.page==='player')playerSearch.setRoute(route.page==='player'?route.id:null);
     document.querySelector('#list-page').hidden = route.page !== 'list'&&!(route.page==='meta'&&!mobile);
@@ -141,14 +148,21 @@ export function createRoutingController({ model, detailService, detailView, coun
     const next=parseRoute(routeHash(location,import.meta.env?.BASE_URL??'/'));
     if(next.page==='detail'&&route.page!=='detail')lastMainHash=['list','meta','dashboard'].includes(route.page)?currentHash||'#/dashboard':'#/tiers';
     currentHash=routeHash(location,import.meta.env?.BASE_URL??'/');route=next.page==='detail'?{...next,returnHash:lastMainHash}:next;
-    if (route.page !== 'detail') { ++generation; currentKey = null; resetHistory(); resetPerks(); render();const targetHash=currentHash;const y=document.documentElement.classList.contains('how-swipe-transition')?0:scrollPositions.get(targetHash);if(y!==undefined||targetHash.startsWith('#/'))scheduleScroll(()=>currentHash===targetHash&&route.page!=='detail',y??0);else cancelScroll();return; }
+    if (route.page !== 'detail') { ++generation; currentKey = null; resetHistory(); resetPerks(); render();
+      // render activates the destination controller before consuming this one-shot intent.
+      if(route.page==='player-search'&&pendingPlayerSearch!==null){
+        const value=pendingPlayerSearch;pendingPlayerSearch=null;playerSearch.reset();
+        document.querySelector('#player-query').value=value;playerSearch.search(value);
+      }
+      const targetHash=currentHash;const y=document.documentElement.classList.contains('how-swipe-transition')?0:scrollPositions.get(targetHash);if(y!==undefined||targetHash.startsWith('#/'))scheduleScroll(()=>currentHash===targetHash&&route.page!=='detail',y??0);else cancelScroll();return; }
     if (route.key !== currentKey) { currentKey = route.key;const key=currentKey;load();scheduleScroll(()=>route.page==='detail'&&route.key===key,0); }
     else render();
   }
   const pageTransition=createPageTransition();let navigated=false;
-  const pageRoot=page=>document.querySelector({'dashboard':'#dashboard-page','list':'#list-page','detail':'#hero-detail-page','player-search':'#player-search-page','player':'#player-search-page','meta':'#meta-page'}[page]??'#route-not-found');
+  const pageRoot=page=>document.querySelector({'find-hero':'#hero-match-page','dashboard':'#dashboard-page','list':'#list-page','detail':'#hero-detail-page','player-search':'#player-search-page','player':'#player-search-page','meta':'#meta-page'}[page]??'#route-not-found');
   function navigate(){
     const hash=routeHash(location,import.meta.env?.BASE_URL??'/'),next=parseRoute(hash);
+    if(next.page!=='player-search')pendingPlayerSearch=null;
     if(navigated&&!document.documentElement.classList.contains('how-swipe-transition')&&route.page!==next.page){
       pageTransition.run(pageRoot(route.page),pageRoot(next.page),commitNavigation,()=>routeHash(location,import.meta.env?.BASE_URL??'/')===hash);
     }else{pageTransition.cancel();commitNavigation();}
@@ -165,7 +179,7 @@ export function createRoutingController({ model, detailService, detailView, coun
     const metric = event.target.closest('[data-history-metric]');
     if (metric && HISTORY_METRICS.includes(metric.dataset.historyMetric)) {
       historyMetric = metric.dataset.historyMetric;
-      if (historyArchive) historyState = historyResult(historyArchive, route.key, model.state.statsFilters, historyDays);
+      if (historyArchive) historyState = historyResult(historyArchive, route.key, { ...model.state.statsFilters, map: 'all' }, historyDays);
       render();
     }
     if (event.target.closest('[data-action="history-retry"]')) { historyKey = null; render(); }
@@ -173,7 +187,8 @@ export function createRoutingController({ model, detailService, detailView, coun
   };
   const mapChange=()=>{};
   const dashboardSearch=event=>{const value=event.detail?.query;try{playerQuery(value);}catch{return;}if(typeof value!=='string'||!value.trim())return;
-    window.history.pushState(null,'',localizedURL('#/player-search',getLanguage(),import.meta.env?.BASE_URL??'/'));navigate();playerSearch.reset();document.querySelector('#player-query').value=value;playerSearch.search(value);
+    pendingPlayerSearch=value;
+    window.history.pushState(null,'',localizedURL('#/player-search',getLanguage(),import.meta.env?.BASE_URL??'/'));navigate();
   };
   const resetPlayerMenu=event=>{if(event.button>0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     if(event.target.closest('.main-menu a[data-main-menu="player-search"],.site-header a[href="#/player-search"]'))playerSearch.reset();
@@ -181,7 +196,7 @@ export function createRoutingController({ model, detailService, detailView, coun
   return {
     start() { menuSwipe?.destroy();menuSwipe=createMenuSwipe({getPage:()=>route.page});document.addEventListener('how:playersearch',dashboardSearch);if(previousScrollRestoration!==undefined)window.history.scrollRestoration='manual';menuMedia?.addEventListener?.('change',render);window.addEventListener('hashchange', navigate);window.addEventListener('scroll',rememberScroll,{passive:true});document.addEventListener('click',rememberScroll,true); document.addEventListener('click', retry);document.addEventListener('click',resetPlayerMenu); document.addEventListener('change',mapChange); navigate(); },
     refresh: render,
-    refreshLanguage(){if(route.page==='detail')load();else render();},
-    stop() { leaveHeroMaps();heroMaps.destroy();pageTransition.destroy();menuSwipe?.destroy();document.removeEventListener('how:playersearch',dashboardSearch);dashboardController?.stop();bannerEntrance.destroy();searchEntrance.destroy();playerSearch.stop();++generation;cancelScroll();menuMedia?.removeEventListener?.('change',render);if(previousScrollRestoration!==undefined)window.history.scrollRestoration=previousScrollRestoration; resetHistory();resetPerks();mapStatisticsController?.leave(); window.removeEventListener('hashchange', navigate);window.removeEventListener('scroll',rememberScroll);document.removeEventListener('click',rememberScroll,true); document.removeEventListener('click', retry);document.removeEventListener('click',resetPlayerMenu);document.removeEventListener('change',mapChange); },
+    refreshLanguage(){if(route.page==='detail')load();else render();heroMatch?.refreshLanguage();},
+    stop() { heroMatch?.destroy();pendingPlayerSearch=null;leaveHeroMaps();heroMaps.destroy();pageTransition.destroy();menuSwipe?.destroy();document.removeEventListener('how:playersearch',dashboardSearch);dashboardController?.stop();bannerEntrance.destroy();searchEntrance.destroy();playerSearch.stop();++generation;cancelScroll();menuMedia?.removeEventListener?.('change',render);if(previousScrollRestoration!==undefined)window.history.scrollRestoration=previousScrollRestoration; resetHistory();resetPerks();mapStatisticsController?.leave(); window.removeEventListener('hashchange', navigate);window.removeEventListener('scroll',rememberScroll);document.removeEventListener('click',rememberScroll,true); document.removeEventListener('click', retry);document.removeEventListener('click',resetPlayerMenu);document.removeEventListener('change',mapChange); },
   };
 }

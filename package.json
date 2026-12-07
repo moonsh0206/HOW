@@ -18,7 +18,9 @@
     "report:ranks": "node scripts/report-ranked-meta.js",
     "verify:pages": "node scripts/verify-pages.js",
     "verify": "node scripts/verify.js",
-    "verify:counters": "node scripts/verify-counters.js"
+    "verify:counters": "node scripts/verify-counters.js",
+    "hero-match:api": "node scripts/hero-match-api-local.js",
+    "hero-match:analyze": "node scripts/analyze-hero-match.js"
   },
   "devDependencies": {
     "jsdom": "^29.1.1",

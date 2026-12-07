@@ -68,6 +68,15 @@ test('dashboard: metric switching shares one archive request; passive appears on
     assert(document.querySelector('.detail-summary [data-favorite="genji"]'));
     document.querySelector('[data-history-metric="winRate"]').click();
     assert.equal(document.querySelectorAll('[data-history-days],[data-history-scope]').length,0);
+    model.state.statsFilters={...DEFAULT_FILTERS,map:'busan'};router.refresh();await flush();await flush();
+    assert.equal(calls,1,'map selection reuses all-map history without another snapshot request');
+    document.querySelector('[data-chart-mode="history"]').click();
+    assert.equal(document.querySelectorAll('.history-point[data-storage="stored"]').length,1);
+    assert.equal(document.querySelectorAll('.history-point[data-storage="browser"]').length,0,'selected-map current value never enters all-map history');
+    document.querySelector('[data-history-metric="banRate"]').click();
+    assert.equal(document.querySelectorAll('.history-point[data-storage="stored"]').length,1);
+    assert.equal(model.state.statsFilters.map,'busan');
+    document.querySelector('[data-history-metric="winRate"]').click();
     model.state.statsFilters={...DEFAULT_FILTERS,region:'europe'};router.refresh();await flush();await flush();
     assert.equal(document.querySelector('#pick-history-title').textContent,'승률 · 패치·관측 이력');assert.equal(document.querySelector('.history-current'),null);
     location.hash='#/heroes/ana';window.dispatchEvent(new window.HashChangeEvent('hashchange'));await flush();await flush();

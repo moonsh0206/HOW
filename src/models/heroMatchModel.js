@@ -1,0 +1,8 @@
+import {matchHeroes,decodeAnswers,HERO_MATCH_VERSION} from '../domain/heroMatch.js';
+const KEY='how:hero-match:1';
+export function createHeroMatchModel({storage=()=>globalThis.sessionStorage}={}){
+ const state={stage:'start',index:0,answers:Array(16).fill(null),result:null,resultId:null,shared:false,available:true};
+ function save(){try{storage().setItem(KEY,JSON.stringify({version:HERO_MATCH_VERSION,answers:state.answers,index:state.index,resultId:state.resultId}));}catch{state.available=false;}}
+ try{const saved=JSON.parse(storage().getItem(KEY));if(saved?.version===HERO_MATCH_VERSION&&Array.isArray(saved.answers)&&saved.answers.length===16&&saved.answers.every(v=>v===null||Number.isInteger(v)&&v>=0&&v<4)){state.answers=saved.answers;state.index=Math.max(0,Math.min(15,saved.index??0));if(/^[\da-f-]{36}$/i.test(saved.resultId??''))state.resultId=saved.resultId;}}catch{state.available=false;}
+ return {state,save,start(){state.stage='question';state.shared=false;save();},answer(value){if(!Number.isInteger(value)||value<0||value>3)return;state.answers[state.index]=value;save();},previous(){state.index=Math.max(0,state.index-1);save();},next(){if(state.answers[state.index]===null)return false;if(state.index<15){state.index++;save();return false;}state.result=matchHeroes(state.answers);state.resultId??=crypto.randomUUID();state.stage='analyzing';save();return true;},finish(){if(state.result)state.stage='result';},shared(code){state.answers=decodeAnswers(code);state.result=matchHeroes(state.answers);state.stage='result';state.shared=true;state.resultId=null;},reset(){Object.assign(state,{stage:'start',index:0,answers:Array(16).fill(null),result:null,resultId:null,shared:false});save();}};
+}

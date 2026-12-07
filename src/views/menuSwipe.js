@@ -1,7 +1,7 @@
 // Mobile menu gestures delegate to the existing navigation links and router.
-const PAGES=['dashboard','list','player-search'];
-const ROOTS=['#dashboard-page','#list-page','#player-search-page'];
-const HASHES=['#/dashboard','#/tiers','#/player-search'];
+const PAGES=['dashboard','list','player-search','find-hero'];
+const ROOTS=['#dashboard-page','#list-page','#player-search-page','#hero-match-page'];
+const HASHES=['#/dashboard','#/tiers','#/player-search','#/find-your-hero'];
 export function swipeDirection(dx,dy){return Math.abs(dx)>=80&&Math.abs(dx)>=Math.abs(dy)*1.5?(dx<0?1:-1):0;}
 export function createMenuSwipe({getPage,document:doc=document}){
  const win=doc.defaultView,media=win.matchMedia?.('(max-width: 767px) and (any-pointer: coarse)'),reduced=win.matchMedia?.('(prefers-reduced-motion: reduce)');

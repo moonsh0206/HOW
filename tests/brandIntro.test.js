@@ -46,3 +46,11 @@ test('unavailable storage and direct detail startup keep the original header wit
 });
 
 test('landing respects short header height as well as available width',()=>{const art={x:80,y:50,width:295,height:103},target={left:12,top:5,width:108,height:28},g=introGeometry({width:320,height:700},target,art),scale=g.to.width/439;assert(art.height*scale<=28+1e-8);assert(art.width*scale<=108+1e-8);assert(Math.abs(g.to.top+art.y*scale-target.top)<1e-8);});
+
+test('default header reuses the completed intro artwork before JS and keeps footer unchanged',()=>{
+ const html=fs.readFileSync('index.html','utf8'),asset=fs.readFileSync('public/assets/branding/how-header-logo-complete.svg','utf8');
+ assert(html.includes('class="header-logo" src="%BASE_URL%assets/branding/how-header-logo-complete.svg"'));
+ assert.match(html, /class="footer-brand"[^>]*><img src="%BASE_URL%assets\/branding\/how-header-logo\.svg"/);
+ assert.equal(asset,LOGO_MARKUP.replace('viewBox="0 0 439 217"','viewBox="78.6 53.35 297.8 119.53"').replace('width="1756" height="868"','width="297.8" height="119.53"'));
+ assert(!asset.includes('class="how-brand-logo how-brand-deploy"'));
+});

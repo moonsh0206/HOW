@@ -1,0 +1,25 @@
+name = "how-hero-match"
+main = "worker.js"
+compatibility_date = "2026-12-04"
+workers_dev = true
+
+[vars]
+ENVIRONMENT = "production"
+ALLOWED_ORIGINS = "https://moonsh0206.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "how-hero-match"
+database_id = "REPLACE_AFTER_ACCOUNT_APPROVAL"
+migrations_dir = "migrations"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }
+
+[triggers]
+crons = ["17 * * * *"]
+
+[observability]
+enabled = false

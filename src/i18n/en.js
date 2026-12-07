@@ -123,4 +123,5 @@ export default {
  'rank.sortRequired':'Select HOW tier order to view daily rank changes.',
  'heroMaps.partialBadge':'Partial map coverage',
  '영웅 목록이 달라 HOT 비교를 보류합니다.':'HOT comparison is unavailable across different hero rosters.',
+ 'nav.findHero':"Find Your Hero",
 };

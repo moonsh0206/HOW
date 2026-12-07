@@ -58,7 +58,9 @@ export function createHeroDetailView() {
   }
   function historyChart(history,mapStatistics,model,route,oldHistory){
     const state=model.state,activeMetric=history.metric??'pickRate',mapSelected=state.statsFilters.map!=='all',comparison=mapSelected&&history.chartMode!=='history';
-    const chart=comparison?renderMapStatistics(mapStatistics,model,route.key,{metric:activeMetric}):renderPickHistory(withCurrentPickHistory(history,state.statistics,route.key,state.statsFilters,activeMetric),state.statsFilters);
+    const historyFilters={...state.statsFilters,map:'all'};
+    const currentStatistics=mapSelected?mapStatistics.baseline:state.statistics;
+    const chart=comparison?renderMapStatistics(mapStatistics,model,route.key,{metric:activeMetric}):renderPickHistory(withCurrentPickHistory(history,currentStatistics,route.key,historyFilters,activeMetric),historyFilters);
     preserveChartMotion(oldHistory,chart);
     if(mapSelected){const toggle=node('button',comparison?t('map.history'):t('map.comparison'),'chart-mode-toggle');toggle.type='button';toggle.dataset.chartMode=comparison?'history':'comparison';toggle.setAttribute('aria-pressed',String(!comparison));chart.querySelector('.history-heading').append(toggle);}
     for(const selector of ['.history-records','.history-info'])if(oldHistory?.querySelector(selector)?.open&&chart.querySelector(selector))chart.querySelector(selector).open=true;

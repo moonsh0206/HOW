@@ -1,0 +1,165 @@
+{
+  "dateKST": "2026-12-04",
+  "tests": {
+    "total": 519,
+    "passed": 519,
+    "failed": 0
+  },
+  "build": "passed",
+  "pages": "passed",
+  "motion": [
+    {
+      "width": 1440,
+      "seconds": 12,
+      "recordedFrames": 66,
+      "distinctDurations": 6,
+      "ctaPositions": [
+        {
+          "x": 597.5,
+          "y": 432.25,
+          "width": 230,
+          "height": 54
+        },
+        {
+          "x": 597.5,
+          "y": 432.25,
+          "width": 230,
+          "height": 54
+        },
+        {
+          "x": 597.5,
+          "y": 432.25,
+          "width": 230,
+          "height": 54
+        },
+        {
+          "x": 597.5,
+          "y": 432.25,
+          "width": 230,
+          "height": 54
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "seconds": 12,
+      "recordedFrames": 73,
+      "distinctDurations": 6,
+      "ctaPositions": [
+        {
+          "x": 80,
+          "y": 340.5625,
+          "width": 230,
+          "height": 54
+        },
+        {
+          "x": 80,
+          "y": 340.5625,
+          "width": 230,
+          "height": 54
+        },
+        {
+          "x": 80,
+          "y": 340.5625,
+          "width": 230,
+          "height": 54
+        },
+        {
+          "x": 80,
+          "y": 340.5625,
+          "width": 230,
+          "height": 54
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "reduced": [
+    {
+      "width": 320,
+      "lang": "ko",
+      "reduced": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "reduced": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "lang": "ja",
+      "reduced": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "lang": "ko",
+      "reduced": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "lang": "en",
+      "reduced": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "lang": "ja",
+      "reduced": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "lang": "ko",
+      "reduced": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "lang": "en",
+      "reduced": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "lang": "ja",
+      "reduced": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "lang": "ko",
+      "reduced": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "reduced": true,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "lang": "ja",
+      "reduced": true,
+      "overflow": false,
+      "errors": []
+    }
+  ],
+  "evidenceDirectory": ".artifacts/hero-match/stage-motion"
+}

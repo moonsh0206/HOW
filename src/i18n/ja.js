@@ -784,4 +784,5 @@ export default {
  'rank.sortRequired':'HOWティア順で順位変動を確認できます。',
  'heroMaps.partialBadge':'一部マップの結果',
  '영웅 목록이 달라 HOT 비교를 보류합니다.':'ヒーロー構成が異なるためHOTを比較できません。',
+ 'nav.findHero':"自分に合うヒーロー診断",
 };

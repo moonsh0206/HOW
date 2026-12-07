@@ -1,0 +1,896 @@
+{
+  "dateKST": "2026-12-04",
+  "source": {
+    "page": "https://blizzard.gamespress.com/Overwatch-2-Launch-Announcement-Press-Assets",
+    "filename": "OW2_F2P_TrailerThumbnail_1920x1080.png",
+    "sha256": "a02f8c0ce7f8749d45a8cb2767ba6b658fb8412cda9745fa774cfe057b9e781d",
+    "originalBytes": 3197719,
+    "webp1920Bytes": 274502,
+    "webp960Bytes": 104868
+  },
+  "validation": {
+    "tests": 521,
+    "passed": 521,
+    "failed": 0,
+    "build": "passed",
+    "pages": "passed",
+    "base": "/HOW/",
+    "remoteDeployment": false
+  },
+  "contrast": [
+    {
+      "width": 1440,
+      "contrast": {
+        "heading": 6.43,
+        "body": 11.18,
+        "facts": 11.93,
+        "eyebrow": 7.36
+      }
+    },
+    {
+      "width": 390,
+      "contrast": {
+        "heading": 16.12,
+        "body": 14.16,
+        "facts": 14.14,
+        "eyebrow": 9.62
+      }
+    }
+  ],
+  "cases": [
+    {
+      "width": 1440,
+      "lang": "ko",
+      "recordedFrames": 98,
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp"
+      ],
+      "initial": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp",
+        "natural": [
+          1382,
+          777
+        ],
+        "focal": "56% 50%",
+        "matrix": "matrix(1.02513, 0, 0, 1.02513, -4.25208, -0.788484)",
+        "direction": "alternate",
+        "period": "40s",
+        "state": "running",
+        "dust": 6,
+        "cta": {
+          "x": 85,
+          "y": 580.484375,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "frames": [
+        {
+          "elapsed": 178,
+          "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp",
+          "natural": [
+            1382,
+            777
+          ],
+          "focal": "56% 50%",
+          "matrix": "matrix(1.02534, 0, 0, 1.02534, -4.21091, -0.775223)",
+          "direction": "alternate",
+          "period": "40s",
+          "state": "running",
+          "dust": 6,
+          "cta": {
+            "x": 85,
+            "y": 580.484375,
+            "width": 220,
+            "height": 54
+          },
+          "overflow": false
+        },
+        {
+          "elapsed": 8220,
+          "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp",
+          "natural": [
+            1382,
+            777
+          ],
+          "focal": "56% 50%",
+          "matrix": "matrix(1.03203, 0, 0, 1.03203, -2.89435, -0.351172)",
+          "direction": "alternate",
+          "period": "40s",
+          "state": "running",
+          "dust": 6,
+          "cta": {
+            "x": 85,
+            "y": 580.484375,
+            "width": 220,
+            "height": 54
+          },
+          "overflow": false
+        },
+        {
+          "elapsed": 16102,
+          "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp",
+          "natural": [
+            1382,
+            777
+          ],
+          "focal": "56% 50%",
+          "matrix": "matrix(1.04637, 0, 0, 1.04637, -0.0123771, 0.576923)",
+          "direction": "alternate",
+          "period": "40s",
+          "state": "running",
+          "dust": 6,
+          "cta": {
+            "x": 85,
+            "y": 580.484375,
+            "width": 220,
+            "height": 54
+          },
+          "overflow": false
+        },
+        {
+          "elapsed": 20147,
+          "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp",
+          "natural": [
+            1382,
+            777
+          ],
+          "focal": "56% 50%",
+          "matrix": "matrix(1.055, 0, 0, 1.055, 1.76174, 1.14814)",
+          "direction": "alternate",
+          "period": "40s",
+          "state": "running",
+          "dust": 6,
+          "cta": {
+            "x": 85,
+            "y": 580.484375,
+            "width": 220,
+            "height": 54
+          },
+          "overflow": false
+        }
+      ],
+      "colors": {
+        "heading": "rgb(246, 248, 252)",
+        "body": "rgb(226, 233, 242)",
+        "facts": "rgb(224, 232, 242)"
+      },
+      "keyboardStart": true,
+      "pointerHit": true,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "lang": "ko",
+      "recordedFrames": 103,
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp"
+      ],
+      "initial": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+        "natural": [
+          389,
+          219
+        ],
+        "focal": "52% 44%",
+        "matrix": "matrix(1.02006, 0, 0, 1.02006, -0.369232, 0.000558314)",
+        "direction": "alternate",
+        "period": "46s",
+        "state": "running",
+        "dust": 3,
+        "cta": {
+          "x": 85,
+          "y": 580.625,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "frames": [
+        {
+          "elapsed": 135,
+          "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+          "natural": [
+            389,
+            219
+          ],
+          "focal": "52% 44%",
+          "matrix": "matrix(1.02008, 0, 0, 1.02008, -0.368205, 0.000838376)",
+          "direction": "alternate",
+          "period": "46s",
+          "state": "running",
+          "dust": 3,
+          "cta": {
+            "x": 85,
+            "y": 580.625,
+            "width": 220,
+            "height": 54
+          },
+          "overflow": false
+        },
+        {
+          "elapsed": 8049,
+          "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+          "natural": [
+            389,
+            219
+          ],
+          "focal": "52% 44%",
+          "matrix": "matrix(1.02234, 0, 0, 1.02234, -0.284942, 0.0235404)",
+          "direction": "alternate",
+          "period": "46s",
+          "state": "running",
+          "dust": 3,
+          "cta": {
+            "x": 85,
+            "y": 580.625,
+            "width": 220,
+            "height": 54
+          },
+          "overflow": false
+        },
+        {
+          "elapsed": 16143,
+          "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+          "natural": [
+            389,
+            219
+          ],
+          "focal": "52% 44%",
+          "matrix": "matrix(1.02789, 0, 0, 1.02789, -0.0790597, 0.0796706)",
+          "direction": "alternate",
+          "period": "46s",
+          "state": "running",
+          "dust": 3,
+          "cta": {
+            "x": 85,
+            "y": 580.625,
+            "width": 220,
+            "height": 54
+          },
+          "overflow": false
+        },
+        {
+          "elapsed": 20158,
+          "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+          "natural": [
+            389,
+            219
+          ],
+          "focal": "52% 44%",
+          "matrix": "matrix(1.03151, 0, 0, 1.03151, 0.0566845, 0.116676)",
+          "direction": "alternate",
+          "period": "46s",
+          "state": "running",
+          "dust": 3,
+          "cta": {
+            "x": 85,
+            "y": 580.625,
+            "width": 220,
+            "height": 54
+          },
+          "overflow": false
+        }
+      ],
+      "colors": {
+        "heading": "rgb(246, 248, 252)",
+        "body": "rgb(226, 233, 242)",
+        "facts": "rgb(224, 232, 242)"
+      },
+      "keyboardStart": true,
+      "pointerHit": true,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "lang": "ko",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+        "natural": [
+          320,
+          180
+        ],
+        "focal": "52% 44%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 3,
+        "cta": {
+          "x": 50,
+          "y": 566.25,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+        "natural": [
+          320,
+          180
+        ],
+        "focal": "52% 44%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 3,
+        "cta": {
+          "x": 50,
+          "y": 566.25,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 320,
+      "lang": "ja",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+        "natural": [
+          320,
+          180
+        ],
+        "focal": "52% 44%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 3,
+        "cta": {
+          "x": 50,
+          "y": 599.84375,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "lang": "ko",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+        "natural": [
+          389,
+          219
+        ],
+        "focal": "52% 44%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 3,
+        "cta": {
+          "x": 85,
+          "y": 580.625,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+        "natural": [
+          389,
+          219
+        ],
+        "focal": "52% 44%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 3,
+        "cta": {
+          "x": 85,
+          "y": 580.625,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "lang": "ja",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+        "natural": [
+          389,
+          219
+        ],
+        "focal": "52% 44%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 3,
+        "cta": {
+          "x": 85,
+          "y": 580.625,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 430,
+      "lang": "ko",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+        "natural": [
+          430,
+          241
+        ],
+        "focal": "52% 44%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 3,
+        "cta": {
+          "x": 105,
+          "y": 584.03125,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 430,
+      "lang": "en",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+        "natural": [
+          430,
+          241
+        ],
+        "focal": "52% 44%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 3,
+        "cta": {
+          "x": 105,
+          "y": 607.421875,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 430,
+      "lang": "ja",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+        "natural": [
+          430,
+          241
+        ],
+        "focal": "52% 44%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 3,
+        "cta": {
+          "x": 105,
+          "y": 607.421875,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 768,
+      "lang": "ko",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+        "natural": [
+          768,
+          432
+        ],
+        "focal": "52% 44%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 3,
+        "cta": {
+          "x": 266.5,
+          "y": 662.265625,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 768,
+      "lang": "en",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+        "natural": [
+          768,
+          432
+        ],
+        "focal": "52% 44%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 3,
+        "cta": {
+          "x": 266.5,
+          "y": 662.265625,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 768,
+      "lang": "ja",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp",
+        "natural": [
+          768,
+          432
+        ],
+        "focal": "52% 44%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 3,
+        "cta": {
+          "x": 266.5,
+          "y": 662.265625,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-960.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "lang": "ko",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp",
+        "natural": [
+          983,
+          552
+        ],
+        "focal": "56% 50%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 6,
+        "cta": {
+          "x": 85,
+          "y": 498.34375,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp",
+        "natural": [
+          983,
+          552
+        ],
+        "focal": "56% 50%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 6,
+        "cta": {
+          "x": 85,
+          "y": 498.34375,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "lang": "ja",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp",
+        "natural": [
+          983,
+          552
+        ],
+        "focal": "56% 50%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 6,
+        "cta": {
+          "x": 85,
+          "y": 498.34375,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "lang": "ko",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp",
+        "natural": [
+          1382,
+          777
+        ],
+        "focal": "56% 50%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 6,
+        "cta": {
+          "x": 85,
+          "y": 580.484375,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp",
+        "natural": [
+          1382,
+          777
+        ],
+        "focal": "56% 50%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 6,
+        "cta": {
+          "x": 85,
+          "y": 580.484375,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "lang": "ja",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp",
+        "natural": [
+          1382,
+          777
+        ],
+        "focal": "56% 50%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 6,
+        "cta": {
+          "x": 85,
+          "y": 580.484375,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "lang": "ko",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp",
+        "natural": [
+          1440,
+          810
+        ],
+        "focal": "56% 50%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 6,
+        "cta": {
+          "x": 237.5,
+          "y": 588.890625,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp",
+        "natural": [
+          1440,
+          810
+        ],
+        "focal": "56% 50%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 6,
+        "cta": {
+          "x": 237.5,
+          "y": 588.890625,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "lang": "ja",
+      "reduced": true,
+      "info": {
+        "src": "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp",
+        "natural": [
+          1440,
+          810
+        ],
+        "focal": "56% 50%",
+        "matrix": "none",
+        "direction": "normal",
+        "period": "0s",
+        "state": "paused",
+        "dust": 6,
+        "cta": {
+          "x": 237.5,
+          "y": 588.890625,
+          "width": 220,
+          "height": 54
+        },
+        "overflow": false
+      },
+      "images": [
+        "http://127.0.0.1:5286/HOW/assets/hero-match/ow2-action-1920.webp"
+      ],
+      "errors": []
+    }
+  ],
+  "evidenceDirectory": ".artifacts/hero-match/cinematic/browser"
+}
