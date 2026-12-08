@@ -159,3 +159,6 @@
 .match-result-animate .match-personality{animation:match-result-copy-in 550ms 120ms var(--ease-enter) both}
 @media(max-width:767px){.match-about-columns{grid-template-columns:1fr;gap:22px}.match-personality{padding-left:0;padding-top:18px;border-left:0;border-top:1px solid #66879726}.match-personality h3{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.match-result-animate .match-personality{animation:none}}
+/* Cinematic result DOM is prepared offscreen, then released exactly once. */
+.match-result-prepared{visibility:hidden}
+.match-result-prepared *{animation-play-state:paused!important}

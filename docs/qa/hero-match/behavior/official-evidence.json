@@ -1,0 +1,981 @@
+[
+  {
+    "key": "ana",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/ana/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Ana",
+    "bytes": 60305,
+    "checkedAt": "2026-12-08T07:00:04.188Z",
+    "abilities": [
+      "Biotic Rifle",
+      "Sleep Dart",
+      "Biotic Grenade",
+      "Nano Boost"
+    ],
+    "htmlSHA256": "86a79d9d476bba74fde17aa4d246306e8e19da24340be6f48bd2dd25883d5673",
+    "identity": "Ana",
+    "profileIdentity": "Ana"
+  },
+  {
+    "key": "anran",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/anran/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Anran",
+    "bytes": 45887,
+    "checkedAt": "2026-12-08T07:00:04.261Z",
+    "abilities": [
+      "Zhuque Fans",
+      "Fan the Flames",
+      "Dancing Blaze",
+      "Inferno Rush",
+      "Vermillion Ascent",
+      "Vermillion Revival",
+      "Ignition"
+    ],
+    "htmlSHA256": "0ef21357d267bf2b68a974837e1f63f7a8d1d3b12cb1745a1d8be3a632ba3099",
+    "identity": "Anran",
+    "profileIdentity": "Anran"
+  },
+  {
+    "key": "ashe",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/ashe/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Ashe",
+    "bytes": 60595,
+    "checkedAt": "2026-12-08T07:00:04.008Z",
+    "abilities": [
+      "The Viper",
+      "Coach Gun",
+      "Dynamite",
+      "B.O.B."
+    ],
+    "htmlSHA256": "f4cb391fc8e26c18f3c1b7356eaea85f51ea3eb46000cb97552b82841dce4d24",
+    "identity": "Ashe",
+    "profileIdentity": "Ashe"
+  },
+  {
+    "key": "baptiste",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/baptiste/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Baptiste",
+    "bytes": 45612,
+    "checkedAt": "2026-12-08T07:00:04.521Z",
+    "abilities": [
+      "Biotic Launcher",
+      "Regenerative Burst",
+      "Immortality Field",
+      "Amplification Matrix",
+      "Exo Boots"
+    ],
+    "htmlSHA256": "684432fdf1b6805ce5ef7db12e570c9ffe645d191a77b12e79faa1170ea7f4d4",
+    "identity": "Baptiste",
+    "profileIdentity": "Baptiste"
+  },
+  {
+    "key": "bastion",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/bastion/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Bastion",
+    "bytes": 43455,
+    "checkedAt": "2026-12-08T07:00:04.595Z",
+    "abilities": [
+      "Configuration: Assault",
+      "Configuration: Recon",
+      "A-36 Tactical Grenade",
+      "Reconfigure",
+      "Configuration: Artillery"
+    ],
+    "htmlSHA256": "9808498f53f4f3889b4f24cb3b7d87aa26f588e93a7a25e521a4b398018239ea",
+    "identity": "Bastion",
+    "profileIdentity": "Bastion"
+  },
+  {
+    "key": "brigitte",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/brigitte/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Brigitte",
+    "bytes": 65672,
+    "checkedAt": "2026-12-08T07:00:04.696Z",
+    "abilities": [
+      "Rocket Flail",
+      "Repair Pack",
+      "Whip Shot",
+      "Barrier Shield",
+      "Shield Bash",
+      "Rally",
+      "Inspire"
+    ],
+    "htmlSHA256": "77f0a9f41194be18cb27d116b624c0d62d2fd892500d1b9daab3ebee55c586d0",
+    "identity": "Brigitte",
+    "profileIdentity": "Brigitte"
+  },
+  {
+    "key": "cassidy",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/cassidy/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Cassidy",
+    "bytes": 60167,
+    "checkedAt": "2026-12-08T07:00:04.790Z",
+    "abilities": [
+      "Peacekeeper",
+      "Combat Roll",
+      "Flashbang",
+      "Deadeye"
+    ],
+    "htmlSHA256": "b4e3c2514fe93315ac03182b781ce6fb574ca4bdf201c06b29dffd4a44934c2b",
+    "identity": "Cassidy",
+    "profileIdentity": "Cassidy"
+  },
+  {
+    "key": "dmon",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/dmon/",
+    "status": 200,
+    "title": "Overwatch - Heroes - D.Mon",
+    "bytes": 47990,
+    "checkedAt": "2026-12-08T07:00:04.894Z",
+    "abilities": [
+      "Plasma Saber",
+      "Portable Fusion Repeater",
+      "Power Barrier",
+      "Surging Strike",
+      "Fusion Repeater",
+      "Propulsors",
+      "Eject!",
+      "Limit Break",
+      "Call Mech"
+    ],
+    "htmlSHA256": "9cdeb3d41a36d9909a2195e9b0b36f97b0a48c850e6130bc9f620046ff976468",
+    "identity": "D.Mon",
+    "profileIdentity": "D.Mon"
+  },
+  {
+    "key": "doctrine",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/doctrine/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Doctrine",
+    "bytes": 43351,
+    "checkedAt": "2026-12-08T07:00:04.895Z",
+    "abilities": [
+      "Eternal Scepter",
+      "Infuse",
+      "Invigorating Drones",
+      "Shrouded Momentum",
+      "Deliverance"
+    ],
+    "htmlSHA256": "44b9b47cad9601191be5360ad44b866613a79d1989ff91d017f4a1daa327f439",
+    "identity": "Doctrine",
+    "profileIdentity": "Doctrine"
+  },
+  {
+    "key": "domina",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/domina/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Domina",
+    "bytes": 43281,
+    "checkedAt": "2026-12-08T07:00:05.014Z",
+    "abilities": [
+      "Photon Magnum",
+      "Barrier Array",
+      "Sonic Repulsors",
+      "Crystal Charge",
+      "Panopticon"
+    ],
+    "htmlSHA256": "c70aab34f231c8cdfc43fc67a8313f97e7a56e7fa38a2d26eb450ac23d63a2a8",
+    "identity": "Domina",
+    "profileIdentity": "Domina"
+  },
+  {
+    "key": "doomfist",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/doomfist/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Doomfist",
+    "bytes": 63566,
+    "checkedAt": "2026-12-08T07:00:05.174Z",
+    "abilities": [
+      "Hand Cannon",
+      "Rocket Punch",
+      "Seismic Slam",
+      "Power Block",
+      "Meteor Strike"
+    ],
+    "htmlSHA256": "b2ae5ca5081f8759ee0f8226b1cfe532ab3d0247b48cd965f9db9fc7e2b1474f",
+    "identity": "Doomfist",
+    "profileIdentity": "Doomfist"
+  },
+  {
+    "key": "dva",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/dva/",
+    "status": 200,
+    "title": "Overwatch - Heroes - D.Va",
+    "bytes": 66903,
+    "checkedAt": "2026-12-08T07:00:05.100Z",
+    "abilities": [
+      "Fusion Cannons",
+      "Light Gun",
+      "Boosters",
+      "Defense Matrix",
+      "Micro Missiles",
+      "Self-Destruct",
+      "Call Mech",
+      "Eject!"
+    ],
+    "htmlSHA256": "f58a8828388b5c870f9d9c6ff63f6f29f0f9ebb6b181ac5227e1e201663560bc",
+    "identity": "D.Va",
+    "profileIdentity": "D.Va"
+  },
+  {
+    "key": "echo",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/echo/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Echo",
+    "bytes": 43852,
+    "checkedAt": "2026-12-08T07:00:05.200Z",
+    "abilities": [
+      "Tri-Shot",
+      "Sticky Bombs",
+      "Flight",
+      "Focusing Beam",
+      "Duplicate",
+      "Glide"
+    ],
+    "htmlSHA256": "8aea25fe15b02e19ad278be4d53c0690ba218bfedb21f35a99e35eb027c62b98",
+    "identity": "Echo",
+    "profileIdentity": "Echo"
+  },
+  {
+    "key": "emre",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/emre/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Emre",
+    "bytes": 43004,
+    "checkedAt": "2026-12-08T07:00:05.282Z",
+    "abilities": [
+      "Synthetic Burst Rifle",
+      "Cyber Frag",
+      "Override Protocol",
+      "Altered Vitals"
+    ],
+    "htmlSHA256": "839ffd0fc1ce5b0f7cfcbfeeafaab47f1dbd526e374eb3717399dbbfae781f59",
+    "identity": "Emre",
+    "profileIdentity": "Emre"
+  },
+  {
+    "key": "freja",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/freja/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Freja",
+    "bytes": 62642,
+    "checkedAt": "2026-12-08T07:00:05.465Z",
+    "abilities": [
+      "Bola Shot",
+      "Quick Dash",
+      "Take Aim",
+      "Updraft"
+    ],
+    "htmlSHA256": "4a227cd15a79ed08e987ffb33616eb6c99b6b12218a030bc16bf426799f774f1",
+    "identity": "Freja",
+    "profileIdentity": "Freja"
+  },
+  {
+    "key": "genji",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/genji/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Genji",
+    "bytes": 64234,
+    "checkedAt": "2026-12-08T07:00:05.805Z",
+    "abilities": [
+      "Shuriken",
+      "Deflect",
+      "Swift Strike",
+      "Dragonblade",
+      "Cyber-Agility"
+    ],
+    "htmlSHA256": "40885a9265a06e0b4705a9a45e77280843dcf9c6d091a06e85e9b43083b81b99",
+    "identity": "Genji",
+    "profileIdentity": "Genji"
+  },
+  {
+    "key": "hanzo",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/hanzo/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Hanzo",
+    "bytes": 44310,
+    "checkedAt": "2026-12-08T07:00:06.032Z",
+    "abilities": [
+      "Storm Bow",
+      "Storm Arrows",
+      "Sonic Arrow",
+      "Lunge",
+      "Dragonstrike",
+      "Wall Climb"
+    ],
+    "htmlSHA256": "f9fc620d546482409c115c3cb82e090b3a65596a82470952ea0a7502bced04a7",
+    "identity": "Hanzo",
+    "profileIdentity": "Hanzo"
+  },
+  {
+    "key": "hazard",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/hazard/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Hazard",
+    "bytes": 63711,
+    "checkedAt": "2026-12-08T07:00:05.661Z",
+    "abilities": [
+      "Bonespur",
+      "Spike Guard",
+      "Violent Leap",
+      "Jagged Wall",
+      "Downpour",
+      "Vault"
+    ],
+    "htmlSHA256": "ac792dabde1dbab7e354ca36d5f709745644435daff7c434afd18614cfd2e208",
+    "identity": "Hazard",
+    "profileIdentity": "Hazard"
+  },
+  {
+    "key": "illari",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/illari/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Illari",
+    "bytes": 41570,
+    "checkedAt": "2026-12-08T07:00:06.197Z",
+    "abilities": [
+      "Solar Rifle",
+      "Captive Sun",
+      "Healing Pylon",
+      "Outburst"
+    ],
+    "htmlSHA256": "68ca5f47f8779200f56e33088aca0a8c096da89b45de09b2b5f904a1d25e4ef1",
+    "identity": "Illari",
+    "profileIdentity": "Illari"
+  },
+  {
+    "key": "jetpack-cat",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/jetpack-cat/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Jetpack Cat",
+    "bytes": 62919,
+    "checkedAt": "2026-12-08T07:00:06.291Z",
+    "abilities": [
+      "Biotic Pawjectiles",
+      "Frenetic Flight",
+      "Lifeline",
+      "Purr",
+      "Catnapper"
+    ],
+    "htmlSHA256": "af8054c2dd46b1820f5ae50b4be0e622848b84c0b2f655777dc02feb085d2690",
+    "identity": "Jetpack Cat",
+    "profileIdentity": "Jetpack Cat"
+  },
+  {
+    "key": "junker-queen",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/junker-queen/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Junker Queen",
+    "bytes": 62847,
+    "checkedAt": "2026-12-08T07:00:06.212Z",
+    "abilities": [
+      "Scattergun",
+      "Commanding Shout",
+      "Carnage",
+      "Rampage",
+      "Adrenaline Rush"
+    ],
+    "htmlSHA256": "44067e52321d324b4ac4696e545a9ceb2242f219dac379cf0caa4e79595980d8",
+    "identity": "Junker Queen",
+    "profileIdentity": "Junker Queen"
+  },
+  {
+    "key": "junkrat",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/junkrat/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Junkrat",
+    "bytes": 61366,
+    "checkedAt": "2026-12-08T07:00:06.407Z",
+    "abilities": [
+      "Frag Launcher",
+      "Concussion Mine",
+      "Steel Trap",
+      "RIP-Tire",
+      "Total Mayhem"
+    ],
+    "htmlSHA256": "b67c836a862f6708b57146c2f72e8191a79a81c841481a4001eea30362db29e5",
+    "identity": "Junkrat",
+    "profileIdentity": "Junkrat"
+  },
+  {
+    "key": "juno",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/juno/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Juno",
+    "bytes": 64448,
+    "checkedAt": "2026-12-08T07:00:06.760Z",
+    "abilities": [
+      "Mediblaster",
+      "Pulsar Torpedoes",
+      "Orbital Ray",
+      "Hyper Ring",
+      "Glide Boost",
+      "Martian Overboots"
+    ],
+    "htmlSHA256": "7d7f7ddb7b7c63c55335d2deb235c265c009c0b8490ad1fd4bd89856fd189b87",
+    "identity": "Juno",
+    "profileIdentity": "Juno"
+  },
+  {
+    "key": "kiriko",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/kiriko/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Kiriko",
+    "bytes": 62567,
+    "checkedAt": "2026-12-08T07:00:06.521Z",
+    "abilities": [
+      "Healing Ofuda",
+      "Kunai",
+      "Swift Step",
+      "Protection Suzu",
+      "Kitsune Rush"
+    ],
+    "htmlSHA256": "cd96e03081dfe8df3ef7d1e6670cf093bbcfc251ba2d1c7acecf66253b55ba76",
+    "identity": "Kiriko",
+    "profileIdentity": "Kiriko"
+  },
+  {
+    "key": "lifeweaver",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/lifeweaver/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Lifeweaver",
+    "bytes": 46024,
+    "checkedAt": "2026-12-08T07:00:07.084Z",
+    "abilities": [
+      "Healing Blossom",
+      "Thorn Volley",
+      "Petal Platform",
+      "Rejuvenating Dash",
+      "Life Grip",
+      "Tree of Life"
+    ],
+    "htmlSHA256": "eb85b29f01f16d54d424f15bbfb49a1fe7cf4175c4b1de11bdd179be30dd13f3",
+    "identity": "Lifeweaver",
+    "profileIdentity": "Lifeweaver"
+  },
+  {
+    "key": "lucio",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/lucio/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Lúcio",
+    "bytes": 63928,
+    "checkedAt": "2026-12-08T07:00:06.702Z",
+    "abilities": [
+      "Sonic Amplifier",
+      "Crossfade",
+      "Amp It Up",
+      "Soundwave",
+      "Sound Barrier",
+      "Wall Ride"
+    ],
+    "htmlSHA256": "40d7d2ad3dce29c5a354d6e9f8ce76bea1ab425b5b6f85282ceaa41e10234ecb",
+    "identity": "Lúcio",
+    "profileIdentity": "Lúcio"
+  },
+  {
+    "key": "mauga",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/mauga/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Mauga",
+    "bytes": 42952,
+    "checkedAt": "2026-12-08T07:00:06.889Z",
+    "abilities": [
+      "Overrun",
+      "Cardiac Overdrive",
+      "Berserker",
+      "Cage Fight"
+    ],
+    "htmlSHA256": "6805b36e8e3931f58f7603847cca859904fc9544280c47d432d996ef9e0e82bd",
+    "identity": "Mauga",
+    "profileIdentity": "Mauga"
+  },
+  {
+    "key": "mei",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/mei/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Mei",
+    "bytes": 57762,
+    "checkedAt": "2026-12-08T07:00:07.205Z",
+    "abilities": [
+      "Endothermic Blaster",
+      "Cryo-Freeze",
+      "Ice Wall",
+      "Blizzard"
+    ],
+    "htmlSHA256": "bd3824427b74141fa3908f0b1ac971da84420557e87976868536a3937c5aad20",
+    "identity": "Mei",
+    "profileIdentity": "Mei"
+  },
+  {
+    "key": "mercy",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/mercy/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Mercy",
+    "bytes": 62728,
+    "checkedAt": "2026-12-08T07:00:07.072Z",
+    "abilities": [
+      "Caduceus Staff",
+      "Caduceus Blaster",
+      "Guardian Angel",
+      "Resurrect",
+      "Angelic Descent",
+      "Valkyrie"
+    ],
+    "htmlSHA256": "6deaf21fe1698ebca8da2b61195f77f56a609543444218f153783baf836559a7",
+    "identity": "Mercy",
+    "profileIdentity": "Mercy"
+  },
+  {
+    "key": "mizuki",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/mizuki/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Mizuki",
+    "bytes": 45502,
+    "checkedAt": "2026-12-08T07:00:07.251Z",
+    "abilities": [
+      "Spirit Glaive",
+      "Healing Kasa",
+      "Binding Chain",
+      "Katashiro Return",
+      "Kekkai Sanctuary",
+      "Remedy Aura"
+    ],
+    "htmlSHA256": "6a7bda79f374d4cdb3d54b4912b24bb8ee043c9258610aab7982cbe1f3055cd3",
+    "identity": "Mizuki",
+    "profileIdentity": "Mizuki"
+  },
+  {
+    "key": "moira",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/moira/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Moira",
+    "bytes": 62848,
+    "checkedAt": "2026-12-08T07:00:07.327Z",
+    "abilities": [
+      "Biotic Grasp",
+      "Biotic Orb",
+      "Fade",
+      "Coalescence"
+    ],
+    "htmlSHA256": "260da7d9be83fd1937ede63e1298ddc1b2b013bec1677e5c33ec3c2feb1eedb6",
+    "identity": "Moira",
+    "profileIdentity": "Moira"
+  },
+  {
+    "key": "orisa",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/orisa/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Orisa",
+    "bytes": 61981,
+    "checkedAt": "2026-12-08T07:00:07.385Z",
+    "abilities": [
+      "Augmented Fusion Driver",
+      "Energy Javelin",
+      "Fortify",
+      "Javelin Spin",
+      "Terra Surge"
+    ],
+    "htmlSHA256": "2f76b7b4004daa0b5c18500c30bd4faeb219f7f7e4bc2a90b79d07d00534429c",
+    "identity": "Orisa",
+    "profileIdentity": "Orisa"
+  },
+  {
+    "key": "pharah",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/pharah/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Pharah",
+    "bytes": 61607,
+    "checkedAt": "2026-12-08T07:00:07.451Z",
+    "abilities": [
+      "Rocket Launcher",
+      "Jet Dash",
+      "Jump Jet",
+      "Concussive Blast",
+      "Barrage",
+      "Hover Jets"
+    ],
+    "htmlSHA256": "75aa75db5b26f59b2e85edf4791c52fba0cbd0df0c30e2f72c23adc0c20e388b",
+    "identity": "Pharah",
+    "profileIdentity": "Pharah"
+  },
+  {
+    "key": "ramattra",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/ramattra/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Ramattra",
+    "bytes": 60871,
+    "checkedAt": "2026-12-08T07:00:07.513Z",
+    "abilities": [
+      "Void Accelerator (Omnic Form)",
+      "Void Barrier (Omnic Form)",
+      "Pummel (Nemesis Form)",
+      "Ravenous Vortex",
+      "Annihilation"
+    ],
+    "htmlSHA256": "57057693a98845e0cb740b442e2e3184d63deea57f26198327c59854a0d91715",
+    "identity": "Ramattra",
+    "profileIdentity": "Ramattra"
+  },
+  {
+    "key": "reaper",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/reaper/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Reaper",
+    "bytes": 61107,
+    "checkedAt": "2026-12-08T07:00:07.650Z",
+    "abilities": [
+      "Hellfire Shotguns",
+      "Shadow Step",
+      "Wraith Form",
+      "Death Blossom",
+      "The Reaping"
+    ],
+    "htmlSHA256": "9558d126726e411198ce59069e34a5d38340fddad26b3d988ec7d29214fea74e",
+    "identity": "Reaper",
+    "profileIdentity": "Reaper"
+  },
+  {
+    "key": "reinhardt",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/reinhardt/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Reinhardt",
+    "bytes": 62160,
+    "checkedAt": "2026-12-08T07:00:07.925Z",
+    "abilities": [
+      "Rocket Hammer",
+      "Charge",
+      "Fire Strike",
+      "Barrier Field",
+      "Earthshatter"
+    ],
+    "htmlSHA256": "2ce93b3161a4dd5f221cf84900237dffe00c0096c7bfece64448f9634448b93d",
+    "identity": "Reinhardt",
+    "profileIdentity": "Reinhardt"
+  },
+  {
+    "key": "roadhog",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/roadhog/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Roadhog",
+    "bytes": 43933,
+    "checkedAt": "2026-12-08T07:00:07.693Z",
+    "abilities": [
+      "Scrap Gun",
+      "Trash Compactor",
+      "Chain Hook",
+      "Take a Breather",
+      "Whole Hog"
+    ],
+    "htmlSHA256": "46d40090dde3491687ea68074aa443736fe041e6ea422b88c4796df9e5f5d244",
+    "identity": "Roadhog",
+    "profileIdentity": "Roadhog"
+  },
+  {
+    "key": "shion",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/shion/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Shion",
+    "bytes": 44582,
+    "checkedAt": "2026-12-08T07:00:07.837Z",
+    "abilities": [
+      "Kira Pistols",
+      "Execution",
+      "Joyride",
+      "Evade",
+      "Satsuriku Spree"
+    ],
+    "htmlSHA256": "d0c9255b9fc3c189d0e2817b8ee51ebb0e150a6474b9f18d54cfa42833257c98",
+    "identity": "Shion",
+    "profileIdentity": "Shion"
+  },
+  {
+    "key": "sierra",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/sierra/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Sierra",
+    "bytes": 45092,
+    "checkedAt": "2026-12-08T07:00:08.029Z",
+    "abilities": [
+      "Helix Rifle",
+      "Tracking Shot",
+      "Tremor Charge",
+      "Anchor Drone",
+      "Trailblazer"
+    ],
+    "htmlSHA256": "f0c17a65071f4c89d3b37e497f9849d400ca410935835c92ea31e97342bc1ea6",
+    "identity": "Sierra",
+    "profileIdentity": "Sierra"
+  },
+  {
+    "key": "sigma",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/sigma/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Sigma",
+    "bytes": 61259,
+    "checkedAt": "2026-12-08T07:00:08.154Z",
+    "abilities": [
+      "Hyperspheres",
+      "Kinetic Grasp",
+      "Accretion",
+      "Experimental Barrier",
+      "Gravitic Flux"
+    ],
+    "htmlSHA256": "b7d1fc53ce9b0fbf0cbca2a661c37dec90f40dc1af44ced2336a0fffecf5f4c4",
+    "identity": "Sigma",
+    "profileIdentity": "Sigma"
+  },
+  {
+    "key": "sojourn",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/sojourn/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Sojourn",
+    "bytes": 62038,
+    "checkedAt": "2026-12-08T07:00:08.154Z",
+    "abilities": [
+      "Railgun",
+      "Power Slide",
+      "Disruptor Shot",
+      "Overclock"
+    ],
+    "htmlSHA256": "a8736e8702dde4901c8e4d14361621ae7b7a6d7036cea6c008ee22a4c4a7c196",
+    "identity": "Sojourn",
+    "profileIdentity": "Sojourn"
+  },
+  {
+    "key": "soldier-76",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/soldier-76/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Soldier: 76",
+    "bytes": 59991,
+    "checkedAt": "2026-12-08T07:00:08.289Z",
+    "abilities": [
+      "Heavy Pulse Rifle",
+      "Sprint",
+      "Biotic Field",
+      "Helix Rockets",
+      "Tactical Visor"
+    ],
+    "htmlSHA256": "ca95db28902c48411e9a59afdacee3768e4a9f1d35df0164f6f79ddb0ef2409e",
+    "identity": "Soldier: 76",
+    "profileIdentity": "Soldier: 76"
+  },
+  {
+    "key": "sombra",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/sombra/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Sombra",
+    "bytes": 43147,
+    "checkedAt": "2026-12-08T07:00:08.423Z",
+    "abilities": [
+      "Machine Pistol",
+      "Hotfix",
+      "Cyberspace",
+      "Translocator",
+      "EMP"
+    ],
+    "htmlSHA256": "9cb32fd717f46b6be69111e4682e58e69808afbf4633ca4fd2c2a2cdf31890d3",
+    "identity": "Sombra",
+    "profileIdentity": "Sombra"
+  },
+  {
+    "key": "symmetra",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/symmetra/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Symmetra",
+    "bytes": 41036,
+    "checkedAt": "2026-12-08T07:00:08.332Z",
+    "abilities": [
+      "Photon Projector",
+      "Sentry Turret",
+      "Teleporter",
+      "Photon Barrier"
+    ],
+    "htmlSHA256": "91a71eeb3f8bcb2b0551ce6e4a877f52b8ddaf81068c72e416245c5ea64ca36a",
+    "identity": "Symmetra",
+    "profileIdentity": "Symmetra"
+  },
+  {
+    "key": "torbjorn",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/torbjorn/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Torbjörn",
+    "bytes": 62145,
+    "checkedAt": "2026-12-08T07:00:08.569Z",
+    "abilities": [
+      "Rivet Gun",
+      "Forge Hammer",
+      "Deploy Turret",
+      "Overload",
+      "Molten Core"
+    ],
+    "htmlSHA256": "c0f0c3650471a3b34afc86573903c31021ad94e3f3a5b9f6fb3fc58a476a9694",
+    "identity": "Torbjörn",
+    "profileIdentity": "Torbjörn"
+  },
+  {
+    "key": "tracer",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/tracer/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Tracer",
+    "bytes": 60959,
+    "checkedAt": "2026-12-08T07:00:08.650Z",
+    "abilities": [
+      "Pulse Pistols",
+      "Blink",
+      "Recall",
+      "Pulse Bomb"
+    ],
+    "htmlSHA256": "4be0986f4f674bfd8e2a68671a29f62918a9054f6af5ee389f0c99ae8af698b1",
+    "identity": "Tracer",
+    "profileIdentity": "Tracer"
+  },
+  {
+    "key": "vendetta",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/vendetta/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Vendetta",
+    "bytes": 63550,
+    "checkedAt": "2026-12-08T07:00:08.759Z",
+    "abilities": [
+      "Palatine Fang",
+      "Warding Stance",
+      "Whirlwind Dash",
+      "Soaring Slice",
+      "Projected Edge",
+      "Sundering Blade"
+    ],
+    "htmlSHA256": "2fdd21afe5486605ecd55728014a4b79fcdbd5324c4891a1be27af0d1e8bc3e9",
+    "identity": "Vendetta",
+    "profileIdentity": "Vendetta"
+  },
+  {
+    "key": "venture",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/venture/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Venture",
+    "bytes": 40804,
+    "checkedAt": "2026-12-08T07:00:08.757Z",
+    "abilities": [
+      "SMART Excavator",
+      "Drill Dash",
+      "Burrow",
+      "Tectonic Shock"
+    ],
+    "htmlSHA256": "a8950deada3e4e8b7d6da4a0b5caba0d4c7feeaa90ec5fbe00e7c835dda62f45",
+    "identity": "Venture",
+    "profileIdentity": "Venture"
+  },
+  {
+    "key": "widowmaker",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/widowmaker/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Widowmaker",
+    "bytes": 43271,
+    "checkedAt": "2026-12-08T07:00:08.875Z",
+    "abilities": [
+      "Widow's Kiss",
+      "Grappling Hook",
+      "Venom Mine",
+      "Infra-Sight"
+    ],
+    "htmlSHA256": "7c9c9f5a65e74e02a6679b1cb261de8275f9e5f864ead727df49292e6c802fd1",
+    "identity": "Widowmaker",
+    "profileIdentity": "Widowmaker"
+  },
+  {
+    "key": "winston",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/winston/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Winston",
+    "bytes": 61035,
+    "checkedAt": "2026-12-08T07:00:08.976Z",
+    "abilities": [
+      "Tesla Cannon",
+      "Jump Pack",
+      "Barrier Projector",
+      "Primal Rage"
+    ],
+    "htmlSHA256": "9277dbbd9135b8f85f0d6322e7752c2c2612854cc7aaf54ad6146b9a6e55f93a",
+    "identity": "Winston",
+    "profileIdentity": "Winston"
+  },
+  {
+    "key": "wrecking-ball",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/wrecking-ball/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Wrecking Ball",
+    "bytes": 45751,
+    "checkedAt": "2026-12-08T07:00:09.041Z",
+    "abilities": [
+      "Quad Cannons",
+      "Grappling Claw",
+      "Roll",
+      "Piledriver",
+      "Adaptive Shield",
+      "Minefield"
+    ],
+    "htmlSHA256": "a9d1fdb704e06927ad7da3746f7fbe418ae5e8c344fa03fb7e2e820fd299d75f",
+    "identity": "Wrecking Ball",
+    "profileIdentity": "Wrecking Ball"
+  },
+  {
+    "key": "wuyang",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/wuyang/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Wuyang",
+    "bytes": 64263,
+    "checkedAt": "2026-12-08T07:00:09.186Z",
+    "abilities": [
+      "Xuanwu Staff",
+      "Restorative Stream",
+      "Rushing Torrent",
+      "Tidal Blast",
+      "Guardian Wave"
+    ],
+    "htmlSHA256": "9a196f936ac1f5dd54e0b67bbdb3e93a34b6128c531c51c0386ce8c5a7b2dcba",
+    "identity": "Wuyang",
+    "profileIdentity": "Wuyang"
+  },
+  {
+    "key": "zarya",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/zarya/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Zarya",
+    "bytes": 62674,
+    "checkedAt": "2026-12-08T07:00:09.362Z",
+    "abilities": [
+      "Particle Cannon",
+      "Particle Barrier",
+      "Projected Barrier",
+      "Graviton Surge",
+      "Energy"
+    ],
+    "htmlSHA256": "e4ea934b0d2c6ba4e77340268a72a70aedb6b028d357c866c7db0e5d021f229d",
+    "identity": "Zarya",
+    "profileIdentity": "Zarya"
+  },
+  {
+    "key": "zenyatta",
+    "url": "https://overwatch.blizzard.com/en-us/heroes/zenyatta/",
+    "status": 200,
+    "title": "Overwatch - Heroes - Zenyatta",
+    "bytes": 61771,
+    "checkedAt": "2026-12-08T07:00:09.232Z",
+    "abilities": [
+      "Orb of Destruction",
+      "Orb of Discord",
+      "Orb of Harmony",
+      "Transcendence",
+      "Snap Kick"
+    ],
+    "htmlSHA256": "c48e7696f4b290cba6e9c44a2bc805abad213be1fe7c2b6a4d6be5a7325929b0",
+    "identity": "Zenyatta",
+    "profileIdentity": "Zenyatta"
+  }
+]

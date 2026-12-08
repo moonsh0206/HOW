@@ -1,0 +1,34 @@
+{
+  "means": {
+    "cooperation": {
+      "original": 59.629629629629626,
+      "proposed": 68.61111111111111
+    },
+    "planning": {
+      "original": 59.351851851851855,
+      "proposed": 76.57407407407408
+    },
+    "awareness": {
+      "original": 79.81481481481481,
+      "proposed": 82.96296296296296
+    },
+    "challenge": {
+      "original": 73.42592592592592,
+      "proposed": 65.55555555555556
+    },
+    "risk": {
+      "original": 56.94444444444444,
+      "proposed": 57.22222222222222
+    }
+  },
+  "correlations": {
+    "mobilityPlanning": [
+      -0.6879526902583959,
+      -0.029406726880378358
+    ],
+    "precisionChallenge": [
+      0.6290035469309844,
+      0.03867399563913429
+    ]
+  }
+}
