@@ -29,6 +29,7 @@ export function createPlayerSearchController({root,provider,heroes=()=>[],heroDe
   Promise.resolve().then(()=>heroDetails.getHero(most.key)).then(result=>{if(!active||token!==profileGeneration)return;const backgrounds=result.detail?.backgrounds??[];state.background=(backgrounds.find(b=>b.sizes?.includes('xl+'))??backgrounds[0])?.url??null;render();}).catch(()=>{});
  }
  async function search(value,more=false){
+  if(more&&state.searchStatus==='loading')return;
   if(typeof value==='string'&&!value.trim()){reset({focus:true});return;}
   let normalized;try{normalized=playerQuery(value);}catch(error){++searchGeneration;++profileGeneration;state.searchStatus='error';state.searchError=error.message;render();return;}
   if(!active)return;query=normalized;const token=++searchGeneration;

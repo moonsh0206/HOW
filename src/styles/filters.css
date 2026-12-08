@@ -2,15 +2,15 @@
 #heroes .cohort-banner .statistics-filters,.detail-filter-host .statistics-filters{grid-template-columns:minmax(100px,.85fr) minmax(195px,1.5fr) minmax(100px,.85fr) minmax(180px,1.45fr);align-items:end;gap:10px}
 .statistics-filters>label{position:relative;gap:7px;color:#aeb9c9;font-size:12px;letter-spacing:.01em}
 .filter-combobox{position:relative;min-width:0;width:100%;text-align:left;letter-spacing:normal}
-.filter-combobox-trigger{display:flex;align-items:center;gap:9px;width:100%;min-width:0;min-height:48px;padding:8px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-inset);color:var(--text-primary);text-align:left;font:inherit;font-size:13px;cursor:pointer;transition:background-color 160ms,border-color 160ms}
+.filter-combobox-trigger{display:flex;align-items:center;gap:9px;width:100%;min-width:0;min-height:48px;padding:8px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-inset);color:var(--text-primary);text-align:left;font:inherit;font-size:13px;cursor:pointer;transition:background-color var(--motion-hover),border-color var(--motion-hover)}
 .filter-combobox-trigger:hover:not(:disabled){background:var(--surface-hover);border-color:var(--border-control)}
 .filter-combobox-trigger[aria-expanded=true]{border-color:#b87e33;background:var(--surface-hover)}
-.filter-combobox-trigger:focus-visible{outline:2px solid #72b9f5;outline-offset:3px}
+.filter-combobox-trigger:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
 .filter-combobox-trigger:disabled{opacity:.5;cursor:not-allowed}
 .filter-option-label{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35;flex:1}
 .filter-chevron{width:7px;height:7px;border-right:1.5px solid #aeb9c9;border-bottom:1.5px solid #aeb9c9;transform:rotate(45deg);margin:0 2px 4px 5px;flex-shrink:0}
 .filter-combobox-trigger[aria-expanded=true] .filter-chevron{transform:rotate(225deg);margin-bottom:0}
-.filter-combobox-popup{position:absolute;top:calc(100% + 7px);left:0;right:0;z-index:80;max-height:min(380px,55dvh);overflow-y:auto;overscroll-behavior:contain;background:var(--surface-card);border:1px solid var(--border-control);border-radius:var(--radius-card);padding:5px;box-shadow:var(--shadow-popup);scrollbar-width:thin;scrollbar-color:#566379 #171e29}
+.filter-combobox-popup{position:absolute;top:calc(100% + 7px);left:0;right:0;z-index:var(--z-popup);max-height:min(380px,55dvh);overflow-y:auto;overscroll-behavior:contain;background:var(--surface-card);border:1px solid var(--border-control);border-radius:var(--radius-card);padding:5px;box-shadow:var(--shadow-popup);scrollbar-width:thin;scrollbar-color:#566379 #171e29}
 .filter-combobox-popup[hidden]{display:none}
 .filter-combobox-popup[data-placement=above]{top:auto;bottom:calc(100% + 7px)}
 #heroes.roster-panel:has(.filter-combobox-trigger[aria-expanded=true]){overflow:visible}

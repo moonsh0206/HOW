@@ -1,4 +1,4 @@
-import {matchHeroes,HERO_MATCH_VERSION} from '../../src/domain/heroMatch.js';
+import {matchHeroes,HERO_MATCH_VERSION,HERO_MATCH_VERSIONS} from '../../src/domain/heroMatch.js';
 import {HERO_MATCH_COUNTRIES} from '../../src/data/heroMatchCountries.js';
 export const MIN_COHORT=20,MIN_CELL=5;
 const FIELDS=new Set(['result_id','country_code','hero_key','type_key','quiz_version','country_mode','consent','answers','turnstile_token']);
@@ -12,8 +12,8 @@ async function readBody(request){
  const body=new Uint8Array(bytes);let offset=0;for(const c of chunks){body.set(c,offset);offset+=c.length;}return JSON.parse(new TextDecoder().decode(body));
 }
 function validate(body){
- if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!FIELDS.has(k))||body.consent!==true||body.quiz_version!==HERO_MATCH_VERSION||!/^\w{8}-\w{4}-4\w{3}-[89ab]\w{3}-\w{12}$/i.test(body.result_id??'')||!/^[0-9a-f-]{36}$/i.test(body.result_id)||!HERO_MATCH_COUNTRIES.includes(body.country_code)||!['manual','infer'].includes(body.country_mode)||typeof body.turnstile_token!=='string'||body.turnstile_token.length>2048)throw Error('input');
- const hero=matchHeroes(body.answers).top[0].hero;
+ if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!FIELDS.has(k))||body.consent!==true||!HERO_MATCH_VERSIONS.includes(body.quiz_version)||!/^\w{8}-\w{4}-4\w{3}-[89ab]\w{3}-\w{12}$/i.test(body.result_id??'')||!/^[0-9a-f-]{36}$/i.test(body.result_id)||!HERO_MATCH_COUNTRIES.includes(body.country_code)||!['manual','infer'].includes(body.country_mode)||typeof body.turnstile_token!=='string'||body.turnstile_token.length>2048)throw Error('input');
+ const hero=matchHeroes(body.answers,undefined,{version:body.quiz_version}).top[0].hero;
  if(hero.key!==body.hero_key||hero.typeKey!==body.type_key)throw Error('result');return hero;
 }
 export function createHeroMatchWorker({now=()=>new Date(),verifyFetch=globalThis.fetch}={}){
@@ -32,7 +32,7 @@ export function createHeroMatchWorker({now=()=>new Date(),verifyFetch=globalThis
     const key=await sha(env.RATE_LIMIT_SALT+now().toISOString().slice(0,10)+ip);const limited=await env.RATE_LIMITER.limit({key});if(!limited.success)return reply({error:'rate-limit'},429,{'Retry-After':'60'});
    }
    if(url.pathname==='/v1/stats'&&request.method==='GET'){
-    const country=url.searchParams.get('country')??'all',version=url.searchParams.get('version')??HERO_MATCH_VERSION;if(version!==HERO_MATCH_VERSION||country!=='all'&&!HERO_MATCH_COUNTRIES.includes(country))return reply({error:'query'},400);
+    const country=url.searchParams.get('country')??'all',version=url.searchParams.get('version')??HERO_MATCH_VERSION;if(!HERO_MATCH_VERSIONS.includes(version)||country!=='all'&&!HERO_MATCH_COUNTRIES.includes(country))return reply({error:'query'},400);
     const where='quiz_version = ?'+(country==='all'?'':' AND country_code = ?'),bindings=country==='all'?[version]:[version,country];
     const queries=[env.DB.prepare(`SELECT COUNT(*) AS count FROM results WHERE ${where}`).bind(...bindings),env.DB.prepare(`SELECT hero_key AS key, COUNT(*) AS count FROM results WHERE ${where} GROUP BY hero_key ORDER BY count DESC, hero_key ASC`).bind(...bindings),env.DB.prepare(`SELECT type_key AS key, COUNT(*) AS count FROM results WHERE ${where} GROUP BY type_key ORDER BY count DESC, type_key ASC`).bind(...bindings),env.DB.prepare('SELECT country_code AS key, COUNT(*) AS count FROM results WHERE quiz_version = ? GROUP BY country_code ORDER BY count DESC, country_code ASC').bind(version)];
     const [totals,heroes,types,countries]=await env.DB.batch(queries),total=Number(totals.results[0].count),enough=total>=MIN_COHORT;

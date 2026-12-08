@@ -42,3 +42,18 @@
  --motion-fast:160ms;
  --motion-card:200ms;
 }
+/* Shared type, state, elevation and motion vocabulary. Feature-specific colors remain local. */
+:root{
+ --font-body:'Noto Sans KR',system-ui,sans-serif;--font-cta:'Pretendard Variable',var(--font-body);
+ --text-disabled:#78879a;--border-hover:#5b718d;
+ --status-success:#87d5b0;--status-info:#91c4ef;
+ --shadow-card:0 6px 20px #03091216;--shadow-dialog:0 20px 70px #0007;
+ --weight-label:500;--weight-body:400;--weight-heading:700;--weight-cta:800;
+ --tracking-heading:-.025em;--tracking-label:.035em;
+ --motion-press:120ms;--motion-hover:180ms;--motion-tab:220ms;--motion-tooltip:180ms;
+ --motion-disclosure:300ms;--motion-content:280ms;--motion-page-enter:280ms;--motion-page-exit:140ms;
+ --motion-swipe-enter:270ms;--motion-swipe-exit:160ms;--motion-chart:550ms;--motion-result:800ms;
+ --motion-question-in:190ms;--motion-question-out:110ms;
+ --ease-enter:cubic-bezier(.22,1,.36,1);--ease-exit:cubic-bezier(.4,0,1,1);--ease-state:cubic-bezier(.2,.7,.2,1);
+ --z-base:0;--z-sticky:20;--z-popup:80;--z-tooltip:90;--z-dialog:1000;--z-cinematic:2147483000;
+}

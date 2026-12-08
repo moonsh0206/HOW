@@ -1,3 +1,4 @@
+import {uiIcon} from '../ui/icon.js';
 import {t,label as translateLabel} from '../i18n/i18n.js';
 import {metaTierEmblem} from './metaTierEmblem.js';
 import {META_V22_POLICY} from '../domain/metaV22Policy.js';
@@ -29,7 +30,7 @@ export function showTierReason(hero) {
     tip = node('div', ''); tip.id = 'tier-tooltip'; tip.className = 'tier-tooltip';
     tip.setAttribute('popover', 'auto'); tip.setAttribute('role', 'note');
     tip.append(node('span', translateLabel(TIER_HELP)));
-    const close = node('button', '×'); close.type = 'button'; close.setAttribute('aria-label', t("티어 안내 닫기"));
+    const close = node('button', '');close.className='ui-icon-button';close.append(uiIcon('close')); close.type = 'button'; close.setAttribute('aria-label', t("티어 안내 닫기"));
     close.addEventListener('click', closeTierHelp); tip.append(close); document.body.append(tip);
     tip.addEventListener('keydown', event => { if (event.key === 'Escape') closeTierHelp(); });
   }

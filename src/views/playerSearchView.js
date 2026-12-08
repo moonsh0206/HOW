@@ -1,5 +1,6 @@
+import {skeleton} from '../ui/state.js';
 import {errorText} from '../i18n/i18n.js';
-import {formatLocale} from '../i18n/i18n.js';
+import {formatLocale,getLanguage} from '../i18n/i18n.js';
 import {t} from '../i18n/i18n.js';
 import {node,image} from './dom.js';
 import {ROLES} from '../models/heroModel.js';
@@ -23,6 +24,7 @@ export function renderPlayerSearch(root){
 
  const hero=node('div',undefined,'player-search-hero');for(const child of [...root.children])if(!child.classList.contains('player-back'))hero.append(child);root.append(hero);
  const status=node('p');status.id='player-search-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ const pending=skeleton();pending.classList.add('player-search-skeleton');pending.hidden=true;root.append(pending);
  const results=node('ul');results.id='player-results';results.setAttribute('aria-label',t("플레이어 검색 결과"));
  const more=node('button',t("player.more"),'player-more');more.type='button';more.dataset.playerMore='';more.hidden=true;
  const favoritesTitle=node('h2',t("즐겨찾기한 플레이어"),'player-favorites-title');favoritesTitle.hidden=true;
@@ -51,6 +53,7 @@ export function createPlayerSearchView(root){
   for(const child of root.children)if(child.id!=='player-profile'&&!child.classList.contains('player-back'))child.hidden=dedicated;
   root.querySelector('.player-back').hidden=!dedicated;
   const players=state.displayPlayers??state.results;
+  root.querySelector('.player-search-skeleton').hidden=dedicated||state.searchStatus!=='loading'||players.length>0;
   const isEmpty=state.searchStatus==='ready'&&state.total===0&&state.results.length===0;
   root.querySelector('.player-search-empty').hidden=dedicated||!isEmpty;
   root.querySelector('.player-favorites-title').hidden=dedicated||!state.showFavorites||!players.length;
@@ -58,11 +61,11 @@ export function createPlayerSearchView(root){
   const notice=root.querySelector('.player-favorites-notice');notice.textContent=state.favoritesNotice??'';notice.hidden=dedicated||!notice.textContent;
   const status=root.querySelector('#player-search-status');status.textContent=state.searchStatus==='loading'?t("player.searching"):state.searchStatus==='error'?errorText(state.searchError):state.searchStatus==='ready'?state.results.length?t("message.73ddd6859709",{"0":(state.total),"1":(state.results.length)}):t("player.noResults"):state.showFavorites&&players.length?t("player.selectSaved"):t("player.prompt");
   status.dataset.state=state.searchStatus;root.querySelector('#player-search-form').setAttribute('aria-busy',String(state.searchStatus==='loading'));
-  const results=root.querySelector('#player-results'),focus=root.ownerDocument.activeElement?.dataset.playerId,favoriteFocus=root.ownerDocument.activeElement?.dataset.playerFavorite;results.replaceChildren();
-  for(const player of players){const li=node('li');li.className='player-result-card';const button=node('a');button.href=`#/players/${encodeURIComponent(player.id)}`;button.dataset.playerId=player.id;if(player.id===state.selected?.id)button.setAttribute('aria-current','page');
+  const results=root.querySelector('#player-results'),focus=root.ownerDocument.activeElement?.dataset.playerId,favoriteFocus=root.ownerDocument.activeElement?.dataset.playerFavorite;const oldRows=[...results.children],ids=oldRows.map(el=>el.querySelector('[data-player-id]')?.dataset.playerId),appendOnly=ids.length>0&&players.length>=ids.length&&ids.every((id,i)=>id===players[i].id)&&results.dataset.language===String(getLanguage()),newRows=[];if(!appendOnly)results.replaceChildren();
+  for(const [index,player] of players.entries()){if(appendOnly&&index<ids.length){const row=oldRows[index],link=row.querySelector('[data-player-id]'),fav=row.querySelector('[data-player-favorite]'),selected=state.favorites?.has(player.id);if(player.id===state.selected?.id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');row.querySelector('.player-result-heading strong').textContent=player.name;row.querySelector('.player-result-heading small').textContent=player.isPublic===false?t('player.private'):player.isPublic===true?t('player.public'):t('player.unknownPrivacy');fav.textContent=selected?'★':'☆';fav.setAttribute('aria-pressed',String(!!selected));row.querySelector('.player-card-ranks')?.replaceWith(renderPlayerCardRanks(state.cardProfiles?.get(player.id),player.isPublic));continue;}const li=node('li');newRows.push(li);li.className='player-result-card';const button=node('a');button.href=`#/players/${encodeURIComponent(player.id)}`;button.dataset.playerId=player.id;if(player.id===state.selected?.id)button.setAttribute('aria-current','page');
    const avatar=node('span',undefined,'player-result-avatar');if(player.avatar)avatar.append(image(player.avatar));button.append(avatar);const text=node('span',undefined,'player-result-heading');text.append(node('strong',player.name),node('small',player.isPublic===false?t("player.private"):player.isPublic===true?t("player.public"):t("player.unknownPrivacy")));const arrow=node('span','→','player-result-arrow');arrow.setAttribute('aria-hidden','true');button.append(text,arrow,renderPlayerCardRanks(state.cardProfiles?.get(player.id),player.isPublic));const selected=state.favorites?.has(player.id),favorite=node('button',selected?'★':'☆','player-favorite');favorite.type='button';favorite.dataset.playerFavorite=player.id;favorite.setAttribute('aria-pressed',String(!!selected));favorite.setAttribute('aria-label',t("message.4b29f8562447",{"0":(player.name)}));li.append(button,favorite);results.append(li);
   }
-  revealResults(results,dedicated||!players.length?'':JSON.stringify(players.map(player=>player.id)));
+  results.dataset.language=getLanguage();if(appendOnly){if(!root.ownerDocument.defaultView.matchMedia?.('(prefers-reduced-motion: reduce)').matches)for(const row of newRows)row.animate?.([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});}else revealResults(results,dedicated||!players.length?'':JSON.stringify(players.map(player=>player.id)));
   if(focus)[...results.querySelectorAll('[data-player-id]')].find(b=>b.dataset.playerId===focus)?.focus({preventScroll:true});
   if(favoriteFocus)([...results.querySelectorAll('[data-player-favorite]')].find(b=>b.dataset.playerFavorite===favoriteFocus)??root.querySelector('#player-query')).focus({preventScroll:true});
   const more=root.querySelector('[data-player-more]');more.hidden=dedicated||state.results.length>=state.total||!state.results.length;more.disabled=state.searchStatus==='loading';

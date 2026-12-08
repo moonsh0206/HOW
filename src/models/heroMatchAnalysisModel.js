@@ -31,3 +31,5 @@ export function buildHeroMatchAnalysis(traits,hero,lang='ko'){
  return {reasons,type,strengths,matching:matching.map(key=>({key,user:traits[key],hero:hero.traits[key],distance:distance(key)})),play:traitSentence(play,traits[play],lang),collaboration:traitSentence('cooperation',traits.cooperation,lang)};
 }
 
+
+export {buildPersonalAnalysis} from './heroMatchPersonalityModel.js';

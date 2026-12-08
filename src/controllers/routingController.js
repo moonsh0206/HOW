@@ -21,7 +21,7 @@ import {createHeaderEntrance} from '../views/headerEntrance.js';
 import {createHeroMapRecommendationController} from './heroMapRecommendationController.js';
 export function parseRoute(hash) {
   if(hash==='#/find-your-hero')return {page:'find-hero'};
-  const matchResult=/^#\/find-your-hero\/result\/([0-3]{16})$/.exec(hash);
+  const matchResult=/^#\/find-your-hero\/result\/((?:v11-)?[0-3]{16})$/.exec(hash);
   if(matchResult)return {page:'find-hero',code:matchResult[1]};
   const player=/^#\/players\/([^/?#]+)$/.exec(hash);
   if(player){try{const id=decodeURIComponent(player[1]);playerPath(id);return {page:'player',id};}catch{return {page:'not-found'};}}
@@ -41,7 +41,7 @@ export function createRoutingController({ model, detailService, detailView, coun
   const searchRoot=document.querySelector('#player-search-page');
   const searchEntrance=createHeaderEntrance(searchRoot,{targets:()=>[...searchRoot.querySelectorAll('.player-search-hero>.eyebrow,.player-search-hero>h1,.player-search-hero>.player-guide')],options:i=>({distance:10,duration:460,delay:i*80,easing:'cubic-bezier(0.22, 1, 0.36, 1)'})});
   const matchRoot=document.querySelector('#hero-match-page');
-  const heroMatch=matchRoot?createHeroMatchController({root:matchRoot,heroModel:model}):null;
+  const heroMatch=matchRoot?createHeroMatchController({root:matchRoot,heroModel:model,heroDetails:detailService}):null;
   let menuSwipe, pendingPlayerSearch = null;
   const menuMedia=window.matchMedia?.('(max-width: 767px)');
   let currentHash=routeHash(location,import.meta.env?.BASE_URL??'/'),lastMainHash='#/tiers';

@@ -1,3 +1,5 @@
+import {skeleton} from '../ui/state.js';
+import {animateMeasuredLayout} from './expandableMotion.js';
 import {rankDiagnosticText} from './rankDiagnosticView.js';
 import {createDashboardEmbers} from './dashboardEmbers.js';
 import {rankChangeMarker} from './rankChangeView.js';
@@ -61,7 +63,7 @@ export function createMetaDashboardView(root){
  const ranking=panel(middle,'dashboard-ranking','dashboard.ranking'),roleMenu=node('div',undefined,'role-filters dashboard-role-filters');roleMenu.setAttribute('role','group');
  for(const role of ['all','tank','damage','support']){const b=node('button');b.type='button';b.dataset.dashboardRole=role;roleMenu.append(b);}
  const rankContent=node('div');ranking.append(roleMenu,rankContent);
- let ranksExpanded=false;const rankMore=node('button',undefined,'dashboard-rank-more');rankMore.type='button';rankMore.setAttribute('aria-controls','dashboard-rank-rows');function syncRanks(){ranking.classList.toggle('is-expanded',ranksExpanded);rankMore.setAttribute('aria-expanded',String(ranksExpanded));rankMore.textContent=t(ranksExpanded?'dashboard.lessRanks':'dashboard.moreRanks');}rankMore.addEventListener('click',()=>{ranksExpanded=!ranksExpanded;syncRanks();});
+ let ranksExpanded=false;const rankMore=node('button',undefined,'dashboard-rank-more');rankMore.type='button';rankMore.setAttribute('aria-controls','dashboard-rank-rows');function syncRanks(){ranking.classList.toggle('is-expanded',ranksExpanded);rankMore.setAttribute('aria-expanded',String(ranksExpanded));rankMore.textContent=t(ranksExpanded?'dashboard.lessRanks':'dashboard.moreRanks');}rankMore.addEventListener('click',()=>{ranksExpanded=!ranksExpanded;animateMeasuredLayout(rankContent,syncRanks,{children:()=>[]});});
  panelHeader(ranking,roleMenu);
  const historyPanel=panel(middle,'dashboard-history','dashboard.history'),period=node('label'),days=node('select');days.id='dashboard-days';const periodLabel=node('span',t('dashboard.period')); period.append(periodLabel,days);for(const d of [7,30]){const o=node('option');o.value=d;days.append(o);}historyPanel.append(period);const daysCombo=createFilterCombobox(days,{options:[]});const historyBody=node('div');historyPanel.append(historyBody);
  const historyControls=node('div',undefined,'dashboard-history-controls'),rankLabel=node('label'),rankCaption=node('span'),rankSelect=node('select');rankSelect.id='dashboard-history-division';rankLabel.append(rankCaption,rankSelect);historyControls.append(rankLabel,period);const rankCombo=createFilterCombobox(rankSelect,{options:[]});panelHeader(historyPanel,historyControls);historyBody.className='dashboard-history-body';
@@ -88,7 +90,7 @@ export function createMetaDashboardView(root){
    });highlights.append(cycleDots);return settleFeatures(featureAnimations.map(a=>a.finished),850).then(()=>{if(token!==featureToken)return;for(const a of featureAnimations)a.cancel();featureAnimations=[];for(const ghost of highlights.querySelectorAll('.dashboard-card-exit'))ghost.remove();});};
   const images=metricOnly&&!reduced()?prepared.slice(0,3).flatMap(c=>[...c.querySelectorAll('img')]):[];if(images.some(img=>!img.complete)&&images.every(img=>typeof img.decode==='function')){pendingFeatureKey=key;pendingFeature=settleFeatures(images.map(img=>{try{return img.decode();}catch{return Promise.resolve();}}),1200).then(replace);return pendingFeature;}return replace();
  }
- const loading=()=>node('p',t('dashboard.loading'),'dashboard-empty');
+ const loading=()=>{const box=node('div');box.append(node('p',t('dashboard.loading'),'dashboard-empty'),skeleton({cards:1,compact:true}));return box;};
  const unavailable=()=>node('p',t('dashboard.unavailable'),'dashboard-empty');
  function error(state,kind){const box=node('div');box.append(node('p',t('dashboard.error'),'dashboard-empty'));if(state.error)box.append(node('small',errorText(state.error)));const button=node('button',t('dashboard.retry'),'dashboard-retry');button.type='button';button.dataset.dashboardRetry=kind;box.append(button);return box;}
  return {

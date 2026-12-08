@@ -8,7 +8,7 @@ export function routeHash(location,base='/'){
 export function localizedURL(hash,language,base='/'){
  if(!LANGUAGES.includes(language)||!base.startsWith('/')||!base.endsWith('/')||base.startsWith('//'))throw Error('Invalid localized route');
  const route=hash.replace(/^#\/?/,'');
- if(/^find-your-hero\/result\/[0-3]{16}$/.test(route))return `${base}${language}/find-your-hero#/${route}`;
+ if(/^find-your-hero\/result\/(?:v11-)?[0-3]{16}$/.test(route))return `${base}${language}/find-your-hero#/${route}`;
  if(/^players\//.test(route))return `${base}${language}/player-search#/${route}`;
  if(['heroes','favorites'].includes(route))return `${base}${language}/tiers#${route}`;
  if(route&&!/^(dashboard|tiers|meta|player-search|find-your-hero)$/.test(route)&&!/^heroes\/[a-z0-9-]+(?:\/(overview|abilities|perks))?$/.test(route))return `${base}${language}/tiers#/${route}`;

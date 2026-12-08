@@ -1,3 +1,4 @@
+import {motionTiming,MOTION_EASING} from '../ui/motion.js';
 // Mobile menu gestures delegate to the existing navigation links and router.
 const PAGES=['dashboard','list','player-search','find-hero'];
 const ROOTS=['#dashboard-page','#list-page','#player-search-page','#hero-match-page'];
@@ -37,12 +38,12 @@ export function createMenuSwipe({getPage,document:doc=document}){
   busy=true;const token=++generation,old=doc.querySelector(ROOTS[g.index]);
   const incoming=doc.querySelector(ROOTS[next]);
   const cleanup=()=>{for(const a of animations)a.cancel();animations=[];doc.documentElement.classList.remove('how-swipe-transition');};
-  const animate=(el,frames,duration)=>{if(reduced?.matches||!el?.animate)return null;const a=el.animate(frames,{duration,easing:'cubic-bezier(0.22,1,0.36,1)',fill:'both'});animations.push(a);return a;};
+  const animate=(el,frames,duration)=>{if(reduced?.matches||!el?.animate)return null;const a=el.animate(frames,{duration,easing:MOTION_EASING.enter,fill:'both'});animations.push(a);return a;};
   try{
    doc.documentElement.classList.add('how-swipe-transition');
    // Hold the destination's initial style before the router makes it visible.
-   const entrance=animate(incoming,[{opacity:0,transform:`translateX(${direction*8}px)`},{opacity:1,transform:'translateX(0)'}],270);entrance?.pause();
-   const exit=animate(old,[{opacity:1,transform:'translateX(0)'},{opacity:.12,transform:`translateX(${-direction*6}px)`}],160);
+   const entrance=animate(incoming,[{opacity:0,transform:`translateX(${direction*8}px)`},{opacity:1,transform:'translateX(0)'}],motionTiming(incoming,'swipeEnter').duration);entrance?.pause();
+   const exit=animate(old,[{opacity:1,transform:'translateX(0)'},{opacity:.12,transform:`translateX(${-direction*6}px)`}],motionTiming(old,'swipeExit').duration);
    if(exit)try{await exit.finished;}catch{}
    if(disposed||token!==generation||getPage()!==g.page||blocked())return;
    link.dataset.swipeNavigation='true';link.click();delete link.dataset.swipeNavigation;

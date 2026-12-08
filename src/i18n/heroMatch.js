@@ -1,5 +1,14 @@
 import {getLanguage} from './i18n.js';
 const entries={
+ personalityHeading:['검사로 알아본 나의 성격','Your personality through your answers','回答から見えるあなたの傾向'],
+ statsLoading:['검사 통계를 불러오고 있습니다','Loading community results','診断の統計を読み込んでいます'],
+ shareAction:['결과 공유하기','Share my result','結果をシェアする'],
+ shareSuccess:['공유했습니다','Result shared','共有しました'],
+ shareCancelled:['공유를 취소했습니다','Sharing canceled','共有をキャンセルしました'],
+ shareFailed:['공유하지 못했습니다. 링크 복사나 이미지 저장을 이용해 주세요.','Could not share. Copy the link or save the image instead.','共有できませんでした。リンクのコピーか画像の保存をご利用ください。'],
+ shareBusy:['공유를 준비하고 있습니다','Preparing to share','共有を準備しています'],
+ skipReveal:['결과 바로 보기','Show my result','結果をすぐ見る'],
+ ultimatePreview:['궁극기 미리보기','Ultimate preview','アルティメットのプレビュー'],
  analyzingNote:['플레이 성향과 행동 패턴을 분석하고 있어요.','Exploring your play preferences and behavior patterns.','プレイの好みと行動パターンを分析しています。'],
  playStyle:['선호하는 플레이 스타일','Your preferred play style','好みのプレイスタイル'],
  heroTypeNote:['영웅 프로필의 기본 유형','The hero profile’s type','ヒーロープロフィールの基本タイプ'],
@@ -28,7 +37,7 @@ const entries={
  facts:['16문항 · 약 2–3분 · 전체 54명 영웅','16 questions · 2–3 minutes · All 54 heroes','16問 · 約2〜3分 · 全54ヒーロー'],
  previous:['이전 문항','Previous','前の質問'],next:['다음 문항','Next','次の質問'],finish:['결과 확인','See my result','結果を見る'],
  analyzing:['당신의 영웅을 찾고 있습니다','Finding your hero','あなたに合うヒーローを探しています'],
- match:['성향 적합도','Personality fit','傾向マッチ度'],result:['당신과 닮은 영웅','Your hero match','あなたに近いヒーロー'],
+ match:['성향 적합도','Personality fit','傾向マッチ度'],result:['나에게 잘 맞는 영웅','A hero that fits you','あなたに合うヒーロー'],
  why:['이 영웅을 추천한 이유','Why this hero fits','このヒーローをおすすめする理由'],
  traits:['당신의 플레이 프로필','Your play profile','あなたのプレイ傾向'],
  alternatives:['함께 살펴볼 영웅','Also worth exploring','あわせて見たいヒーロー'],roles:['역할별 추천','A match for each role','ロール別おすすめ'],

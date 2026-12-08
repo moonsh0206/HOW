@@ -1,3 +1,6 @@
+import {installSegmentedMotion} from './views/segmentedMotion.js';
+import {installExpandableMotion} from './views/expandableMotion.js';
+import './styles/expandableMotion.css';
 import {createDailyRankService} from './services/dailyRankService.js';
 import {createHeroMapArchiveSource} from './services/heroMapArchiveSource.js';
 import {createHeroMapRecommendationService} from './services/heroMapRecommendationService.js';
@@ -21,6 +24,8 @@ import './styles/pageFrame.css';
 import './styles/brandIntro.css';
 import './styles/mobileRebuild.css';
 import './styles/panelEffects.css';
+import './styles/heroMatchFonts.css';
+import './styles/heroMatchFonts.css';
 import './styles/heroMatch.css';
 import './styles/heroMatchStage.css';
 import './styles/navigationPolish.css';
@@ -80,3 +85,7 @@ const controller=createHeroController({ model, view, service: createOverfastServ
 });
 document.addEventListener('how:languagechange',()=>{translateStatic();controller.refreshLanguage();router.refreshLanguage();insights.render(model);});
 controller.start();
+
+installExpandableMotion(document);
+const segmentedMotion=installSegmentedMotion(document);
+import.meta.hot?.dispose(()=>segmentedMotion.destroy());

@@ -1,0 +1,428 @@
+{
+  "date": "2026-12-08 KST",
+  "tests": 574,
+  "testFailures": 0,
+  "build": {
+    "success": true,
+    "localizedPages": 666,
+    "pagesAssets": 34,
+    "base": "/HOW/"
+  },
+  "matrixRoutes": 192,
+  "finalViewportLanguageCases": 24,
+  "personalityCases": 18,
+  "bundleBefore": [
+    {
+      "file": "index-BJWk-5JK.js",
+      "bytes": 896473,
+      "gzip": 281670
+    },
+    {
+      "file": "index-dPHJIJCD.css",
+      "bytes": 253629,
+      "gzip": 47144
+    }
+  ],
+  "bundleAfter": [
+    {
+      "file": "index-BO5YVDHV.js",
+      "bytes": 911835,
+      "gzip": 287205
+    },
+    {
+      "file": "index-CdkUkHwf.css",
+      "bytes": 262188,
+      "gzip": 48971
+    }
+  ],
+  "performance": [
+    {
+      "width": 390,
+      "before": {
+        "lcp": 1028,
+        "cls": 0,
+        "longTasks": 3,
+        "resources": 79,
+        "heap": 7524403
+      },
+      "after": {
+        "lcp": 736,
+        "cls": 0,
+        "longTasks": 3,
+        "resources": 79,
+        "heap": 7521394
+      }
+    },
+    {
+      "width": 1440,
+      "before": {
+        "lcp": 572,
+        "cls": 0.05075334623360339,
+        "longTasks": 2,
+        "resources": 79,
+        "heap": 7460740
+      },
+      "after": {
+        "lcp": 592,
+        "cls": 0.002826753200954861,
+        "longTasks": 1,
+        "resources": 79,
+        "heap": 7531231
+      }
+    }
+  ],
+  "motion": [
+    {
+      "width": 390,
+      "latency": 37.29999999701977,
+      "segmentFrames": [
+        {
+          "t": 37,
+          "transform": null
+        },
+        {
+          "t": 47.19999998807907,
+          "transform": "matrix(1, 0, 0, 1, -178, 0)"
+        },
+        {
+          "t": 56.29999999701977,
+          "transform": "matrix(1, 0, 0, 1, -122.206, 0)"
+        },
+        {
+          "t": 73.19999998807907,
+          "transform": "matrix(1, 0, 0, 1, -78.5464, 0)"
+        },
+        {
+          "t": 89.69999998807907,
+          "transform": "matrix(1, 0, 0, 1, -48.5062, 0)"
+        },
+        {
+          "t": 106.3999999910593,
+          "transform": "matrix(1, 0, 0, 1, -29.2412, 0)"
+        },
+        {
+          "t": 123,
+          "transform": "matrix(1, 0, 0, 1, -17.1686, 0)"
+        },
+        {
+          "t": 139.69999998807907,
+          "transform": "matrix(1, 0, 0, 1, -9.78604, 0)"
+        },
+        {
+          "t": 156.5,
+          "transform": "matrix(1, 0, 0, 1, -5.36044, 0)"
+        },
+        {
+          "t": 173.29999999701977,
+          "transform": "matrix(1, 0, 0, 1, -2.73977, 0)"
+        },
+        {
+          "t": 189.69999998807907,
+          "transform": "matrix(1, 0, 0, 1, -1.27123, 0)"
+        },
+        {
+          "t": 206.29999999701977,
+          "transform": "matrix(1, 0, 0, 1, -0.494628, 0)"
+        },
+        {
+          "t": 223,
+          "transform": "matrix(1, 0, 0, 1, -0.14426, 0)"
+        },
+        {
+          "t": 239.69999998807907,
+          "transform": "matrix(1, 0, 0, 1, -0.0209308, 0)"
+        },
+        {
+          "t": 256.3999999910593,
+          "transform": "matrix(1, 0, 0, 1, -8.00572e-05, 0)"
+        },
+        {
+          "t": 273.3999999910593,
+          "transform": null
+        },
+        {
+          "t": 290.09999999403954,
+          "transform": null
+        },
+        {
+          "t": 306.3999999910593,
+          "transform": null
+        },
+        {
+          "t": 323,
+          "transform": null
+        },
+        {
+          "t": 339.69999998807907,
+          "transform": null
+        },
+        {
+          "t": 356.3999999910593,
+          "transform": null
+        },
+        {
+          "t": 373,
+          "transform": null
+        },
+        {
+          "t": 389.69999998807907,
+          "transform": null
+        },
+        {
+          "t": 406.79999999701977,
+          "transform": null
+        },
+        {
+          "t": 423,
+          "transform": null
+        },
+        {
+          "t": 439.79999999701977,
+          "transform": null
+        },
+        {
+          "t": 456.3999999910593,
+          "transform": null
+        },
+        {
+          "t": 473.09999999403954,
+          "transform": null
+        },
+        {
+          "t": 489.79999999701977,
+          "transform": null
+        },
+        {
+          "t": 506.3999999910593,
+          "transform": null
+        },
+        {
+          "t": 523.0999999940395,
+          "transform": null
+        },
+        {
+          "t": 539.6999999880791,
+          "transform": null
+        },
+        {
+          "t": 556.3999999910593,
+          "transform": null
+        },
+        {
+          "t": 573.0999999940395,
+          "transform": null
+        },
+        {
+          "t": 589.6999999880791,
+          "transform": null
+        },
+        {
+          "t": 606.5,
+          "transform": null
+        }
+      ],
+      "memory": [
+        {
+          "navigation": 0,
+          "heap": 7905065,
+          "dom": 3314
+        },
+        {
+          "navigation": 4,
+          "heap": 8181844,
+          "dom": 3313
+        },
+        {
+          "navigation": 8,
+          "heap": 8278328,
+          "dom": 3313
+        },
+        {
+          "navigation": 12,
+          "heap": 8262931,
+          "dom": 3313
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "latency": 30.600000008940697,
+      "segmentFrames": [
+        {
+          "t": 30.200000002980232,
+          "transform": null
+        },
+        {
+          "t": 40.30000001192093,
+          "transform": "matrix(0.639358, 0, 0, 1, -124.188, 0)"
+        },
+        {
+          "t": 55,
+          "transform": "matrix(0.752882, 0, 0, 1, -85.0955, 0)"
+        },
+        {
+          "t": 71.90000000596046,
+          "transform": "matrix(0.842089, 0, 0, 1, -54.3769, 0)"
+        },
+        {
+          "t": 88.20000000298023,
+          "transform": "matrix(0.901368, 0, 0, 1, -33.9641, 0)"
+        },
+        {
+          "t": 105,
+          "transform": "matrix(0.940901, 0, 0, 1, -20.3509, 0)"
+        },
+        {
+          "t": 121.6000000089407,
+          "transform": "matrix(0.965305, 0, 0, 1, -11.9474, 0)"
+        },
+        {
+          "t": 138.20000000298023,
+          "transform": "matrix(0.980158, 0, 0, 1, -6.83254, 0)"
+        },
+        {
+          "t": 155,
+          "transform": "matrix(0.989131, 0, 0, 1, -3.74287, 0)"
+        },
+        {
+          "t": 171.5,
+          "transform": "matrix(0.994444, 0, 0, 1, -1.91321, 0)"
+        },
+        {
+          "t": 188.1000000089407,
+          "transform": "matrix(0.997435, 0, 0, 1, -0.883391, 0)"
+        },
+        {
+          "t": 204.90000000596046,
+          "transform": "matrix(0.99899, 0, 0, 1, -0.347744, 0)"
+        },
+        {
+          "t": 221.5,
+          "transform": "matrix(0.999707, 0, 0, 1, -0.100835, 0)"
+        },
+        {
+          "t": 238.20000000298023,
+          "transform": "matrix(0.999957, 0, 0, 1, -0.0146511, 0)"
+        },
+        {
+          "t": 254.80000001192093,
+          "transform": "matrix(1, 0, 0, 1, -5.69622e-05, 0)"
+        },
+        {
+          "t": 271.6000000089407,
+          "transform": null
+        },
+        {
+          "t": 288.20000000298023,
+          "transform": null
+        },
+        {
+          "t": 304.90000000596046,
+          "transform": null
+        },
+        {
+          "t": 321.5,
+          "transform": null
+        },
+        {
+          "t": 338.20000000298023,
+          "transform": null
+        },
+        {
+          "t": 355.30000001192093,
+          "transform": null
+        },
+        {
+          "t": 371.5,
+          "transform": null
+        },
+        {
+          "t": 388.20000000298023,
+          "transform": null
+        },
+        {
+          "t": 404.90000000596046,
+          "transform": null
+        },
+        {
+          "t": 421.40000000596046,
+          "transform": null
+        },
+        {
+          "t": 438.1000000089407,
+          "transform": null
+        },
+        {
+          "t": 455.1000000089407,
+          "transform": null
+        },
+        {
+          "t": 471.5,
+          "transform": null
+        },
+        {
+          "t": 488.20000000298023,
+          "transform": null
+        },
+        {
+          "t": 504.90000000596046,
+          "transform": null
+        },
+        {
+          "t": 521.9000000059605,
+          "transform": null
+        },
+        {
+          "t": 538.6000000089407,
+          "transform": null
+        },
+        {
+          "t": 555.3000000119209,
+          "transform": null
+        },
+        {
+          "t": 571.6000000089407,
+          "transform": null
+        },
+        {
+          "t": 588.6000000089407,
+          "transform": null
+        },
+        {
+          "t": 604.9000000059605,
+          "transform": null
+        }
+      ],
+      "memory": [
+        {
+          "navigation": 0,
+          "heap": 7868344,
+          "dom": 3312
+        },
+        {
+          "navigation": 4,
+          "heap": 8142987,
+          "dom": 3311
+        },
+        {
+          "navigation": 8,
+          "heap": 8227521,
+          "dom": 3311
+        },
+        {
+          "navigation": 12,
+          "heap": 8254844,
+          "dom": 3311
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "limits": [
+    "Real physical mobile/OS share sheet not tested",
+    "No RUM INP, GPU/battery or long-term leak proof",
+    "Saved API fixtures, not new live cohort data",
+    "Synthetic recommendation coverage is not real-person accuracy"
+  ]
+}

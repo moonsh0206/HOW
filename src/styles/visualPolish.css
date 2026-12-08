@@ -11,7 +11,7 @@
 .detail-tabs{border-radius:var(--radius-card);background:var(--surface-inset);border-color:var(--border-subtle)}
 .detail-tabs a,.role-filters,.role-filters button,.detail-favorite,.chart-mode-toggle{border-radius:var(--radius-control)}
 .detail-tabs a{font-weight:600;letter-spacing:0}
-.primary-button,#player-search-page .primary-button{border-radius:var(--radius-control);font-weight:700}
+.primary-button,#player-search-page .primary-button{border-radius:var(--radius-control);font-family:var(--font-cta);font-weight:var(--weight-cta)}
 .primary-button:hover{background:var(--accent-hover)}
 .detail-favorite{background:var(--surface-selected);border-color:#8d682e}
 .detail-metric-button:not([aria-pressed=true]){background:var(--surface-inset);border-color:var(--border-subtle)}
@@ -69,3 +69,40 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
  .ability-card,.patch-note-card,#heroes .hero-card,#player-profile .player-hero-card{border-radius:var(--radius-card)}
  .hero-detail-page .detail-section h2{letter-spacing:-.02em}
 }
+/* Unified primitives: role-based skins on existing semantic controls, not a new layout. */
+.ui-icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;pointer-events:none}
+:is(.primary-button,.ui-button--primary){font-family:var(--font-cta);font-weight:var(--weight-cta);letter-spacing:-.015em;background:linear-gradient(120deg,#ffb548,var(--accent-primary));color:#151b24;border:1px solid #e8a43b;border-radius:var(--radius-control);min-height:44px;align-items:center;justify-content:center;gap:var(--space-2);box-shadow:inset 0 1px #fff3}
+:is(.dashboard-retry,[data-action=stats-refresh],.player-more,.chart-mode-toggle,.ui-button--secondary){min-height:44px;padding:10px 14px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:linear-gradient(145deg,var(--surface-raised),var(--surface-inset));color:var(--text-primary);font-weight:600;line-height:1.4;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#hero-match-page .ui-button--secondary{background:linear-gradient(140deg,#26374a,#182738);border-color:var(--border-control);color:var(--text-primary);font-weight:600;box-shadow:var(--surface-edge)}
+#hero-match-page .ui-button--share{border-color:#607a95;color:#d8e8f9;background:linear-gradient(140deg,#263b50,#1a293a)}
+#hero-match-page .ui-button--ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--text-secondary);font-weight:500}
+#hero-match-page .ui-button--ghost:hover{background:#a4bed30b;border-color:#5b718d44;color:var(--text-primary)}
+.match-result-action-area .match-result-controls button{font-size:12px;min-height:44px}.match-result-action-area .match-play-official{min-height:48px}
+.match-result-action-area .ui-button--share .ui-icon,.match-result-action-area a[href^='#/heroes/'] .ui-icon{transition:transform var(--motion-hover) var(--ease-state)}
+.match-result-action-area .ui-button--share:hover .ui-icon{transform:translateY(-1px)}.match-result-action-area a[href^='#/heroes/']:hover .ui-icon{transform:translateX(2px)}
+:where(button,a,select,input,summary):focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+:where(button,[role=button]):disabled,:where(button,[role=button])[aria-disabled=true]{opacity:.46;cursor:not-allowed;box-shadow:none;filter:none}
+:where(.statistics-filters select,.dashboard-heading select,.dashboard-card select,#hero-search,#player-query,.match-global select){min-height:44px;border-radius:var(--radius-control);border:1px solid var(--border-control);background:var(--surface-inset);color:var(--text-primary);transition:border-color var(--motion-hover),background-color var(--motion-hover),box-shadow var(--motion-hover)}
+:where(#hero-search,#player-query):focus{border-color:var(--focus-ring);box-shadow:0 0 0 3px #72b9f512}
+:where(.dashboard-card,.roster-panel,.detail-section,.patch-note-card,.hero-map-recommendations,.match-global,.match-consent){box-shadow:var(--surface-edge),var(--shadow-card)}
+:where(.info-card,.insight-panel,.patch-note-card,.ability-card){background-image:linear-gradient(145deg,#ffffff02,transparent 70%);border-color:var(--border-subtle)}
+:where(.dashboard-card,.detail-section,.info-card,.patch-note-card,.match-global) h2{font-size:var(--type-section);font-weight:var(--weight-heading);letter-spacing:var(--tracking-heading);line-height:1.45}
+:where(.hero-stat,.metric-value,.dashboard-rank-value,.perk-percentage,.match-score,.player-stat-cell strong){font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.chart-value-tooltip,.tier-tooltip,.match-radar-tooltip{border:1px solid var(--border-control);border-radius:var(--radius-control);background:#111d2cf5;color:var(--text-primary);padding:7px 10px;font-size:var(--type-label);line-height:1.4;box-shadow:var(--shadow-popup);z-index:var(--z-tooltip)}
+:where(.empty-note,.hero-maps-status,.dashboard-empty,.player-role-empty){color:var(--text-secondary);line-height:var(--leading-body)}
+#player-search-status[data-state=error]{color:var(--status-error);border-left:2px solid var(--status-error);padding-left:12px}
+.ui-segmented{position:relative;isolation:isolate}.ui-selection-indicator{position:absolute;pointer-events:none;border:1px solid #e8b36a66;background:#f99e1a09;border-radius:var(--radius-control);transform-origin:left center;z-index:0}
+@media(hover:hover) and (pointer:fine){:is(.dashboard-retry,[data-action=stats-refresh],.player-more,.chart-mode-toggle,.ui-button--secondary):hover{border-color:var(--border-hover);background-color:var(--surface-hover)}:is(.primary-button,.ui-button--primary):hover{filter:none;transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){.ui-selection-indicator{display:none}.match-result-action-area .ui-icon{transition:none!important}}
+.ui-skeleton-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0;pointer-events:none}
+.ui-skeleton-card{display:grid;gap:9px;padding:16px;border-radius:var(--radius-card);background:var(--surface-inset);border:1px solid var(--border-subtle)}
+.ui-skeleton-card span{height:9px;border-radius:4px;background:linear-gradient(100deg,#293b4b,#384d5d,#293b4b);background-size:220% 100%;animation:ui-skeleton-glow 2.4s ease-in-out infinite;opacity:.5}
+.ui-skeleton-card span:nth-child(2){width:72%}.ui-skeleton-card span:nth-child(3){width:45%}.ui-skeleton-grid.is-compact{gap:8px}.ui-skeleton-grid.is-compact .ui-skeleton-card{padding:10px}.ui-skeleton-grid:has(>.ui-skeleton-card:only-child){grid-template-columns:1fr}
+@keyframes ui-skeleton-glow{0%,100%{opacity:.35}50%{opacity:.65}}
+@media(max-width:600px){.player-search-skeleton{grid-template-columns:1fr}.ui-skeleton-card{padding:12px}.ui-icon{width:17px;height:17px}}
+@media(prefers-reduced-motion:reduce){.ui-skeleton-card span{animation:none}}
+.chart-value-tooltip:not([hidden]){animation:ui-tooltip-in var(--motion-tooltip) var(--ease-enter) both}
+@keyframes ui-tooltip-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.chart-value-tooltip:not([hidden]){animation:none}}
+.ui-icon-button,#close-detail{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:0;border-radius:var(--radius-control);background:transparent;color:var(--text-secondary)}
+.ui-icon-button:hover,#close-detail:hover{color:var(--text-primary);background:var(--surface-hover)}

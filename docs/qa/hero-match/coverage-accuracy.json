@@ -1,0 +1,6816 @@
+{
+  "inputDistribution": {
+    "aggression": {
+      "mean": 49.93835,
+      "sd": 37.37639133567472,
+      "min": 0,
+      "max": 100
+    },
+    "initiative": {
+      "mean": 49.904215,
+      "sd": 26.38186560373953,
+      "min": 0,
+      "max": 100
+    },
+    "mobility": {
+      "mean": 50.099965,
+      "sd": 26.43680369293487,
+      "min": 0,
+      "max": 100
+    },
+    "range": {
+      "mean": 50.10389,
+      "sd": 37.351444374587444,
+      "min": 0,
+      "max": 100
+    },
+    "precision": {
+      "mean": 49.966235,
+      "sd": 26.390282348333738,
+      "min": 0,
+      "max": 100
+    },
+    "support": {
+      "mean": 50.06548,
+      "sd": 26.39344231754547,
+      "min": 0,
+      "max": 100
+    },
+    "cooperation": {
+      "mean": 50.10887666666719,
+      "sd": 27.79510313155388,
+      "min": 0,
+      "max": 100
+    },
+    "planning": {
+      "mean": 54.30399,
+      "sd": 26.048582784479848,
+      "min": 0,
+      "max": 100
+    },
+    "awareness": {
+      "mean": 52.57784333333302,
+      "sd": 26.563130805572396,
+      "min": 11,
+      "max": 100
+    },
+    "challenge": {
+      "mean": 49.959546666666995,
+      "sd": 27.88239654085034,
+      "min": 0,
+      "max": 100
+    },
+    "risk": {
+      "mean": 49.53529999999597,
+      "sd": 28.903908448416804,
+      "min": 2.5925925925925926,
+      "max": 98.7037037037037
+    }
+  },
+  "baseOnly": {
+    "counts": {
+      "ana": 211,
+      "anran": 269,
+      "ashe": 1156,
+      "baptiste": 330,
+      "bastion": 4206,
+      "brigitte": 2781,
+      "cassidy": 3151,
+      "dmon": 2562,
+      "doctrine": 2989,
+      "domina": 1271,
+      "doomfist": 10,
+      "dva": 449,
+      "echo": 240,
+      "emre": 1716,
+      "freja": 33,
+      "genji": 23,
+      "hanzo": 365,
+      "hazard": 334,
+      "illari": 2432,
+      "jetpack-cat": 821,
+      "junker-queen": 501,
+      "junkrat": 2916,
+      "juno": 2075,
+      "kiriko": 282,
+      "lifeweaver": 705,
+      "lucio": 368,
+      "mauga": 4001,
+      "mei": 3714,
+      "mercy": 1056,
+      "mizuki": 802,
+      "moira": 12102,
+      "orisa": 7842,
+      "pharah": 875,
+      "ramattra": 1944,
+      "reaper": 1271,
+      "reinhardt": 902,
+      "roadhog": 3922,
+      "shion": 73,
+      "sierra": 435,
+      "sigma": 199,
+      "sojourn": 459,
+      "soldier-76": 18573,
+      "sombra": 1059,
+      "symmetra": 3040,
+      "torbjorn": 2581,
+      "tracer": 4,
+      "vendetta": 145,
+      "venture": 638,
+      "widowmaker": 176,
+      "winston": 399,
+      "wrecking-ball": 29,
+      "wuyang": 468,
+      "zarya": 934,
+      "zenyatta": 161
+    },
+    "changed": 22066
+  },
+  "rangeConditional": [
+    {
+      "samples": 24922,
+      "soldier": 57,
+      "tracer": 2
+    },
+    {
+      "samples": 24952,
+      "soldier": 2366,
+      "tracer": 0
+    },
+    {
+      "samples": 25019,
+      "soldier": 6140,
+      "tracer": 0
+    },
+    {
+      "samples": 25107,
+      "soldier": 10357,
+      "tracer": 0
+    }
+  ],
+  "date": "2026-12-08 KST",
+  "version": "1.1.0",
+  "seed": 20261208,
+  "samples": 100000,
+  "profileChecks": [
+    {
+      "key": "ana",
+      "role": "support",
+      "valid": true,
+      "basis": "장거리 치유와 수면총을 통한 정밀한 개입",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/ana/"
+      ],
+      "officialAbilities": [
+        "バイオティック・ライフル",
+        "スリープ・ダーツ",
+        "バイオティック・グレネード",
+        "ナノ・ブースト"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "anran",
+      "role": "damage",
+      "valid": true,
+      "basis": "불꽃 기술을 연계하는 근접 압박",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/anran/"
+      ],
+      "officialAbilities": [
+        "朱雀扇",
+        "煽火風",
+        "熠閃舞",
+        "怒炎衝",
+        "朱羽焚",
+        "朱魂返",
+        "焚身焔"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "ashe",
+      "role": "damage",
+      "valid": true,
+      "basis": "소총 조준과 다이너마이트를 통한 공간 제어",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/ashe/"
+      ],
+      "officialAbilities": [
+        "ザ・ヴァイパー",
+        "コーチ・ガン",
+        "ダイナマイト",
+        "B.O.B"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "baptiste",
+      "role": "support",
+      "valid": true,
+      "basis": "치유탄과 불사 장치를 함께 관리",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/baptiste/"
+      ],
+      "officialAbilities": [
+        "バイオティック・ランチャー",
+        "リジェネ・バースト",
+        "イモータリティ・フィールド",
+        "アンプリフィケーション・マトリックス",
+        "エグゾブーツ"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "bastion",
+      "role": "damage",
+      "valid": true,
+      "basis": "설정 전환으로 지속 화력을 배치",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/bastion/"
+      ],
+      "officialAbilities": [
+        "強襲モード",
+        "偵察モード",
+        "A-36タクティカル・グレネード",
+        "モード変更",
+        "砲台モード"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "brigitte",
+      "role": "support",
+      "valid": true,
+      "basis": "방패와 근접 공격으로 아군을 보호",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/brigitte/"
+      ],
+      "officialAbilities": [
+        "ロケット・フレイル",
+        "リペア・パック",
+        "ウィップ・ショット",
+        "バリア・シールド",
+        "シールド・バッシュ",
+        "ラリー",
+        "インスパイア"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "cassidy",
+      "role": "damage",
+      "valid": true,
+      "basis": "정확한 리볼버 사격과 구르기 타이밍",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/cassidy/"
+      ],
+      "officialAbilities": [
+        "ピースキーパー",
+        "コンバット・ロール",
+        "デッド・アイ"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "dmon",
+      "role": "tank",
+      "valid": true,
+      "basis": "플라스마 세이버와 방어 장치의 전환",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/dmon/"
+      ],
+      "officialAbilities": [
+        "プラズマ・セイバー ",
+        "携行型フュージョン・リピーター",
+        "パワー・バリア",
+        "サージング・ストライク",
+        "フュージョン・リピーター",
+        "ジェット・ドライブ",
+        "緊急脱出！",
+        "リミット・ブレイク",
+        "メック召喚"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "doctrine",
+      "role": "support",
+      "valid": true,
+      "basis": "생명력 관련 지원과 공격의 균형",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/doctrine/"
+      ],
+      "officialAbilities": [
+        "エターナル・ステッキ",
+        "強化",
+        "ヴァイタル・ドローン",
+        "クリムゾン・ヴェール",
+        "デリヴァランス"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "domina",
+      "role": "tank",
+      "valid": true,
+      "basis": "방벽 배열과 원거리 공간 관리",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/domina/"
+      ],
+      "officialAbilities": [
+        "フォトン・マグナム",
+        "バリア・アレイ",
+        "ソニック・リパルサー",
+        "クリスタル・チャージ",
+        "パノプティコン"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "doomfist",
+      "role": "tank",
+      "valid": true,
+      "basis": "진입과 이탈을 연결하는 이동 기술",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/doomfist/"
+      ],
+      "officialAbilities": [
+        "ハンド・キャノン",
+        "ロケット・パンチ",
+        "サイズミック・スラム",
+        "パワー・ブロック",
+        "メテオ・ストライク"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "dva",
+      "role": "tank",
+      "valid": true,
+      "basis": "부스터 이동과 방어 매트릭스로 위협 차단",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/dva/"
+      ],
+      "officialAbilities": [
+        "フュージョン・キャノン",
+        "ライト・ガン",
+        "ブースター",
+        "ディフェンス・マトリックス",
+        "マイクロ・ミサイル",
+        "自爆",
+        "メック召喚",
+        "緊急脱出！"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "echo",
+      "role": "damage",
+      "valid": true,
+      "basis": "비행과 복제로 다양한 공격 흐름을 활용",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/echo/"
+      ],
+      "officialAbilities": [
+        "トライ・ショット",
+        "スティッキー・ボム",
+        "フライト",
+        "フォーカス・ビーム",
+        "コピー",
+        "グライド"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "emre",
+      "role": "damage",
+      "valid": true,
+      "basis": "점사 소총과 기동 기술을 연계",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/emre/"
+      ],
+      "officialAbilities": [
+        "シンセティック・バースト・ライフル",
+        "サイバー・フラグ",
+        "オーバーライド・プロトコル",
+        "オルタード・バイタル"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "freja",
+      "role": "damage",
+      "valid": true,
+      "basis": "석궁 조준과 공중 이동의 결합",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/freja/"
+      ],
+      "officialAbilities": [
+        "ボーラ・ショット",
+        "クイック・ダッシュ",
+        "テイク・エイム",
+        "アップドラフト"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "genji",
+      "role": "damage",
+      "valid": true,
+      "basis": "질풍참과 튕겨내기를 정교하게 연계",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/genji/"
+      ],
+      "officialAbilities": [
+        "手裏剣",
+        "木の葉返し",
+        "風斬り",
+        "龍撃剣",
+        "サイバー体術"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "hanzo",
+      "role": "damage",
+      "valid": true,
+      "basis": "활의 투사체와 정보 화살을 통한 사격",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/hanzo/"
+      ],
+      "officialAbilities": [
+        "嵐ノ弓",
+        "電光石火",
+        "鳴響矢水",
+        "体術",
+        "龍撃波",
+        "壁登り"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "hazard",
+      "role": "tank",
+      "valid": true,
+      "basis": "도약과 지형 생성으로 진입 경로 개척",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/hazard/"
+      ],
+      "officialAbilities": [
+        "ボーン・スティング",
+        "スパイク・ガード",
+        "バイオレント・リープ",
+        "ジャギー・ウォール",
+        "ヘヴィ・レイン",
+        "クライミング"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "illari",
+      "role": "support",
+      "valid": true,
+      "basis": "태양 소총과 치유의 태양석 배치",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/illari/"
+      ],
+      "officialAbilities": [
+        "ソーラー・ライフル",
+        "キャプティブ・サン",
+        "ヒーリング・パイロン",
+        "アウトバースト"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "jetpack-cat",
+      "role": "support",
+      "valid": true,
+      "basis": "공중 이동과 아군 운반으로 지원",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/jetpack-cat/"
+      ],
+      "officialAbilities": [
+        "バイオティック・パウショット",
+        "ワイルド・フライト",
+        "ライフライン",
+        "ゴロゴロ",
+        "キャットナッパー"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "junker-queen",
+      "role": "tank",
+      "valid": true,
+      "basis": "근접 압박과 지휘의 외침을 연계",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/junker-queen/"
+      ],
+      "officialAbilities": [
+        "スキャッターガン",
+        "コマンディング・シャウト",
+        "カーネイジ",
+        "ランペイジ",
+        "アドレナリンラッシュ"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "junkrat",
+      "role": "damage",
+      "valid": true,
+      "basis": "폭탄의 간접 공격과 덫을 통한 경로 제어",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/junkrat/"
+      ],
+      "officialAbilities": [
+        "フラグ・ランチャー",
+        "コンカッション・マイン",
+        "スティール・トラップ",
+        "RIPタイヤ",
+        "トータル・メイヘム"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "juno",
+      "role": "support",
+      "valid": true,
+      "basis": "기동성 높은 치유와 하이퍼 링 지원",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/juno/"
+      ],
+      "officialAbilities": [
+        "メディブラスター",
+        "パルサー・トーピード",
+        "オービタル・レイ",
+        "ハイパー・リング",
+        "グライド・ブースト",
+        "マーシャン・オーバーブーツ"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "kiriko",
+      "role": "support",
+      "valid": true,
+      "basis": "정화와 순간 이동의 정확한 타이밍",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/kiriko/"
+      ],
+      "officialAbilities": [
+        "快気の御札",
+        "クナイ",
+        "神出鬼没",
+        "鈴のご加護",
+        "狐走り"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "lifeweaver",
+      "role": "support",
+      "valid": true,
+      "basis": "구원의 손길과 연꽃 단상으로 아군 위치 보조",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/lifeweaver/"
+      ],
+      "officialAbilities": [
+        "ヒーリング・ブロッサム",
+        "ソーン・ボレー",
+        "ペタル・プラットフォーム",
+        "若返りの風",
+        "ライフグリップ",
+        "命の樹"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "lucio",
+      "role": "support",
+      "valid": true,
+      "basis": "벽 타기와 이동 속도·치유 전환",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/lucio/"
+      ],
+      "officialAbilities": [
+        "ソニック・アンプリファイア",
+        "クロスフェード",
+        "アンプ・イット・アップ",
+        "サウンドウェーブ",
+        "サウンド・バリア",
+        "ウォール・ライド"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "mauga",
+      "role": "tank",
+      "valid": true,
+      "basis": "쌍기관총의 지속 사격과 근거리 전진",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/mauga/"
+      ],
+      "officialAbilities": [
+        "オーバーラン",
+        "カーディアック・オーバードライブ",
+        "バーサーカー",
+        "ケージ・ファイト"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "mei",
+      "role": "damage",
+      "valid": true,
+      "basis": "빙벽 배치와 급속 빙결로 공간을 조절",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/mei/"
+      ],
+      "officialAbilities": [
+        "凍結ブラスター",
+        "クリオフリーズ",
+        "アイス・ウォール",
+        "ブリザード"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "mercy",
+      "role": "support",
+      "valid": true,
+      "basis": "수호천사 이동과 치유·공격력 지원",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/mercy/"
+      ],
+      "officialAbilities": [
+        "カデュケウス・スタッフ",
+        "カデュケウス・ブラスター",
+        "ガーディアン・エンジェル",
+        "リザレクト",
+        "エンジェリック・ディセント",
+        "ヴァルキリー"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "mizuki",
+      "role": "support",
+      "valid": true,
+      "basis": "영혼 계열 공격과 아군 치유의 전환",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/mizuki/"
+      ],
+      "officialAbilities": [
+        "霊伐鎌",
+        "快気の笠",
+        "呪縛",
+        "形代",
+        "霊域結界",
+        "癒しの波動"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "moira",
+      "role": "support",
+      "valid": true,
+      "basis": "생체 에너지 자원과 구슬 경로 관리",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/moira/"
+      ],
+      "officialAbilities": [
+        "バイオティック・グラスプ",
+        "バイオティック・オーブ",
+        "フェード",
+        "コアレッセンス"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "orisa",
+      "role": "tank",
+      "valid": true,
+      "basis": "방어 강화와 창을 활용한 전선 유지",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/orisa/"
+      ],
+      "officialAbilities": [
+        "フュージョン・ドライバー改",
+        "エネルギー・ジャベリン",
+        "フォーティファイ",
+        "ジャベリン・スピン",
+        "テラ・サージ"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "pharah",
+      "role": "damage",
+      "valid": true,
+      "basis": "공중 위치 선정과 로켓 폭발 범위 활용",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/pharah/"
+      ],
+      "officialAbilities": [
+        "ロケット・ランチャー",
+        "ジェット・ダッシュ",
+        "ジャンプ・ジェット",
+        "コンカッシブ・ブラスト",
+        "バレッジ",
+        "ホバー・ジェット"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "ramattra",
+      "role": "tank",
+      "valid": true,
+      "basis": "원거리와 근거리 형태를 상황에 맞게 전환",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/ramattra/"
+      ],
+      "officialAbilities": [
+        "ヴォイド・アクセラレーター（オムニック・フォーム）",
+        "ヴォイド・バリア（オムニック・フォーム）",
+        "パメル（ネメシス・フォーム）",
+        "貪欲な渦",
+        "アナイアレーション"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "reaper",
+      "role": "damage",
+      "valid": true,
+      "basis": "근접 산탄과 망령화 이탈의 타이밍",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/reaper/"
+      ],
+      "officialAbilities": [
+        "ヘルファイア・ショットガン",
+        "シャドウ・ステップ",
+        "レイス・フォーム",
+        "デス・ブロッサム",
+        "ザ・リーピング"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "reinhardt",
+      "role": "tank",
+      "valid": true,
+      "basis": "방벽과 망치로 동료의 전진 공간 확보",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/reinhardt/"
+      ],
+      "officialAbilities": [
+        "ロケット・ハンマー",
+        "チャージ",
+        "ファイア・ストライク",
+        "バリア・フィールド",
+        "アース・シャター"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "roadhog",
+      "role": "tank",
+      "valid": true,
+      "basis": "갈고리 적중과 생존 자원 관리",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/roadhog/"
+      ],
+      "officialAbilities": [
+        "スクラップ・ガン",
+        "トラッシュ・コンパクター",
+        "チェイン・フック",
+        "テイク・ア・ブリーザー",
+        "ホール・ホッグ"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "shion",
+      "role": "damage",
+      "valid": true,
+      "basis": "기동 기술과 정밀 공격의 연계",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/shion/"
+      ],
+      "officialAbilities": [
+        "牙羅拳銃",
+        "罰",
+        "凶走",
+        "回避",
+        "殺戮"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "sierra",
+      "role": "damage",
+      "valid": true,
+      "basis": "사격과 추적 도구를 통한 목표 집중",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/sierra/"
+      ],
+      "officialAbilities": [
+        "ヘリックス・ライフル",
+        "トラッキング・ショット",
+        "トレマー・チャージ",
+        "アンカー・ドローン",
+        "トレイルブレイザー"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "sigma",
+      "role": "tank",
+      "valid": true,
+      "basis": "이동 방벽과 강착·흡수의 자원 교대",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/sigma/"
+      ],
+      "officialAbilities": [
+        "ハイパースフィア",
+        "キネティック・グラスプ",
+        "アクリーション",
+        "エクスペリメンタル・バリア",
+        "グラビティ・フラックス"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "sojourn",
+      "role": "damage",
+      "valid": true,
+      "basis": "슬라이딩과 레일건 정밀 사격",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/sojourn/"
+      ],
+      "officialAbilities": [
+        "レールガン",
+        "パワー・スライド",
+        "ディスラプター・ショット",
+        "オーバークロック"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "soldier-76",
+      "role": "damage",
+      "valid": true,
+      "basis": "질주와 소총, 생체장으로 독립적 위치 유지",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/soldier-76/"
+      ],
+      "officialAbilities": [
+        "ヘビー・パルス・ライフル",
+        "スプリント",
+        "バイオティック・フィールド",
+        "ヘリックス・ロケット",
+        "タクティカル・バイザー"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "sombra",
+      "role": "support",
+      "valid": true,
+      "basis": "해킹과 위치 이동을 활용한 지원·교란",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/sombra/"
+      ],
+      "officialAbilities": [
+        "マシン・ピストル",
+        "ホットフィクス",
+        "サイバースペース",
+        "トランズロケーター",
+        "EMP"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "symmetra",
+      "role": "damage",
+      "valid": true,
+      "basis": "포탑·순간이동기 배치로 경로 설계",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/symmetra/"
+      ],
+      "officialAbilities": [
+        "フォトン・プロジェクター",
+        "セントリー・タレット",
+        "テレポーター",
+        "フォトン・バリア"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "torbjorn",
+      "role": "damage",
+      "valid": true,
+      "basis": "포탑 배치와 과부하 타이밍 관리",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/torbjorn/"
+      ],
+      "officialAbilities": [
+        "リベット・ガン",
+        "フォージ・ハンマー",
+        "タレット設置",
+        "オーバーロード",
+        "モルテン・コア"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "tracer",
+      "role": "damage",
+      "valid": true,
+      "basis": "점멸과 시간 역행으로 빠른 진입·복귀",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/tracer/"
+      ],
+      "officialAbilities": [
+        "パルス・ピストル",
+        "ブリンク",
+        "リコール",
+        "パルス・ボム"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "vendetta",
+      "role": "damage",
+      "valid": true,
+      "basis": "근접 무기와 진입 기술로 정면 압박",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/vendetta/"
+      ],
+      "officialAbilities": [
+        "パラティーノ・ファング",
+        "ウォーディング・スタンス",
+        "ワールウィンド",
+        "ソアリング・スライス",
+        "ブレード・ウェーブ",
+        "サンダリング・ブレード"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "venture",
+      "role": "damage",
+      "valid": true,
+      "basis": "잠복과 드릴 이동으로 경로를 바꿈",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/venture/"
+      ],
+      "officialAbilities": [
+        "スマート・エクスカベーター",
+        "ドリル・ダッシュ",
+        "バロー",
+        "テクトニック・ショック"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "widowmaker",
+      "role": "damage",
+      "valid": true,
+      "basis": "장거리 조준과 갈고리 위치 선정",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/widowmaker/"
+      ],
+      "officialAbilities": [
+        "ウィドウズ・キス",
+        "グラップリング・フック",
+        "ヴェノム・マイン",
+        "インフラサイト"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "winston",
+      "role": "tank",
+      "valid": true,
+      "basis": "도약과 방벽으로 팀의 진입 시점 조율",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/winston/"
+      ],
+      "officialAbilities": [
+        "テスラ・キャノン",
+        "ジャンプ・パック",
+        "バリア・プロジェクター",
+        "プライマル・レイジ"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "wrecking-ball",
+      "role": "tank",
+      "valid": true,
+      "basis": "갈고리와 충돌 경로로 상대 진형 교란",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/wrecking-ball/"
+      ],
+      "officialAbilities": [
+        "クアッド・キャノン",
+        "グラップリング・クロー",
+        "ロール",
+        "パイルドライバー",
+        "アダプティブ・シールド",
+        "マインフィールド"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "wuyang",
+      "role": "support",
+      "valid": true,
+      "basis": "물결 계열 투사체와 치유 자원 관리",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/wuyang/"
+      ],
+      "officialAbilities": [
+        "玄武之杖",
+        "養神泉",
+        "飛流歩",
+        "驚濤破",
+        "守衛波浪"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "zarya",
+      "role": "tank",
+      "valid": true,
+      "basis": "자신과 동료의 방벽 타이밍으로 에너지 관리",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/zarya/"
+      ],
+      "officialAbilities": [
+        "パーティクル・キャノン",
+        "パーティクル・バリア",
+        "バリア・ショット",
+        "グラビトン・サージ",
+        "エネルギー吸収"
+      ],
+      "reviewedAt": "2026-12-04"
+    },
+    {
+      "key": "zenyatta",
+      "role": "support",
+      "valid": true,
+      "basis": "조화·부조화의 구슬과 원거리 사격의 결합",
+      "sources": [
+        "https://overwatch.blizzard.com/en-us/heroes/zenyatta/"
+      ],
+      "officialAbilities": [
+        "破壊のオーブ",
+        "不和のオーブ",
+        "調和のオーブ",
+        "心頭滅却",
+        "スナップ・キック"
+      ],
+      "reviewedAt": "2026-12-04"
+    }
+  ],
+  "questionReview": [
+    {
+      "id": "opening",
+      "interpretation": "선택지 방향과 저장 점수의 명백한 역매핑은 발견되지 않음"
+    },
+    {
+      "id": "space",
+      "interpretation": "단일 문항 4단계로 결정하여 민감도가 높음"
+    },
+    {
+      "id": "movement",
+      "interpretation": "선택지 방향과 저장 점수의 명백한 역매핑은 발견되지 않음"
+    },
+    {
+      "id": "focus",
+      "interpretation": "선택지 방향과 저장 점수의 명백한 역매핑은 발견되지 않음"
+    },
+    {
+      "id": "help",
+      "interpretation": "선택지 방향과 저장 점수의 명백한 역매핑은 발견되지 않음"
+    },
+    {
+      "id": "tempo",
+      "interpretation": "마지막 선택지는 압박 빈도보다 결전/위험 선호로 해석될 여지가 있어 문구 재검토 후보"
+    },
+    {
+      "id": "lead",
+      "interpretation": "선택지 방향과 저장 점수의 명백한 역매핑은 발견되지 않음"
+    },
+    {
+      "id": "route",
+      "interpretation": "선택지 방향과 저장 점수의 명백한 역매핑은 발견되지 않음"
+    },
+    {
+      "id": "practice",
+      "interpretation": "선택지 방향과 저장 점수의 명백한 역매핑은 발견되지 않음"
+    },
+    {
+      "id": "priority",
+      "interpretation": "선택지 방향과 저장 점수의 명백한 역매핑은 발견되지 않음"
+    },
+    {
+      "id": "cooperate",
+      "interpretation": "공동 일정 선호와 상호 지원이 혼재하여 구성 타당성 추가 검증 필요"
+    },
+    {
+      "id": "plan",
+      "interpretation": "선택지 방향과 저장 점수의 명백한 역매핑은 발견되지 않음"
+    },
+    {
+      "id": "notice",
+      "interpretation": "선택지 방향과 저장 점수의 명백한 역매핑은 발견되지 않음"
+    },
+    {
+      "id": "challenge",
+      "interpretation": "선택지 방향과 저장 점수의 명백한 역매핑은 발견되지 않음"
+    },
+    {
+      "id": "risk",
+      "interpretation": "선택지 방향과 저장 점수의 명백한 역매핑은 발견되지 않음"
+    },
+    {
+      "id": "adapt",
+      "interpretation": "다섯 행동 축을 한 번에 변경하는 복합 문항; 개별 문항과 독립적이지 않음"
+    }
+  ],
+  "stratified": {
+    "design": "16 opening/adapt strata, 250 valid random responses each; separate from uniform distribution",
+    "samples": 4000,
+    "first": {
+      "ana": 5,
+      "anran": 7,
+      "ashe": 30,
+      "baptiste": 14,
+      "bastion": 203,
+      "brigitte": 95,
+      "cassidy": 151,
+      "dmon": 91,
+      "doctrine": 102,
+      "domina": 69,
+      "doomfist": 0,
+      "dva": 19,
+      "echo": 5,
+      "emre": 72,
+      "freja": 1,
+      "genji": 2,
+      "hanzo": 17,
+      "hazard": 18,
+      "illari": 86,
+      "jetpack-cat": 21,
+      "junker-queen": 21,
+      "junkrat": 98,
+      "juno": 73,
+      "kiriko": 13,
+      "lifeweaver": 15,
+      "lucio": 10,
+      "mauga": 139,
+      "mei": 168,
+      "mercy": 24,
+      "mizuki": 36,
+      "moira": 507,
+      "orisa": 344,
+      "pharah": 19,
+      "ramattra": 85,
+      "reaper": 43,
+      "reinhardt": 32,
+      "roadhog": 156,
+      "shion": 3,
+      "sierra": 17,
+      "sigma": 14,
+      "sojourn": 22,
+      "soldier-76": 767,
+      "sombra": 54,
+      "symmetra": 119,
+      "torbjorn": 101,
+      "tracer": 0,
+      "vendetta": 8,
+      "venture": 31,
+      "widowmaker": 9,
+      "winston": 8,
+      "wrecking-ball": 0,
+      "wuyang": 15,
+      "zarya": 33,
+      "zenyatta": 8
+    }
+  },
+  "anchors": [
+    {
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "traits": {
+        "aggression": 0,
+        "initiative": 0,
+        "mobility": 0,
+        "range": 0,
+        "precision": 0,
+        "support": 0,
+        "cooperation": 11,
+        "planning": 50,
+        "awareness": 11,
+        "challenge": 0,
+        "risk": 2.5925925925925926
+      },
+      "hero": "torbjorn",
+      "score": 54.788330441575816
+    },
+    {
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "traits": {
+        "aggression": 0,
+        "initiative": 0,
+        "mobility": 0,
+        "range": 0,
+        "precision": 0,
+        "support": 0,
+        "cooperation": 55.333333333333336,
+        "planning": 50,
+        "awareness": 44.333333333333336,
+        "challenge": 33,
+        "risk": 32.22222222222222
+      },
+      "hero": "symmetra",
+      "score": 60.75595498255818
+    },
+    {
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "traits": {
+        "aggression": 0,
+        "initiative": 0,
+        "mobility": 0,
+        "range": 0,
+        "precision": 0,
+        "support": 0,
+        "cooperation": 67,
+        "planning": 67,
+        "awareness": 78,
+        "challenge": 67,
+        "risk": 65.18518518518518
+      },
+      "hero": "symmetra",
+      "score": 63.58151066481179
+    },
+    {
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "traits": {
+        "aggression": 0,
+        "initiative": 0,
+        "mobility": 0,
+        "range": 0,
+        "precision": 0,
+        "support": 0,
+        "cooperation": 66.66666666666667,
+        "planning": 50,
+        "awareness": 77.66666666666667,
+        "challenge": 100,
+        "risk": 98.7037037037037
+      },
+      "hero": "symmetra",
+      "score": 55.82602024605936
+    },
+    {
+      "answers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "traits": {
+        "aggression": 33,
+        "initiative": 33,
+        "mobility": 33,
+        "range": 33,
+        "precision": 33,
+        "support": 33,
+        "cooperation": 11,
+        "planning": 50,
+        "awareness": 11,
+        "challenge": 0,
+        "risk": 2.5925925925925926
+      },
+      "hero": "bastion",
+      "score": 65.43810333382227
+    },
+    {
+      "answers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "traits": {
+        "aggression": 33,
+        "initiative": 33,
+        "mobility": 33,
+        "range": 33,
+        "precision": 33,
+        "support": 33,
+        "cooperation": 55.333333333333336,
+        "planning": 50,
+        "awareness": 44.333333333333336,
+        "challenge": 33,
+        "risk": 32.22222222222222
+      },
+      "hero": "orisa",
+      "score": 77.43919049364621
+    },
+    {
+      "answers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "traits": {
+        "aggression": 33,
+        "initiative": 33,
+        "mobility": 33,
+        "range": 33,
+        "precision": 33,
+        "support": 33,
+        "cooperation": 67,
+        "planning": 67,
+        "awareness": 78,
+        "challenge": 67,
+        "risk": 65.18518518518518
+      },
+      "hero": "symmetra",
+      "score": 79.22003555625115
+    },
+    {
+      "answers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "traits": {
+        "aggression": 33,
+        "initiative": 33,
+        "mobility": 33,
+        "range": 33,
+        "precision": 33,
+        "support": 33,
+        "cooperation": 66.66666666666667,
+        "planning": 50,
+        "awareness": 77.66666666666667,
+        "challenge": 100,
+        "risk": 98.7037037037037
+      },
+      "hero": "ramattra",
+      "score": 70.04716638385119
+    },
+    {
+      "answers": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "traits": {
+        "aggression": 67,
+        "initiative": 67,
+        "mobility": 67,
+        "range": 67,
+        "precision": 67,
+        "support": 67,
+        "cooperation": 11,
+        "planning": 50,
+        "awareness": 11,
+        "challenge": 0,
+        "risk": 2.5925925925925926
+      },
+      "hero": "soldier-76",
+      "score": 68.08019822389471
+    },
+    {
+      "answers": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "traits": {
+        "aggression": 67,
+        "initiative": 67,
+        "mobility": 67,
+        "range": 67,
+        "precision": 67,
+        "support": 67,
+        "cooperation": 55.333333333333336,
+        "planning": 50,
+        "awareness": 44.333333333333336,
+        "challenge": 33,
+        "risk": 32.22222222222222
+      },
+      "hero": "soldier-76",
+      "score": 82.15569829876509
+    },
+    {
+      "answers": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "traits": {
+        "aggression": 67,
+        "initiative": 67,
+        "mobility": 67,
+        "range": 67,
+        "precision": 67,
+        "support": 67,
+        "cooperation": 67,
+        "planning": 67,
+        "awareness": 78,
+        "challenge": 67,
+        "risk": 65.18518518518518
+      },
+      "hero": "doctrine",
+      "score": 87.07273236232874
+    },
+    {
+      "answers": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "traits": {
+        "aggression": 67,
+        "initiative": 67,
+        "mobility": 67,
+        "range": 67,
+        "precision": 67,
+        "support": 67,
+        "cooperation": 66.66666666666667,
+        "planning": 50,
+        "awareness": 77.66666666666667,
+        "challenge": 100,
+        "risk": 98.7037037037037
+      },
+      "hero": "doctrine",
+      "score": 81.34091343849221
+    },
+    {
+      "answers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "traits": {
+        "aggression": 100,
+        "initiative": 100,
+        "mobility": 100,
+        "range": 100,
+        "precision": 100,
+        "support": 100,
+        "cooperation": 11,
+        "planning": 50,
+        "awareness": 11,
+        "challenge": 0,
+        "risk": 2.5925925925925926
+      },
+      "hero": "soldier-76",
+      "score": 54.29003753689947
+    },
+    {
+      "answers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "traits": {
+        "aggression": 100,
+        "initiative": 100,
+        "mobility": 100,
+        "range": 100,
+        "precision": 100,
+        "support": 100,
+        "cooperation": 55.333333333333336,
+        "planning": 50,
+        "awareness": 44.333333333333336,
+        "challenge": 33,
+        "risk": 32.22222222222222
+      },
+      "hero": "kiriko",
+      "score": 61.07825840268094
+    },
+    {
+      "answers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "traits": {
+        "aggression": 100,
+        "initiative": 100,
+        "mobility": 100,
+        "range": 100,
+        "precision": 100,
+        "support": 100,
+        "cooperation": 67,
+        "planning": 67,
+        "awareness": 78,
+        "challenge": 67,
+        "risk": 65.18518518518518
+      },
+      "hero": "kiriko",
+      "score": 68.32382668325224
+    },
+    {
+      "answers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "traits": {
+        "aggression": 100,
+        "initiative": 100,
+        "mobility": 100,
+        "range": 100,
+        "precision": 100,
+        "support": 100,
+        "cooperation": 66.66666666666667,
+        "planning": 50,
+        "awareness": 77.66666666666667,
+        "challenge": 100,
+        "risk": 98.7037037037037
+      },
+      "hero": "kiriko",
+      "score": 67.21921934265639
+    }
+  ],
+  "method": "Uniform independent 4-option responses; not a population/user accuracy estimate",
+  "independentChecks": 100,
+  "roleCounts": {
+    "tank": 15,
+    "damage": 23,
+    "support": 16
+  },
+  "profiles": [
+    {
+      "key": "ana",
+      "name": "아나",
+      "role": "support",
+      "first": 144,
+      "top3": 449,
+      "maxFit": 92.22333268444363,
+      "bestRank": 1,
+      "witness": [
+        3,
+        2,
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        2,
+        3,
+        2,
+        1,
+        0,
+        2,
+        0,
+        1
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00144,
+      "competitor": {
+        "a": "ana",
+        "b": "zenyatta",
+        "distance": 0.1262426053257397,
+        "base": 0.10440306508910552
+      }
+    },
+    {
+      "key": "anran",
+      "name": "안란",
+      "role": "damage",
+      "first": 209,
+      "top3": 828,
+      "maxFit": 92.24497401700584,
+      "bestRank": 1,
+      "witness": [
+        2,
+        1,
+        2,
+        2,
+        1,
+        3,
+        1,
+        3,
+        2,
+        1,
+        2,
+        1,
+        1,
+        3,
+        2,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00209,
+      "competitor": {
+        "a": "anran",
+        "b": "vendetta",
+        "distance": 0.10697077367416805,
+        "base": 0.09055385138137417
+      }
+    },
+    {
+      "key": "ashe",
+      "name": "애쉬",
+      "role": "damage",
+      "first": 990,
+      "top3": 6930,
+      "maxFit": 90.76438517213269,
+      "bestRank": 1,
+      "witness": [
+        2,
+        2,
+        0,
+        3,
+        0,
+        2,
+        2,
+        3,
+        3,
+        1,
+        0,
+        2,
+        1,
+        3,
+        1,
+        1
+      ],
+      "reachability": "witness-verified",
+      "share": 0.0099,
+      "competitor": {
+        "a": "ashe",
+        "b": "cassidy",
+        "distance": 0.11668333173107735,
+        "base": 0.10198039027185571
+      }
+    },
+    {
+      "key": "baptiste",
+      "name": "바티스트",
+      "role": "support",
+      "first": 340,
+      "top3": 2495,
+      "maxFit": 94.31223682870454,
+      "bestRank": 1,
+      "witness": [
+        1,
+        1,
+        3,
+        1,
+        2,
+        1,
+        2,
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        0,
+        1
+      ],
+      "reachability": "witness-verified",
+      "share": 0.0034,
+      "competitor": {
+        "a": "baptiste",
+        "b": "wuyang",
+        "distance": 0.08260407640085654,
+        "base": 0.07071067811865477
+      }
+    },
+    {
+      "key": "bastion",
+      "name": "바스티온",
+      "role": "damage",
+      "first": 4274,
+      "top3": 11770,
+      "maxFit": 91.53244446033484,
+      "bestRank": 1,
+      "witness": [
+        1,
+        2,
+        0,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        3,
+        2,
+        0,
+        2,
+        0
+      ],
+      "reachability": "witness-verified",
+      "share": 0.04274,
+      "competitor": {
+        "a": "bastion",
+        "b": "torbjorn",
+        "distance": 0.12388556864609172,
+        "base": 0.11045361017187262
+      }
+    },
+    {
+      "key": "brigitte",
+      "name": "브리기테",
+      "role": "support",
+      "first": 2688,
+      "top3": 8038,
+      "maxFit": 91.41935077588677,
+      "bestRank": 1,
+      "witness": [
+        3,
+        1,
+        3,
+        2,
+        1,
+        0,
+        0,
+        0,
+        2,
+        3,
+        3,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "reachability": "witness-verified",
+      "share": 0.02688,
+      "competitor": {
+        "a": "brigitte",
+        "b": "zarya",
+        "distance": 0.21982266732275096,
+        "base": 0.19685019685029528
+      }
+    },
+    {
+      "key": "cassidy",
+      "name": "캐서디",
+      "role": "damage",
+      "first": 3728,
+      "top3": 12819,
+      "maxFit": 94.16697328717987,
+      "bestRank": 1,
+      "witness": [
+        2,
+        0,
+        1,
+        3,
+        3,
+        0,
+        2,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        0,
+        3,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.03728,
+      "competitor": {
+        "a": "ashe",
+        "b": "cassidy",
+        "distance": 0.11668333173107735,
+        "base": 0.10198039027185571
+      }
+    },
+    {
+      "key": "dmon",
+      "name": "D.Mon",
+      "role": "tank",
+      "first": 2197,
+      "top3": 7613,
+      "maxFit": 92.45020901696124,
+      "bestRank": 1,
+      "witness": [
+        3,
+        0,
+        2,
+        2,
+        3,
+        1,
+        0,
+        1,
+        2,
+        3,
+        3,
+        3,
+        1,
+        1,
+        3,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.02197,
+      "competitor": {
+        "a": "dmon",
+        "b": "dva",
+        "distance": 0.13698994924111682,
+        "base": 0.11704699910719626
+      }
+    },
+    {
+      "key": "doctrine",
+      "name": "독트린",
+      "role": "support",
+      "first": 2653,
+      "top3": 10145,
+      "maxFit": 91.08351289465068,
+      "bestRank": 1,
+      "witness": [
+        2,
+        1,
+        2,
+        0,
+        2,
+        1,
+        0,
+        1,
+        3,
+        3,
+        2,
+        1,
+        1,
+        3,
+        1,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.02653,
+      "competitor": {
+        "a": "doctrine",
+        "b": "mizuki",
+        "distance": 0.0902338541646642,
+        "base": 0.07968688725254613
+      }
+    },
+    {
+      "key": "domina",
+      "name": "도미나",
+      "role": "tank",
+      "first": 1307,
+      "top3": 5269,
+      "maxFit": 92.28226605870118,
+      "bestRank": 1,
+      "witness": [
+        3,
+        3,
+        1,
+        3,
+        1,
+        0,
+        2,
+        1,
+        0,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.01307,
+      "competitor": {
+        "a": "domina",
+        "b": "sigma",
+        "distance": 0.1272545263482572,
+        "base": 0.10559356040971438
+      }
+    },
+    {
+      "key": "doomfist",
+      "name": "둠피스트",
+      "role": "tank",
+      "first": 7,
+      "top3": 36,
+      "maxFit": 92.73029850676089,
+      "bestRank": 1,
+      "witness": [
+        3,
+        0,
+        2,
+        3,
+        0,
+        3,
+        3,
+        2,
+        3,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00007,
+      "competitor": {
+        "a": "doomfist",
+        "b": "genji",
+        "distance": 0.12710110709976483,
+        "base": 0.11423659658795862
+      }
+    },
+    {
+      "key": "dva",
+      "name": "D.Va",
+      "role": "tank",
+      "first": 465,
+      "top3": 2192,
+      "maxFit": 93.12173047887723,
+      "bestRank": 1,
+      "witness": [
+        1,
+        0,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        3,
+        3,
+        1,
+        0,
+        1,
+        1
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00465,
+      "competitor": {
+        "a": "dva",
+        "b": "lucio",
+        "distance": 0.1163855686460917,
+        "base": 0.11045361017187261
+      }
+    },
+    {
+      "key": "echo",
+      "name": "에코",
+      "role": "damage",
+      "first": 213,
+      "top3": 1071,
+      "maxFit": 92.38401765963357,
+      "bestRank": 1,
+      "witness": [
+        2,
+        1,
+        3,
+        1,
+        1,
+        1,
+        0,
+        3,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00213,
+      "competitor": {
+        "a": "echo",
+        "b": "pharah",
+        "distance": 0.12272405297440359,
+        "base": 0.10908712114635716
+      }
+    },
+    {
+      "key": "emre",
+      "name": "엠레",
+      "role": "damage",
+      "first": 1991,
+      "top3": 9059,
+      "maxFit": 91.74804115740413,
+      "bestRank": 1,
+      "witness": [
+        1,
+        1,
+        2,
+        3,
+        2,
+        3,
+        1,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        2,
+        3,
+        1
+      ],
+      "reachability": "witness-verified",
+      "share": 0.01991,
+      "competitor": {
+        "a": "emre",
+        "b": "pharah",
+        "distance": 0.14388096855928123,
+        "base": 0.13397761006974263
+      }
+    },
+    {
+      "key": "freja",
+      "name": "프레야",
+      "role": "damage",
+      "first": 24,
+      "top3": 268,
+      "maxFit": 92.14267400158171,
+      "bestRank": 1,
+      "witness": [
+        2,
+        3,
+        1,
+        3,
+        1,
+        3,
+        0,
+        3,
+        3,
+        1,
+        0,
+        3,
+        1,
+        3,
+        3,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00024,
+      "competitor": {
+        "a": "freja",
+        "b": "sojourn",
+        "distance": 0.08138972745734183,
+        "base": 0.06928203230275509
+      }
+    },
+    {
+      "key": "genji",
+      "name": "겐지",
+      "role": "damage",
+      "first": 18,
+      "top3": 107,
+      "maxFit": 92.46505120416255,
+      "bestRank": 1,
+      "witness": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        3,
+        2,
+        3,
+        3,
+        2,
+        3,
+        0,
+        2,
+        2,
+        3,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00018,
+      "competitor": {
+        "a": "genji",
+        "b": "shion",
+        "distance": 0.0575,
+        "base": 0.05
+      }
+    },
+    {
+      "key": "hanzo",
+      "name": "한조",
+      "role": "damage",
+      "first": 457,
+      "top3": 1851,
+      "maxFit": 93.2675173875398,
+      "bestRank": 1,
+      "witness": [
+        0,
+        3,
+        3,
+        3,
+        1,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        2,
+        2,
+        3,
+        1,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00457,
+      "competitor": {
+        "a": "hanzo",
+        "b": "sierra",
+        "distance": 0.14403946685248928,
+        "base": 0.1341640786499874
+      }
+    },
+    {
+      "key": "hazard",
+      "name": "해저드",
+      "role": "tank",
+      "first": 285,
+      "top3": 1614,
+      "maxFit": 91.01686801909462,
+      "bestRank": 1,
+      "witness": [
+        2,
+        0,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        0,
+        1,
+        3,
+        3,
+        3,
+        1
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00285,
+      "competitor": {
+        "a": "doomfist",
+        "b": "hazard",
+        "distance": 0.13252987369542596,
+        "base": 0.12062338081814819
+      }
+    },
+    {
+      "key": "illari",
+      "name": "일리아리",
+      "role": "support",
+      "first": 2272,
+      "top3": 5927,
+      "maxFit": 90.93086911786742,
+      "bestRank": 1,
+      "witness": [
+        0,
+        3,
+        0,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1,
+        0,
+        3,
+        1,
+        1
+      ],
+      "reachability": "witness-verified",
+      "share": 0.02272,
+      "competitor": {
+        "a": "domina",
+        "b": "illari",
+        "distance": 0.1652830192161697,
+        "base": 0.15033296378372907
+      }
+    },
+    {
+      "key": "jetpack-cat",
+      "name": "제트팩 캣",
+      "role": "support",
+      "first": 735,
+      "top3": 2815,
+      "maxFit": 92.44852402009238,
+      "bestRank": 1,
+      "witness": [
+        3,
+        0,
+        3,
+        1,
+        1,
+        0,
+        2,
+        3,
+        1,
+        3,
+        2,
+        3,
+        1,
+        1,
+        2,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00735,
+      "competitor": {
+        "a": "jetpack-cat",
+        "b": "juno",
+        "distance": 0.17363274771339923,
+        "base": 0.16015617378046967
+      }
+    },
+    {
+      "key": "junker-queen",
+      "name": "정커퀸",
+      "role": "tank",
+      "first": 423,
+      "top3": 1748,
+      "maxFit": 93.28255191426244,
+      "bestRank": 1,
+      "witness": [
+        2,
+        1,
+        2,
+        3,
+        3,
+        3,
+        2,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2,
+        3,
+        3,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00423,
+      "competitor": {
+        "a": "hazard",
+        "b": "junker-queen",
+        "distance": 0.14003288904374106,
+        "base": 0.1118033988749895
+      }
+    },
+    {
+      "key": "junkrat",
+      "name": "정크랫",
+      "role": "damage",
+      "first": 2603,
+      "top3": 7997,
+      "maxFit": 90.3441749271667,
+      "bestRank": 1,
+      "witness": [
+        2,
+        1,
+        3,
+        1,
+        0,
+        0,
+        3,
+        3,
+        1,
+        1,
+        0,
+        2,
+        2,
+        2,
+        3,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.02603,
+      "competitor": {
+        "a": "junkrat",
+        "b": "pharah",
+        "distance": 0.20300041528181906,
+        "base": 0.17705931209625772
+      }
+    },
+    {
+      "key": "juno",
+      "name": "주노",
+      "role": "support",
+      "first": 2151,
+      "top3": 5583,
+      "maxFit": 95.2712787926077,
+      "bestRank": 1,
+      "witness": [
+        2,
+        3,
+        2,
+        0,
+        3,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        3,
+        0,
+        2,
+        3,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.02151,
+      "competitor": {
+        "a": "juno",
+        "b": "wuyang",
+        "distance": 0.1274724320000276,
+        "base": 0.11467344941179718
+      }
+    },
+    {
+      "key": "kiriko",
+      "name": "키리코",
+      "role": "support",
+      "first": 308,
+      "top3": 1069,
+      "maxFit": 90.7580359008135,
+      "bestRank": 1,
+      "witness": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        2,
+        1,
+        2,
+        3,
+        3,
+        3,
+        1,
+        3,
+        1,
+        3,
+        1
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00308,
+      "competitor": {
+        "a": "kiriko",
+        "b": "wuyang",
+        "distance": 0.14467126928747234,
+        "base": 0.13490737563232041
+      }
+    },
+    {
+      "key": "lifeweaver",
+      "name": "라이프위버",
+      "role": "support",
+      "first": 510,
+      "top3": 1578,
+      "maxFit": 91.676609346568,
+      "bestRank": 1,
+      "witness": [
+        1,
+        3,
+        2,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        1,
+        3,
+        3,
+        2,
+        2,
+        1,
+        0
+      ],
+      "reachability": "witness-verified",
+      "share": 0.0051,
+      "competitor": {
+        "a": "baptiste",
+        "b": "lifeweaver",
+        "distance": 0.22547733983842017,
+        "base": 0.19467922333931786
+      }
+    },
+    {
+      "key": "lucio",
+      "name": "루시우",
+      "role": "support",
+      "first": 335,
+      "top3": 1153,
+      "maxFit": 90.46811038254575,
+      "bestRank": 1,
+      "witness": [
+        1,
+        0,
+        2,
+        3,
+        3,
+        1,
+        1,
+        3,
+        1,
+        0,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00335,
+      "competitor": {
+        "a": "dva",
+        "b": "lucio",
+        "distance": 0.1163855686460917,
+        "base": 0.11045361017187261
+      }
+    },
+    {
+      "key": "mauga",
+      "name": "마우가",
+      "role": "tank",
+      "first": 4003,
+      "top3": 11992,
+      "maxFit": 92.91819450308228,
+      "bestRank": 1,
+      "witness": [
+        3,
+        1,
+        2,
+        3,
+        3,
+        3,
+        0,
+        0,
+        2,
+        3,
+        0,
+        0,
+        2,
+        2,
+        1,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.04003,
+      "competitor": {
+        "a": "junker-queen",
+        "b": "mauga",
+        "distance": 0.1981206544416004,
+        "base": 0.17131841699011813
+      }
+    },
+    {
+      "key": "mei",
+      "name": "메이",
+      "role": "damage",
+      "first": 4528,
+      "top3": 12235,
+      "maxFit": 91.90089301715913,
+      "bestRank": 1,
+      "witness": [
+        1,
+        1,
+        3,
+        2,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        3,
+        0,
+        1,
+        0
+      ],
+      "reachability": "witness-verified",
+      "share": 0.04528,
+      "competitor": {
+        "a": "mei",
+        "b": "symmetra",
+        "distance": 0.10834579197607766,
+        "base": 0.10099504938362078
+      }
+    },
+    {
+      "key": "mercy",
+      "name": "메르시",
+      "role": "support",
+      "first": 806,
+      "top3": 2725,
+      "maxFit": 94.2408145838925,
+      "bestRank": 1,
+      "witness": [
+        0,
+        0,
+        3,
+        3,
+        2,
+        0,
+        1,
+        2,
+        1,
+        3,
+        2,
+        3,
+        0,
+        0,
+        1,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00806,
+      "competitor": {
+        "a": "jetpack-cat",
+        "b": "mercy",
+        "distance": 0.2207914139223983,
+        "base": 0.1979898987322333
+      }
+    },
+    {
+      "key": "mizuki",
+      "name": "미즈키",
+      "role": "support",
+      "first": 1107,
+      "top3": 6222,
+      "maxFit": 90.34093008896382,
+      "bestRank": 1,
+      "witness": [
+        2,
+        0,
+        2,
+        3,
+        3,
+        0,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.01107,
+      "competitor": {
+        "a": "doctrine",
+        "b": "mizuki",
+        "distance": 0.0902338541646642,
+        "base": 0.07968688725254613
+      }
+    },
+    {
+      "key": "moira",
+      "name": "모이라",
+      "role": "support",
+      "first": 12578,
+      "top3": 22478,
+      "maxFit": 94.49947766454913,
+      "bestRank": 1,
+      "witness": [
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        2,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0
+      ],
+      "reachability": "witness-verified",
+      "share": 0.12578,
+      "competitor": {
+        "a": "brigitte",
+        "b": "moira",
+        "distance": 0.2235592002787339,
+        "base": 0.2012461179749811
+      }
+    },
+    {
+      "key": "orisa",
+      "name": "오리사",
+      "role": "tank",
+      "first": 8157,
+      "top3": 30267,
+      "maxFit": 91.95041314683043,
+      "bestRank": 1,
+      "witness": [
+        2,
+        2,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        3,
+        3,
+        2,
+        3,
+        0,
+        3,
+        0,
+        1
+      ],
+      "reachability": "witness-verified",
+      "share": 0.08157,
+      "competitor": {
+        "a": "orisa",
+        "b": "ramattra",
+        "distance": 0.1256298757516428,
+        "base": 0.10368220676663861
+      }
+    },
+    {
+      "key": "pharah",
+      "name": "파라",
+      "role": "damage",
+      "first": 623,
+      "top3": 2790,
+      "maxFit": 91.35319458533937,
+      "bestRank": 1,
+      "witness": [
+        1,
+        2,
+        3,
+        2,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0,
+        2,
+        2,
+        3,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00623,
+      "competitor": {
+        "a": "echo",
+        "b": "pharah",
+        "distance": 0.12272405297440359,
+        "base": 0.10908712114635716
+      }
+    },
+    {
+      "key": "ramattra",
+      "name": "라마트라",
+      "role": "tank",
+      "first": 1814,
+      "top3": 8950,
+      "maxFit": 91.84756279017249,
+      "bestRank": 1,
+      "witness": [
+        2,
+        1,
+        0,
+        0,
+        3,
+        3,
+        3,
+        0,
+        3,
+        3,
+        0,
+        0,
+        2,
+        3,
+        0,
+        1
+      ],
+      "reachability": "witness-verified",
+      "share": 0.01814,
+      "competitor": {
+        "a": "orisa",
+        "b": "ramattra",
+        "distance": 0.1256298757516428,
+        "base": 0.10368220676663861
+      }
+    },
+    {
+      "key": "reaper",
+      "name": "리퍼",
+      "role": "damage",
+      "first": 1122,
+      "top3": 3952,
+      "maxFit": 94.4738883444895,
+      "bestRank": 1,
+      "witness": [
+        2,
+        0,
+        3,
+        0,
+        2,
+        3,
+        0,
+        2,
+        2,
+        1,
+        1,
+        2,
+        0,
+        3,
+        3,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.01122,
+      "competitor": {
+        "a": "reaper",
+        "b": "venture",
+        "distance": 0.14263919345325035,
+        "base": 0.12369316876852982
+      }
+    },
+    {
+      "key": "reinhardt",
+      "name": "라인하르트",
+      "role": "tank",
+      "first": 725,
+      "top3": 2619,
+      "maxFit": 95.10446895446611,
+      "bestRank": 1,
+      "witness": [
+        2,
+        0,
+        2,
+        0,
+        2,
+        3,
+        1,
+        0,
+        0,
+        2,
+        2,
+        3,
+        3,
+        1,
+        3,
+        1
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00725,
+      "competitor": {
+        "a": "brigitte",
+        "b": "reinhardt",
+        "distance": 0.2341981630213132,
+        "base": 0.20493901531919198
+      }
+    },
+    {
+      "key": "roadhog",
+      "name": "로드호그",
+      "role": "tank",
+      "first": 3718,
+      "top3": 7863,
+      "maxFit": 90.25038556546627,
+      "bestRank": 1,
+      "witness": [
+        1,
+        0,
+        1,
+        2,
+        1,
+        3,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        3,
+        2,
+        0
+      ],
+      "reachability": "witness-verified",
+      "share": 0.03718,
+      "competitor": {
+        "a": "mauga",
+        "b": "roadhog",
+        "distance": 0.24660918319337702,
+        "base": 0.22836374493338474
+      }
+    },
+    {
+      "key": "shion",
+      "name": "시온",
+      "role": "damage",
+      "first": 58,
+      "top3": 316,
+      "maxFit": 93.24866476741718,
+      "bestRank": 1,
+      "witness": [
+        0,
+        0,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        0,
+        1,
+        3,
+        2,
+        3,
+        3,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00058,
+      "competitor": {
+        "a": "genji",
+        "b": "shion",
+        "distance": 0.0575,
+        "base": 0.05
+      }
+    },
+    {
+      "key": "sierra",
+      "name": "시에라",
+      "role": "damage",
+      "first": 411,
+      "top3": 3137,
+      "maxFit": 93.99974985738521,
+      "bestRank": 1,
+      "witness": [
+        0,
+        2,
+        3,
+        0,
+        0,
+        3,
+        2,
+        1,
+        3,
+        1,
+        3,
+        1,
+        3,
+        3,
+        1,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00411,
+      "competitor": {
+        "a": "ashe",
+        "b": "sierra",
+        "distance": 0.12603883328799856,
+        "base": 0.1041633332799983
+      }
+    },
+    {
+      "key": "sigma",
+      "name": "시그마",
+      "role": "tank",
+      "first": 215,
+      "top3": 1458,
+      "maxFit": 90.49901567679827,
+      "bestRank": 1,
+      "witness": [
+        2,
+        1,
+        0,
+        2,
+        3,
+        0,
+        3,
+        0,
+        2,
+        3,
+        3,
+        3,
+        1,
+        3,
+        2,
+        1
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00215,
+      "competitor": {
+        "a": "domina",
+        "b": "sigma",
+        "distance": 0.1272545263482572,
+        "base": 0.10559356040971438
+      }
+    },
+    {
+      "key": "sojourn",
+      "name": "소전",
+      "role": "damage",
+      "first": 405,
+      "top3": 2053,
+      "maxFit": 91.07809619930048,
+      "bestRank": 1,
+      "witness": [
+        2,
+        3,
+        2,
+        2,
+        0,
+        0,
+        1,
+        3,
+        3,
+        1,
+        1,
+        3,
+        2,
+        3,
+        3,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00405,
+      "competitor": {
+        "a": "freja",
+        "b": "sojourn",
+        "distance": 0.08138972745734183,
+        "base": 0.06928203230275509
+      }
+    },
+    {
+      "key": "soldier-76",
+      "name": "솔저: 76",
+      "role": "damage",
+      "first": 18920,
+      "top3": 36461,
+      "maxFit": 93.93684083300825,
+      "bestRank": 1,
+      "witness": [
+        2,
+        3,
+        3,
+        3,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.1892,
+      "competitor": {
+        "a": "ashe",
+        "b": "soldier-76",
+        "distance": 0.16023599716464607,
+        "base": 0.14439529078193655
+      }
+    },
+    {
+      "key": "sombra",
+      "name": "솜브라",
+      "role": "support",
+      "first": 1231,
+      "top3": 3743,
+      "maxFit": 92.64467935218858,
+      "bestRank": 1,
+      "witness": [
+        1,
+        0,
+        2,
+        3,
+        2,
+        0,
+        2,
+        2,
+        0,
+        2,
+        3,
+        3,
+        2,
+        3,
+        2,
+        0
+      ],
+      "reachability": "witness-verified",
+      "share": 0.01231,
+      "competitor": {
+        "a": "mizuki",
+        "b": "sombra",
+        "distance": 0.11955305689924829,
+        "base": 0.1053565375285274
+      }
+    },
+    {
+      "key": "symmetra",
+      "name": "시메트라",
+      "role": "damage",
+      "first": 2851,
+      "top3": 8967,
+      "maxFit": 91.58521128144291,
+      "bestRank": 1,
+      "witness": [
+        3,
+        1,
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        0,
+        0
+      ],
+      "reachability": "witness-verified",
+      "share": 0.02851,
+      "competitor": {
+        "a": "mei",
+        "b": "symmetra",
+        "distance": 0.10834579197607766,
+        "base": 0.10099504938362078
+      }
+    },
+    {
+      "key": "torbjorn",
+      "name": "토르비욘",
+      "role": "damage",
+      "first": 2885,
+      "top3": 11025,
+      "maxFit": 92.05005290848815,
+      "bestRank": 1,
+      "witness": [
+        0,
+        1,
+        3,
+        1,
+        0,
+        3,
+        0,
+        0,
+        1,
+        3,
+        2,
+        3,
+        0,
+        1,
+        0,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.02885,
+      "competitor": {
+        "a": "bastion",
+        "b": "torbjorn",
+        "distance": 0.12388556864609172,
+        "base": 0.11045361017187262
+      }
+    },
+    {
+      "key": "tracer",
+      "name": "트레이서",
+      "role": "damage",
+      "first": 2,
+      "top3": 21,
+      "maxFit": 92.15443718884569,
+      "bestRank": 1,
+      "witness": [
+        2,
+        0,
+        3,
+        3,
+        0,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        0,
+        3,
+        1,
+        2,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00002,
+      "competitor": {
+        "a": "genji",
+        "b": "tracer",
+        "distance": 0.08467214006289313,
+        "base": 0.07314369419163898
+      }
+    },
+    {
+      "key": "vendetta",
+      "name": "벤데타",
+      "role": "damage",
+      "first": 96,
+      "top3": 528,
+      "maxFit": 93.0841586502389,
+      "bestRank": 1,
+      "witness": [
+        3,
+        0,
+        1,
+        3,
+        3,
+        3,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        3,
+        1,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00096,
+      "competitor": {
+        "a": "anran",
+        "b": "vendetta",
+        "distance": 0.10697077367416805,
+        "base": 0.09055385138137417
+      }
+    },
+    {
+      "key": "venture",
+      "name": "벤처",
+      "role": "damage",
+      "first": 489,
+      "top3": 2115,
+      "maxFit": 93.84196665902613,
+      "bestRank": 1,
+      "witness": [
+        3,
+        0,
+        1,
+        0,
+        0,
+        1,
+        3,
+        3,
+        1,
+        1,
+        0,
+        0,
+        3,
+        0,
+        1,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00489,
+      "competitor": {
+        "a": "anran",
+        "b": "venture",
+        "distance": 0.13270589077555386,
+        "base": 0.12083045973594572
+      }
+    },
+    {
+      "key": "widowmaker",
+      "name": "위도우메이커",
+      "role": "damage",
+      "first": 190,
+      "top3": 551,
+      "maxFit": 91.68124656108854,
+      "bestRank": 1,
+      "witness": [
+        2,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        3,
+        3,
+        3,
+        1,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.0019,
+      "competitor": {
+        "a": "hanzo",
+        "b": "widowmaker",
+        "distance": 0.14685568022137394,
+        "base": 0.13747727084867523
+      }
+    },
+    {
+      "key": "winston",
+      "name": "윈스턴",
+      "role": "tank",
+      "first": 302,
+      "top3": 1163,
+      "maxFit": 93.21815087671186,
+      "bestRank": 1,
+      "witness": [
+        3,
+        2,
+        3,
+        0,
+        2,
+        2,
+        3,
+        2,
+        0,
+        0,
+        2,
+        1,
+        2,
+        3,
+        1,
+        1
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00302,
+      "competitor": {
+        "a": "dva",
+        "b": "winston",
+        "distance": 0.2195526224699857,
+        "base": 0.17888543819998318
+      }
+    },
+    {
+      "key": "wrecking-ball",
+      "name": "레킹볼",
+      "role": "tank",
+      "first": 41,
+      "top3": 100,
+      "maxFit": 90.81047383299864,
+      "bestRank": 1,
+      "witness": [
+        3,
+        1,
+        2,
+        1,
+        1,
+        2,
+        3,
+        3,
+        3,
+        1,
+        0,
+        1,
+        3,
+        2,
+        3,
+        3
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00041,
+      "competitor": {
+        "a": "tracer",
+        "b": "wrecking-ball",
+        "distance": 0.09259279563550024,
+        "base": 0.08246211251235322
+      }
+    },
+    {
+      "key": "wuyang",
+      "name": "우양",
+      "role": "support",
+      "first": 466,
+      "top3": 2273,
+      "maxFit": 95.118263532466,
+      "bestRank": 1,
+      "witness": [
+        1,
+        1,
+        0,
+        2,
+        3,
+        0,
+        0,
+        3,
+        3,
+        0,
+        3,
+        2,
+        1,
+        3,
+        0,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00466,
+      "competitor": {
+        "a": "baptiste",
+        "b": "wuyang",
+        "distance": 0.08260407640085654,
+        "base": 0.07071067811865477
+      }
+    },
+    {
+      "key": "zarya",
+      "name": "자리야",
+      "role": "tank",
+      "first": 827,
+      "top3": 2888,
+      "maxFit": 94.68210308531162,
+      "bestRank": 1,
+      "witness": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        3,
+        0,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00827,
+      "competitor": {
+        "a": "ramattra",
+        "b": "zarya",
+        "distance": 0.14324475705303094,
+        "base": 0.1332291259447423
+      }
+    },
+    {
+      "key": "zenyatta",
+      "name": "젠야타",
+      "role": "support",
+      "first": 103,
+      "top3": 684,
+      "maxFit": 91.16070444622024,
+      "bestRank": 1,
+      "witness": [
+        0,
+        3,
+        0,
+        2,
+        2,
+        0,
+        2,
+        0,
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        2
+      ],
+      "reachability": "witness-verified",
+      "share": 0.00103,
+      "competitor": {
+        "a": "ana",
+        "b": "zenyatta",
+        "distance": 0.1262426053257397,
+        "base": 0.10440306508910552
+      }
+    }
+  ],
+  "measurement": [
+    {
+      "key": "aggression",
+      "group": "play",
+      "questions": [
+        {
+          "index": 5,
+          "id": "tempo",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "key": "initiative",
+      "group": "play",
+      "questions": [
+        {
+          "index": 0,
+          "id": "opening",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        },
+        {
+          "index": 6,
+          "id": "lead",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mobility",
+      "group": "play",
+      "questions": [
+        {
+          "index": 2,
+          "id": "movement",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        },
+        {
+          "index": 7,
+          "id": "route",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "key": "range",
+      "group": "play",
+      "questions": [
+        {
+          "index": 1,
+          "id": "space",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "key": "precision",
+      "group": "play",
+      "questions": [
+        {
+          "index": 3,
+          "id": "focus",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        },
+        {
+          "index": 8,
+          "id": "practice",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "key": "support",
+      "group": "play",
+      "questions": [
+        {
+          "index": 4,
+          "id": "help",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        },
+        {
+          "index": 9,
+          "id": "priority",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cooperation",
+      "group": "behavior",
+      "questions": [
+        {
+          "index": 10,
+          "id": "cooperate",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        },
+        {
+          "index": 15,
+          "id": "adapt",
+          "weight": 0.5,
+          "values": [
+            33,
+            100,
+            67,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "planning",
+      "group": "behavior",
+      "questions": [
+        {
+          "index": 11,
+          "id": "plan",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        },
+        {
+          "index": 15,
+          "id": "adapt",
+          "weight": 1,
+          "values": [
+            100,
+            67,
+            67,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "key": "awareness",
+      "group": "behavior",
+      "questions": [
+        {
+          "index": 12,
+          "id": "notice",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        },
+        {
+          "index": 15,
+          "id": "adapt",
+          "weight": 0.5,
+          "values": [
+            33,
+            67,
+            100,
+            33
+          ]
+        }
+      ]
+    },
+    {
+      "key": "challenge",
+      "group": "behavior",
+      "questions": [
+        {
+          "index": 13,
+          "id": "challenge",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        },
+        {
+          "index": 15,
+          "id": "adapt",
+          "weight": 0.5,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "key": "risk",
+      "group": "behavior",
+      "questions": [
+        {
+          "index": 14,
+          "id": "risk",
+          "weight": 1,
+          "values": [
+            0,
+            33,
+            67,
+            100
+          ]
+        },
+        {
+          "index": 15,
+          "id": "adapt",
+          "weight": 0.35,
+          "values": [
+            10,
+            30,
+            60,
+            95
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "opening",
+      "group": "play",
+      "prompt": {
+        "ko": "처음 함께하는 팀에서 일을 시작할 때, 나는?",
+        "en": "How do you get started with a new team?",
+        "ja": "初めて組むチームで、どう動き始めますか？"
+      },
+      "weights": {
+        "initiative": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "먼저 팀이 어떻게 움직이는지 살핀다",
+            "en": "Watch how the team works first",
+            "ja": "まずチームの動き方を見る"
+          },
+          "traits": {
+            "initiative": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "정해진 역할부터 맡아 시작한다",
+            "en": "Start with the role I am given",
+            "ja": "決まった役割から始める"
+          },
+          "traits": {
+            "initiative": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "어디서 시작할지 의견을 낸다",
+            "en": "Suggest where to begin",
+            "ja": "どこから始めるか提案する"
+          },
+          "traits": {
+            "initiative": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "먼저 움직여 시작을 이끈다",
+            "en": "Take the first step to get things moving",
+            "ja": "自分から動いてきっかけをつくる"
+          },
+          "traits": {
+            "initiative": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "opening",
+        "changed": 759,
+        "total": 3000,
+        "meanVectorShift": 8.329049886397412,
+        "maxVectorShift": 15.07556722888818,
+        "changeRate": 0.253
+      }
+    },
+    {
+      "id": "space",
+      "group": "play",
+      "prompt": {
+        "ko": "팀 경기에서 상대와 어느 정도 거리를 두는 게 편한가요?",
+        "en": "How close to the action do you feel most comfortable?",
+        "ja": "チーム対戦では、相手とどのくらいの距離が落ち着きますか？"
+      },
+      "weights": {
+        "range": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "상대와 바로 맞붙는 거리",
+            "en": "Right up close",
+            "ja": "相手とすぐに向き合える距離"
+          },
+          "traits": {
+            "range": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "조금 떨어져 바로 도울 수 있는 거리",
+            "en": "Close enough to step in quickly",
+            "ja": "少し離れてすぐに加われる距離"
+          },
+          "traits": {
+            "range": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "한발 뒤에서 상황을 볼 수 있는 거리",
+            "en": "A little further back, with room to observe",
+            "ja": "一歩引いて状況を見られる距離"
+          },
+          "traits": {
+            "range": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "멀리서 넓게 바라볼 수 있는 거리",
+            "en": "Far back with a wide view",
+            "ja": "遠くから広く見渡せる距離"
+          },
+          "traits": {
+            "range": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "space",
+        "changed": 1958,
+        "total": 3000,
+        "meanVectorShift": 16.810664513151178,
+        "maxVectorShift": 30.15113445777636,
+        "changeRate": 0.6526666666666666
+      }
+    },
+    {
+      "id": "movement",
+      "group": "play",
+      "prompt": {
+        "ko": "경기 중 자리를 잡고 움직일 때, 어떤 방식이 즐거운가요?",
+        "en": "How do you enjoy moving around during a match?",
+        "ja": "対戦中は、どんな動き方を楽しみたいですか？"
+      },
+      "weights": {
+        "mobility": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "한곳에 자리 잡고 흐름을 만든다",
+            "en": "Settle into one position",
+            "ja": "一つの場所に腰を据える"
+          },
+          "traits": {
+            "mobility": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "필요한 순간에만 자리를 옮긴다",
+            "en": "Move when I need to",
+            "ja": "必要なときに場所を変える"
+          },
+          "traits": {
+            "mobility": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "빈틈을 찾아 자주 자리를 바꾼다",
+            "en": "Reposition whenever an opening appears",
+            "ja": "隙を見つけてこまめに移動する"
+          },
+          "traits": {
+            "mobility": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "여러 경로를 빠르게 오간다",
+            "en": "Move quickly between different routes",
+            "ja": "複数のルートを素早く行き来する"
+          },
+          "traits": {
+            "mobility": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "movement",
+        "changed": 1185,
+        "total": 3000,
+        "meanVectorShift": 8.451765003640556,
+        "maxVectorShift": 15.07556722888818,
+        "changeRate": 0.395
+      }
+    },
+    {
+      "id": "focus",
+      "group": "play",
+      "prompt": {
+        "ko": "새로운 취미를 배울 때 더 끌리는 활동은?",
+        "en": "When learning a hobby, what draws you in?",
+        "ja": "新しい趣味を学ぶなら、どんな活動に惹かれますか？"
+      },
+      "weights": {
+        "precision": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "전체 흐름을 느끼며 편하게 즐기기",
+            "en": "Enjoying the overall flow casually",
+            "ja": "全体の流れを気楽に楽しむ"
+          },
+          "traits": {
+            "precision": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "간단한 요령을 익혀 응용하기",
+            "en": "Applying a few simple techniques",
+            "ja": "簡単なコツを覚えて応用する"
+          },
+          "traits": {
+            "precision": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "작은 차이를 비교하며 다듬기",
+            "en": "Refining small differences",
+            "ja": "小さな違いを比べて磨く"
+          },
+          "traits": {
+            "precision": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "세밀한 손동작을 반복해 완성하기",
+            "en": "Perfecting precise movements through practice",
+            "ja": "細かな動作を繰り返して仕上げる"
+          },
+          "traits": {
+            "precision": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "focus",
+        "changed": 1058,
+        "total": 3000,
+        "meanVectorShift": 8.329049886397415,
+        "maxVectorShift": 15.07556722888818,
+        "changeRate": 0.3526666666666667
+      }
+    },
+    {
+      "id": "help",
+      "group": "play",
+      "prompt": {
+        "ko": "팀 경기에서 어떤 순간에 가장 보람을 느끼나요?",
+        "en": "Which moment feels most rewarding in a team game?",
+        "ja": "チーム対戦で、どんな瞬間に一番やりがいを感じますか？"
+      },
+      "weights": {
+        "support": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "내 손으로 목표를 달성했을 때",
+            "en": "Completing an objective myself",
+            "ja": "自分の手で目標を達成したとき"
+          },
+          "traits": {
+            "support": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "상대가 하려던 일을 막았을 때",
+            "en": "Stopping the other team's plan",
+            "ja": "相手の狙いを止めたとき"
+          },
+          "traits": {
+            "support": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "동료가 활약할 기회를 만들었을 때",
+            "en": "Creating an opening for a teammate",
+            "ja": "仲間が活躍するきっかけをつくったとき"
+          },
+          "traits": {
+            "support": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "위기에 놓인 동료를 구했을 때",
+            "en": "Helping a teammate out of danger",
+            "ja": "ピンチの仲間を助けたとき"
+          },
+          "traits": {
+            "support": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "help",
+        "changed": 1280,
+        "total": 3000,
+        "meanVectorShift": 8.41528213094665,
+        "maxVectorShift": 15.07556722888818,
+        "changeRate": 0.4266666666666667
+      }
+    },
+    {
+      "id": "tempo",
+      "group": "play",
+      "prompt": {
+        "ko": "승부가 팽팽할 때, 어떤 흐름으로 풀어 가고 싶나요?",
+        "en": "In a close match, how do you like to set the pace?",
+        "ja": "接戦では、どんなペースで進めたいですか？"
+      },
+      "weights": {
+        "aggression": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "기다리면서 상대의 빈틈을 찾는다",
+            "en": "Wait and look for an opening",
+            "ja": "待ちながら相手の隙を探す"
+          },
+          "traits": {
+            "aggression": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "상대 움직임에 맞춰 조금씩 전진한다",
+            "en": "Respond to the opponent and advance gradually",
+            "ja": "相手の動きに合わせて少しずつ前に出る"
+          },
+          "traits": {
+            "aggression": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "계속 압박하며 주도권을 잡는다",
+            "en": "Keep applying pressure",
+            "ja": "圧力をかけ続ける"
+          },
+          "traits": {
+            "aggression": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "한 번에 승부를 가를 기회를 노린다",
+            "en": "Commit to a decisive push",
+            "ja": "一気に勝負を決める機会を狙う"
+          },
+          "traits": {
+            "aggression": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "tempo",
+        "changed": 1558,
+        "total": 3000,
+        "meanVectorShift": 16.697899270279102,
+        "maxVectorShift": 30.15113445777636,
+        "changeRate": 0.5193333333333333
+      }
+    },
+    {
+      "id": "lead",
+      "group": "play",
+      "prompt": {
+        "ko": "함께 준비하는 모임에서 방향이 정해지지 않았다면?",
+        "en": "A group activity has no clear direction yet. What do you do?",
+        "ja": "皆で準備する集まりの方向が決まらないときは？"
+      },
+      "weights": {
+        "initiative": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "다른 사람의 제안을 먼저 들어본다",
+            "en": "Hear others’ ideas first",
+            "ja": "まず皆の提案を聞く"
+          },
+          "traits": {
+            "initiative": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "정해진 방향에 맞춰 역할을 맡는다",
+            "en": "Take a role once the direction is clear",
+            "ja": "方針が決まったら役割を担う"
+          },
+          "traits": {
+            "initiative": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "가능한 방향을 몇 가지 제안한다",
+            "en": "Suggest a few possible directions",
+            "ja": "いくつかの方向を提案する"
+          },
+          "traits": {
+            "initiative": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "먼저 방향을 제안하고 시작을 이끈다",
+            "en": "Propose a direction and get things started",
+            "ja": "先に方向を示して動き始める"
+          },
+          "traits": {
+            "initiative": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "lead",
+        "changed": 744,
+        "total": 3000,
+        "meanVectorShift": 8.455081628430907,
+        "maxVectorShift": 15.07556722888818,
+        "changeRate": 0.248
+      }
+    },
+    {
+      "id": "route",
+      "group": "play",
+      "prompt": {
+        "ko": "경기장을 이동할 때, 어떤 길이 마음에 드나요?",
+        "en": "Which kind of route through an arena appeals to you?",
+        "ja": "対戦エリアを移動するとき、どんなルートを選びたいですか？"
+      },
+      "weights": {
+        "mobility": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "한곳을 오래 지킬 수 있는 길",
+            "en": "One where I can hold a position",
+            "ja": "一つの場所を長く守れるルート"
+          },
+          "traits": {
+            "mobility": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "안전하게 오갈 수 있는 익숙한 길",
+            "en": "A familiar, reliable route",
+            "ja": "安全に行き来できる慣れたルート"
+          },
+          "traits": {
+            "mobility": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "높낮이를 활용해 돌아가는 길",
+            "en": "A detour with different elevations",
+            "ja": "高低差を使って回り込めるルート"
+          },
+          "traits": {
+            "mobility": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "여러 방향으로 계속 바꿔 갈 수 있는 길",
+            "en": "One with many chances to switch direction",
+            "ja": "何度も進む方向を変えられるルート"
+          },
+          "traits": {
+            "mobility": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "route",
+        "changed": 1167,
+        "total": 3000,
+        "meanVectorShift": 8.378799258252752,
+        "maxVectorShift": 15.07556722888818,
+        "changeRate": 0.389
+      }
+    },
+    {
+      "id": "practice",
+      "group": "play",
+      "prompt": {
+        "ko": "게임 연습 시간이 생기면, 무엇을 해 보고 싶나요?",
+        "en": "What would you focus on during a practice session?",
+        "ja": "ゲームの練習時間があれば、何に取り組みたいですか？"
+      },
+      "weights": {
+        "precision": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "경기 전체의 흐름을 읽어 본다",
+            "en": "Reading the overall flow of a match",
+            "ja": "試合全体の流れを読む"
+          },
+          "traits": {
+            "precision": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "기본 조작을 편하게 익힌다",
+            "en": "Getting comfortable with the basics",
+            "ja": "基本操作に慣れる"
+          },
+          "traits": {
+            "precision": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "여러 동작을 이어서 연습한다",
+            "en": "Linking several actions together",
+            "ja": "複数の動作をつなげる"
+          },
+          "traits": {
+            "precision": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "어려운 조작 하나를 세밀하게 다듬는다",
+            "en": "Refining one demanding technique",
+            "ja": "難しい操作を一つ、細かく磨く"
+          },
+          "traits": {
+            "precision": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "practice",
+        "changed": 1077,
+        "total": 3000,
+        "meanVectorShift": 8.49156450112482,
+        "maxVectorShift": 15.07556722888818,
+        "changeRate": 0.359
+      }
+    },
+    {
+      "id": "priority",
+      "group": "play",
+      "prompt": {
+        "ko": "중요한 순간에 기술을 한 번 쓸 수 있다면, 어디에 쓰고 싶나요?",
+        "en": "If you could use one ability at a key moment, what would you use it for?",
+        "ja": "大事な場面で一度だけスキルを使えるなら、何に使いたいですか？"
+      },
+      "weights": {
+        "support": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "내가 직접 상대를 압박하는 데",
+            "en": "Putting pressure on the opponent myself",
+            "ja": "自分で相手に圧力をかける"
+          },
+          "traits": {
+            "support": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "앞을 막는 장애물을 치우는 데",
+            "en": "Clearing what is blocking our progress",
+            "ja": "進行を妨げるものを取り除く"
+          },
+          "traits": {
+            "support": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "팀이 움직일 공간을 만드는 데",
+            "en": "Making space for the team",
+            "ja": "チームが動ける空間をつくる"
+          },
+          "traits": {
+            "support": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "동료가 실수한 상황을 수습하는 데",
+            "en": "Helping a teammate recover from a mistake",
+            "ja": "仲間のミスをカバーする"
+          },
+          "traits": {
+            "support": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "priority",
+        "changed": 1285,
+        "total": 3000,
+        "meanVectorShift": 8.325733261607056,
+        "maxVectorShift": 15.07556722888818,
+        "changeRate": 0.42833333333333334
+      }
+    },
+    {
+      "id": "cooperate",
+      "group": "behavior",
+      "prompt": {
+        "ko": "친구들과 여행할 때, 어떤 방식이 편한가요?",
+        "en": "How do you prefer to spend a trip with friends?",
+        "ja": "友人との旅行では、どんな過ごし方が落ち着きますか？"
+      },
+      "weights": {
+        "cooperation": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "각자 가고 싶은 곳을 자유롭게 다닌다",
+            "en": "Explore independently",
+            "ja": "それぞれ自由に行きたい場所を回る"
+          },
+          "traits": {
+            "cooperation": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "주요 일정에서만 함께한다",
+            "en": "Meet up for the main activities",
+            "ja": "主な予定のときに合流する"
+          },
+          "traits": {
+            "cooperation": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "대부분의 일정을 함께 보낸다",
+            "en": "Spend most of the trip together",
+            "ja": "ほとんどの予定を一緒に過ごす"
+          },
+          "traits": {
+            "cooperation": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "서로 필요한 것을 챙기며 움직인다",
+            "en": "Keep checking what everyone needs",
+            "ja": "互いに必要なことを気にかけながら動く"
+          },
+          "traits": {
+            "cooperation": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "cooperate",
+        "changed": 1066,
+        "total": 3000,
+        "meanVectorShift": 11.176154510724801,
+        "maxVectorShift": 20.100756305184245,
+        "changeRate": 0.35533333333333333
+      }
+    },
+    {
+      "id": "plan",
+      "group": "behavior",
+      "prompt": {
+        "ko": "처음 해 보는 일을 시작하기 전, 얼마나 준비하나요?",
+        "en": "How much do you prepare before trying something unfamiliar?",
+        "ja": "初めてのことに取り組む前に、どのくらい準備しますか？"
+      },
+      "weights": {
+        "planning": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "일단 시작하고 하면서 익힌다",
+            "en": "Start and learn along the way",
+            "ja": "まず始めて、やりながら覚える"
+          },
+          "traits": {
+            "planning": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "큰 방향만 정해 둔다",
+            "en": "Choose a general direction",
+            "ja": "大まかな方向だけ決めておく"
+          },
+          "traits": {
+            "planning": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "주요 순서와 할 일을 정리한다",
+            "en": "Outline the main steps",
+            "ja": "主な手順とやることを整理する"
+          },
+          "traits": {
+            "planning": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "계획대로 안 될 때의 대안도 준비한다",
+            "en": "Plan for alternatives as well",
+            "ja": "予定どおりにいかない場合も考える"
+          },
+          "traits": {
+            "planning": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "plan",
+        "changed": 881,
+        "total": 3000,
+        "meanVectorShift": 8.474981377173046,
+        "maxVectorShift": 15.07556722888818,
+        "changeRate": 0.2936666666666667
+      }
+    },
+    {
+      "id": "notice",
+      "group": "behavior",
+      "prompt": {
+        "ko": "여럿이 함께하다 문제가 생기면, 가장 먼저 무엇을 살피나요?",
+        "en": "When a group runs into a problem, what do you look at first?",
+        "ja": "みんなで何かをしていて問題が起きたら、まず何を見ますか？"
+      },
+      "weights": {
+        "awareness": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "지금 내가 할 수 있는 일",
+            "en": "What I can do right now",
+            "ja": "今、自分にできること"
+          },
+          "traits": {
+            "awareness": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "눈앞에서 가장 크게 드러난 문제",
+            "en": "The most visible problem",
+            "ja": "目の前で一番目立つ問題"
+          },
+          "traits": {
+            "awareness": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "주변 사람들이 어떻게 반응하는지",
+            "en": "How the people around me are reacting",
+            "ja": "周りの人がどう反応しているか"
+          },
+          "traits": {
+            "awareness": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "전체 상황과 이 문제가 미칠 영향",
+            "en": "The whole situation and what might happen next",
+            "ja": "全体の状況と、その後への影響"
+          },
+          "traits": {
+            "awareness": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "notice",
+        "changed": 900,
+        "total": 3000,
+        "meanVectorShift": 11.180576677111926,
+        "maxVectorShift": 20.100756305184245,
+        "changeRate": 0.3
+      }
+    },
+    {
+      "id": "challenge",
+      "group": "behavior",
+      "prompt": {
+        "ko": "취미에서 다음 목표를 정한다면, 무엇을 고르겠어요?",
+        "en": "What would you choose as your next goal in a hobby?",
+        "ja": "趣味の次の目標には、何を選びますか？"
+      },
+      "weights": {
+        "challenge": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "익숙한 것을 편하게 즐긴다",
+            "en": "Enjoy something familiar",
+            "ja": "慣れたことを気楽に楽しむ"
+          },
+          "traits": {
+            "challenge": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "잘하는 것에서 조금 더 나아간다",
+            "en": "Build a little further on what I do well",
+            "ja": "得意なことを少し広げる"
+          },
+          "traits": {
+            "challenge": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "아직 해 보지 않은 방식을 배운다",
+            "en": "Learn an approach I haven't tried",
+            "ja": "まだ試していない方法を学ぶ"
+          },
+          "traits": {
+            "challenge": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "실패할 수 있어도 어려운 목표에 도전한다",
+            "en": "Try a difficult goal, even if I might fail",
+            "ja": "失敗するかもしれなくても難しい目標に挑む"
+          },
+          "traits": {
+            "challenge": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "challenge",
+        "changed": 1064,
+        "total": 3000,
+        "meanVectorShift": 11.299975169564677,
+        "maxVectorShift": 20.100756305184245,
+        "changeRate": 0.3546666666666667
+      }
+    },
+    {
+      "id": "risk",
+      "group": "behavior",
+      "prompt": {
+        "ko": "좋은 기회지만 결과를 장담할 수 없다면, 어떻게 할까요?",
+        "en": "How do you approach a promising opportunity with an uncertain outcome?",
+        "ja": "よい機会でも結果が分からないとき、どうしますか？"
+      },
+      "weights": {
+        "risk": 1
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "지금의 확실한 선택을 유지한다",
+            "en": "Stay with the reliable option",
+            "ja": "今の確実な選択を続ける"
+          },
+          "traits": {
+            "risk": 0
+          }
+        },
+        {
+          "label": {
+            "ko": "실패해도 부담이 적으면 시도한다",
+            "en": "Try it if the downside is small",
+            "ja": "失敗したときの負担が小さければ試す"
+          },
+          "traits": {
+            "risk": 33
+          }
+        },
+        {
+          "label": {
+            "ko": "얻을 가능성을 보고 위험을 감수한다",
+            "en": "Accept the risk for what I could gain",
+            "ja": "得られる可能性を見てリスクを受け入れる"
+          },
+          "traits": {
+            "risk": 67
+          }
+        },
+        {
+          "label": {
+            "ko": "기회가 크다면 과감하게 뛰어든다",
+            "en": "Go for it if the opportunity is big enough",
+            "ja": "大きな機会なら思い切って飛び込む"
+          },
+          "traits": {
+            "risk": 100
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "risk",
+        "changed": 1111,
+        "total": 3000,
+        "meanVectorShift": 12.511306302310933,
+        "maxVectorShift": 22.334173672426935,
+        "changeRate": 0.37033333333333335
+      }
+    },
+    {
+      "id": "adapt",
+      "group": "behavior",
+      "prompt": {
+        "ko": "함께 정한 계획이 갑자기 바뀌면, 먼저 어떻게 하나요?",
+        "en": "What do you do first when a shared plan suddenly changes?",
+        "ja": "みんなで決めた計画が急に変わったら、まずどうしますか？"
+      },
+      "weights": {
+        "planning": 1,
+        "cooperation": 0.5,
+        "awareness": 0.5,
+        "challenge": 0.5,
+        "risk": 0.35
+      },
+      "options": [
+        {
+          "label": {
+            "ko": "원래 계획을 기준으로 다시 정리한다",
+            "en": "Reorganize things around the original plan",
+            "ja": "元の計画をもとに整理し直す"
+          },
+          "traits": {
+            "planning": 100,
+            "cooperation": 33,
+            "awareness": 33,
+            "challenge": 0,
+            "risk": 10
+          }
+        },
+        {
+          "label": {
+            "ko": "다른 사람들에게 필요한 것을 묻는다",
+            "en": "Ask what the others need",
+            "ja": "ほかの人に必要なことを聞く"
+          },
+          "traits": {
+            "planning": 67,
+            "cooperation": 100,
+            "awareness": 67,
+            "challenge": 33,
+            "risk": 30
+          }
+        },
+        {
+          "label": {
+            "ko": "가능한 대안들을 비교해 본다",
+            "en": "Compare the available alternatives",
+            "ja": "選べる代案を比べる"
+          },
+          "traits": {
+            "planning": 67,
+            "cooperation": 67,
+            "awareness": 100,
+            "challenge": 67,
+            "risk": 60
+          }
+        },
+        {
+          "label": {
+            "ko": "새로운 방법을 직접 시도해 본다",
+            "en": "Try a new way myself",
+            "ja": "新しい方法を自分で試す"
+          },
+          "traits": {
+            "planning": 0,
+            "cooperation": 0,
+            "awareness": 33,
+            "challenge": 100,
+            "risk": 95
+          }
+        }
+      ],
+      "sensitivity": {
+        "id": "adapt",
+        "changed": 1409,
+        "total": 3000,
+        "meanVectorShift": 13.249796665381732,
+        "maxVectorShift": 19.581396812658816,
+        "changeRate": 0.4696666666666667
+      }
+    }
+  ],
+  "targetSearch": [
+    {
+      "key": "ana",
+      "answers": [
+        1,
+        3,
+        1,
+        3,
+        3,
+        1,
+        1,
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        2
+      ],
+      "rank": 1,
+      "fit": 92.22333268444363
+    },
+    {
+      "key": "anran",
+      "answers": [
+        3,
+        1,
+        2,
+        2,
+        0,
+        3,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        2,
+        3,
+        3,
+        3
+      ],
+      "rank": 1,
+      "fit": 92.24497401700584
+    },
+    {
+      "key": "ashe",
+      "answers": [
+        2,
+        3,
+        0,
+        2,
+        0,
+        2,
+        2,
+        2,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "rank": 1,
+      "fit": 90.76438517213269
+    },
+    {
+      "key": "baptiste",
+      "answers": [
+        1,
+        2,
+        3,
+        2,
+        3,
+        1,
+        2,
+        0,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        1,
+        1
+      ],
+      "rank": 1,
+      "fit": 94.31223682870454
+    },
+    {
+      "key": "bastion",
+      "answers": [
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        0,
+        2,
+        1,
+        2,
+        1,
+        1,
+        0
+      ],
+      "rank": 1,
+      "fit": 91.53244446033484
+    },
+    {
+      "key": "brigitte",
+      "answers": [
+        3,
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2,
+        3,
+        3,
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "rank": 1,
+      "fit": 91.41935077588677
+    },
+    {
+      "key": "cassidy",
+      "answers": [
+        1,
+        2,
+        0,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        0,
+        2,
+        3,
+        3,
+        1,
+        1,
+        3
+      ],
+      "rank": 1,
+      "fit": 94.16697328717987
+    },
+    {
+      "key": "dmon",
+      "answers": [
+        3,
+        1,
+        3,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3
+      ],
+      "rank": 1,
+      "fit": 92.45020901696124
+    },
+    {
+      "key": "doctrine",
+      "answers": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        3
+      ],
+      "rank": 1,
+      "fit": 91.08351289465068
+    },
+    {
+      "key": "domina",
+      "answers": [
+        2,
+        2,
+        1,
+        3,
+        1,
+        2,
+        2,
+        1,
+        1,
+        3,
+        2,
+        3,
+        3,
+        2,
+        1,
+        2
+      ],
+      "rank": 1,
+      "fit": 92.28226605870118
+    },
+    {
+      "key": "doomfist",
+      "answers": [
+        3,
+        0,
+        3,
+        2,
+        1,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        0,
+        2,
+        3,
+        3,
+        2
+      ],
+      "rank": 1,
+      "fit": 92.73029850676089
+    },
+    {
+      "key": "dva",
+      "answers": [
+        2,
+        1,
+        2,
+        0,
+        3,
+        2,
+        3,
+        3,
+        3,
+        1,
+        3,
+        1,
+        3,
+        3,
+        2,
+        1
+      ],
+      "rank": 1,
+      "fit": 93.12173047887723
+    },
+    {
+      "key": "echo",
+      "answers": [
+        3,
+        2,
+        3,
+        2,
+        0,
+        2,
+        1,
+        3,
+        3,
+        1,
+        1,
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "rank": 1,
+      "fit": 92.38401765963357
+    },
+    {
+      "key": "emre",
+      "answers": [
+        3,
+        2,
+        3,
+        2,
+        1,
+        2,
+        1,
+        1,
+        3,
+        0,
+        1,
+        1,
+        2,
+        3,
+        3,
+        1
+      ],
+      "rank": 1,
+      "fit": 91.74804115740413
+    },
+    {
+      "key": "freja",
+      "answers": [
+        3,
+        3,
+        2,
+        3,
+        0,
+        2,
+        1,
+        3,
+        3,
+        1,
+        0,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      "rank": 1,
+      "fit": 92.14267400158171
+    },
+    {
+      "key": "genji",
+      "answers": [
+        3,
+        1,
+        3,
+        3,
+        0,
+        3,
+        2,
+        3,
+        3,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "rank": 1,
+      "fit": 92.46505120416255
+    },
+    {
+      "key": "hanzo",
+      "answers": [
+        2,
+        3,
+        1,
+        3,
+        0,
+        2,
+        1,
+        2,
+        3,
+        1,
+        0,
+        3,
+        2,
+        3,
+        1,
+        2
+      ],
+      "rank": 1,
+      "fit": 93.2675173875398
+    },
+    {
+      "key": "hazard",
+      "answers": [
+        3,
+        0,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        0,
+        2,
+        3,
+        3,
+        1
+      ],
+      "rank": 1,
+      "fit": 91.01686801909462
+    },
+    {
+      "key": "illari",
+      "answers": [
+        1,
+        3,
+        0,
+        3,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        3,
+        3,
+        3,
+        1,
+        1
+      ],
+      "rank": 1,
+      "fit": 90.93086911786742
+    },
+    {
+      "key": "jetpack-cat",
+      "answers": [
+        0,
+        1,
+        3,
+        1,
+        3,
+        1,
+        2,
+        3,
+        1,
+        3,
+        3,
+        0,
+        3,
+        2,
+        2,
+        2
+      ],
+      "rank": 1,
+      "fit": 92.44852402009238
+    },
+    {
+      "key": "junker-queen",
+      "answers": [
+        3,
+        0,
+        3,
+        3,
+        0,
+        3,
+        3,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "rank": 1,
+      "fit": 93.28255191426244
+    },
+    {
+      "key": "junkrat",
+      "answers": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        3,
+        3,
+        3,
+        1,
+        0,
+        0,
+        2,
+        1,
+        2,
+        3,
+        2
+      ],
+      "rank": 1,
+      "fit": 90.3441749271667
+    },
+    {
+      "key": "juno",
+      "answers": [
+        2,
+        2,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        1,
+        3,
+        3,
+        2,
+        3,
+        2,
+        1,
+        1
+      ],
+      "rank": 1,
+      "fit": 95.2712787926077
+    },
+    {
+      "key": "kiriko",
+      "answers": [
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        3,
+        2,
+        1,
+        3,
+        3,
+        2,
+        1
+      ],
+      "rank": 1,
+      "fit": 90.7580359008135
+    },
+    {
+      "key": "lifeweaver",
+      "answers": [
+        0,
+        2,
+        3,
+        2,
+        3,
+        0,
+        2,
+        0,
+        0,
+        3,
+        3,
+        3,
+        3,
+        2,
+        0,
+        2
+      ],
+      "rank": 1,
+      "fit": 91.676609346568
+    },
+    {
+      "key": "lucio",
+      "answers": [
+        3,
+        1,
+        3,
+        3,
+        3,
+        1,
+        1,
+        3,
+        1,
+        2,
+        3,
+        0,
+        3,
+        3,
+        2,
+        2
+      ],
+      "rank": 1,
+      "fit": 90.46811038254575
+    },
+    {
+      "key": "mauga",
+      "answers": [
+        3,
+        1,
+        3,
+        1,
+        0,
+        3,
+        2,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        3
+      ],
+      "rank": 1,
+      "fit": 92.91819450308228
+    },
+    {
+      "key": "mei",
+      "answers": [
+        3,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        3,
+        2,
+        3,
+        2,
+        1,
+        0
+      ],
+      "rank": 1,
+      "fit": 91.90089301715913
+    },
+    {
+      "key": "mercy",
+      "answers": [
+        0,
+        1,
+        3,
+        0,
+        3,
+        0,
+        1,
+        2,
+        1,
+        3,
+        3,
+        1,
+        3,
+        1,
+        0,
+        2
+      ],
+      "rank": 1,
+      "fit": 94.2408145838925
+    },
+    {
+      "key": "mizuki",
+      "answers": [
+        2,
+        1,
+        3,
+        2,
+        3,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2
+      ],
+      "rank": 1,
+      "fit": 90.34093008896382
+    },
+    {
+      "key": "moira",
+      "answers": [
+        1,
+        1,
+        3,
+        0,
+        3,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        0,
+        2,
+        1,
+        2,
+        1
+      ],
+      "rank": 1,
+      "fit": 94.49947766454913
+    },
+    {
+      "key": "orisa",
+      "answers": [
+        2,
+        2,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1,
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "rank": 1,
+      "fit": 91.95041314683043
+    },
+    {
+      "key": "pharah",
+      "answers": [
+        2,
+        2,
+        3,
+        3,
+        0,
+        3,
+        2,
+        2,
+        1,
+        0,
+        0,
+        1,
+        2,
+        3,
+        3,
+        1
+      ],
+      "rank": 1,
+      "fit": 91.35319458533937
+    },
+    {
+      "key": "ramattra",
+      "answers": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1,
+        3,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "rank": 1,
+      "fit": 91.84756279017249
+    },
+    {
+      "key": "reaper",
+      "answers": [
+        3,
+        0,
+        2,
+        0,
+        0,
+        3,
+        1,
+        2,
+        2,
+        0,
+        1,
+        2,
+        2,
+        1,
+        3,
+        3
+      ],
+      "rank": 1,
+      "fit": 94.4738883444895
+    },
+    {
+      "key": "reinhardt",
+      "answers": [
+        3,
+        0,
+        2,
+        1,
+        2,
+        2,
+        2,
+        0,
+        0,
+        2,
+        3,
+        1,
+        3,
+        2,
+        2,
+        1
+      ],
+      "rank": 1,
+      "fit": 95.10446895446611
+    },
+    {
+      "key": "roadhog",
+      "answers": [
+        3,
+        0,
+        1,
+        3,
+        0,
+        2,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        2,
+        3,
+        0
+      ],
+      "rank": 1,
+      "fit": 90.25038556546627
+    },
+    {
+      "key": "shion",
+      "answers": [
+        3,
+        1,
+        3,
+        2,
+        1,
+        3,
+        2,
+        3,
+        3,
+        0,
+        0,
+        0,
+        2,
+        3,
+        3,
+        2
+      ],
+      "rank": 1,
+      "fit": 93.24866476741718
+    },
+    {
+      "key": "sierra",
+      "answers": [
+        2,
+        2,
+        3,
+        2,
+        0,
+        2,
+        2,
+        1,
+        3,
+        1,
+        1,
+        2,
+        2,
+        3,
+        1,
+        2
+      ],
+      "rank": 1,
+      "fit": 93.99974985738521
+    },
+    {
+      "key": "sigma",
+      "answers": [
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        3,
+        0,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        0,
+        1
+      ],
+      "rank": 1,
+      "fit": 90.49901567679827
+    },
+    {
+      "key": "sojourn",
+      "answers": [
+        3,
+        3,
+        2,
+        3,
+        0,
+        2,
+        1,
+        3,
+        3,
+        1,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "rank": 1,
+      "fit": 91.07809619930048
+    },
+    {
+      "key": "soldier-76",
+      "answers": [
+        3,
+        2,
+        3,
+        3,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "rank": 1,
+      "fit": 93.93684083300825
+    },
+    {
+      "key": "sombra",
+      "answers": [
+        1,
+        1,
+        3,
+        3,
+        3,
+        1,
+        2,
+        2,
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        1,
+        2
+      ],
+      "rank": 1,
+      "fit": 92.64467935218858
+    },
+    {
+      "key": "symmetra",
+      "answers": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        2,
+        3,
+        3,
+        3,
+        1,
+        0
+      ],
+      "rank": 1,
+      "fit": 91.58521128144291
+    },
+    {
+      "key": "torbjorn",
+      "answers": [
+        2,
+        2,
+        1,
+        2,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        0,
+        2
+      ],
+      "rank": 1,
+      "fit": 92.05005290848815
+    },
+    {
+      "key": "tracer",
+      "answers": [
+        3,
+        0,
+        3,
+        3,
+        0,
+        3,
+        2,
+        3,
+        2,
+        0,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3
+      ],
+      "rank": 1,
+      "fit": 92.15443718884569
+    },
+    {
+      "key": "vendetta",
+      "answers": [
+        3,
+        0,
+        3,
+        3,
+        0,
+        3,
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        2,
+        3,
+        3,
+        3
+      ],
+      "rank": 1,
+      "fit": 93.0841586502389
+    },
+    {
+      "key": "venture",
+      "answers": [
+        2,
+        0,
+        2,
+        2,
+        0,
+        3,
+        3,
+        3,
+        1,
+        1,
+        0,
+        1,
+        2,
+        3,
+        3,
+        1
+      ],
+      "rank": 1,
+      "fit": 93.84196665902613
+    },
+    {
+      "key": "widowmaker",
+      "answers": [
+        1,
+        3,
+        0,
+        3,
+        0,
+        1,
+        1,
+        2,
+        3,
+        0,
+        0,
+        3,
+        2,
+        3,
+        0,
+        2
+      ],
+      "rank": 1,
+      "fit": 91.68124656108854
+    },
+    {
+      "key": "winston",
+      "answers": [
+        3,
+        0,
+        3,
+        1,
+        3,
+        2,
+        3,
+        2,
+        0,
+        1,
+        3,
+        1,
+        3,
+        3,
+        3,
+        1
+      ],
+      "rank": 1,
+      "fit": 93.21815087671186
+    },
+    {
+      "key": "wrecking-ball",
+      "answers": [
+        3,
+        0,
+        3,
+        1,
+        0,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "rank": 1,
+      "fit": 90.81047383299864
+    },
+    {
+      "key": "wuyang",
+      "answers": [
+        2,
+        2,
+        1,
+        2,
+        3,
+        1,
+        0,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        1,
+        1
+      ],
+      "rank": 1,
+      "fit": 95.118263532466
+    },
+    {
+      "key": "zarya",
+      "answers": [
+        1,
+        1,
+        0,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        3,
+        2,
+        3,
+        2,
+        1,
+        2
+      ],
+      "rank": 1,
+      "fit": 94.68210308531162
+    },
+    {
+      "key": "zenyatta",
+      "answers": [
+        0,
+        3,
+        0,
+        3,
+        3,
+        1,
+        2,
+        0,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        0,
+        2
+      ],
+      "rank": 1,
+      "fit": 91.16070444622024
+    }
+  ],
+  "closestPairs": [
+    {
+      "a": "genji",
+      "b": "shion",
+      "distance": 0.0575,
+      "base": 0.05
+    },
+    {
+      "a": "freja",
+      "b": "sojourn",
+      "distance": 0.08138972745734183,
+      "base": 0.06928203230275509
+    },
+    {
+      "a": "baptiste",
+      "b": "wuyang",
+      "distance": 0.08260407640085654,
+      "base": 0.07071067811865477
+    },
+    {
+      "a": "genji",
+      "b": "tracer",
+      "distance": 0.08467214006289313,
+      "base": 0.07314369419163898
+    },
+    {
+      "a": "doctrine",
+      "b": "mizuki",
+      "distance": 0.0902338541646642,
+      "base": 0.07968688725254613
+    },
+    {
+      "a": "tracer",
+      "b": "wrecking-ball",
+      "distance": 0.09259279563550024,
+      "base": 0.08246211251235322
+    },
+    {
+      "a": "anran",
+      "b": "vendetta",
+      "distance": 0.10697077367416805,
+      "base": 0.09055385138137417
+    },
+    {
+      "a": "mei",
+      "b": "symmetra",
+      "distance": 0.10834579197607766,
+      "base": 0.10099504938362078
+    },
+    {
+      "a": "mizuki",
+      "b": "wuyang",
+      "distance": 0.11424489086592235,
+      "base": 0.10793516572461452
+    },
+    {
+      "a": "dva",
+      "b": "lucio",
+      "distance": 0.1163855686460917,
+      "base": 0.11045361017187261
+    },
+    {
+      "a": "ashe",
+      "b": "cassidy",
+      "distance": 0.11668333173107735,
+      "base": 0.10198039027185571
+    },
+    {
+      "a": "genji",
+      "b": "wrecking-ball",
+      "distance": 0.11730621398274009,
+      "base": 0.1027131929208707
+    },
+    {
+      "a": "shion",
+      "b": "tracer",
+      "distance": 0.1189459105299395,
+      "base": 0.10464224768228177
+    },
+    {
+      "a": "mizuki",
+      "b": "sombra",
+      "distance": 0.11955305689924829,
+      "base": 0.1053565375285274
+    },
+    {
+      "a": "echo",
+      "b": "pharah",
+      "distance": 0.12272405297440359,
+      "base": 0.10908712114635716
+    },
+    {
+      "a": "bastion",
+      "b": "torbjorn",
+      "distance": 0.12388556864609172,
+      "base": 0.11045361017187262
+    },
+    {
+      "a": "orisa",
+      "b": "ramattra",
+      "distance": 0.1256298757516428,
+      "base": 0.10368220676663861
+    },
+    {
+      "a": "ashe",
+      "b": "sierra",
+      "distance": 0.12603883328799856,
+      "base": 0.1041633332799983
+    },
+    {
+      "a": "ana",
+      "b": "zenyatta",
+      "distance": 0.1262426053257397,
+      "base": 0.10440306508910552
+    },
+    {
+      "a": "shion",
+      "b": "wrecking-ball",
+      "distance": 0.12635416441441438,
+      "base": 0.11335784048754635
+    }
+  ],
+  "personalPairs": [
+    {
+      "hero": "mizuki",
+      "a": [
+        2,
+        0,
+        2,
+        3,
+        3,
+        0,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        3
+      ],
+      "analysis": {
+        "title": "상황에 맞춰 균형을 찾는 탐색가",
+        "sentences": [
+          "새로운 팀과 함께 준비하는 모임에서 주도하는 정도를 상황에 맞춰 다르게 선택했어요.",
+          "혼자 맡아 진행하는 시간과 서로 의견을 맞추는 시간을 상황에 맞게 섞으려는 응답이 보여요.",
+          "처음부터 세부 계획을 고정하기보다 직접 해 보면서 다음 순서를 정하는 접근이 편한 쪽으로 보여요.",
+          "문제가 생겼을 때는 여러 신호를 한꺼번에 좇기보다 지금 다룰 수 있는 과제를 먼저 좁히려는 쪽으로 보여요.",
+          "새로운 방법을 탐색하면서 불확실성은 상황에 맞춰 조절하려는 응답이 보여요."
+        ],
+        "tags": [
+          "새로운 가능성 탐색",
+          "눈앞의 과제에 집중",
+          "유연한 판단",
+          "상황에 맞는 주도성"
+        ],
+        "evidence": {
+          "behavior": [
+            {
+              "key": "cooperation",
+              "value": 44.666666666666664,
+              "band": "mid"
+            },
+            {
+              "key": "planning",
+              "value": 33.5,
+              "band": "low"
+            },
+            {
+              "key": "awareness",
+              "value": 33,
+              "band": "low"
+            },
+            {
+              "key": "challenge",
+              "value": 78,
+              "band": "high"
+            },
+            {
+              "key": "risk",
+              "value": 49.07407407407407,
+              "band": "mid"
+            }
+          ],
+          "daily": {
+            "questions": [
+              {
+                "questionId": "opening",
+                "choice": 2,
+                "value": 67
+              },
+              {
+                "questionId": "lead",
+                "choice": 1,
+                "value": 33
+              }
+            ],
+            "value": 50
+          }
+        }
+      },
+      "b": [
+        3,
+        1,
+        2,
+        0,
+        2,
+        1,
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        0,
+        3,
+        0,
+        2
+      ],
+      "other": {
+        "title": "가능성을 여는 주도적 탐색가",
+        "sentences": [
+          "새로운 팀에서는 먼저 움직여 출발을 이끄는 쪽을 골랐어요.",
+          "혼자 맡아 진행하는 시간과 서로 의견을 맞추는 시간을 상황에 맞게 섞으려는 응답이 보여요.",
+          "준비해 둘 부분과 직접 부딪혀 볼 부분을 구분해 가며 계획을 조절하는 방향에 가까워요.",
+          "문제가 생겼을 때는 여러 신호를 한꺼번에 좇기보다 지금 다룰 수 있는 과제를 먼저 좁히려는 쪽으로 보여요.",
+          "새로운 경험에는 관심을 두되 불확실한 요소를 먼저 줄이며 시도하려는 응답이 보여요."
+        ],
+        "tags": [
+          "새로운 가능성 탐색",
+          "신중한 선택",
+          "눈앞의 과제에 집중",
+          "먼저 여는 시작"
+        ],
+        "evidence": {
+          "behavior": [
+            {
+              "key": "cooperation",
+              "value": 44.333333333333336,
+              "band": "mid"
+            },
+            {
+              "key": "planning",
+              "value": 50,
+              "band": "mid"
+            },
+            {
+              "key": "awareness",
+              "value": 33.333333333333336,
+              "band": "low"
+            },
+            {
+              "key": "challenge",
+              "value": 89,
+              "band": "high"
+            },
+            {
+              "key": "risk",
+              "value": 15.555555555555555,
+              "band": "low"
+            }
+          ],
+          "daily": {
+            "questions": [
+              {
+                "questionId": "opening",
+                "choice": 3,
+                "value": 100
+              },
+              {
+                "questionId": "lead",
+                "choice": 3,
+                "value": 100
+              }
+            ],
+            "value": 100
+          }
+        }
+      }
+    },
+    {
+      "hero": "illari",
+      "a": [
+        0,
+        3,
+        0,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1,
+        0,
+        3,
+        1,
+        1
+      ],
+      "analysis": {
+        "title": "함께 답을 찾는 조율가",
+        "sentences": [
+          "새로운 팀에서는 먼저 함께 움직이는 방식을 살펴보는 쪽을 골랐어요.",
+          "여럿이 함께할 때에는 각자의 생각을 맞춰 보며 다음 행동을 정하는 방식이 편할 수 있어요.",
+          "준비해 둘 부분과 직접 부딪혀 볼 부분을 구분해 가며 계획을 조절하는 방향에 가까워요.",
+          "문제가 생겼을 때는 여러 신호를 한꺼번에 좇기보다 지금 다룰 수 있는 과제를 먼저 좁히려는 쪽으로 보여요.",
+          "새로운 경험에는 관심을 두되 불확실한 요소를 먼저 줄이며 시도하려는 응답이 보여요."
+        ],
+        "tags": [
+          "함께 맞추는 호흡",
+          "새로운 가능성 탐색",
+          "눈앞의 과제에 집중",
+          "흐름을 읽는 합류"
+        ],
+        "evidence": {
+          "behavior": [
+            {
+              "key": "cooperation",
+              "value": 100,
+              "band": "high"
+            },
+            {
+              "key": "planning",
+              "value": 50,
+              "band": "mid"
+            },
+            {
+              "key": "awareness",
+              "value": 22.333333333333332,
+              "band": "low"
+            },
+            {
+              "key": "challenge",
+              "value": 77.66666666666667,
+              "band": "high"
+            },
+            {
+              "key": "risk",
+              "value": 32.22222222222222,
+              "band": "low"
+            }
+          ],
+          "daily": {
+            "questions": [
+              {
+                "questionId": "opening",
+                "choice": 0,
+                "value": 0
+              },
+              {
+                "questionId": "lead",
+                "choice": 1,
+                "value": 33
+              }
+            ],
+            "value": 16.5
+          }
+        }
+      },
+      "b": [
+        0,
+        2,
+        2,
+        3,
+        3,
+        1,
+        0,
+        0,
+        2,
+        0,
+        1,
+        3,
+        2,
+        2,
+        0,
+        1
+      ],
+      "other": {
+        "title": "흐름을 살피는 준비형 탐색가",
+        "sentences": [
+          "새로운 팀에서는 먼저 함께 움직이는 방식을 살펴보는 쪽을 골랐어요.",
+          "혼자 맡아 진행하는 시간과 서로 의견을 맞추는 시간을 상황에 맞게 섞으려는 응답이 보여요.",
+          "막연히 시작하기보다는 진행할 순서와 가능한 변수를 정리해 두면 결정을 내리기 쉬운 편일 수 있어요.",
+          "문제가 생기면 눈앞의 답만 찾기보다 주변 반응과 이후에 미칠 영향까지 살펴보려는 경향이 응답에 담겼어요.",
+          "익숙한 방법과 새 방법을 상황에 맞게 고르되 불확실성은 충분히 확인하려는 응답이 보여요."
+        ],
+        "tags": [
+          "신중한 선택",
+          "준비된 선택",
+          "주변 변화를 포착",
+          "흐름을 읽는 합류"
+        ],
+        "evidence": {
+          "behavior": [
+            {
+              "key": "cooperation",
+              "value": 55.333333333333336,
+              "band": "mid"
+            },
+            {
+              "key": "planning",
+              "value": 83.5,
+              "band": "high"
+            },
+            {
+              "key": "awareness",
+              "value": 67,
+              "band": "high"
+            },
+            {
+              "key": "challenge",
+              "value": 55.666666666666664,
+              "band": "mid"
+            },
+            {
+              "key": "risk",
+              "value": 7.777777777777778,
+              "band": "low"
+            }
+          ],
+          "daily": {
+            "questions": [
+              {
+                "questionId": "opening",
+                "choice": 0,
+                "value": 0
+              },
+              {
+                "questionId": "lead",
+                "choice": 0,
+                "value": 0
+              }
+            ],
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "hero": "soldier-76",
+      "a": [
+        2,
+        3,
+        3,
+        3,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "analysis": {
+        "title": "함께 답을 찾는 조율가",
+        "sentences": [
+          "새로운 팀과 함께 준비하는 모임에서 주도하는 정도를 상황에 맞춰 다르게 선택했어요.",
+          "여럿이 함께할 때에는 각자의 생각을 맞춰 보며 다음 행동을 정하는 방식이 편할 수 있어요.",
+          "처음부터 세부 계획을 고정하기보다 직접 해 보면서 다음 순서를 정하는 접근이 편한 쪽으로 보여요.",
+          "문제가 생겼을 때는 여러 신호를 한꺼번에 좇기보다 지금 다룰 수 있는 과제를 먼저 좁히려는 쪽으로 보여요.",
+          "익숙한 방법을 바탕으로 하면서 기회의 불확실성에 따라 접근을 조절하는 편이에요."
+        ],
+        "tags": [
+          "익숙한 방식의 발전",
+          "함께 맞추는 호흡",
+          "눈앞의 과제에 집중",
+          "상황에 맞는 주도성"
+        ],
+        "evidence": {
+          "behavior": [
+            {
+              "key": "cooperation",
+              "value": 67,
+              "band": "high"
+            },
+            {
+              "key": "planning",
+              "value": 33.5,
+              "band": "low"
+            },
+            {
+              "key": "awareness",
+              "value": 33.333333333333336,
+              "band": "low"
+            },
+            {
+              "key": "challenge",
+              "value": 22.333333333333332,
+              "band": "low"
+            },
+            {
+              "key": "risk",
+              "value": 40,
+              "band": "mid"
+            }
+          ],
+          "daily": {
+            "questions": [
+              {
+                "questionId": "opening",
+                "choice": 2,
+                "value": 67
+              },
+              {
+                "questionId": "lead",
+                "choice": 1,
+                "value": 33
+              }
+            ],
+            "value": 50
+          }
+        }
+      },
+      "b": [
+        3,
+        2,
+        0,
+        2,
+        3,
+        2,
+        3,
+        3,
+        1,
+        1,
+        0,
+        3,
+        0,
+        0,
+        1,
+        2
+      ],
+      "other": {
+        "title": "자신의 호흡을 지키는 탐색가",
+        "sentences": [
+          "새로운 팀에서는 먼저 움직여 출발을 이끄는 쪽을 골랐어요.",
+          "함께하는 일에서도 맡은 부분을 스스로 결정할 여지가 있을 때 편하게 움직이는 쪽에 가까워요.",
+          "막연히 시작하기보다는 진행할 순서와 가능한 변수를 정리해 두면 결정을 내리기 쉬운 편일 수 있어요.",
+          "문제가 생겼을 때는 여러 신호를 한꺼번에 좇기보다 지금 다룰 수 있는 과제를 먼저 좁히려는 쪽으로 보여요.",
+          "익숙한 방법을 바탕으로 하면서 기회의 불확실성에 따라 접근을 조절하는 편이에요."
+        ],
+        "tags": [
+          "준비된 선택",
+          "독립적인 역할 수행",
+          "익숙한 방식의 발전",
+          "먼저 여는 시작"
+        ],
+        "evidence": {
+          "behavior": [
+            {
+              "key": "cooperation",
+              "value": 22.333333333333332,
+              "band": "low"
+            },
+            {
+              "key": "planning",
+              "value": 83.5,
+              "band": "high"
+            },
+            {
+              "key": "awareness",
+              "value": 33.333333333333336,
+              "band": "low"
+            },
+            {
+              "key": "challenge",
+              "value": 22.333333333333332,
+              "band": "low"
+            },
+            {
+              "key": "risk",
+              "value": 40,
+              "band": "mid"
+            }
+          ],
+          "daily": {
+            "questions": [
+              {
+                "questionId": "opening",
+                "choice": 3,
+                "value": 100
+              },
+              {
+                "questionId": "lead",
+                "choice": 3,
+                "value": 100
+              }
+            ],
+            "value": 100
+          }
+        }
+      }
+    }
+  ],
+  "elapsedMs": 6475.8836
+}

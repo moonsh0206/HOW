@@ -1,3 +1,4 @@
+import {MOTION_EASING} from '../ui/motion.js';
 // Presentation only: the controller owns API requests and rejects old responses.
 export function createDashboardMapMotion({panel,art,body}){
  const win=panel.ownerDocument.defaultView,media=(win.matchMedia??globalThis.matchMedia)?.call(win,'(prefers-reduced-motion: reduce)');
@@ -5,7 +6,7 @@ export function createDashboardMapMotion({panel,art,body}){
  const timers=new Map();
  const animated=()=>!media?.matches&&typeof body.animate==='function';
  function clear(){for(const a of animations)a.cancel();animations=[];for(const [id,resolve]of timers){win.clearTimeout(id);resolve();}timers.clear();for(const img of art.querySelectorAll('img'))if(img!==image)img.remove();}
- function play(el,frames,options){try{const a=el.animate(frames,{easing:'cubic-bezier(0.22,1,0.36,1)',...options});animations.push(a);return a.finished.catch(()=>{});}catch{return Promise.resolve();}}
+ function play(el,frames,options){try{const a=el.animate(frames,{easing:MOTION_EASING.enter,...options});animations.push(a);return a.finished.catch(()=>{});}catch{return Promise.resolve();}}
  function preload(url){
   if(pending?.url===url)return pending;
   if(!url)return pending={url,promise:Promise.resolve(null)};

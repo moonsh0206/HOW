@@ -1,0 +1,846 @@
+{
+  "date": "2026-12-08 KST",
+  "browser": "Desktop Chrome; emulated mobile viewport",
+  "responsive": [
+    {
+      "width": 320,
+      "lang": "ko",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgb(16, 21, 30)), radial-gradient(at 0px 0px, rgba(249, 158, 26, 0.07), rgba(0, 0, 0, 0) 52%), radial-gradient(at 100% 22%, rgba(66, 139, 208, 0.1), rgba(0, 0, 0, 0) 65%), linear-gradient(145deg, rgb(24, 35, 54), rgb(19, 27, 39) 85%)",
+      "optionHeight": 70,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgb(16, 21, 30)), radial-gradient(at 0px 0px, rgba(249, 158, 26, 0.07), rgba(0, 0, 0, 0) 52%), radial-gradient(at 100% 22%, rgba(66, 139, 208, 0.1), rgba(0, 0, 0, 0) 65%), linear-gradient(145deg, rgb(24, 35, 54), rgb(19, 27, 39) 85%)",
+      "optionHeight": 70,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 320,
+      "lang": "ja",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgb(16, 21, 30)), radial-gradient(at 0px 0px, rgba(249, 158, 26, 0.07), rgba(0, 0, 0, 0) 52%), radial-gradient(at 100% 22%, rgba(66, 139, 208, 0.1), rgba(0, 0, 0, 0) 65%), linear-gradient(145deg, rgb(24, 35, 54), rgb(19, 27, 39) 85%)",
+      "optionHeight": 70,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 375,
+      "lang": "ko",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgb(16, 21, 30)), radial-gradient(at 0px 0px, rgba(249, 158, 26, 0.07), rgba(0, 0, 0, 0) 52%), radial-gradient(at 100% 22%, rgba(66, 139, 208, 0.1), rgba(0, 0, 0, 0) 65%), linear-gradient(145deg, rgb(24, 35, 54), rgb(19, 27, 39) 85%)",
+      "optionHeight": 68,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 375,
+      "lang": "en",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgb(16, 21, 30)), radial-gradient(at 0px 0px, rgba(249, 158, 26, 0.07), rgba(0, 0, 0, 0) 52%), radial-gradient(at 100% 22%, rgba(66, 139, 208, 0.1), rgba(0, 0, 0, 0) 65%), linear-gradient(145deg, rgb(24, 35, 54), rgb(19, 27, 39) 85%)",
+      "optionHeight": 68,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 375,
+      "lang": "ja",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgb(16, 21, 30)), radial-gradient(at 0px 0px, rgba(249, 158, 26, 0.07), rgba(0, 0, 0, 0) 52%), radial-gradient(at 100% 22%, rgba(66, 139, 208, 0.1), rgba(0, 0, 0, 0) 65%), linear-gradient(145deg, rgb(24, 35, 54), rgb(19, 27, 39) 85%)",
+      "optionHeight": 68,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "lang": "ko",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgb(16, 21, 30)), radial-gradient(at 0px 0px, rgba(249, 158, 26, 0.07), rgba(0, 0, 0, 0) 52%), radial-gradient(at 100% 22%, rgba(66, 139, 208, 0.1), rgba(0, 0, 0, 0) 65%), linear-gradient(145deg, rgb(24, 35, 54), rgb(19, 27, 39) 85%)",
+      "optionHeight": 68,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgb(16, 21, 30)), radial-gradient(at 0px 0px, rgba(249, 158, 26, 0.07), rgba(0, 0, 0, 0) 52%), radial-gradient(at 100% 22%, rgba(66, 139, 208, 0.1), rgba(0, 0, 0, 0) 65%), linear-gradient(145deg, rgb(24, 35, 54), rgb(19, 27, 39) 85%)",
+      "optionHeight": 68,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "lang": "ja",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgb(16, 21, 30)), radial-gradient(at 0px 0px, rgba(249, 158, 26, 0.07), rgba(0, 0, 0, 0) 52%), radial-gradient(at 100% 22%, rgba(66, 139, 208, 0.1), rgba(0, 0, 0, 0) 65%), linear-gradient(145deg, rgb(24, 35, 54), rgb(19, 27, 39) 85%)",
+      "optionHeight": 68,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 430,
+      "lang": "ko",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgb(16, 21, 30)), radial-gradient(at 0px 0px, rgba(249, 158, 26, 0.07), rgba(0, 0, 0, 0) 52%), radial-gradient(at 100% 22%, rgba(66, 139, 208, 0.1), rgba(0, 0, 0, 0) 65%), linear-gradient(145deg, rgb(24, 35, 54), rgb(19, 27, 39) 85%)",
+      "optionHeight": 68,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 430,
+      "lang": "en",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgb(16, 21, 30)), radial-gradient(at 0px 0px, rgba(249, 158, 26, 0.07), rgba(0, 0, 0, 0) 52%), radial-gradient(at 100% 22%, rgba(66, 139, 208, 0.1), rgba(0, 0, 0, 0) 65%), linear-gradient(145deg, rgb(24, 35, 54), rgb(19, 27, 39) 85%)",
+      "optionHeight": 68,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 430,
+      "lang": "ja",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 7%, rgba(0, 0, 0, 0) 93%, rgb(16, 21, 30)), radial-gradient(at 0px 0px, rgba(249, 158, 26, 0.07), rgba(0, 0, 0, 0) 52%), radial-gradient(at 100% 22%, rgba(66, 139, 208, 0.1), rgba(0, 0, 0, 0) 65%), linear-gradient(145deg, rgb(24, 35, 54), rgb(19, 27, 39) 85%)",
+      "optionHeight": 68,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 768,
+      "lang": "ko",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0) 88%, rgb(16, 21, 30)), radial-gradient(at 8% 12%, rgba(249, 158, 26, 0.094), rgba(0, 0, 0, 0) 48%), radial-gradient(at 100% 24%, rgba(66, 139, 208, 0.17), rgba(0, 0, 0, 0) 62%), linear-gradient(145deg, rgb(28, 41, 59), rgb(19, 27, 39) 85%)",
+      "optionHeight": 72,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 768,
+      "lang": "en",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0) 88%, rgb(16, 21, 30)), radial-gradient(at 8% 12%, rgba(249, 158, 26, 0.094), rgba(0, 0, 0, 0) 48%), radial-gradient(at 100% 24%, rgba(66, 139, 208, 0.17), rgba(0, 0, 0, 0) 62%), linear-gradient(145deg, rgb(28, 41, 59), rgb(19, 27, 39) 85%)",
+      "optionHeight": 72,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 768,
+      "lang": "ja",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0) 88%, rgb(16, 21, 30)), radial-gradient(at 8% 12%, rgba(249, 158, 26, 0.094), rgba(0, 0, 0, 0) 48%), radial-gradient(at 100% 24%, rgba(66, 139, 208, 0.17), rgba(0, 0, 0, 0) 62%), linear-gradient(145deg, rgb(28, 41, 59), rgb(19, 27, 39) 85%)",
+      "optionHeight": 72,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "lang": "ko",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0) 88%, rgb(16, 21, 30)), radial-gradient(at 8% 12%, rgba(249, 158, 26, 0.094), rgba(0, 0, 0, 0) 48%), radial-gradient(at 100% 24%, rgba(66, 139, 208, 0.17), rgba(0, 0, 0, 0) 62%), linear-gradient(145deg, rgb(28, 41, 59), rgb(19, 27, 39) 85%)",
+      "optionHeight": 72,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0) 88%, rgb(16, 21, 30)), radial-gradient(at 8% 12%, rgba(249, 158, 26, 0.094), rgba(0, 0, 0, 0) 48%), radial-gradient(at 100% 24%, rgba(66, 139, 208, 0.17), rgba(0, 0, 0, 0) 62%), linear-gradient(145deg, rgb(28, 41, 59), rgb(19, 27, 39) 85%)",
+      "optionHeight": 72,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "lang": "ja",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0) 88%, rgb(16, 21, 30)), radial-gradient(at 8% 12%, rgba(249, 158, 26, 0.094), rgba(0, 0, 0, 0) 48%), radial-gradient(at 100% 24%, rgba(66, 139, 208, 0.17), rgba(0, 0, 0, 0) 62%), linear-gradient(145deg, rgb(28, 41, 59), rgb(19, 27, 39) 85%)",
+      "optionHeight": 72,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "lang": "ko",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0) 88%, rgb(16, 21, 30)), radial-gradient(at 8% 12%, rgba(249, 158, 26, 0.094), rgba(0, 0, 0, 0) 48%), radial-gradient(at 100% 24%, rgba(66, 139, 208, 0.17), rgba(0, 0, 0, 0) 62%), linear-gradient(145deg, rgb(28, 41, 59), rgb(19, 27, 39) 85%)",
+      "optionHeight": 72,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "lang": "en",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0) 88%, rgb(16, 21, 30)), radial-gradient(at 8% 12%, rgba(249, 158, 26, 0.094), rgba(0, 0, 0, 0) 48%), radial-gradient(at 100% 24%, rgba(66, 139, 208, 0.17), rgba(0, 0, 0, 0) 62%), linear-gradient(145deg, rgb(28, 41, 59), rgb(19, 27, 39) 85%)",
+      "optionHeight": 72,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "lang": "ja",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0) 88%, rgb(16, 21, 30)), radial-gradient(at 8% 12%, rgba(249, 158, 26, 0.094), rgba(0, 0, 0, 0) 48%), radial-gradient(at 100% 24%, rgba(66, 139, 208, 0.17), rgba(0, 0, 0, 0) 62%), linear-gradient(145deg, rgb(28, 41, 59), rgb(19, 27, 39) 85%)",
+      "optionHeight": 72,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "lang": "ko",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0) 88%, rgb(16, 21, 30)), radial-gradient(at 8% 12%, rgba(249, 158, 26, 0.094), rgba(0, 0, 0, 0) 48%), radial-gradient(at 100% 24%, rgba(66, 139, 208, 0.17), rgba(0, 0, 0, 0) 62%), linear-gradient(145deg, rgb(28, 41, 59), rgb(19, 27, 39) 85%)",
+      "optionHeight": 72,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "lang": "en",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0) 88%, rgb(16, 21, 30)), radial-gradient(at 8% 12%, rgba(249, 158, 26, 0.094), rgba(0, 0, 0, 0) 48%), radial-gradient(at 100% 24%, rgba(66, 139, 208, 0.17), rgba(0, 0, 0, 0) 62%), linear-gradient(145deg, rgb(28, 41, 59), rgb(19, 27, 39) 85%)",
+      "optionHeight": 72,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "lang": "ja",
+      "overflow": false,
+      "frame": true,
+      "background": "linear-gradient(90deg, rgb(16, 21, 30), rgba(0, 0, 0, 0) 12%, rgba(0, 0, 0, 0) 88%, rgb(16, 21, 30)), radial-gradient(at 8% 12%, rgba(249, 158, 26, 0.094), rgba(0, 0, 0, 0) 48%), radial-gradient(at 100% 24%, rgba(66, 139, 208, 0.17), rgba(0, 0, 0, 0) 62%), linear-gradient(145deg, rgb(28, 41, 59), rgb(19, 27, 39) 85%)",
+      "optionHeight": 72,
+      "buttonHeight": 44,
+      "font": "\"Pretendard Variable\", system-ui, sans-serif",
+      "weight": "800",
+      "errors": []
+    },
+    {
+      "fontCompare": [
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "600",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "700",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Noto Sans KR",
+          "weight": "800",
+          "status": "loaded"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920",
+          "status": "loaded"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920",
+          "status": "loaded"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920",
+          "status": "loaded"
+        },
+        {
+          "family": "\"Gmarket QA\"",
+          "weight": "700",
+          "status": "loaded"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "width": 390,
+      "firstFade": {
+        "t": 7342.600000008941,
+        "phase": "blackout",
+        "video": 5.767958,
+        "black": "0",
+        "overlay": true,
+        "result": false,
+        "bodyPosition": "fixed"
+      },
+      "midFade": {
+        "t": 7826.100000008941,
+        "phase": "blackout",
+        "video": 6.25046,
+        "black": "0.527924",
+        "overlay": true,
+        "result": false,
+        "bodyPosition": "fixed"
+      },
+      "firstResult": {
+        "t": 8346.20000000298,
+        "phase": "result-ready",
+        "black": "1",
+        "overlay": true,
+        "result": true,
+        "score": "68.4%",
+        "bodyPosition": "fixed"
+      },
+      "opacitySteps": 58,
+      "frameLightOffsets": [
+        "-9.24833px",
+        "-16.7389px"
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "firstFade": {
+        "t": 6991.399999991059,
+        "phase": "blackout",
+        "video": 5.587338,
+        "black": "0",
+        "overlay": true,
+        "result": false,
+        "bodyPosition": "fixed"
+      },
+      "midFade": {
+        "t": 7557.79999999702,
+        "phase": "blackout",
+        "video": 6.153463,
+        "black": "0.50755",
+        "overlay": true,
+        "result": false,
+        "bodyPosition": "fixed"
+      },
+      "firstResult": {
+        "t": 8179.899999991059,
+        "phase": "result-ready",
+        "black": "1",
+        "overlay": true,
+        "result": true,
+        "score": "68.4%",
+        "bodyPosition": "fixed"
+      },
+      "opacitySteps": 68,
+      "frameLightOffsets": [
+        "-23.5714px",
+        "-39.8164px"
+      ],
+      "errors": []
+    }
+  ],
+  "wideFraming": [
+    {
+      "key": "ashe",
+      "sources": [
+        {
+          "src": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt92f7f37e3c25be11/633904ba2dc7636608cc711e/OVERWATCH_WEBSITE_CHARACTER_CAPTURE_AsheBOB_WEB_16x9_1920x1080p30_H264.mp4",
+          "fit": "cover",
+          "muted": true,
+          "inline": true
+        },
+        {
+          "src": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt92f7f37e3c25be11/633904ba2dc7636608cc711e/OVERWATCH_WEBSITE_CHARACTER_CAPTURE_AsheBOB_WEB_16x9_1920x1080p30_H264.mp4",
+          "fit": "contain",
+          "muted": true,
+          "inline": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "key": "freja",
+      "sources": [
+        {
+          "src": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt0f46a91401108ecd/67ec70cad23f495772d031d0/0319_FREJA_BolaShot_GH_01.mp4",
+          "fit": "cover",
+          "muted": true,
+          "inline": true
+        },
+        {
+          "src": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt0f46a91401108ecd/67ec70cad23f495772d031d0/0319_FREJA_BolaShot_GH_01.mp4",
+          "fit": "contain",
+          "muted": true,
+          "inline": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "key": "lucio",
+      "sources": [
+        {
+          "src": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt286461dc60c11e54/6339062d2dc7636608cc712e/OVERWATCH_WEBSITE_CHARACTER_CAPTURE_LucioSoundBarrier_WEB_16x9_1920x1080p30_H264.mp4",
+          "fit": "cover",
+          "muted": true,
+          "inline": true
+        },
+        {
+          "src": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt286461dc60c11e54/6339062d2dc7636608cc712e/OVERWATCH_WEBSITE_CHARACTER_CAPTURE_LucioSoundBarrier_WEB_16x9_1920x1080p30_H264.mp4",
+          "fit": "contain",
+          "muted": true,
+          "inline": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "key": "sigma",
+      "sources": [
+        {
+          "src": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt0b7ebce3a7a4369a/63390878ed7dcc6a002803e0/OVERWATCH_WEBSITE_CHARACTER_CAPTURE_SigmaGravaticFlux_WEB_16x9_1920x1080p30_H264.mp4",
+          "fit": "cover",
+          "muted": true,
+          "inline": true
+        },
+        {
+          "src": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt0b7ebce3a7a4369a/63390878ed7dcc6a002803e0/OVERWATCH_WEBSITE_CHARACTER_CAPTURE_SigmaGravaticFlux_WEB_16x9_1920x1080p30_H264.mp4",
+          "fit": "contain",
+          "muted": true,
+          "inline": true
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

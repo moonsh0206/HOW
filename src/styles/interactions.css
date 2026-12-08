@@ -1,19 +1,19 @@
 /* Motion only: no layout dimensions, route state or data dependencies. */
 .site-header .desktop-header-link,.main-menu>a{transition:color 180ms,background-color 180ms}
-.site-header .desktop-header-link::after,.main-menu>a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:center;opacity:0;transition:transform 180ms ease-out,opacity 180ms}
+.site-header .desktop-header-link::after,.main-menu>a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:center;opacity:0;transition:transform var(--motion-hover) var(--ease-enter),opacity 180ms}
 .main-menu>a{position:relative}
 .site-header .desktop-header-link[aria-current=page]::after,.main-menu>a[aria-current=page]::after{transform:scaleX(1);opacity:1}
-button{transition:background-color 160ms,color 160ms,border-color 160ms,filter 160ms,transform 140ms}
+button{transition:background-color var(--motion-fast),color var(--motion-fast),border-color var(--motion-fast),filter var(--motion-fast),transform var(--motion-press)}
 @media(prefers-reduced-motion:no-preference){button:not(:disabled):not([aria-disabled=true]):not(.filter-combobox-trigger):not(.filter-option):not(.player-favorite):not(.player-profile-favorite):not(.favorite-button):active{transform:scale(.98)}}
 button:disabled,button[aria-disabled=true]{cursor:not-allowed;filter:none}
-.filter-combobox-trigger,.filter-option{transition:background-color 160ms,border-color 160ms,color 160ms}
-.filter-combobox-popup:not([hidden]){animation:how-popup-in 160ms ease-out}
+.filter-combobox-trigger,.filter-option{transition:background-color var(--motion-fast),border-color var(--motion-fast),color var(--motion-fast)}
+.filter-combobox-popup:not([hidden]){animation:how-popup-in var(--motion-fast) var(--ease-enter)}
 @keyframes how-popup-in{from{opacity:.65;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
-#player-results .player-result-card,.hero-card{transition:transform 200ms ease-out}
-#player-results .player-result-card>a,.hero-card{transition:transform 200ms ease-out,border-color 200ms,background-color 200ms}
+#player-results .player-result-card,.hero-card{transition:transform var(--motion-card) var(--ease-enter)}
+#player-results .player-result-card>a,.hero-card{transition:transform var(--motion-card) var(--ease-enter),border-color 200ms,background-color 200ms}
 #hero-rows tr{transition:background-color 180ms}
 /* Stars stay transparent, including pressed/hover. Focus outlines stay visible. */
-#player-results .player-favorite,#player-profile .player-profile-favorite,.favorite-button,.hero-card .favorite-button{transition:color 160ms;background:transparent;border-color:transparent;box-shadow:none}
+#player-results .player-favorite,#player-profile .player-profile-favorite,.favorite-button,.hero-card .favorite-button{transition:color var(--motion-fast);background:transparent;border-color:transparent;box-shadow:none}
 #player-results .player-favorite:is(:hover,:focus,:active,[aria-pressed=true]),#player-profile .player-profile-favorite:is(:hover,:focus,:active,[aria-pressed=true]),.favorite-button:is(:hover,:focus,:active,[aria-pressed=true]),.hero-card .favorite-button:is(:hover,:focus,:active,[aria-pressed=true]){background:transparent;border-color:transparent;box-shadow:none;filter:none;transform:none}
 @media(hover:hover) and (pointer:fine){
  .site-header .desktop-header-link:not([aria-current=page]):hover,.main-menu>a:not([aria-current=page]):hover{color:#f3dcc0;background:#f99e1a04}

@@ -70,3 +70,7 @@
 - Git Commit/Push/PR/배포 및 예약 자동화 활성화 없음.
 
 320px에서도 두 열을 유지하므로 오른쪽 열은 약 122px로 좁으며 긴 패치 설명과 이유를 펼치면 세로 길이는 늘어난다. 읽을 수 없는 글자 크기로 줄이거나 내용을 자르지 않았다. 긴 콘텐츠가 있는 화면의 좌우 높이 차이는 남을 수 있다. 실제 터치 기기의 손가락 조작·Safari/Firefox·브라우저 텍스트 확대는 별도 검증하지 않았다.
+
+## 2026-12-08 공통 디자인 시스템 확장
+
+기존 반응형 구현 기록은 보존했다. 이후 공통 색/타입/모션/버튼/상태 구조와 전체 검증은 [HOW Unified Design System](HOW-UNIFIED-DESIGN-SYSTEM.md), [Motion System](HOW-MOTION-SYSTEM.md), [QA](HOW-DESIGN-POLISH-QA.md)에 정리한다. 동일 규칙을 이 문서에 중복 복제하지 않는다.

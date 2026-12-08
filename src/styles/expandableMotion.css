@@ -1,0 +1,3 @@
+﻿details>summary{cursor:pointer}details[data-expand-state]>summary::after{transition:transform 300ms cubic-bezier(.22,1,.36,1)}details[data-expand-state=open]>summary::after{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){details>summary::after{transition:none}}
+.tier-tooltip:popover-open{animation:how-popover-enter 180ms ease-out both}@keyframes how-popover-enter{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.tier-tooltip:popover-open{animation:none}}
