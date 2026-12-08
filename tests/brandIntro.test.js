@@ -54,3 +54,19 @@ test('default header reuses the completed intro artwork before JS and keeps foot
  assert.equal(asset,LOGO_MARKUP.replace('viewBox="0 0 439 217"','viewBox="78.6 53.35 297.8 119.53"').replace('width="1756" height="868"','width="297.8" height="119.53"'));
  assert(!asset.includes('class="how-brand-logo how-brand-deploy"'));
 });
+
+test('Hero Match external entries play even after a dashboard visit; reload/back/reduced motion do not replay',()=>{
+ for(const base of ['/HOW/','/'])for(const lang of ['ko','en','ja'])for(const code of ['', '#/find-your-hero/result/0123012301230123','#/find-your-hero/result/v11-0123012301230123']){
+  const storage=memory();storage.setItem(INTRO_SESSION_KEY,'1');const location=new URL('https://example.test'+base+lang+'/find-your-hero'+code);
+  assert(consumeIntroVisit({location,base,storage}));
+  for(const options of [{reduced:true},{navigationType:'reload'},{navigationType:'back_forward'}])assert.equal(consumeIntroVisit({location,base,storage,...options}),false);
+ }
+ assert(consumeIntroVisit({location:new URL('https://example.test/HOW/#/find-your-hero/result/v11-0123012301230123'),base:'/HOW/',storage:memory()}));
+});
+test('shared result logo deploys and reveals Hero Match; navigation/skip safely remove the overlay',()=>{
+ for(const cancel of [false,true]){
+  const h=harness({path:'/HOW/ko/find-your-hero#/find-your-hero/result/v11-0123012301230123'});
+  try{const section=h.win.document.createElement('section');section.id='hero-match-page';section.innerHTML='<button data-match-action="restart">Again</button>';h.win.document.querySelector('main').append(section);h.step(0);h.step(2100);h.step(2400);h.step(2650);assert(h.animations.some(a=>a.target===section&&a.options.duration===750));if(cancel)h.intro.skip();else h.step(3400);assert(h.intro.getState().done);assert.equal(h.win.document.querySelector('.how-brand-intro'),null);assert.equal(h.win.document.querySelector('main').inert,false);assert.equal(h.win.document.activeElement,section.querySelector('button'));assert(h.win.location.hash.includes('v11-0123012301230123'));}
+  finally{h.close();}
+ }
+});

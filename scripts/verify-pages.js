@@ -1,3 +1,5 @@
+import {JSDOM} from 'jsdom';
+import {heroMatchSocialMetadata} from './hero-match-social.js';
 import {normalizeHeroMapArchive} from '../src/services/heroMapArchiveSource.js';
 import {validateRankArchive} from '../src/models/rankArchiveModel.js';
 import {LANGUAGES} from '../src/i18n/i18n.js';
@@ -90,6 +92,17 @@ for (const entry of manifest.snapshots) {
   snapshotFiles.add(entry.file); local.add(`${base}data/snapshots/${entry.file}`);
 }
 assert((await readdir(path.join(root, 'data/snapshots'))).every(file => snapshotFiles.has(file)), 'Unexpected file in snapshot output');
+for(const language of LANGUAGES){
+ const page=await readFile(path.join(root,language,'find-your-hero/index.html'),'utf8');
+ const doc=new JSDOM(page).window.document;
+ const expected=heroMatchSocialMetadata({language,base,origin:process.env.VITE_SITE_ORIGIN??'https://moonsh0206.github.io'});
+ for(const [key,value] of Object.entries(expected.properties))assert.equal(doc.querySelector('meta[property="'+key+'"]').content,value);
+ for(const [key,value] of Object.entries(expected.names))assert.equal(doc.querySelector('meta[name="'+key+'"]').content,value);
+ const ref=base+'assets/hero-match/social/cover-'+language+'.png';
+ const png=await readFile(path.join(root,ref.slice(base.length)));
+ assert.equal(png.toString('hex',0,8),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
+ local.add(ref);local.add(base+language+'/find-your-hero/');
+}
 const httpOrigin = process.argv[2];
 if (httpOrigin) {
   const origin = new URL(httpOrigin);
@@ -100,6 +113,8 @@ if (httpOrigin) {
     const type = response.headers.get('content-type') ?? '';
     if (ref.endsWith('.js')) assert(/javascript/.test(type), 'JS returned fallback HTML');
     if (ref.endsWith('.css')) assert(/text\/css/.test(type), 'CSS returned fallback HTML');
+    if (ref.endsWith('.png')) assert(/image\/png/.test(type), 'PNG returned fallback HTML');
+    if (ref.endsWith('/find-your-hero/')) assert(/text\/html/.test(type), 'Social entry is not HTML');
     if (ref.endsWith('.jpg')) assert(/image\/jpeg/.test(type), 'Image returned fallback HTML');
     if (ref.endsWith('.json')) assert(/application\/json/.test(type), 'Snapshot returned fallback HTML');
   }

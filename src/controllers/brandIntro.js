@@ -5,7 +5,7 @@ import {t} from '../i18n/i18n.js';
 export const INTRO_SESSION_KEY='how:brand-intro:v1';
 export const INTRO_TIMING=Object.freeze({complete:2100,flight:2400,land:3250,reveal:2650,end:3400,watchdog:5000});
 export function consumeIntroVisit({location,base='/',storage,reduced=false,navigationType='navigate'}){
- try{const visited=storage.getItem(INTRO_SESSION_KEY);storage.setItem(INTRO_SESSION_KEY,'1');const path=location.pathname.startsWith(base)?location.pathname.slice(base.length).replace(/(?:\/)?index\.html$/,'').replace(/\/$/,''):null;return !visited&&!reduced&&navigationType==='navigate'&&path!==null&&/^(?:(?:ko|en|ja)(?:\/dashboard)?)?$/.test(path)&&routeHash(location,base)==='#/dashboard';}catch{return false;}
+ try{const visited=storage.getItem(INTRO_SESSION_KEY);storage.setItem(INTRO_SESSION_KEY,'1');const path=location.pathname.startsWith(base)?location.pathname.slice(base.length).replace(/(?:\/)?index\.html$/,'').replace(/\/$/,''):null;const hash=routeHash(location,base),heroEntry=path!==null&&/^(?:(?:ko|en|ja)\/find-your-hero)?$/.test(path)&&/^#\/find-your-hero(?:\/result\/(?:v11-)?[0-3]{16})?$/.test(hash);return !reduced&&navigationType==='navigate'&&(heroEntry||(!visited&&path!==null&&/^(?:(?:ko|en|ja)(?:\/dashboard)?)?$/.test(path)&&hash==='#/dashboard'));}catch{return false;}
 }
 export function introGeometry(viewport,target,art={x:0,y:0,width:439,height:217}){
  const width=Math.min(680,viewport.width*.88),height=width*217/439;
@@ -23,7 +23,8 @@ export function createBrandIntro({document:doc=document,window:win=window,base='
  let logo=null;if(allowed){const template=doc.createElement('template');template.innerHTML=LOGO_MARKUP;logo=template.content.firstElementChild;logo.setAttribute('aria-label','HOW · HUB OVERWATCH');}
  let host=null,overlay=null,backdrop=null,skip=null,frame=null,watchdog=null,started=null,flight=null,reveal=null,resizeObserver=null,done=!allowed,disposed=false,phase='idle',overflow='',inertBefore=[],returnFocus=null,geometry=null,art={x:0,y:0,width:439,height:217};
  const viewport=()=>({width:win.innerWidth,height:win.innerHeight});
- const route=()=>routeHash(win.location,base)==='#/dashboard';
+ const entryRoute=routeHash(win.location,base),heroEntry=entryRoute.startsWith('#/find-your-hero');
+ const route=()=>routeHash(win.location,base)===entryRoute;
  function styleAt(rect){Object.assign(logo.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',transform:'none',transformOrigin:'0 0',zIndex:'2002'});}
  function center(){const v=viewport(),r=introGeometry(v,{left:0,top:0,width:120,height:32}).from;styleAt(r);}
  function setPhase(value){phase=value;if(overlay)overlay.dataset.phase=value;}
@@ -42,7 +43,7 @@ export function createBrandIntro({document:doc=document,window:win=window,base='
   for(const [element,inert,attribute]of inertBefore){element.inert=inert;if(!attribute)element.removeAttribute('inert');}inertBefore=[];
   skip?.removeEventListener('click',skipClick);overlay?.remove();overlay=null;skip=null;backdrop=null;flight=null;reveal=null;stopListeners();
   if(focus&&!doc.hidden&&route()){
-   const target=doc.querySelector('#dashboard-filter-host .filter-combobox-trigger:not(:disabled)')??doc.querySelector('[data-dashboard-cycle]');target?.focus?.({preventScroll:true});
+   const target=heroEntry?doc.querySelector('#hero-match-page [data-match-action=start],#hero-match-page [data-match-action=restart]'):(doc.querySelector('#dashboard-filter-host .filter-combobox-trigger:not(:disabled)')??doc.querySelector('[data-dashboard-cycle]'));target?.focus?.({preventScroll:true});
   }else if(returnFocus?.isConnected&&returnFocus!==doc.body&&doc.activeElement===doc.body&&!doc.hidden)returnFocus.focus?.({preventScroll:true});
  }
  function move(elapsed,rebase=false){
@@ -62,7 +63,7 @@ export function createBrandIntro({document:doc=document,window:win=window,base='
    if(elapsed>=INTRO_TIMING.complete&&phase==='deploy'){logo.classList.remove('how-brand-deploy');measureArtwork();setPhase('hold');}
    if(elapsed>=INTRO_TIMING.flight&&phase==='hold'){setPhase('flight');move(elapsed);}
    if(done)return;
-   if(elapsed>=INTRO_TIMING.reveal&&!reveal){const dashboard=doc.querySelector('#dashboard-page');if(dashboard?.animate){reveal=dashboard.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:750,easing:'cubic-bezier(0.22,1,0.36,1)',fill:'forwards'});backdrop?.animate([{opacity:1},{opacity:0}],{duration:650,easing:'ease-out',fill:'forwards'});}else{finish('unsupported');return;}}
+   if(elapsed>=INTRO_TIMING.reveal&&!reveal){const dashboard=doc.querySelector(heroEntry?'#hero-match-page':'#dashboard-page');if(dashboard?.animate){reveal=dashboard.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:750,easing:'cubic-bezier(0.22,1,0.36,1)',fill:'forwards'});backdrop?.animate([{opacity:1},{opacity:0}],{duration:650,easing:'ease-out',fill:'forwards'});}else{finish('unsupported');return;}}
    if(elapsed>=INTRO_TIMING.land)setPhase('landed');frame=requestFrame(tick);
   }catch{finish('error');}
  }
