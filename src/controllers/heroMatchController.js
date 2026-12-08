@@ -68,10 +68,11 @@ export function createHeroMatchController({root,heroModel,model=createHeroMatchM
   status('shareBusy','pending');
   try{
    if(action==='download'){await downloadHeroMatchCard(result,url);status('savedCard','success');}
-   else if(action==='share'&&typeof navigator.share==='function'){
+   else if(action==='share'){
+    // Keep the native call on the original click stack: no timer, fetch, or image export first.
+    if(typeof navigator.share!=='function'){alternatives();status('shareUnavailable','fallback');return;}
     await navigator.share({title:'HOW · '+m('result')+' · '+l(result.top[0].hero.name),text:l(result.top[0].hero.name)+' · '+result.top[0].score.toFixed(1)+'% · Hero Match v'+result.version,url});status('shareSuccess','success');
    }else{
-    if(action==='share')alternatives();
     await navigator.clipboard.writeText(url);status('copied','success');
    }
   }catch(error){

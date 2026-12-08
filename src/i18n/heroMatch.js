@@ -1,5 +1,6 @@
 import {getLanguage} from './i18n.js';
 const entries={
+ shareUnavailable:['이 브라우저에서는 링크 복사 또는 이미지 저장으로 공유할 수 있습니다.','Share by copying the link or saving the image in this browser.','このブラウザーではリンクのコピーか画像の保存で共有できます。'],
  personalityHeading:['검사로 알아본 나의 성격','Your personality through your answers','回答から見えるあなたの傾向'],
  statsLoading:['검사 통계를 불러오고 있습니다','Loading community results','診断の統計を読み込んでいます'],
  shareAction:['결과 공유하기','Share my result','結果をシェアする'],
