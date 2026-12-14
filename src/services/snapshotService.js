@@ -52,7 +52,7 @@ export function createSnapshotService({ base = '/', fetcher = globalThis.fetch, 
         for(const [batchId,rows] of batches)if(!snapshots.some(s=>s.batchId===batchId))gaps.push({batchId,collectedAt:rows.map(s=>s.collectedAt).sort().at(-1),filters:{...filters},reason:'incomplete-or-incompatible-batch'});
         return {snapshots,warnings:parts.flatMap(p=>p.warnings),gaps,observedUntil:new Date(now()).toISOString()};
       }
-      if (![7,30].includes(days)) throw new Error('지원하지 않는 이력 기간입니다.');
+      if (![7,30,90].includes(days)) throw new Error('지원하지 않는 이력 기간입니다.');
       if (!['range','patch','compare'].includes(scope)) throw new Error('지원하지 않는 이력 보기입니다.');
       const data = await index(), end = now(), start = scope === 'range' ? end - days * 86400000 : -Infinity;
       const entries = data.snapshots.filter(entry => matches(entry, filters) && Date.parse(entry.collectedAt) >= start && Date.parse(entry.collectedAt) <= end);
