@@ -21,11 +21,11 @@ export function renderPerkComparison(items,comparison){
  const text=items.map((item,i)=>`${item.name} ${comparison.entries[i].selectionRate.toFixed(1)}%`).join(' · '),bar=node('div',undefined,'perk-pair-bar');bar.setAttribute('role','img');bar.setAttribute('aria-label',text);
  for(const [i,e]of comparison.entries.entries()){const fill=node('span',undefined,i===0?'perk-pair-left':'perk-pair-right');fill.style.width=e.selectionRate+'%';bar.append(fill);}
  // Text is independent of the fills: tiny or incomplete rates remain readable
- // above narrow segments without giving fills a misleading minimum width.
+ // inside the track without giving fills a misleading minimum width.
  const spread=comparison.partial||comparison.entries.some(e=>e.selectionRate<20);bar.dataset.labelLayout=spread?'spread':'segments';box.dataset.labelLayout=bar.dataset.labelLayout;
  const labels=node('span',undefined,'perk-bar-labels');labels.setAttribute('aria-hidden','true');let offset=0;
  for(const [i,e]of comparison.entries.entries()){const value=node('span',e.selectionRate.toFixed(1)+'%',`perk-bar-value perk-bar-value-${i===0?'left':'right'}`);value.style.left=(spread?(i===0?25:75):offset+e.selectionRate/2)+'%';offset+=e.selectionRate;labels.append(value);}
- box.append(bar);if(spread)box.append(labels);else bar.append(labels);if(comparison.partial)box.append(node('small',t('perk.pairPartial')));return box;
+ box.append(bar);bar.append(labels);if(comparison.partial)box.append(node('small',t('perk.pairPartial')));return box;
 }
 export function renderPerkStatisticsInfo(state){
  const section=node('footer',undefined,'perk-statistics-info');section.id='detail-perk-rates';section.setAttribute('aria-label',t("특전 통계 출처"));

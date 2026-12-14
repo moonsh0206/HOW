@@ -34,10 +34,10 @@ test('graph-only rank guards rapid replies without changing shared filters or re
  calls[2].resolve({available:false,series:[],days:7,marker:'latest'});await flush();calls[1].resolve({available:false,series:[],days:7,marker:'old'});calls[0].resolve({available:false,series:[],days:7,marker:'older'});await flush();assert.equal(select.value,'bronze');assert(select.selectedOptions[0].textContent.includes('브론즈'));
  }finally{controller?.stop();dom.window.close();globalThis.document=old;}
 });
-test('chart shows one actual day as dots only, breaks incompatible windows, exposes keyboard collection timestamps',()=>{
+test('chart shows one actual day as dots only, connects actual observations across incompatible windows, exposes keyboard collection timestamps',()=>{
  const dom=new JSDOM('<main></main>'),old=globalThis.document;globalThis.document=dom.window.document;
  try{const point={day:'2026-11-19',time:Date.parse('2026-11-19T01:00:00Z'),observedAt:'2026-11-19T01:00:00Z',value:52.1234,count:15,targetCount:15};const single=dashboardHistoryChart({available:false,series:[{role:'tank',points:[point]}]});assert.equal(single.querySelectorAll('circle[tabindex="0"]').length,1);assert(single.querySelector('circle').getAttribute('aria-label').includes('52.12%'));assert(!single.querySelector('path').getAttribute('d').includes('L'));
- const multi=dashboardHistoryChart({available:true,series:[{role:'tank',points:[{...point,day:'2026-11-18'}, {...point,connectPrevious:false}]}]});assert.equal((multi.querySelector('path').getAttribute('d').match(/M/g)??[]).length,2);
+ const multi=dashboardHistoryChart({available:true,series:[{role:'tank',points:[{...point,day:'2026-11-18'}, {...point,connectPrevious:false}]}]});assert.equal((multi.querySelector('path').getAttribute('d').match(/M/g)??[]).length,1);assert.match(multi.querySelector('path').getAttribute('d'),/L/);
  }finally{dom.window.close();globalThis.document=old;}
 });
 test('dashboard search reuses validation, preserves draft on translations, sends raw BattleTag once and ignores whitespace',()=>{
@@ -67,7 +67,7 @@ test('dashboard return accepts its pending exact-cohort history; touch focus doe
  }finally{controller?.stop();dom.window.close();globalThis.document=old;}
 });
 
-test('role history keeps missing attack observations disconnected and updates the selected series in place',()=>{
+test('role history omits missing attack observations and updates the selected series in place',()=>{
  const dom=new JSDOM(),old=globalThis.document;globalThis.document=dom.window.document;
  try{
   const series=['tank','damage','support'].map(role=>({role,points:(role==='damage'?[null,49]:[51,52]).map((value,i)=>({day:'2026-12-1'+i,value,time:i,count:24}))}));
@@ -79,7 +79,10 @@ test('role history keeps missing attack observations disconnected and updates th
   selectHistoryRole(chart,'tank');
   assert.equal(chart.querySelector('[data-observation-note]').hidden,true);
   assert.equal(chart.querySelector('.dashboard-dot.dashboard-damage').getAttribute('tabindex'),'-1');
-  series[1].points[0].value=48;
+  series[1].points.unshift({day:'2026-12-09',value:48,time:0,count:24});
+  assert.equal(dashboardHistoryChart({series},'damage').querySelectorAll('.dashboard-dot.dashboard-damage').length,2);
+  assert.match(dashboardHistoryChart({series},'damage').querySelector('.dashboard-line.dashboard-damage').getAttribute('d'),/L/);
+  series[1].points[1].value=48;
   assert.match(dashboardHistoryChart({series},'damage').querySelector('.dashboard-line.dashboard-damage').getAttribute('d'),/L/);
  }finally{dom.window.close();globalThis.document=old;}
 });
