@@ -10,7 +10,7 @@ import {DEFAULT_FILTERS} from '../src/models/statisticsModel.js';
 import {createHeroModel,normalizeHeroes} from '../src/models/heroModel.js';
 import {createMetaDashboardController} from '../src/controllers/metaDashboardController.js';
 import {createCounterService} from '../src/services/counterService.js';
-import {dashboardHistoryChart,selectHistoryRole} from '../src/views/dashboardHistoryView.js';
+import {dashboardHistoryChart,selectHistoryRole,syncDashboardTextScale} from '../src/views/dashboardHistoryView.js';
 import {dashboardPlayerSearch} from '../src/views/dashboardPlayerSearch.js';
 import {setLanguage} from '../src/i18n/i18n.js';
 const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
@@ -97,4 +97,18 @@ test('irregular observation dates have equal horizontal spacing and retain actua
  const dom=new JSDOM(),old=globalThis.document;globalThis.document=dom.window.document;
  try{const days=['2026-12-07','2026-12-08','2026-12-09','2026-12-13'];const chart=dashboardHistoryChart({series:[{role:'damage',points:days.map((day,i)=>({day,value:49+i*.1,time:i,count:10}))}]});const dots=[...chart.querySelectorAll('.dashboard-dot')];assert.deepEqual(dots.map(d=>d.dataset.day),days);const xs=dots.map(d=>Number(d.getAttribute('cx')));assert.equal(xs[0],76);assert.equal(xs.at(-1),480);for(let i=2;i<xs.length;i++)assert(Math.abs((xs[i]-xs[i-1])-(xs[1]-xs[0]))<1e-8);}
  finally{globalThis.document=old;dom.window.close();}
+});
+
+test('first observation labels stay beyond Y-axis values at desktop and mobile scales',()=>{
+ const dom=new JSDOM(),old=globalThis.document;globalThis.document=dom.window.document;
+ try{
+ const series=['tank','damage','support'].map((role,i)=>({role,points:[{day:'2026-12-07',value:50+i*.1,time:1,count:10},{day:'2026-12-13',value:50+i*.1,time:2,count:10}]}));
+ for(const width of [280,350,600,1200]){
+ const svg=dashboardHistoryChart({series}).querySelector('svg'),height=width*220/510;
+ syncDashboardTextScale(svg,width,height);
+ const first=[...svg.querySelectorAll('.dashboard-point-value')].filter(el=>Number(el.dataset.x)===76);
+ assert.equal(first.filter(el=>el.getAttribute('visibility')==='visible').length,3);
+ for(const el of first)assert(Number(el.getAttribute('x'))*width/510-25>=69*width/510+9.99);
+ }
+ }finally{dom.window.close();globalThis.document=old;}
 });

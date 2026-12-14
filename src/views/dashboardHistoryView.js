@@ -12,12 +12,15 @@ function layoutValues(svg,width,height){
  const labels=[...svg.querySelectorAll('.dashboard-point-value')];
  for(const label of labels)label.setAttribute('visibility','hidden');
  const visible=labels.filter(el=>!el.closest('.is-muted-role'));
- const latest=Math.max(...visible.map(el=>Number(el.dataset.x)));
  const ordered=visible.sort((a,b)=>Number(b.dataset.x)-Number(a.dataset.x)||Number(a.dataset.y)-Number(b.dataset.y));
  for(const el of ordered){
-  const x=Number(el.dataset.x),y=Number(el.dataset.y),isLatest=x===latest;
-  const half=25,px=Math.max(half,Math.min(510*scale-half,x*scale)),lx=px/scale;
-  const offsets=isLatest?[-13,16,-32,35,-51,54,-70,73]:[-13,16,-32,35];
+  const x=Number(el.dataset.x),y=Number(el.dataset.y);
+  // Axis labels end at x=69. Keep observation text beyond that edge
+  // in screen pixels even when the SVG shrinks on mobile.
+  const half=Math.max(25,(el.getComputedTextLength?.()||44)/2+3);
+  const left=69*scale+10+half;
+  const px=Math.max(left,Math.min(510*scale-half,x*scale)),lx=px/scale;
+  const offsets=[-13,16,-32,35,-51,54,-70,73];
   for(const dy of offsets){
    const py=y+dy/scale,cy=py*scale;
    if(py<12||py>191||placed.some(p=>Math.abs(p.x-px)<52&&Math.abs(p.y-cy)<18))continue;

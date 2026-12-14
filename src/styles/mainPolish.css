@@ -49,3 +49,6 @@ body:has(#list-page:not([hidden])) :is(.desktop-header-link,.main-menu>a)[aria-c
  #list-page .filter-chevron,#list-page .filter-combobox-trigger,#list-page .filter-option,#heroes .hero-card,#list-page .insight-hero,#meta-page .insight-hero,
  body:has(#list-page:not([hidden])) :is(.desktop-header-link,.main-menu>a){transition:none}
 }
+
+/* The banner copy is now the final item after removing its directory CTA. */
+#list-page .banner-content>.banner-copy{margin-bottom:0}
