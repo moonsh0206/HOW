@@ -1,4 +1,5 @@
 const messages={
+ 'dashboard.observationSpacing':['관측일 기준 균등 간격','Even spacing by observation date','観測日ごとの等間隔表示'],
  'dashboard.roleHistory':['{role} 영웅 평균 승률 추이','{role} hero mean win rate trend','{role}ヒーロー平均勝率の推移'],
  'dashboard.oneRolePoint':['유효 관측 1건','1 valid observation','有効な観測は1件です'],
  'dashboard.previousMap':['{map} · 새 전장 통계 확인 중','{map} · Loading the next map','{map} · 次のマップの統計を確認中'],

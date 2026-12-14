@@ -87,14 +87,15 @@ export function dashboardHistoryChart(data,role='all'){
  if(!hasPoint){root.append(node('p',t('dashboard.historyEmpty'),'dashboard-empty'),roleLegend(data));if(data?.days===7&&data.hasOlderObservations){const more=node('button',t('dashboard.view30Days'),'secondary-button');more.type='button';more.dataset.dashboardHistoryExpand='';root.append(more);}selectHistoryRole(root,role);return root;}
  const note=node('p',undefined,'dashboard-caption');note.dataset.observationNote='';root.append(note);
  const points=data.series.flatMap(s=>s.points.filter(p=>Number.isFinite(p.value)));
- const minDay=Math.min(...points.map(p=>dayIndex(p.day))),maxDay=Math.max(...points.map(p=>dayIndex(p.day)));
+ const observedDays=[...new Set(points.map(p=>dayIndex(p.day)))].sort((a,b)=>a-b),minDay=observedDays[0],maxDay=observedDays.at(-1);
  const min=Math.max(0,Math.floor((Math.min(...points.map(p=>p.value))-2)/5)*5),max=Math.min(100,Math.ceil((Math.max(...points.map(p=>p.value))+2)/5)*5);
  root.classList.toggle('is-single-observation',minDay===maxDay);
- const x=p=>minDay===maxDay?278:76+(dayIndex(p.day)-minDay)/Math.max(1,maxDay-minDay)*404,y=p=>175-(p.value-min)/Math.max(1,max-min)*145;
+ // Equal spacing is by actual observation day, not elapsed calendar time.
+ const x=p=>{if(observedDays.length===1)return 278;const day=dayIndex(p.day);const next=observedDays.findIndex(d=>d>=day);if(next<=0)return next===0?76:480;const before=observedDays[next-1],after=observedDays[next];return 76+(next-1+(day-before)/(after-before))*404/(observedDays.length-1);},y=p=>175-(p.value-min)/Math.max(1,max-min)*145;
  const svg=svgNode('svg',{viewBox:'0 0 510 220',preserveAspectRatio:'xMidYMid meet',role:'img','aria-label':t('dashboard.graphLabel')});
  const title=svgNode('title');title.textContent=t('dashboard.graphLabel');svg.append(title);
  for(let i=0;i<4;i++){const value=min+(max-min)*i/3,py=175-145*i/3;svg.append(svgNode('line',{x1:76,x2:480,y1:py,y2:py,class:'dashboard-gridline'}));const text=svgNode('text',{x:69,y:py+4,'text-anchor':'end'});text.textContent=value.toFixed(1)+'%';svg.append(text);}
- for(const day of [...new Set(points.map(p=>p.day))].sort().filter((_,i,all)=>i===0||i===all.length-1||i===Math.floor(all.length/2))){const text=svgNode('text',{x:x({day}),y:202,'text-anchor':'middle'});text.textContent=new Date(day+'T00:00:00Z').toLocaleDateString(formatLocale(),{month:'numeric',day:'numeric',timeZone:'UTC'});svg.append(text);}
+ for(const day of [...new Set(points.map(p=>p.day))].sort().filter((_,i,all)=>all.length<=5||i===0||i===all.length-1||i===Math.floor(all.length/2))){const text=svgNode('text',{x:x({day}),y:202,'text-anchor':'middle'});text.textContent=new Date(day+'T00:00:00Z').toLocaleDateString(formatLocale(),{month:'numeric',day:'numeric',timeZone:'UTC'});svg.append(text);}
  const uid='dashboard-history-'+(++chartSequence),defs=svgNode('defs'),clip=svgNode('clipPath',{id:uid}),rect=svgNode('rect',{x:0,y:0,width:510,height:195});rect.dataset.dashboardReveal='';clip.append(rect);defs.append(clip);svg.append(defs);
  const traces=svgNode('g',{'clip-path':`url(#${uid})`}),valueLayer=svgNode('g',{'aria-hidden':'true'});
  for(const patch of PATCH_CATALOG){const day=patch.publishedDate??patch.date;if(dayIndex(day)<minDay||dayIndex(day)>maxDay)continue;const marker=svgNode('line',{x1:x({day}),x2:x({day}),y1:25,y2:175,class:'dashboard-patch-marker'});const hint=svgNode('title');hint.textContent=`${day} · ${patch.id} · ${t('dashboard.patchBoundary')}`;marker.append(hint);svg.append(marker);}
@@ -111,7 +112,7 @@ export function dashboardHistoryChart(data,role='all'){
  const hide=event=>{if(!event.relatedTarget?.closest?.('.dashboard-dot'))tooltip.hidden=true;};
  root.addEventListener('focusin',show);root.addEventListener('pointerover',show);root.addEventListener('focusout',hide);root.addEventListener('pointerout',hide);
  root.append(roleLegend(data));
- root.append(node('small'));selectHistoryRole(root,role);
+ root.append(node('small'));const spacing=node('small',undefined,'dashboard-caption');spacing.textContent=t('dashboard.observationSpacing');root.append(spacing);selectHistoryRole(root,role);
  return root;
 }
 export function animateDashboardHistory(root){
