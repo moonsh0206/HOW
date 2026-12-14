@@ -1,6 +1,6 @@
 ﻿import {node} from './dom.js';
 import {getLanguage,t} from '../i18n/i18n.js';
-import {localizedSourceFact,officialRecordLink} from '../models/officialFactModel.js';
+import {localizedSourceFact,officialRecordLink,projectOfficialLocale} from '../models/officialFactModel.js';
 import heroNames from '../data/patchHeroNames.json' with {type:'json'};
 
 const excerpt=text=>text.length>220?text.slice(0,217)+'…':text;
@@ -24,7 +24,7 @@ export function sourceFactItem(c){
  return row;
 }
 export function sourcePatchNote(note){
- const r=note.sourceRecord,lang=getLanguage(),local=r.localizations?.[lang],available=local?.status==='available'||local?.status==='partial',card=node('section',undefined,'patch-note-card');
+ const lang=getLanguage(),r=projectOfficialLocale(note.sourceRecord,lang),local=r.localizations?.[lang],available=local?.status==='available'||local?.status==='partial',card=node('section',undefined,'patch-note-card');
  card.id='current-patch-note';card.dataset.patchId=r.patchId;card.dataset.revision=r.revision;card.dataset.localization=available?'available':'awaiting';card.setAttribute('aria-labelledby','patch-note-title');
  const title=node('h2',t('이번 패치 노트'));title.id='patch-note-title';
  card.append(title,node('p',r.publishedDate.replaceAll('-','.')+(available?' · '+local.officialTitle:''),'patch-note-date'),node('p',t('patch.source.49bef30f3a',{0:r.facts.length,1:r.coverage.directionPending,2:r.review.length}),'patch-note-summary'));
