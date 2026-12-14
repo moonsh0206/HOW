@@ -33,9 +33,9 @@ test('point tooltips expose only percentages on hover, touch and keyboard; dates
 });
 test('rank markers provide translated, keyboard-accessible previous/current daily positions',()=>{
  const dom=new JSDOM('<body/>'),old=globalThis.document;globalThis.document=dom.window.document;
- try{for(const lang of ['ko','en','ja']){setLanguage(lang);for(const [previousRank,currentRank,expected]of [[5,3,'▲2'],[2,3,'▼1'],[3,3,'=']]){
+ try{for(const lang of ['ko','en','ja']){setLanguage(lang);for(const [previousRank,currentRank,expected]of [[5,3,'2'],[2,3,'1'],[3,3,'']]){
   const marker=rankChangeMarker({delta:previousRank-currentRank,previousRank,currentRank,basis:'daily-observation',previousAt:'2026-11-20T01:00:00Z',currentAt:'2026-11-21T01:00:00Z'});
-  assert.equal(marker.firstChild.textContent,expected);assert.equal(marker.tabIndex,0);assert(marker.getAttribute('aria-label').includes(String(previousRank)));assert(marker.title.includes('2026'));
+  assert(marker.querySelector('.rank-chevron path'));assert.equal(marker.querySelector('.rank-delta-value').textContent,expected);assert.equal(marker.tabIndex,0);assert(marker.getAttribute('aria-label').includes(String(previousRank)));assert(marker.title.includes('2026'));
  }}}
  finally{globalThis.document=old;setLanguage('ko');dom.window.close();}
 });

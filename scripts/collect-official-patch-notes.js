@@ -1,3 +1,4 @@
+import {collectOfficialPatchFacts} from './collect-official-patch-facts.js';
 import * as fs from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -89,11 +90,12 @@ async function collectInternal({apply=false,review=null,report=null,target=resol
 }
 export async function collectOfficialPatchNotes(options={}){
  const target=options.target??resolve('public/data/patches/notes.json'),io=options.io??fs;
- if(!options.apply)return collectInternal({...options,target,io});
+ const collect=options.sourceFacts?collectOfficialPatchFacts:collectInternal;
+ if(!options.apply)return collect({...options,target,io});
  await io.mkdir(dirname(target),{recursive:true});const lock=await io.open(target+'.lock','wx');
- try{return await collectInternal({...options,target,io});}finally{await lock.close();await io.unlink(target+'.lock');}
+ try{return await collect({...options,target,io});}finally{await lock.close();await io.unlink(target+'.lock');}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  const args=process.argv.slice(2),allowed=['--dry-run','--apply','--review','--report'];
- try{let apply=false,review,report;for(let i=0;i<args.length;i++){if(!allowed.includes(args[i]))throw new Error('허용되지 않은 인자');if(args[i]==='--apply')apply=true;if(args[i]==='--review')review=JSON.parse(await fs.readFile(args[++i],'utf8'));if(args[i]==='--report')report=resolve(args[++i]);}if(args.includes('--apply')&&args.includes('--dry-run'))throw new Error('apply/dry-run 동시 사용 금지');console.log(JSON.stringify(await collectOfficialPatchNotes({apply,review,report}),null,2));}catch(e){console.error(`패치 수집 실패 · 기존 자료 보존: ${e.message}`);process.exitCode=1;}
+ try{let apply=false,review,report;for(let i=0;i<args.length;i++){if(!allowed.includes(args[i]))throw new Error('허용되지 않은 인자');if(args[i]==='--apply')apply=true;if(args[i]==='--review')review=JSON.parse(await fs.readFile(args[++i],'utf8'));if(args[i]==='--report')report=resolve(args[++i]);}if(args.includes('--apply')&&args.includes('--dry-run'))throw new Error('apply/dry-run 동시 사용 금지');console.log(JSON.stringify(await collectOfficialPatchNotes({apply,review,report,sourceFacts:true,httpStateFile:resolve('.artifacts/official-patch-http-state.json')}),null,2));}catch(e){console.error(`패치 수집 실패 · 기존 자료 보존: ${e.message}`);process.exitCode=1;}
 }

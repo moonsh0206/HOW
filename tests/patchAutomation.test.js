@@ -8,15 +8,17 @@ import {promisify} from 'node:util';
 import {parseDocument} from 'yaml';
 import {build} from 'vite';
 import {JSDOM} from 'jsdom';
-import {prepareOfficialPatchUpdate} from '../scripts/prepare-official-patch-update.js';
+import {prepareOfficialPatchUpdate as prepareCurrent} from '../scripts/prepare-official-patch-update.js';
 import {installPatchCandidate} from '../scripts/install-official-patch-candidate.js';
 import {validatePatchUpdate,patchDigest,publicationRevisionMode} from '../scripts/lib/patchPublication.js';
 import {extractOfficialPatches} from '../scripts/lib/officialPatchParser.js';
-import {reviewOfficialPatches} from '../scripts/collect-official-patch-notes.js';
+import {reviewOfficialPatches,collectOfficialPatchNotes} from '../scripts/collect-official-patch-notes.js';
 import {latestHeroPatch,selectCurrentPatchNote} from '../src/models/officialPatchModel.js';
 import {renderHeroPatch} from '../src/views/heroPatchView.js';
 import {renderPatchNote} from '../src/views/patchNoteView.js';
 
+// Retain the old bilingual archive contract; new source-fact automation is tested separately.
+const prepareOfficialPatchUpdate=options=>prepareCurrent({...options,collector:options.collector??(args=>collectOfficialPatchNotes({...args,sourceFacts:false}))});
 const read=async file=>JSON.parse(await fs.readFile(new URL(file,import.meta.url),'utf8'));
 const heroes=await read('../src/data/patchHeroNames.json'),review=await read('../docs/research/official-patches/review-complete.json');
 const html=Object.fromEntries(await Promise.all(['ko-kr','en-us'].map(async locale=>[locale,await fs.readFile(new URL(`./fixtures/official-2026-11.${locale}.html`,import.meta.url),'utf8')])));
@@ -71,14 +73,14 @@ test('publication artifact digest matches the exact candidate; install never tou
  assert.equal((await installPatchCandidate({candidate,target:paths.target,expectedDigest:result.candidateDigest})).changed,true);assert.equal(patchDigest(await fs.readFile(paths.target)),result.candidateDigest);assert.equal(await fs.readFile(protectedFile,'utf8'),'unchanged');assert.equal((await installPatchCandidate({candidate,target:paths.target,expectedDigest:result.candidateDigest})).changed,false);
 }));
 
-test('workflow YAML: six-hour KST schedule, no-change gates, narrow permissions/path, main SHA and same-run Pages serialization',async()=>{
+test('workflow YAML: hourly off-peak schedule, no-change gates, narrow permissions/path, main SHA and same-run Pages serialization',async()=>{
  const load=async file=>{const doc=parseDocument(await fs.readFile(new URL(file,import.meta.url),'utf8'),{uniqueKeys:true});assert.deepEqual(doc.errors,[]);return doc.toJS();};
  const workflow=await load('../.github/workflows/official-patch-notes.yml'),pages=await load('../.github/workflows/pages.yml');
- assert.deepEqual(workflow.on.schedule,[{cron:'0 1,7,13,19 * * *'}]);assert(Object.hasOwn(workflow.on,'workflow_dispatch'));assert.equal(new Date('2026-11-09T01:00:00Z').toLocaleString('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false}),'10:00');
+ assert.deepEqual(workflow.on.schedule,[{cron:'17 * * * *'}]);assert(Object.hasOwn(workflow.on,'workflow_dispatch'));assert.equal(new Date('2026-11-09T01:00:00Z').toLocaleString('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false}),'10:00');
  assert.equal(workflow.concurrency.group,pages.concurrency.group);assert.equal(workflow.concurrency['cancel-in-progress'],false);assert.deepEqual(workflow.permissions,{contents:'read'});
  const {prepare,publish}=workflow.jobs;assert.equal(publish.needs,'prepare');assert.match(publish.if,/changed == 'true'/);assert.deepEqual(publish.permissions,{contents:'write',pages:'write','id-token':'write'});
  for(const step of prepare.steps.filter(s=>s.run&&/npm test|npm run build|npm run verify:pages/.test(s.run)))assert.equal(step.if,"steps.patch.outputs.changed == 'true'");
- const shell=publish.steps.map(s=>s.run??'').join('\n');assert(shell.includes('git add -- public/data/patches/notes.json'));assert(shell.includes('git diff --cached --name-only'));assert(shell.includes('git ls-remote origin refs/heads/main'));assert(publish.steps.some(s=>s.env?.EXPECTED_SHA==='${{ github.sha }}'));assert(!/git add (?:\.|-A)|--force/.test(shell));assert(publish.steps.at(-1).uses.startsWith('actions/deploy-pages@'));
+ const shell=publish.steps.map(s=>s.run??'').join('\n');assert(shell.includes('git add -- public/data/patches/notes.json'));assert(shell.includes('git diff --cached --name-only'));assert(shell.includes('git ls-remote origin refs/heads/main'));assert(publish.steps.some(s=>s.env?.EXPECTED_SHA==='${{ github.sha }}'));assert(!/git add (?:\.|-A)|--force/.test(shell));assert(publish.steps.some(s=>s.uses?.startsWith('actions/deploy-pages@')));assert.equal(publish.steps.at(-1).run,'node scripts/verify-published-patches.js');assert(publish.steps.find(s=>s.name==='Commit and push only official patch JSON').if.includes('archive_changed'));
  assert(prepare.steps.some(s=>s.if==='always()'&&s.with?.name==='official-patch-review'));assert(!JSON.stringify(workflow).includes('23 */6'));
 });
 

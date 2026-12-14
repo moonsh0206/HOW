@@ -1,7 +1,7 @@
 import {apiLocale} from '../i18n/i18n.js';
 import { normalizeHeroDetail } from '../models/heroDetailModel.js';
 
-export function createHeroDetailService({ fetcher = globalThis.fetch, now = Date.now, timeoutMs = 12000, locale = apiLocale } = {}) {
+export function createHeroDetailService({ fetcher = globalThis.fetch, now = Date.now, timeoutMs = 12000, locale = apiLocale, officialHeroes=()=>[] } = {}) {
   const cache = new Map(), pending = new Map(), retry = new Map();
   return {
     getHero(key) {
@@ -18,6 +18,7 @@ export function createHeroDetailService({ fetcher = globalThis.fetch, now = Date
         try {
           const response = await fetcher(`https://overfast-api.tekrop.fr/heroes/${key}?locale=${encodeURIComponent(lang)}`, { signal: controller.signal });
           if (!response.ok) {
+            const official=response.status===404?(await officialHeroes()).find(h=>h.key===key):null;if(official){const raw=official.details[lang.slice(0,2)]??official.details.en;const detail={...normalizeHeroDetail({...raw,portrait:official.portrait,subrole:official.subrole},key),officialSource:raw.sourceUrl,apiStatus:'not-provided'};const result={detail,fetchedAt:new Date(now()).toISOString(),expiresAt:now()+86400000};cache.set(cacheKey,result);return result;}
             const header = response.headers?.get('retry-after');
             if (header) {
               const delay = /^\d+$/.test(header) ? Number(header) * 1000 : Date.parse(header) - now();

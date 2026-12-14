@@ -39,7 +39,7 @@ test('explicit sync validates all sources before writes, preserves original byte
  }finally{assert(root.startsWith(path.join(tmpdir(),'how-consistency-')));await fs.rm(root,{recursive:true,force:true});}
 });
 test('per-hero patch cards preserve history without global latest hybrid notices; loading and failure are distinct',async()=>{
- const archive=await read('public/data/patches/notes.json'),dom=new JSDOM('<body>'),previous=globalThis.document;globalThis.document=dom.window.document;
+ const archive=await read('tests/fixtures/official-source-legacy.json'),dom=new JSDOM('<body>'),previous=globalThis.document;globalThis.document=dom.window.document;
  try{for(const lang of ['ko','en','ja']){setLanguage(lang);for(const key of ['ana','genji','kiriko','cassidy']){const card=renderHeroPatch(archive,key);assert(card.querySelector('h2'));assert.equal(card.dataset.heroKey,key);assert(!card.textContent.includes('patch.heroFallback'));}assert.equal(renderHeroPatch(null,'ana').dataset.patchState,'loading');assert.equal(renderHeroPatch(null,'ana',{status:'error'}).dataset.patchState,'error');assert(renderHeroPatch(null,'ana',{status:'error'}).textContent.includes(t('patch.heroError')));assert.equal(renderHeroPatch(archive,'unknown').dataset.patchState,'empty');assert.equal(heroPatchCardState(archive,'genji').status,'ready');assert.equal(heroPatchCardState({...archive,announcements:[]},'genji').result.patch.patchId,heroPatchCardState(archive,'genji').result.patch.patchId);}}
  finally{globalThis.document=previous;setLanguage('ko');dom.window.close();}
 });

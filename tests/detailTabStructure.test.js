@@ -9,7 +9,7 @@ import {createHeroModel} from '../src/models/heroModel.js';
 test('detail tabs own content: banner -> tabs -> overview metrics, ordered mobile content, isolated abilities/perks',()=>{
  const dom=new JSDOM('<main id="hero-detail-page"></main>'),previous=globalThis.document;globalThis.document=dom.window.document;
  try{
-  const raw=JSON.parse(fs.readFileSync(new URL('./fixtures/overfast-genji.json',import.meta.url))),archive=JSON.parse(fs.readFileSync(new URL('../public/data/patches/notes.json',import.meta.url)));
+  const raw=JSON.parse(fs.readFileSync(new URL('./fixtures/overfast-genji.json',import.meta.url))),archive=JSON.parse(fs.readFileSync(new URL('./fixtures/official-source-legacy.json',import.meta.url)));
   const state={status:'ready',result:{detail:normalizeHeroDetail(raw,'genji'),fetchedAt:'2026-11-09T00:00:00Z'}},model=createHeroModel(),view=createHeroDetailView();
   const render=tab=>view.render(state,model,{key:'genji',tab},undefined,undefined,undefined,undefined,undefined,archive);
   render('overview');const root=document.querySelector('#hero-detail-page'),tabs=root.querySelector('.detail-tabs'),overview=root.querySelector('#detail-overview');

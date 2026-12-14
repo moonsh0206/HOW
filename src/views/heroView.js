@@ -1,5 +1,5 @@
 import {rankDiagnosticText} from './rankDiagnosticView.js';
-import {rankChangeMarker} from './rankChangeView.js';
+import {rankPosition} from './rankChangeView.js';
 import {errorText} from '../i18n/i18n.js';
 import {roleIcon,roleBadge,roleName} from './roleIcon.js';
 import {roleTranslationKey} from '../i18n/roles.js';
@@ -56,15 +56,15 @@ function heroIdentity(hero, { card = false } = {}) {
 // Both layouts consume the same filtered Model selection and event attributes.
 function ordinalNode(tag, ordinal, label, change) {
   label=translateLabel(label);
-  const number=element(tag,ordinal==null?'—':String(ordinal),'hero-ordinal');
+  const number=element(tag,undefined,'hero-ordinal');const position=rankPosition(ordinal,change);number.append(position);
   number.dataset.ordinal=ordinal==null?'':String(ordinal);
   number.title=ordinal==null?t("미분류 · HOW 순번 미제공"):label;
   number.setAttribute('aria-label',ordinal==null?t("미분류 · 순번 미제공"):`${label} ${ordinal}`);
   if(ordinal===1)number.classList.add('hero-ordinal-first');
   if(change){
-    const marker=rankChangeMarker(change);
+    const marker=position.querySelector('.rank-change');
     number.setAttribute('aria-label',`${number.getAttribute('aria-label')}. ${marker.getAttribute('aria-label')}`);
-    number.append(marker);
+
   }
   return number;
 }

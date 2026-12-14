@@ -1,0 +1,171 @@
+[
+  {
+    "key": "hudson",
+    "names": {
+      "en": "Hudson",
+      "ko": "허드슨",
+      "ja": "ハドソン"
+    },
+    "role": "damage",
+    "subrole": "specialist",
+    "portrait": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/d264b22e6ddd205ff85afb6711ad1c1eeaeb812a9f2b0b9a0a54d3df0db9c10e.png",
+    "verificationStatus": "official-roster",
+    "sources": [
+      {
+        "locale": "en-us",
+        "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
+        "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+      },
+      {
+        "locale": "ko-kr",
+        "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
+        "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+      },
+      {
+        "locale": "ja-jp",
+        "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
+        "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+      }
+    ],
+    "details": {
+      "en": {
+        "name": "Hudson",
+        "role": "damage",
+        "description": "",
+        "abilities": [
+          {
+            "name": "Stakeout",
+            "description": "Enemies that are capturing or contesting the objective are revealed to you.",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "Interrogator",
+            "description": "Handgun that fires four simultaneous shots.",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "Weatherproof",
+            "description": "Open your unbreakable umbrella to knock back enemies and block incoming damage.",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "Roughhouse",
+            "description": "Dash forward and strike enemies, slowing their movement.",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "High Line",
+            "description": "Launch a grappling hand that attaches to terrain, swinging you forward.",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "Lights Out",
+            "description": "Fire an explosive that plunges the enemy into darkness, limiting their visibility. Increases Hudson's attack and movement speed.",
+            "icon": "",
+            "video": null
+          }
+        ],
+        "perks": null,
+        "story": null,
+        "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/hudson/"
+      },
+      "ko": {
+        "name": "허드슨",
+        "role": "damage",
+        "description": "",
+        "abilities": [
+          {
+            "name": "잠복 수사",
+            "description": "거점을 점령 중이거나 격돌 중인 적이 드러납니다.",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "심문관",
+            "description": "네 발의 탄환을 동시에 발사하는 권총입니다.",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "전천후 우산",
+            "description": "파괴할 수 없는 우산을 펼쳐 적을 밀쳐내고 피해를 막아냅니다.",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "주먹다짐",
+            "description": "앞으로 짧게 돌진해 적을 타격하고 둔화시킵니다.",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "고공 이동",
+            "description": "지형에 달라붙는 갈고리 손을 발사해 전방으로 날아갑니다.",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "소등",
+            "description": "적을 어둠 속에 빠뜨려 시야를 제한하는 폭발탄을 발사합니다. 허드슨의 공격 속도와 이동 속도가 증가합니다.",
+            "icon": "",
+            "video": null
+          }
+        ],
+        "perks": null,
+        "story": null,
+        "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/hudson/"
+      },
+      "ja": {
+        "name": "ハドソン",
+        "role": "damage",
+        "description": "",
+        "abilities": [
+          {
+            "name": "ステークアウト",
+            "description": "目標を確保または争奪している敵の位置が明らかになる",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "インテロゲーター",
+            "description": "1度に4発の弾を同時発射できるハンドガン",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "ウェザープルーフ",
+            "description": "正面からの攻撃をブロックしつつ、敵をノックバックできる傘を開く。この傘は破壊できない",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "ラフハウス",
+            "description": "前方にダッシュして敵をパンチする。パンチには、命中した敵の移動速度を下げる効果がある",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "ハイライン",
+            "description": "グラップリング・ハンドを地形に射出し、前方へと素早く移動する",
+            "icon": "",
+            "video": null
+          },
+          {
+            "name": "ライツ・アウト",
+            "description": "敵の視界を奪うスモーク弾を放ち、自身の攻撃速度と移動速度を上げる",
+            "icon": "",
+            "video": null
+          }
+        ],
+        "perks": null,
+        "story": null,
+        "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/hudson/"
+      }
+    }
+  }
+]

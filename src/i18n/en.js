@@ -1,3 +1,5 @@
+import {en as trendMessages} from './trendMessages.js';
+import {en as officialPatchMessages} from './officialPatchMessages.js';
 import patches from './patches.js';
 import {en as dashboard} from './dashboard.js';
 import matchups from './matchups.js';
@@ -5,6 +7,8 @@ import {en as templates} from './templates.js';
 import common from './common.js';
 import {en as extras} from './extras.js';
 export default {
+  ...trendMessages,
+ ...officialPatchMessages,
  'dashboard.changesInsufficient':"Not enough comparable observations.",
  'dashboard.changesLoadFailed':"Unable to load the change comparison.",
  'patch.heroError':"Unable to load patch changes.",

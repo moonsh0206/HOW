@@ -1,6 +1,8 @@
+import {recentTrendChanges} from '../domain/recentTrendChanges.js';
 import {DEFAULT_META_POLICY} from '../domain/metaPolicies.js';
 import {compareHowTier} from './heroModel.js';
 import {hotHeroes} from '../domain/insights.js';
+import {hotTrend} from '../domain/hotTrend.js';
 import {rateStatus,statisticsNeedsReview} from './statisticsQuality.js';
 import {statisticsQuery} from './statisticsModel.js';
 import {validatedProvenance,OBSERVATION_TOLERANCE_MS} from './statisticsProvenance.js';
@@ -21,8 +23,8 @@ export function dashboardSelection(model,role='all',metric='pickRate') {
   // Loading a different cohort never borrows these records.
   const current=state.statistics&&matches&&['ready','loading'].includes(state.statsStatus)&&!state.statistics.stale?state.statistics:null;
   const heroes=model.enrichedHeroes(),sorted=heroes.filter(h=>role==='all'||h.role===role).sort(compareHowTier);
-  const hot=hotHeroes(heroes,current,state.previousSnapshot);
-  const spotlight=hot.heroes[0]??(current?heroes.filter(h=>h.tier&&h.metaScore!=null&&!statisticsNeedsReview(h.statistics)).sort(compareHowTier)[0]:null);
+  const hot=hotTrend(heroes,current,state.previousSnapshot);
+  let spotlight=hot.heroes[0]??null;
   let changes=new Map();
   if(current&&role!=='all'&&state.metaPolicy.version===DEFAULT_META_POLICY.version){
     changes=state.dailyRankArchive?storedRankChanges({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role,sorted}):dailyRankChanges({snapshots:state.dailyRankSnapshots??[],heroes:state.heroes,filters:state.statsFilters,role});
@@ -40,9 +42,10 @@ export function dashboardSelection(model,role='all',metric='pickRate') {
     }
     deltas.sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)||a.hero.key.localeCompare(b.hero.key)||a.metric.localeCompare(b.metric));
   }
+  const trendChanges=recentTrendChanges(heroes,current,state.previousSnapshot);if(!spotlight&&trendChanges.length)spotlight=trendChanges[0].hero;
   const rankDiagnostic=state.metaPolicy.version!==DEFAULT_META_POLICY.version?'policy-mismatch':state.dailyRankStatus&&state.dailyRankStatus!=='ready'?state.dailyRankStatus:rankChangeDiagnostic({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role,sorted});
   const recentChangesStatus=deltas.length?'ready':state.statsStatus==='error'||state.snapshotStatus==='error'?'error':state.statsStatus==='loading'||state.snapshotStatus==='loading'?'loading':!hot.available||hot.usableHeroes===0?'insufficient':'unchanged';
-  return {heroes,sorted,current,rankDiagnostic,leaders:pickLeaders(current?heroes:[],metric),hot,spotlight,changes,deltas:deltas.slice(0,3),recentChangesStatus};
+  return {heroes,sorted,current,rankDiagnostic,leaders:pickLeaders(current?heroes:[],metric),hot,spotlight,trendChanges,changes,deltas:deltas.slice(0,3),recentChangesStatus};
 }
 const dayKey=time=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(time));
 export function compatibleDashboardObservation(a,b,filters) {

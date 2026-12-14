@@ -12,7 +12,10 @@ export function publicationRevisionMode({expected,head,remote,parent,paths=[],cu
 export function validatePatchUpdate(before,after){
  normalizeOfficialPatches(before);normalizeOfficialPatches(after);
  for(const old of before.announcements??[])if(!(after.announcements??[]).some(a=>a.patchId===old.patchId&&a.sourceHash===old.sourceHash&&a.sourceHashEn===old.sourceHashEn))throw Error('Previous announcement lost');
- const keys=new Set(heroes.map(h=>h.key));
+ for(const old of before.officialRecords??[])if(!(after.officialRecords??[]).some(r=>JSON.stringify(r)===JSON.stringify(old)))throw Error('Previous official source revision lost');
+ for(const old of before.heroRegistry??[])if(!(after.heroRegistry??[]).some(h=>JSON.stringify(h)===JSON.stringify(old)))throw Error('Previous official hero lost');
+ const keys=new Set([...heroes.map(h=>h.key),...(after.heroRegistry??[]).map(h=>h.key)]);
+ for(const r of after.officialRecords??[]){for(const c of [...r.facts,...r.systems])if(patchDigest(c.evidenceText)!==c.evidenceHash)throw Error('Source fact hash mismatch');for(const c of r.facts)if(!keys.has(c.heroKey))throw Error('Unregistered source hero');}
  for(const p of after.patches){
   if(p.coverage&&(!Number.isInteger(p.coverage.pending)||p.coverage.pending<0||p.coverage.verified!==p.changes.length||p.coverage.sourceCandidates!==p.coverage.verified+p.coverage.pending))throw Error('패치 부분 반영/검토 건수 불일치');
   if(p.systemCoverage&&(!Number.isInteger(p.systemCoverage.pending)||p.systemCoverage.pending<0||p.systemCoverage.verified!==(p.systemChanges?.length??0)||p.systemCoverage.sourceCandidates!==p.systemCoverage.verified+p.systemCoverage.pending))throw Error('일반 패치 검토 건수 불일치');

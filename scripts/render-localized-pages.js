@@ -11,7 +11,8 @@ const base=pagesBase(process.env.VITE_BASE_PATH),origin=new URL(process.env.VITE
 const template=await readFile('dist/index.html','utf8');
 const roster=JSON.parse(await readFile(new URL('../src/data/subroles.json',import.meta.url),'utf8'));
 const heroNames=JSON.parse(await readFile(new URL('../src/data/patchHeroNames.json',import.meta.url),'utf8'));
-const heroes=Object.keys(roster.heroes);
+const officialHeroes=JSON.parse(await readFile('public/data/patches/notes.json','utf8')).heroRegistry??[];
+const heroes=[...new Set([...Object.keys(roster.heroes),...officialHeroes.map(h=>h.key)])];
 const paths=['dashboard','tiers','meta','player-search','find-your-hero',...heroes.flatMap(key=>[`heroes/${key}`,`heroes/${key}/overview`,`heroes/${key}/abilities`,`heroes/${key}/perks`])];
 const entries=[];
 for(const lang of LANGUAGES)for(const route of ['',...paths]){
@@ -23,7 +24,7 @@ for(const lang of LANGUAGES)for(const route of ['',...paths]){
   while((text=walker.nextNode())){const source=text.textContent.trim(),key=reverse.get(source);if(key)text.textContent=text.textContent.replace(source,dict[key]);}
   for(const node of doc.querySelectorAll('[aria-label],[placeholder],[title]'))for(const attr of ['aria-label','placeholder','title']){const key=reverse.get(node.getAttribute(attr));if(key)node.setAttribute(attr,dict[key]);}
  }
- const hero=route.split('/')[1],ref=heroNames.find(h=>h.key===hero),name=route.startsWith('heroes/')?(lang==='ja'?jaHeroNames[hero]:lang==='en'?ref?.nameEn:ref?.name)??hero:dict[!route||route==='dashboard'?'nav.dashboard':route==='find-your-hero'?'nav.findHero':route==='meta'?'nav.meta':route==='player-search'?'nav.players':'nav.tiers'];
+ const hero=route.split('/')[1],ref=heroNames.find(h=>h.key===hero)??(()=>{const h=officialHeroes.find(h=>h.key===hero);return h?{name:h.names.ko,nameEn:h.names.en}:null;})(),name=route.startsWith('heroes/')?(lang==='ja'?(jaHeroNames[hero]??officialHeroes.find(h=>h.key===hero)?.names.ja):lang==='en'?ref?.nameEn:ref?.name)??hero:dict[!route||route==='dashboard'?'nav.dashboard':route==='find-your-hero'?'nav.findHero':route==='meta'?'nav.meta':route==='player-search'?'nav.players':'nav.tiers'];
  let title=`${name} · HOW`,description=lang==='ja'?`非公式オーバーウォッチ統計サイトHOWで${name}の情報を確認。ヒーローのティア・統計・アビリティを紹介します。`:lang==='en'?`Explore ${name} with HOW, an unofficial Overwatch data hub.`:`HOW에서 ${name} 정보를 확인하세요. 비공식 오버워치 데이터 허브입니다.`;
  doc.title=title;doc.querySelector('meta[name=description]').content=description;
  if(route==='find-your-hero'){const social=applyHeroMatchSocialMetadata(doc,{language:lang,base,origin});title=social.title;description=social.description;}

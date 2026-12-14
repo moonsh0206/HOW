@@ -1,7 +1,11 @@
+import {ja as trendMessages} from './trendMessages.js';
+import {ja as officialPatchMessages} from './officialPatchMessages.js';
 // HOW interface translations; hero names and descriptions use OverFast ja-jp.
 import {ja as extras} from './extras.js';
 import {ja as dashboard} from './dashboard.js';
 export default {
+  ...trendMessages,
+ ...officialPatchMessages,
  'dashboard.changesInsufficient':"比較できる観測データが不足しています。",
  'dashboard.changesLoadFailed':"変化の比較データを読み込めませんでした。",
  'patch.heroError':"パッチ変更を読み込めませんでした。",

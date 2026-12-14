@@ -26,13 +26,13 @@ export function classifyMeta(heroes) {
 export function hotHeroes(heroes, current, previous, policy = INSIGHT_POLICY) {
   if (!current || !previous) return { available: false, reason: '해당 등급의 이전 관측 데이터 부족', heroes: [] };
   const currentOrigin=validatedProvenance(current),previousOrigin=validatedProvenance(previous);
-  if(current.stale||!currentOrigin||!previousOrigin||currentOrigin.kind!==previousOrigin.kind||currentOrigin.version!==previousOrigin.version||!Array.isArray(previous.records))return {available:false,reason:'출처 또는 파생 계산 정책을 확인할 수 없어 비교를 보류합니다.',heroes:[]};
+  if(current.stale||previous.stale||!currentOrigin||!previousOrigin||currentOrigin.kind!==previousOrigin.kind||currentOrigin.version!==previousOrigin.version||!Array.isArray(previous.records))return {available:false,reason:'출처 또는 파생 계산 정책을 확인할 수 없어 비교를 보류합니다.',heroes:[]};
   try { if (statisticsQuery(current.filters) !== statisticsQuery(previous.filters)) return { available: false, reason: '비교 조건이 다릅니다.', heroes: [] }; }
   catch { return { available: false, reason: '비교 조건을 확인할 수 없습니다.', heroes: [] }; }
-  if(previous.lightweight&&Array.isArray(current.records)&&JSON.stringify(current.records.map(r=>r.hero).sort())!==JSON.stringify(previous.records.map(r=>r.hero).sort()))return {available:false,reason:'영웅 목록이 달라 HOT 비교를 보류합니다.',heroes:[]};
+  if(Array.isArray(current.records)&&JSON.stringify(current.records.map(r=>r.hero).sort())!==JSON.stringify(previous.records.map(r=>r.hero).sort()))return {available:false,reason:'영웅 목록이 달라 HOT 비교를 보류합니다.',heroes:[]};
   const a=verifiedPatch(current),b=verifiedPatch(previous);
   const windowA=current.statisticsWindow??'unverified-patch-window',windowB=previous.statisticsWindow??'unverified-patch-window';
-  if(Boolean(a)!==Boolean(b)||a&&a.id!==b.id||windowA!==windowB||!a&&windowA==='since-patch-start'||current.patch!==previous.patch&&(current.patch||previous.patch))return {available:false,reason:'패치 또는 통계 집계 기간이 달라 HOT 비교를 보류합니다.',heroes:[]};
+  if((current.seasonId??null)!==(previous.seasonId??null)||Boolean(a)!==Boolean(b)||a&&a.id!==b.id||windowA!==windowB||!a&&windowA==='since-patch-start'||current.patch!==previous.patch&&(current.patch||previous.patch))return {available:false,reason:'패치 또는 통계 집계 기간이 달라 HOT 비교를 보류합니다.',heroes:[]};
   if(currentOrigin.kind==='derived'&&[current,previous].some(s=>s.observationStart&&(!Number.isFinite(Date.parse(s.observationStart))||Date.parse(s.fetchedAt??s.collectedAt)-Date.parse(s.observationStart)>OBSERVATION_TOLERANCE_MS)))return {available:false,reason:'구성 등급 관측 시각 차이가 커 비교를 보류합니다.',heroes:[]};
   const elapsed = Date.parse(current.fetchedAt) - Date.parse(previous.collectedAt);
   if (!Number.isFinite(elapsed) || elapsed < policy.minComparisonMs || elapsed > policy.maxComparisonMs) return { available: false, reason: '비교 간격은 1일 이상, 7일 이내여야 합니다.', heroes: [] };

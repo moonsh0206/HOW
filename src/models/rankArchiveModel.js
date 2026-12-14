@@ -45,7 +45,9 @@ export function buildRankFrame({heroes,current,previous}){
  row.cache=(current.components??[current]).map(c=>({division:c.filters.division,collectedAt:c.fetchedAt,ageSeconds:c.providerAgeSeconds??null}));
  return row;
 }
+const observedRows=(heroes,sorted)=>sorted.filter(h=>h.officialSource!==true||heroes.some(api=>api.key===h.key));
 export function rankChangeDiagnostic({archive,heroes,filters,role,sorted,now=new Date().toISOString()}){
+ sorted=observedRows(heroes,sorted);
  if(!RANK_ROLES.includes(role))return 'role-all';
  if(!archive)return 'archive-unavailable';
  const row=archive.cohorts.find(r=>statisticsQuery(r.filters)===statisticsQuery(filters));
@@ -63,7 +65,7 @@ export function rankChangeDiagnostic({archive,heroes,filters,role,sorted,now=new
 }
 export function storedRankChanges(input){
  if(!['ready','ready-stored-order'].includes(rankChangeDiagnostic(input)))return new Map();
- const {archive,filters,role,sorted}=input;
+ const {archive,filters,role}=input,sorted=observedRows(input.heroes,input.sorted);
  const row=archive.cohorts.find(r=>statisticsQuery(r.filters)===statisticsQuery(filters));
  return new Map(sorted.map((h,i)=>{const currentRank=row.ranks[role].indexOf(h.key)+1,delta=row.comparison.deltas[role][h.key];return [h.key,{delta,currentRank,previousRank:currentRank+delta,liveRank:i+1,basis:'daily-observation',currentAt:row.collectedAt,previousAt:row.comparison.collectedAt}];}));
 }

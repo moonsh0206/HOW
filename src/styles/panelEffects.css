@@ -109,3 +109,34 @@
 @media(min-width:340px) and (max-width:1050px){#dashboard-page .dashboard-player-search{margin-top:21px}}
 @media(min-width:340px){#dashboard-page .dashboard-player-search[data-egg-hero=ana] input{padding-inline-start:18px}}
 @media(prefers-reduced-motion:reduce){.dashboard-title-pending .dashboard-heading-copy>:is(h1,.eyebrow){opacity:1}}
+
+/* Open up the data sections while retaining the role and spotlight artwork. */
+#dashboard-page .dashboard-middle > .dashboard-panel,
+#dashboard-page .dashboard-bottom > .dashboard-panel {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding-inline: clamp(4px, 1vw, 16px);
+}
+.dashboard-hot-alternates {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  display: grid;
+  min-width: 0;
+}
+.dashboard-hot-alternates a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+@media (min-width: 1200px) {
+  .dashboard-highlights { column-gap: 0; }
+  .dashboard-highlights > .dashboard-card-slot { border-radius: 0; }
+  .dashboard-card-slot > .dashboard-feature { border-radius: 0; border-inline-end: 0; }
+  .dashboard-highlights > .dashboard-card-slot:first-child { border-radius: var(--radius-card) 0 0 var(--radius-card); }
+  .dashboard-highlights > .dashboard-spotlight { margin-inline-start: 12px; }
+  .dashboard-middle, .dashboard-bottom { gap: clamp(16px, 1.6vw, 28px); }
+}

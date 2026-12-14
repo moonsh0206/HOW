@@ -57,13 +57,14 @@ test('mobile rank expansion retains six real rows and cycle dots track the share
  const {createMetaDashboardView}=await import('../src/views/metaDashboardView.js');const m=model(),root=document.querySelector('section'),view=createMetaDashboardView(root);
  const local={role:'all',days:7,mapKey:'busan',metric:'pickRate',cycle:{metric:'pickRate',automatic:false},history:{status:'ready',snapshots:[]},map:{status:'idle'},maps:[]};
  try{
+  m.state.previousSnapshot=snapshot('2026-11-17T01:00:00Z',records.map(r=>({...r,pickRate:r.pickRate-1,winRate:r.winRate-.5})));
   const data=dashboardSelection(m);view.render(m,local,data);
   assert.equal(root.querySelectorAll('#dashboard-rank-rows tr').length,6);
   const button=root.querySelector('.dashboard-rank-more');assert.equal(button.getAttribute('aria-expanded'),'false');button.click();assert.equal(button.getAttribute('aria-expanded'),'true');
   const rows=[...root.querySelectorAll('#dashboard-rank-rows tr')].map(e=>e.dataset.dashboardHero);
   for(const lang of ['en','ja','ko']){setLanguage(lang);view.render(m,local,data);assert.equal(button.getAttribute('aria-expanded'),'true');assert.deepEqual([...root.querySelectorAll('#dashboard-rank-rows tr')].map(e=>e.dataset.dashboardHero),rows);}
   for(const metric of ['winRate','banRate','pickRate']){view.updateCycle({metric,automatic:true});assert.equal(root.querySelector('.dashboard-cycle-dots .is-active').dataset.cycleDot,metric);assert.equal(root.querySelectorAll('.dashboard-cycle-dots .is-active').length,1);}
-  assert.equal(root.querySelectorAll('.dashboard-card-slot').length,3);assert.equal(root.querySelectorAll('.dashboard-spotlight').length,1);assert.equal(root.querySelector('.dashboard-spotlight .dashboard-meta-flame').textContent,data.spotlight.metaScore.toFixed(1));
+  assert.equal(root.querySelectorAll('.dashboard-card-slot').length,3);assert.equal(root.querySelectorAll('.dashboard-spotlight').length,1);assert.equal(root.querySelector('.dashboard-spotlight .dashboard-meta-flame').textContent,data.spotlight.hotScore.toFixed(1));
  }finally{view.destroy();dom.window.close();globalThis.document=prior;setLanguage('ko');}
 });
 test('dashboard shares cached services, guards old replies, keeps local role/period and translates live controls',async()=>{
@@ -93,7 +94,7 @@ test('history SVG leaves gaps, preserves exact points, fixed labels and a textua
 test('history/map failures are independent, retryable and never erase current cards or request while inactive',async()=>{
  const dom=new JSDOM('<section id="dashboard-page"></section>'),prior=globalThis.document;globalThis.document=dom.window.document;let c,hits=0,mapHits=0;
  try{const m=model();c=createMetaDashboardController({model:m,counterService:createCounterService(),snapshotService:{async getHistory(){hits++;if(hits===1)throw Error('history fixture failure');return {snapshots:[]};}},statisticsService:{async getStatistics(f){mapHits++;if(mapHits===1)throw Error('map fixture failure');return {...snapshot('2026-11-18T01:00:00Z'),filters:f};}}});
- assert.equal(hits,0);c.setActive(true);assert.equal(document.querySelectorAll('.dashboard-feature').length,4);await flush();assert(document.querySelector('[data-dashboard-retry=history]'));assert(document.querySelector('[data-dashboard-retry=map]'));assert.equal(document.querySelectorAll('.dashboard-feature[data-hero-key]').length,4);
+ assert.equal(hits,0);c.setActive(true);assert.equal(document.querySelectorAll('.dashboard-feature').length,4);await flush();assert(document.querySelector('[data-dashboard-retry=history]'));assert(document.querySelector('[data-dashboard-retry=map]'));assert.equal(document.querySelectorAll('.dashboard-feature[data-hero-key]').length,3);
  document.querySelector('[data-dashboard-retry=history]').click();document.querySelector('[data-dashboard-retry=map]').click();await flush();assert.equal(hits,2);assert.equal(mapHits,2);assert.equal(document.querySelectorAll('.dashboard-map-row .dashboard-hero').length,3);c.setActive(false);c.refresh();await flush();assert.equal(hits,2);
  }finally{c?.stop();globalThis.document=prior;dom.window.close();}
 });

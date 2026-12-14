@@ -1,0 +1,15 @@
+﻿/* Fixed rank tracks: an absent comparison occupies the same layout space. */
+.rank-position{display:inline-grid;grid-template-columns:2.5ch 32px;column-gap:6px;align-items:center;width:max-content;max-width:100%;font-variant-numeric:tabular-nums;vertical-align:middle}
+.rank-current{display:block;text-align:right;font-size:12px;line-height:1.3;font-weight:600}
+.rank-position .rank-change{display:inline-grid;grid-template-columns:12px 18px;column-gap:1px;align-items:center;justify-content:start;width:32px;min-width:32px;margin:0;line-height:1.2;font-size:12px;font-weight:700;white-space:nowrap;background:none;border:0;box-shadow:none}
+.rank-chevron{display:block;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rank-delta-value{text-align:left;min-width:0;font-variant-numeric:tabular-nums}
+.rank-position .rank-up{color:#34e6a0}.rank-position .rank-down{color:#ff657d}.rank-position .rank-equal{color:#a3adbc}
+.rank-position .rank-empty{visibility:hidden;pointer-events:none}
+#heroes .hero-tier-table{--ordinal-width:72px}
+#heroes .hero-card-header>.hero-ordinal,#heroes .hero-card-header>.hero-ordinal:has(.rank-change){flex:0 0 60px;width:60px;justify-content:flex-start}
+#heroes .hero-tier-table td.hero-ordinal{font-size:12px}
+.dashboard-ranking-table th:first-child,.dashboard-ranking-table td:first-child{width:65px}
+.dashboard-ranking-table .rank-position .rank-change{display:inline-grid;font-size:11px}
+.dashboard-ranking-table .rank-position .rank-current{font-size:12px}
+@media(max-width:375px){.rank-position{column-gap:4px}.rank-position .rank-change{font-size:11px}#heroes .hero-card-header>.hero-ordinal,#heroes .hero-card-header>.hero-ordinal:has(.rank-change){flex-basis:58px;width:58px}}

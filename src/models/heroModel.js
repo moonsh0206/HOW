@@ -1,3 +1,4 @@
+import {getLanguage} from '../i18n/i18n.js';
 import {storedRankChanges,rankChangeDiagnostic} from './rankArchiveModel.js';
 import {dailyRankChanges} from './dailyRankModel.js';
 import {label} from '../i18n/i18n.js';
@@ -50,7 +51,8 @@ export function createHeroModel(favorites = [],{metaPolicy=DEFAULT_META_POLICY}=
     const matches = state.statistics?.filters && statisticsQuery(state.statistics.filters) === statisticsQuery(state.statsFilters);
     const records=matches?[...(state.statistics?.records??[])]:[];
     if(matches&&isCompositeDivision(state.statsFilters.division))for(const hero of state.heroes)if(!records.some(r=>r.hero===hero.key))records.push({hero:hero.key,winRate:null,pickRate:null,banRate:null,missingDivisions:divisionMembers(state.statsFilters.division)});
-    return attachMetaTiers(state.heroes,records,metaPolicy).map(hero=>applyMetaRecommendation(hero,metaPolicy));
+    const roster=[...state.heroes,...(state.officialHeroes??[]).filter(h=>!state.heroes.some(v=>v.key===h.key)).map(h=>({key:h.key,name:h.names[getLanguage()]??h.names.en,role:h.role,portrait:h.portrait,description:'',statistics:null,officialSource:true}))];
+    return attachMetaTiers(roster,records,metaPolicy).map(hero=>applyMetaRecommendation(hero,metaPolicy));
   };
   return {
     state,

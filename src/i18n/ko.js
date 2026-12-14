@@ -1,3 +1,5 @@
+import {ko as trendMessages} from './trendMessages.js';
+import {ko as officialPatchMessages} from './officialPatchMessages.js';
 import patches from './patches.js';
 import {ko as dashboard} from './dashboard.js';
 import matchups from './matchups.js';
@@ -5,6 +7,8 @@ import {ko as templates} from './templates.js';
 import common from './common.js';
 import {ko as extras} from './extras.js';
 export default {
+  ...trendMessages,
+ ...officialPatchMessages,
  'dashboard.changesInsufficient':"비교 가능한 관측 데이터가 부족합니다.",
  'dashboard.changesLoadFailed':"변화 비교 자료를 불러오지 못했습니다.",
  'patch.heroError':"패치 변경사항을 불러오지 못했습니다.",
