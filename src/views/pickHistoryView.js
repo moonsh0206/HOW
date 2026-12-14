@@ -5,6 +5,7 @@ import {t,label as translateLabel} from '../i18n/i18n.js';
 import { node } from './dom.js';
 import {prepareChartMotion} from './chartMotion.js';
 export const HISTORY_LABELS = Object.freeze({get winRate(){return t('승률');},get pickRate(){return t('픽률');},get banRate(){return t('밴률');}});
+let historySequence=0;
 const rate = point => point.value ?? point.pickRate;
 export const formatHistoryRate = value => Number.isFinite(value) ? value.toFixed(1) : '—';
 export function formatHistoryTimestamp(value){
@@ -64,6 +65,11 @@ export function renderPickHistory(state = { status: 'idle', days: 7 }, filters) 
     prepareChartMotion(panel,['history',filters,state.metric,state.days,data.points.map(p=>[p.time,rate(p),p.stored,p.current]),data.segments,data.comparisonSegments]);
     for (const tick of scale.ticks) { const yy = y({value:tick}); plot.append(svg('line',{x1:0,y1:yy,x2:600,y2:yy,class:'history-grid-line'})); }
     const trace=svg('g',{class:'history-trace'});
+    const gradientId='hero-history-area-'+(++historySequence),defs=svg('defs',{}),gradient=svg('linearGradient',{id:gradientId,x1:'0%',y1:'0%',x2:'0%',y2:'100%'});
+    gradient.append(svg('stop',{offset:'0%','stop-color':'#55a8f6','stop-opacity':'.26'}),svg('stop',{offset:'100%','stop-color':'#55a8f6','stop-opacity':'0'}));defs.append(gradient);plot.append(defs);
+    const areas=[...data.segments,...(data.comparisonSegments??[])].map(([a,b])=>{const area=svg('polygon',{class:'history-area',fill:`url(#${gradientId})`,'aria-hidden':'true'});trace.append(area);return {area,a,b};});
+    function updateAreas(){for(const {area,a,b} of areas)area.setAttribute('points',[[x(a),168],[x(a),y(a)],[x(b),y(b)],[x(b),168]].map(p=>p.join(',')).join(' '));}
+    updateAreas();
     for (const [a,b] of data.segments) trace.append(svg('line',{x1:x(a),y1:y(a),x2:x(b),y2:y(b),class:'history-segment','data-connection':'observation-guide','data-patch-boundary':'false','vector-effect':'non-scaling-stroke'}));
     for (const [a,b] of data.comparisonSegments??[]) trace.append(svg('line',{x1:x(a),y1:y(a),x2:x(b),y2:y(b),class:'history-comparison','data-connection':'patch-window-comparison','data-patch-boundary':String(a.sourcePatch!==b.sourcePatch),'vector-effect':'non-scaling-stroke'}));
     plot.append(trace);
@@ -85,9 +91,24 @@ export function renderPickHistory(state = { status: 'idle', days: 7 }, filters) 
       mark.append(tooltip,svg('ellipse',{cx:x(p),cy:y(p),rx:6,ry:6,class:'history-hit','vector-effect':'non-scaling-stroke'}),svg('ellipse',{cx:x(p),cy:y(p),rx:6,ry:6,class:'history-dot','vector-effect':'non-scaling-stroke'}));
       mark.addEventListener('click',()=>showPoint(index)); mark.addEventListener('focus',()=>showPoint(index)); mark.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();showPoint(index);}}); mark.addEventListener('pointerenter',()=>showPoint(index)); plot.append(mark);
     });
+    const values=data.points.map(p=>{const el=svg('text',{class:'history-point-value','text-anchor':'middle','aria-hidden':'true'});el.textContent=pointLabel(p);plot.append(el);return el;});
+    function updateValues(width=600,height=180){
+      const sx=width/600,sy=height/180,placed=[];
+      values.forEach(el=>el.setAttribute('visibility','hidden'));
+      for(let i=values.length-1;i>=0;i--){
+        const p=data.points[i],el=values[i],px=x(p),py=y(p);
+        for(const dy of [-12,15]){
+          const yy=py+dy/sy;
+          if(yy<9/sy||yy>180-4/sy||placed.some(q=>Math.abs(q.x-px)*sx<47&&Math.abs(q.y-yy)*sy<14))continue;
+          if(data.points.some(other=>Math.abs(x(other)-px)*sx<23&&Math.abs(y(other)-yy)*sy<7))continue;
+          el.setAttribute('x',px);el.setAttribute('y',yy);el.setAttribute('transform',`translate(${px} ${yy}) scale(${1/sx} ${1/sy}) translate(${-px} ${-yy})`);el.setAttribute('visibility','visible');placed.push({x:px,y:yy});break;
+        }
+      }
+    }
+    updateValues();
     plotLayouts.set(plot,({width,height})=>{
       plotMargin=Math.min(220,Math.max(20,(yearBoundary?44:24)*600/width));
-      updateLabels(width);valueTip.hide();guide.setAttribute('visibility','hidden');
+      updateLabels(width);updateAreas();updateValues(width,height);valueTip.hide();guide.setAttribute('visibility','hidden');
       const segments=[...data.segments,...(data.comparisonSegments??[])];
       plot.querySelectorAll('.history-segment,.history-comparison').forEach((line,i)=>{line.setAttribute('x1',x(segments[i][0]));line.setAttribute('x2',x(segments[i][1]));});
       plot.querySelectorAll('.history-point').forEach((mark,i)=>{

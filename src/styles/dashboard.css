@@ -253,3 +253,11 @@ html.how-page-transition{overflow-x:clip;overflow-anchor:none}
 @media(prefers-reduced-motion:reduce){
  .dashboard-history-chart [data-trace-role]{transition:none}
 }
+
+/* Trend chart polish: restrained role-colored area and collision-aware values. */
+.dashboard-history-chart svg .dashboard-point-value{font-size:11px;font-weight:650;stroke:var(--surface-card);stroke-width:2.4px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+.dashboard-history-chart svg .dashboard-value-tank{fill:#55A8F6}
+.dashboard-history-chart svg .dashboard-value-damage{fill:#F2A448}
+.dashboard-history-chart svg .dashboard-value-support{fill:#57C4A3}
+.dashboard-history-area{pointer-events:none}
+.dashboard-history-chart:not(.is-filtered) .dashboard-history-area{opacity:.55}

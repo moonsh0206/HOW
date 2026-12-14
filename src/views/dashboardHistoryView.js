@@ -5,11 +5,31 @@ import {PATCH_CATALOG} from '../data/patchCatalog.js';
 import {verifiedPatch} from '../models/patchHistoryModel.js';
 const ns='http://www.w3.org/2000/svg';
 const svgNode=(tag,attrs={})=>{const e=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,String(v));return e;};
+let chartSequence=0;
+const roleColors={tank:'#55A8F6',damage:'#F2A448',support:'#57C4A3'};
+function layoutValues(svg,width,height){
+ const scale=Math.min(width/510,height/220),placed=[];
+ const labels=[...svg.querySelectorAll('.dashboard-point-value')];
+ for(const label of labels)label.setAttribute('visibility','hidden');
+ const visible=labels.filter(el=>!el.closest('.is-muted-role'));
+ // Favor the most recent observations, then fill available space.
+ visible.sort((a,b)=>Number(b.dataset.x)-Number(a.dataset.x));
+ for(const el of visible){
+  const x=Number(el.dataset.x),y=Number(el.dataset.y);
+  for(const dy of [-12,14,-26,28]){
+   const py=y+dy/scale,px=x*scale,cy=py*scale;
+   if(py<10||py>188||placed.some(p=>Math.abs(p.x-px)<44&&Math.abs(p.y-cy)<14))continue;
+   if(visible.some(other=>Math.abs(Number(other.dataset.x)*scale-px)<23&&Math.abs(Number(other.dataset.y)*scale-cy)<7))continue;
+   el.setAttribute('y',py);el.setAttribute('visibility','visible');placed.push({x:px,y:cy});break;
+  }
+ }
+}
 const dayIndex=day=>Date.parse(day+'T00:00:00Z')/86400000;
 // The plot fills its panel, but text stays in CSS pixels rather than stretching
 // with the SVG's independent horizontal/vertical scale factors.
 export function syncDashboardTextScale(svg,width,height){
  if(!(width>0&&height>0))return;
+ layoutValues(svg,width,height);
  for(const text of svg.querySelectorAll('text')){const x=Number(text.getAttribute('x')),y=Number(text.getAttribute('y'));text.setAttribute('transform',`translate(${x} ${y}) scale(${1/Math.min(width/510,height/220)}) translate(${-x} ${-y})`);}
 }
 const textObserver=typeof ResizeObserver==='undefined'?null:new ResizeObserver(entries=>{for(const {target,contentRect}of entries){if(!target.isConnected){textObserver.unobserve(target);continue;}syncDashboardTextScale(target,contentRect.width,contentRect.height);}});
@@ -50,6 +70,7 @@ export function selectHistoryRole(chart,role){
  svg.setAttribute('aria-label',label);
  svg.querySelector('title').textContent=label;
  chart.querySelector('caption').textContent=label;
+ const bounds=svg.getBoundingClientRect();syncDashboardTextScale(svg,bounds.width||510,bounds.height||220);
  const points=[...svg.querySelectorAll('[data-trace-role]:not(.is-muted-role) circle')];
  const note=chart.querySelector('[data-observation-note]');
  const days=new Set(points.map(p=>p.dataset.day));
@@ -72,14 +93,15 @@ export function dashboardHistoryChart(data,role='all'){
  const title=svgNode('title');title.textContent=t('dashboard.graphLabel');svg.append(title);
  for(let i=0;i<4;i++){const value=min+(max-min)*i/3,py=175-145*i/3;svg.append(svgNode('line',{x1:76,x2:480,y1:py,y2:py,class:'dashboard-gridline'}));const text=svgNode('text',{x:69,y:py+4,'text-anchor':'end'});text.textContent=value.toFixed(1)+'%';svg.append(text);}
  for(const day of [...new Set(points.map(p=>p.day))].sort().filter((_,i,all)=>i===0||i===all.length-1||i===Math.floor(all.length/2))){const text=svgNode('text',{x:x({day}),y:202,'text-anchor':'middle'});text.textContent=new Date(day+'T00:00:00Z').toLocaleDateString(formatLocale(),{month:'numeric',day:'numeric',timeZone:'UTC'});svg.append(text);}
- const defs=svgNode('defs'),clip=svgNode('clipPath',{id:'dashboard-history-reveal'}),rect=svgNode('rect',{x:72,y:20,width:414,height:165});rect.dataset.dashboardReveal='';clip.append(rect);defs.append(clip);svg.append(defs);
- const traces=svgNode('g',{'clip-path':'url(#dashboard-history-reveal)'});
+ const uid='dashboard-history-'+(++chartSequence),defs=svgNode('defs'),clip=svgNode('clipPath',{id:uid}),rect=svgNode('rect',{x:72,y:20,width:414,height:165});rect.dataset.dashboardReveal='';clip.append(rect);defs.append(clip);svg.append(defs);
+ const traces=svgNode('g',{'clip-path':`url(#${uid})`});
  for(const patch of PATCH_CATALOG){const day=patch.publishedDate??patch.date;if(dayIndex(day)<minDay||dayIndex(day)>maxDay)continue;const marker=svgNode('line',{x1:x({day}),x2:x({day}),y1:25,y2:175,class:'dashboard-patch-marker'});const hint=svgNode('title');hint.textContent=`${day} · ${patch.id} · ${t('dashboard.patchBoundary')}`;marker.append(hint);svg.append(marker);}
  const table=node('table'),accessible=node('div',undefined,'sr-only');accessible.append(table);table.append(node('caption',t('dashboard.graphLabel')));
- for(const series of data.series){const group=svgNode('g',{'data-trace-role':series.role});let last=null,d='';for(const p of series.points){if(!Number.isFinite(p.value))continue;const contiguous=last!==null;d+=`${contiguous?'L':'M'}${x(p).toFixed(2)},${y(p).toFixed(2)} `;last=p;
+ for(const series of data.series){const group=svgNode('g',{'data-trace-role':series.role});let last=null,d='',observed=[];for(const p of series.points){if(!Number.isFinite(p.value))continue;const contiguous=last!==null;d+=`${contiguous?'L':'M'}${x(p).toFixed(2)},${y(p).toFixed(2)} `;last=p;observed.push(p);
    const dot=svgNode('circle',{cx:x(p),cy:y(p),r:3.2,tabindex:0,role:'img',class:'dashboard-dot dashboard-'+series.role+(p.partial?' dashboard-dot-partial':'')});const hint=svgNode('title');hint.textContent=`${roleName(series.role)} · ${p.day} · ${p.value.toFixed(2)}% · ${t('dashboard.meanCoverage',{count:p.count,total:p.targetCount??p.count})} · ${p.observedAt??p.day}`;if(p.partial)hint.textContent+=' · '+(p.excludedHeroes??[]).join(', ')+' — '+t('미제공');hint.textContent+=verifiedPatch(p)?` · ${p.patch}`:t(' · 패치 미확인');if(p.partial){dot.setAttribute('fill-opacity','0.45');dot.setAttribute('stroke-width','2');dot.setAttribute('stroke-dasharray','2 1');}dot.setAttribute('aria-label',hint.textContent);dot.append(hint);dot.dataset.day=p.day;dot.dataset.time=p.time;group.append(dot);
+   const value=svgNode('text',{x:x(p),y:y(p)-12,'text-anchor':'middle',class:'dashboard-point-value dashboard-value-'+series.role,'aria-hidden':'true','data-x':x(p),'data-y':y(p)});value.textContent=p.value.toFixed(1)+'%';group.append(value);
    const row=node('tr');row.dataset.rowRole=series.role;row.append(node('th',roleName(series.role)+' · '+p.day),node('td',p.value.toFixed(2)+'% · '+t('dashboard.meanCoverage',{count:p.count,total:p.targetCount??p.count})));table.append(row);
-  }const path=svgNode('path',{d,fill:'none',class:'dashboard-line dashboard-'+series.role});group.prepend(path);traces.append(group);
+  }const path=svgNode('path',{d,fill:'none',class:'dashboard-line dashboard-'+series.role});group.prepend(path);if(observed.length>1){const gradient=svgNode('linearGradient',{id:uid+'-'+series.role,x1:'0%',y1:'0%',x2:'0%',y2:'100%'});gradient.append(svgNode('stop',{offset:'0%','stop-color':roleColors[series.role],'stop-opacity':'.18'}),svgNode('stop',{offset:'100%','stop-color':roleColors[series.role],'stop-opacity':'0'}));defs.append(gradient);group.prepend(svgNode('polygon',{points:[[x(observed[0]),175],...observed.map(p=>[x(p),y(p)]),[x(observed.at(-1)),175]].map(p=>p.join(',')).join(' '),fill:`url(#${uid}-${series.role})`,class:'dashboard-history-area','aria-hidden':'true'}));}traces.append(group);
  }
  svg.append(traces);root.append(svg,accessible);textObserver?.observe(svg);
  const tooltip=node('output',undefined,'dashboard-history-tooltip');tooltip.hidden=true;root.append(tooltip);

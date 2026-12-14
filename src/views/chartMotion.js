@@ -56,7 +56,7 @@ export function syncChartMotion(host,context='') {
     for(const bar of dataElements('.map-bar'))add(bar,[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],450,bar.closest('[data-series=selected]')?50:0);
     for(const value of dataElements('.map-value'))add(value,[{opacity:.25},{opacity:1}],220);
     for(const trace of dataElements('.history-trace'))add(trace,[{clipPath:'inset(-10% 100% -10% 0)',transform:'translateY(3px)',opacity:.35},{clipPath:'inset(-10% 0 -10% 0)',transform:'translateY(0)',opacity:1}],motionTiming(panel,'chart').duration);
-    for(const dot of dataElements('.history-dot'))add(dot,[{opacity:0},{opacity:1}],300,250);
+    for(const dot of dataElements('.history-dot,.history-point-value'))add(dot,[{opacity:0},{opacity:1}],300,250);
     Promise.allSettled(state.animations.map(a=>a.finished)).then(()=>{if(token===state.token&&panel.isConnected){finish();for(const a of state.animations)a.cancel();state.animations=[];}});
   }
   const schedule=()=>{if(state.raf)win.cancelAnimationFrame(state.raf);state.raf=win.requestAnimationFrame(()=>{state.raf=win.requestAnimationFrame(()=>{state.raf=null;start();});});};
