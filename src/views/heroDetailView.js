@@ -144,15 +144,36 @@ export function createHeroDetailView() {
       const displayFilters=historyAllMaps?{...state.statsFilters,map:'all'}:state.statsFilters;
       const displayStatistics=historyAllMaps?(mapStatistics.baseline??null):state.statistics;
       const hero = (historyAllMaps?model.heroForStatistics(route.key,displayStatistics,displayFilters):model.heroByKey(route.key)) ?? { ...detailState.result.detail, tier: null, statistics: null, metaScore: null };
+      const statBasis=()=>`${displayFilters.map==='all'?t("전체 전장 기준"):t("선택 전장 기준")}${isCompositeDivision(state.statsFilters.division)?t(" · HOW 등급 균등 평균"):''}${(state.metaPolicy?.version==='local-60-27-13'||state.metaPolicy?.preview===true)?t(" · 로컬 실험 모델"):''}`;
+      const cohortInfo=()=>{
+        const items=[node('p', t("message.c6a08161eaf2",{"0":(hero.metaScore == null ? t("미분류") : hero.metaScore.toFixed(1))}))];
+        if(translateLabel(recommendationDescription(hero)))items.push(node('p',translateLabel(recommendationDescription(hero)),'recommendation-description'));
+        if(hero.statistics?.missingDivisions?.length)items.push(node('p',t("message.ba3491270c7b",{"0":(hero.statistics.missingDivisions.map(divisionName).join(', '))}),'history-warning'));
+        if(statisticsNeedsReview(hero.statistics))items.push(node('p',t("message.0a685bc83ab3",{"0":(hero.statistics.reviewDivisions?.length?` · ${hero.statistics.reviewDivisions.map(divisionName).join(', ')}`:'')}),'history-warning'));
+        for(const el of items)el.dataset.detailCohortInfo='';return items;
+      };
+      const updateSource=source=>{
+        source.replaceChildren();
+        if(isCompositeDivision(displayFilters.division))source.append(node('p',t('ui.composite'),'composite-notice'));
+        if(displayStatistics?.fetchedAt)source.append(node('p',t('ui.sourceTime',{time:new Date(displayStatistics.fetchedAt).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'})})));
+      };
       const nextOverviewKey=JSON.stringify([hero,state.statsFilters,state.statistics,state.metaPolicy,state.favorites.has(route.key),history,counters,synergies,patchArchive,patchStatus,mapStatistics,heroMaps]);
-      const nextLayoutKey=JSON.stringify([hero,displayFilters,displayStatistics,historyAllMaps,state.metaPolicy,state.favorites.has(route.key),counters,synergies,patchArchive,patchStatus,heroMaps]);
+      const nextLayoutKey=JSON.stringify([model.heroByKey(route.key),state.statsFilters,state.statistics,state.metaPolicy,state.favorites.has(route.key),counters,synergies,patchArchive,patchStatus,heroMaps]);
       const existingChart=root.querySelector('#detail-page-statistics .pick-history');
       if(nextOverviewKey!==overviewKey&&chartLayoutKey===nextLayoutKey&&existingChart){
         overviewKey=nextOverviewKey;
         const modeFocused=existingChart.querySelector('[data-chart-mode]')===document.activeElement;
         const chart=historyChart(history,mapStatistics,model,route,existingChart);
         existingChart.replaceWith(chart);
-        for(const button of root.querySelectorAll('.detail-metric-button'))button.setAttribute('aria-pressed',String(button.dataset.historyMetric===(history.metric??'pickRate')));
+        for(const button of root.querySelectorAll('.detail-metric-button')){
+          const field=button.dataset.historyMetric;
+          button.setAttribute('aria-pressed',String(field===(history.metric??'pickRate')));
+          const value=button.lastElementChild;value.textContent=metricValue(hero,field);value.className=metricClass(hero,field);
+        }
+        const tier=root.querySelector('.detail-metrics dd');if(tier)tier.replaceChildren(tierButton(hero));
+        const basis=root.querySelector('.detail-stat-basis');if(basis)basis.textContent=statBasis();
+        const information=root.querySelector('.detail-summary-info');
+        if(information){for(const el of information.querySelectorAll('[data-detail-cohort-info]'))el.remove();information.prepend(...cohortInfo());const source=information.querySelector('.detail-stat-info');if(source)updateSource(source);}
         if(modeFocused)chart.querySelector('[data-chart-mode]')?.focus({preventScroll:true});
       }else if(nextOverviewKey!==overviewKey){overviewKey=nextOverviewKey;chartLayoutKey=nextLayoutKey;
       const stats = root.querySelector('#detail-page-statistics');
@@ -175,14 +196,10 @@ export function createHeroDetailView() {
       const information = node('div', undefined, 'detail-summary-info');
       const main = node('div', undefined, 'detail-summary-main');
       summaryTop.append(metrics); summary.append(summaryTop);
-      information.append(node('p', t("message.c6a08161eaf2",{"0":(hero.metaScore == null ? t("미분류") : hero.metaScore.toFixed(1))})));
-      if(translateLabel(recommendationDescription(hero)))information.append(node('p',translateLabel(recommendationDescription(hero)),'recommendation-description'));
-      if(hero.statistics?.missingDivisions?.length)information.append(node('p',t("message.ba3491270c7b",{"0":(hero.statistics.missingDivisions.map(divisionName).join(', '))}),'history-warning'));
-      if(statisticsNeedsReview(hero.statistics))information.append(node('p',t("message.0a685bc83ab3",{"0":(hero.statistics.reviewDivisions?.length?` · ${hero.statistics.reviewDivisions.map(divisionName).join(', ')}`:'')}),'history-warning'));
+      information.append(...cohortInfo());
       const button = node('button', state.favorites.has(route.key) ? t("★ 즐겨찾기 저장됨") : t("☆ 즐겨찾기"), 'detail-favorite'); button.dataset.favorite = route.key; button.setAttribute('aria-pressed', state.favorites.has(route.key)); information.append(button);
       const sourceInfo=node('div',undefined,'detail-stat-info');
-      if(isCompositeDivision(state.statsFilters.division))sourceInfo.append(node('p',t('ui.composite'),'composite-notice'));
-      if(displayStatistics?.fetchedAt)sourceInfo.append(node('p',t('ui.sourceTime',{time:new Date(displayStatistics.fetchedAt).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'})})));
+      updateSource(sourceInfo);
       information.append(sourceInfo);
       const focused = document.activeElement === stats.querySelector('[data-favorite]');
       const oldHistory = stats.querySelector('.pick-history');
@@ -202,7 +219,7 @@ export function createHeroDetailView() {
         recommendations.recommendationSignature=signature;main.append(recommendations);
       }
       main.append(information);
-      const basis=node('p',`${displayFilters.map==='all'?t("전체 전장 기준"):t("선택 전장 기준")}${isCompositeDivision(state.statsFilters.division)?t(" · HOW 등급 균등 평균"):''}${(state.metaPolicy?.version==='local-60-27-13'||state.metaPolicy?.preview===true)?t(" · 로컬 실험 모델"):''}`,'detail-stat-basis');main.prepend(basis);
+      const basis=node('p',statBasis(),'detail-stat-basis');main.prepend(basis);
       const detail = detailState.result.detail;
       root.querySelector('#detail-passives')?.remove();
       if(detail.officialSource){const info=node('p',t("patch.source.176d7ebf2e"),'hero-patch-status');const link=node('a',t("patch.source.cdebd4bc84"));link.href=detail.officialSource;link.target='_blank';link.rel='noopener noreferrer';info.append(document.createTextNode(" "),link);information.append(info);}
