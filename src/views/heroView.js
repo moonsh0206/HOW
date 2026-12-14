@@ -157,7 +157,6 @@ export function createHeroView() {
       statsMessage.dataset.state = stale ? 'stale' : state.statsStatus;
       statsMessage.setAttribute('aria-description',isCompositeDivision(state.statsFilters.division)?translateLabel(COMPOSITE_NOTICE):'');
       statsMessage.textContent = state.statsStatus === 'loading' ? t("message.4a786f66695b",{"0":(hasStats ? t(" · 이전 조회값을 표시합니다") : t(" · 도착 전까지 미제공"))}) : stale ? t("message.33c91444afb7",{"0":(errorText(state.statsError))}) : state.statsStatus === 'error' ? t("message.1af811dcd443",{"0":(errorText(state.statsError))}) : state.statsStatus === 'empty' ? t("이 조회 조건의 통계가 없습니다.") : state.statsStatus === 'ready' ? t('ui.statsReady') : t("통계 연결 대기 중");
-      document.querySelector('[data-action="stats-refresh"]').disabled = state.statsStatus === 'loading';
       if(isCompositeDivision(state.statsFilters.division))statsMessage.textContent+=` · ${t('ui.composite')}${errorText(state.statistics?.error)?` · ${errorText(state.statistics.error)}`:''}`;
       syncCompactMain();
       const quality=qualitySummary(state.statistics?.records??[]);if(quality.review)statsMessage.textContent+=t("message.8a2e056398e8",{"0":(quality.review)});

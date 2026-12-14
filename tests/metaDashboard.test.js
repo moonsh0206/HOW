@@ -87,9 +87,9 @@ test('dashboard URL defaults and localized static route coexist with all legacy 
   assert.equal(routeHash({pathname:base+lang+'/tiers',hash:''},base),'#/tiers');assert.equal(localizedURL('#heroes',lang,base),base+lang+'/tiers#heroes');
  }
 });
-test('history SVG leaves gaps, preserves exact points, fixed labels and a textual alternative',()=>{
+test('history SVG connects actual points across gaps, preserves exact points, fixed labels and a textual alternative',()=>{
  const dom=new JSDOM('<main></main>'),prior=globalThis.document;globalThis.document=dom.window.document;
- try{const points=[{day:'2026-11-15',time:Date.parse('2026-11-15T01:00:00Z'),value:50,count:2},{day:'2026-11-16',value:null,count:2},{day:'2026-11-17',time:Date.parse('2026-11-17T01:00:00Z'),value:52,count:2}];const before=JSON.stringify(points);const chart=dashboardHistoryChart({available:true,series:[{role:'tank',points}]});assert.equal(chart.querySelectorAll('circle').length,2);assert.equal(chart.querySelector('path').getAttribute('d').match(/M/g).length,2);assert.equal(chart.querySelector('path').getAttribute('d').includes('L'),false);assert.equal(chart.querySelectorAll('table tr').length,2);assert(chart.querySelector('svg[role=img]'));assert.equal(JSON.stringify(points),before);}finally{globalThis.document=prior;dom.window.close();}
+ try{const points=[{day:'2026-11-15',time:Date.parse('2026-11-15T01:00:00Z'),value:50,count:2},{day:'2026-11-16',value:null,count:2},{day:'2026-11-17',time:Date.parse('2026-11-17T01:00:00Z'),value:52,count:2}];const before=JSON.stringify(points);const chart=dashboardHistoryChart({available:true,series:[{role:'tank',points}]});assert.equal(chart.querySelectorAll('circle').length,2);assert.equal(chart.querySelector('path').getAttribute('d').match(/M/g).length,1);assert.equal(chart.querySelector('path').getAttribute('d').includes('L'),true);assert.equal(chart.querySelectorAll('table tr').length,2);assert(chart.querySelector('svg[role=img]'));assert.equal(JSON.stringify(points),before);}finally{globalThis.document=prior;dom.window.close();}
 });
 test('history/map failures are independent, retryable and never erase current cards or request while inactive',async()=>{
  const dom=new JSDOM('<section id="dashboard-page"></section>'),prior=globalThis.document;globalThis.document=dom.window.document;let c,hits=0,mapHits=0;
