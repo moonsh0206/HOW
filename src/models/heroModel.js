@@ -46,11 +46,11 @@ export function normalizeHeroes(data) {
 export function createHeroModel(favorites = [],{metaPolicy=DEFAULT_META_POLICY}={}) {
   const state = { heroes: [], favorites: new Set(favorites), query: '', role: 'all', sort: 'tier-desc', favoritesOnly: false, status: 'loading', error: '', fetchedAt: null, statistics: null, statsStatus: 'idle', statsError: '', statsFilters: { ...DEFAULT_FILTERS }, previousSnapshot: null, snapshotStatus: 'idle', snapshotError: '' };
   state.metaPolicy=metaPolicy;
-  const enriched = () => {
+  const enriched = (statistics=state.statistics, filters=state.statsFilters) => {
     // Production Service always supplies cohort metadata. Never score a different cohort.
-    const matches = state.statistics?.filters && statisticsQuery(state.statistics.filters) === statisticsQuery(state.statsFilters);
-    const records=matches?[...(state.statistics?.records??[])]:[];
-    if(matches&&isCompositeDivision(state.statsFilters.division))for(const hero of state.heroes)if(!records.some(r=>r.hero===hero.key))records.push({hero:hero.key,winRate:null,pickRate:null,banRate:null,missingDivisions:divisionMembers(state.statsFilters.division)});
+    const matches = statistics?.filters && statisticsQuery(statistics.filters) === statisticsQuery(filters);
+    const records=matches?[...(statistics?.records??[])]:[];
+    if(matches&&isCompositeDivision(filters.division))for(const hero of state.heroes)if(!records.some(r=>r.hero===hero.key))records.push({hero:hero.key,winRate:null,pickRate:null,banRate:null,missingDivisions:divisionMembers(filters.division)});
     const roster=[...state.heroes,...(state.officialHeroes??[]).filter(h=>!state.heroes.some(v=>v.key===h.key)).map(h=>({key:h.key,name:h.names[getLanguage()]??h.names.en,role:h.role,portrait:h.portrait,description:'',statistics:null,officialSource:true}))];
     return attachMetaTiers(roster,records,metaPolicy).map(hero=>applyMetaRecommendation(hero,metaPolicy));
   };
@@ -58,6 +58,7 @@ export function createHeroModel(favorites = [],{metaPolicy=DEFAULT_META_POLICY}=
     state,
     enrichedHeroes: enriched,
     heroByKey(key) { return enriched().find(hero => hero.key === key); },
+    heroForStatistics(key,statistics,filters) { return enriched(statistics??null,filters).find(hero=>hero.key===key); },
     visibleHeroes() { return this.listSelection().heroes; },
     listSelection() {
       const selection=buildListSelection(this.sortedHeroes(),state);

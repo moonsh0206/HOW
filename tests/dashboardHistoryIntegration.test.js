@@ -86,3 +86,9 @@ test('role history omits missing attack observations and updates the selected se
   assert.match(dashboardHistoryChart({series},'damage').querySelector('.dashboard-line.dashboard-damage').getAttribute('d'),/L/);
  }finally{dom.window.close();globalThis.document=old;}
 });
+
+test('dashboard history endpoint values are outside the reveal clip and latest roles remain distinct',()=>{
+ const dom=new JSDOM(),old=globalThis.document;globalThis.document=dom.window.document;
+ try{const series=['tank','damage','support'].map((role,i)=>({role,points:[{day:'2026-12-07',value:48.7+i*.1,time:1,count:10},{day:'2026-12-13',value:48.6+i*.1,time:2,count:10}]}));const chart=dashboardHistoryChart({series});const svg=chart.querySelector('svg');const labels=[...svg.querySelectorAll('.dashboard-point-value')];assert.equal(labels.length,6);assert(labels.every(el=>!el.closest('[clip-path]')));const latest=labels.filter(el=>Number(el.dataset.x)===480);assert.equal(latest.filter(el=>el.getAttribute('visibility')==='visible').length,3);assert.equal(new Set(latest.map(el=>el.getAttribute('y'))).size,3);}
+ finally{globalThis.document=old;dom.window.close();}
+});

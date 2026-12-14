@@ -75,7 +75,7 @@ test('detail map integration: only overview, selection event, favorite and all-m
  dom.window.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
  let router,controller;try{
   const model=createHeroModel(),calls=[];model.state.statsFilters={...DEFAULT_FILTERS};
-  const statisticsService=createStatisticsService({fetcher:async url=>{calls.push(url);return{ok:true,headers:new Headers(),json:async()=>[{hero:'genji',winrate:url.includes('map=busan')?40:55,pickrate:2,banrate:0}]};}});
+  const statisticsService=createStatisticsService({fetcher:async url=>{calls.push(url);return{ok:true,headers:new Headers(),json:async()=>[{hero:'genji',winrate:url.includes('map=busan')?40:55,pickrate:url.includes('map=busan')?2:3,banrate:url.includes('map=busan')?0:4}]};}});
   const maps=createMapStatisticsController({statisticsService,onChange:()=>router.refresh()});
   router=createRoutingController({model,mapStatisticsController:maps,detailView:createHeroDetailView(),detailService:{async getHero(){return{detail:normalizeHeroDetail(fixture,'genji'),fetchedAt:'2026-11-04T00:00:00Z'};}}});
   controller=createHeroController({model,view:createHeroView(),service:{async getHeroes(){return{heroes:[{key:'genji',name:'겐지',role:'damage'}]};}},statisticsService,storage:{save(){return true;}},autoRefresh:false,onStateChange:()=>router.refresh()});
@@ -85,10 +85,10 @@ test('detail map integration: only overview, selection event, favorite and all-m
   assert.equal(document.querySelectorAll('#stats-map').length,1);assert.equal(document.querySelector('#hero-map-select'),null);
   assert.deepEqual([...document.querySelectorAll('#statistics-filters select')].map(el=>el.id),['stats-region','stats-division','stats-mode','stats-map']);
   assert.equal(model.state.statsFilters.map,'busan');assert.equal(model.heroByKey('genji').statistics.winRate,40);
-  assert.deepEqual([...document.querySelectorAll('#pick-history .map-value')].map(x=>x.textContent),['2.00%','2.00%']);assert.equal(document.querySelectorAll('#detail-map-statistics').length,0);
+  assert.deepEqual([...document.querySelectorAll('#pick-history .map-value')].map(x=>x.textContent),['3.00%','2.00%']);assert.equal(document.querySelectorAll('#detail-map-statistics').length,0);
   document.querySelector('[data-history-metric=winRate]').click();await flush();assert.deepEqual([...document.querySelectorAll('#pick-history .map-value')].map(x=>x.textContent),['55.00%','40.00%']);
-  document.querySelector('[data-chart-mode=history]').focus();document.querySelector('[data-chart-mode=history]').click();await flush();assert.equal(document.querySelector('#pick-history.map-comparison'),null);assert(document.activeElement.hasAttribute('data-chart-mode'));
-  document.querySelector('[data-chart-mode=comparison]').click();await flush();assert(document.querySelector('#pick-history.map-comparison'));assert.equal(calls.length,2);
+  document.querySelector('[data-chart-mode=history]').focus();document.querySelector('[data-chart-mode=history]').click();await flush();assert.equal(document.querySelector('#pick-history.map-comparison'),null);assert(document.activeElement.hasAttribute('data-chart-mode'));assert(document.querySelector('.detail-stat-basis').textContent.includes('전체 전장 기준'));for(const [metric,value] of [['winRate','55.0%'],['pickRate','3.0%'],['banRate','4.0%']])assert(document.querySelector('[data-history-metric='+metric+']').textContent.includes(value));assert.equal(model.state.statsFilters.map,'busan');
+  document.querySelector('[data-chart-mode=comparison]').click();await flush();assert(document.querySelector('#pick-history.map-comparison'));assert.equal(calls.length,2);assert(document.querySelector('[data-history-metric=winRate]').textContent.includes('40.0%'));
   assert(document.querySelector('.detail-stat-basis').textContent.includes('선택 전장 기준'));
   assert(document.querySelector('[data-favorite="genji"]'));
   location.hash='#/heroes/genji/perks';window.dispatchEvent(new window.HashChangeEvent('hashchange'));await flush();assert(document.querySelector('#detail-overview').hidden);

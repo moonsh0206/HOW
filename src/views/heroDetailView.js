@@ -140,9 +140,12 @@ export function createHeroDetailView() {
         const perkFocus=oldPerkInfo.contains(document.activeElement),perkInfo=renderPerkStatisticsInfo(perkStatistics);perkInfo.dataset.signature=sourceSignature;oldPerkInfo.replaceWith(perkInfo);
         if(perkFocus)(perkInfo.querySelector('button')??perkInfo.querySelector('a')).focus({preventScroll:true});
       }
-      const hero = model.heroByKey(route.key) ?? { ...detailState.result.detail, tier: null, statistics: null, metaScore: null };
+      const historyAllMaps=state.statsFilters.map!=='all'&&history.chartMode==='history';
+      const displayFilters=historyAllMaps?{...state.statsFilters,map:'all'}:state.statsFilters;
+      const displayStatistics=historyAllMaps?(mapStatistics.baseline??null):state.statistics;
+      const hero = (historyAllMaps?model.heroForStatistics(route.key,displayStatistics,displayFilters):model.heroByKey(route.key)) ?? { ...detailState.result.detail, tier: null, statistics: null, metaScore: null };
       const nextOverviewKey=JSON.stringify([hero,state.statsFilters,state.statistics,state.metaPolicy,state.favorites.has(route.key),history,counters,synergies,patchArchive,patchStatus,mapStatistics,heroMaps]);
-      const nextLayoutKey=JSON.stringify([hero,state.statsFilters,state.statistics,state.metaPolicy,state.favorites.has(route.key),counters,synergies,patchArchive,patchStatus,heroMaps]);
+      const nextLayoutKey=JSON.stringify([hero,displayFilters,displayStatistics,historyAllMaps,state.metaPolicy,state.favorites.has(route.key),counters,synergies,patchArchive,patchStatus,heroMaps]);
       const existingChart=root.querySelector('#detail-page-statistics .pick-history');
       if(nextOverviewKey!==overviewKey&&chartLayoutKey===nextLayoutKey&&existingChart){
         overviewKey=nextOverviewKey;
@@ -179,7 +182,7 @@ export function createHeroDetailView() {
       const button = node('button', state.favorites.has(route.key) ? t("★ 즐겨찾기 저장됨") : t("☆ 즐겨찾기"), 'detail-favorite'); button.dataset.favorite = route.key; button.setAttribute('aria-pressed', state.favorites.has(route.key)); information.append(button);
       const sourceInfo=node('div',undefined,'detail-stat-info');
       if(isCompositeDivision(state.statsFilters.division))sourceInfo.append(node('p',t('ui.composite'),'composite-notice'));
-      if(state.statistics?.fetchedAt)sourceInfo.append(node('p',t('ui.sourceTime',{time:new Date(state.statistics.fetchedAt).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'})})));
+      if(displayStatistics?.fetchedAt)sourceInfo.append(node('p',t('ui.sourceTime',{time:new Date(displayStatistics.fetchedAt).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'})})));
       information.append(sourceInfo);
       const focused = document.activeElement === stats.querySelector('[data-favorite]');
       const oldHistory = stats.querySelector('.pick-history');
@@ -199,7 +202,7 @@ export function createHeroDetailView() {
         recommendations.recommendationSignature=signature;main.append(recommendations);
       }
       main.append(information);
-      const basis=node('p',`${state.statsFilters.map==='all'?t("전체 전장 기준"):t("선택 전장 기준")}${isCompositeDivision(state.statsFilters.division)?t(" · HOW 등급 균등 평균"):''}${(state.metaPolicy?.version==='local-60-27-13'||state.metaPolicy?.preview===true)?t(" · 로컬 실험 모델"):''}`,'detail-stat-basis');main.prepend(basis);
+      const basis=node('p',`${displayFilters.map==='all'?t("전체 전장 기준"):t("선택 전장 기준")}${isCompositeDivision(state.statsFilters.division)?t(" · HOW 등급 균등 평균"):''}${(state.metaPolicy?.version==='local-60-27-13'||state.metaPolicy?.preview===true)?t(" · 로컬 실험 모델"):''}`,'detail-stat-basis');main.prepend(basis);
       const detail = detailState.result.detail;
       root.querySelector('#detail-passives')?.remove();
       if(detail.officialSource){const info=node('p',t("patch.source.176d7ebf2e"),'hero-patch-status');const link=node('a',t("patch.source.cdebd4bc84"));link.href=detail.officialSource;link.target='_blank';link.rel='noopener noreferrer';info.append(document.createTextNode(" "),link);information.append(info);}
