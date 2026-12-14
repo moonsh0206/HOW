@@ -20,11 +20,11 @@ export function renderPerkComparison(items,comparison){
  if(comparison.status!=='ready'){box.append(node('p',t(comparison.status==='incompatible'?'perk.pairIncompatible':'perk.pairUnavailable'),'perk-selection-status'));return box;}
  const text=items.map((item,i)=>`${item.name} ${comparison.entries[i].selectionRate.toFixed(1)}%`).join(' · '),bar=node('div',undefined,'perk-pair-bar');bar.setAttribute('role','img');bar.setAttribute('aria-label',text);
  for(const [i,e]of comparison.entries.entries()){const fill=node('span',undefined,i===0?'perk-pair-left':'perk-pair-right');fill.style.width=e.selectionRate+'%';bar.append(fill);}
- // Text is independent of the fills: tiny or incomplete rates remain readable
- // inside the track without giving fills a misleading minimum width.
- const spread=comparison.partial||comparison.entries.some(e=>e.selectionRate<20);bar.dataset.labelLayout=spread?'spread':'segments';box.dataset.labelLayout=bar.dataset.labelLayout;
- const labels=node('span',undefined,'perk-bar-labels');labels.setAttribute('aria-hidden','true');let offset=0;
- for(const [i,e]of comparison.entries.entries()){const value=node('span',e.selectionRate.toFixed(1)+'%',`perk-bar-value perk-bar-value-${i===0?'left':'right'}`);value.style.left=(spread?(i===0?25:75):offset+e.selectionRate/2)+'%';offset+=e.selectionRate;labels.append(value);}
+ // Center each label on its actual segment. CSS keeps very narrow labels
+ // legible at the track edges without changing the measured fill widths.
+ bar.dataset.labelLayout='segments';box.dataset.labelLayout='segments';
+ const labels=node('span',undefined,'perk-bar-labels');labels.setAttribute('aria-hidden','true');let offset=0;labels.style.setProperty('--perk-first-center',comparison.entries[0].selectionRate/2+'%');
+ for(const [i,e]of comparison.entries.entries()){const value=node('span',e.selectionRate.toFixed(1)+'%',`perk-bar-value perk-bar-value-${i===0?'left':'right'}`);value.style.left=(offset+e.selectionRate/2)+'%';value.style.setProperty('--perk-center',(offset+e.selectionRate/2)+'%');value.style.setProperty('--perk-width',e.selectionRate+'%');offset+=e.selectionRate;labels.append(value);}
  box.append(bar);bar.append(labels);if(comparison.partial)box.append(node('small',t('perk.pairPartial')));return box;
 }
 export function renderPerkStatisticsInfo(state){
