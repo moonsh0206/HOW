@@ -120,23 +120,54 @@
   box-shadow: none;
   padding-inline: clamp(4px, 1vw, 16px);
 }
-.dashboard-hot-alternates {
-  grid-column: 1 / -1;
-  grid-row: 5;
-  display: grid;
-  min-width: 0;
-}
-.dashboard-hot-alternates a {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 11px;
-}
 @media (min-width: 1200px) {
-  .dashboard-highlights { column-gap: 0; }
-  .dashboard-highlights > .dashboard-card-slot { border-radius: 0; }
-  .dashboard-card-slot > .dashboard-feature { border-radius: 0; border-inline-end: 0; }
-  .dashboard-highlights > .dashboard-card-slot:first-child { border-radius: var(--radius-card) 0 0 var(--radius-card); }
-  .dashboard-highlights > .dashboard-spotlight { margin-inline-start: 12px; }
   .dashboard-middle, .dashboard-bottom { gap: clamp(16px, 1.6vw, 28px); }
+}
+
+/* Match the four desktop summary cards without changing mobile stacking. */
+@media (min-width:1200px){
+ .dashboard-highlights{--dashboard-summary-height:128px;column-gap:12px;align-items:stretch}
+ .dashboard-highlights>.dashboard-card-slot,.dashboard-highlights>.dashboard-spotlight{box-sizing:border-box;block-size:var(--dashboard-summary-height);min-block-size:var(--dashboard-summary-height);margin:0}
+ .dashboard-highlights>.dashboard-card-slot{border-radius:var(--radius-card)}
+ .dashboard-card-slot>.dashboard-feature{border-radius:var(--radius-card)}
+}
+
+/* Fade the complete map art stack, including its tint, into the panel. */
+#dashboard-maps .dashboard-map-art{
+ mask-image:radial-gradient(ellipse 68% 66% at 50% 50%,#000 38%,transparent 100%),
+ linear-gradient(90deg,transparent,#000 12% 88%,transparent),
+ linear-gradient(transparent,#000 16% 84%,transparent);
+ mask-composite:intersect;
+}
+
+/* Shared quiet surfaces. Preserve feature artwork and primary actions. */
+:is(#heroes,#hero-detail-page,#player-search-page,#hero-match-page){
+ --section-wash:linear-gradient(125deg,rgba(65,105,150,.09),transparent 72%);
+}
+#heroes .hero-card,#hero-detail-page .detail-section:not(.perk-comparison-panel),
+#player-results .player-result-card,#player-profile .player-overview>.player-stat-cell,
+#player-profile .player-hero-card,#hero-match-page :is(.match-analysis,.match-global){
+ border-color:var(--border-subtle);border-radius:var(--radius-card);
+ background-image:var(--section-wash);box-shadow:none;
+}
+:is(#heroes,#hero-detail-page,#player-search-page,#hero-match-page) :is(.section-heading,.detail-section,.match-global,.match-analysis,.player-result-heading)>h2{
+ line-height:1.3;letter-spacing:-.02em;text-wrap:balance;
+}
+:is(#heroes,#hero-detail-page,#player-search-page,#hero-match-page) :is(.secondary-button,.filter-combobox-trigger,input[type=search]){
+ border-radius:var(--radius-control);border-color:var(--border-subtle);
+}
+:is(#heroes,#hero-detail-page,#player-search-page,#hero-match-page) :is(button,a,input,summary,select):focus-visible{
+ outline:2px solid var(--orange);outline-offset:3px;
+}
+@media(hover:hover){
+ :is(#heroes .hero-card,#player-results .player-result-card,#player-profile .player-hero-card):hover{border-color:rgba(249,158,26,.48)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #heroes .hero-card,#player-results .player-result-card,#player-profile .player-hero-card{
+ transition:border-color 180ms ease-out,background-color 180ms ease-out,transform 180ms ease-out;
+ }
+}
+
+@media(max-width:359px){
+ .dashboard-spotlight>.dashboard-feature-note{font-size:10px;letter-spacing:0}
 }

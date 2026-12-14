@@ -109,7 +109,7 @@ body:has(#dashboard-page:not([hidden])) .desktop-header-link{white-space:nowrap}
  #dashboard-ranking .dashboard-caption{margin:3px 0 5px}
  .dashboard-ranking-table td{padding-block:2px;vertical-align:middle}.dashboard-ranking-table .dashboard-hero{display:flex}
  #dashboard-page .dashboard-ranking-table .tier-badge[data-tier]{min-height:28px;height:28px;width:40px;min-width:28px}.dashboard-ranking-table .meta-tier-emblem{width:24px;height:27px}
- .dashboard-ranking-table .tier-badge:has(.recommendation-label){margin-bottom:10px}
+
  .dashboard-link{min-height:30px}.dashboard-bottom{align-items:start}.dashboard-bottom>.dashboard-panel{min-height:0}
 }
 @media(max-width:1199px){.dashboard-middle{grid-template-columns:minmax(0,1fr)}.dashboard-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-bottom>:last-child{grid-column:1/-1}.dashboard-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard-page{padding:24px}}
@@ -135,8 +135,7 @@ body:has(#dashboard-page:not([hidden])) .desktop-header-link{white-space:nowrap}
 }
 @media(max-width:600px){
  #dashboard-page .dashboard-ranking-table .tier-badge[data-tier]{width:44px}
- .dashboard-ranking-table .tier-badge:has(.recommendation-label){height:auto}
- .dashboard-ranking-table .recommendation-label{position:static;transform:none;max-width:44px;white-space:normal;line-height:1.2;font-size:10px}
+
 }
 @media(min-width:1200px) and (pointer:coarse){
  #dashboard-page .dashboard-hero,.dashboard-link,.dashboard-panel .filter-combobox-trigger,.dashboard-filter-host .filter-combobox-trigger{min-height:44px}
@@ -201,7 +200,6 @@ body:has(#dashboard-page:not([hidden])) .desktop-header-link{white-space:nowrap}
  .dashboard-feature-content>small{min-height:36px}
 }
 
-
 /* Independent archive controls and shared player-search entry. */
 .dashboard-player-search{position:relative;isolation:isolate;display:flex;gap:8px;align-items:center;min-width:0}
 .dashboard-easter-egg{position:absolute;left:var(--egg-x);top:var(--egg-y);width:var(--egg-width);height:auto;pointer-events:none;z-index:1}
@@ -238,4 +236,18 @@ html.how-page-transition{overflow-x:clip;overflow-anchor:none}
  .dashboard-history-chart svg{overflow:hidden}
  .dashboard-history-chart>.dashboard-legend{margin-block:6px 8px}
  .dashboard-history-chart>small{display:block;font-size:11px;line-height:1.5;color:var(--text-secondary)}
+}
+
+/* Preserve scales and the chart viewport while changing the active role. */
+.dashboard-history-chart [data-trace-role]{transition:opacity 180ms ease-out,visibility 180ms}
+.dashboard-history-chart .is-muted-role{visibility:hidden;opacity:0;pointer-events:none}
+.dashboard-history-chart .dashboard-legend>[hidden]{display:none}
+.dashboard-history-chart.is-filtered .dashboard-legend{grid-template-columns:1fr}
+.dashboard-history-chart [data-observation-note]{position:absolute;top:0;right:0;margin:0;font-size:11px}
+#dashboard-ranking .rank-comparison-note{display:block;padding:3px 0;line-height:1.4;min-block-size:1.4em}
+@media(max-width:767px){
+ #dashboard-ranking .rank-comparison-note{min-block-size:calc(2.8em + 6px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .dashboard-history-chart [data-trace-role]{transition:none}
 }

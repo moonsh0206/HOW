@@ -14,8 +14,8 @@ function contents(result){const fragment=document.createDocumentFragment();
 }
 function modeGroup(other){const group=node('details',undefined,'hero-patch-mode');group.dataset.patchDetail=`${other.gameMode}:${other.patch.patchId}`;group.append(node('summary',t('message.63a12fe0a4f8',{'0':translateLabel(modeLabels[other.gameMode]),'1':other.changes.length})),node('small',other.patch.publishedDate.replaceAll('-','.')),contents(other));const source=node('a',t('이 모드 공식 패치노트 ↗'));source.href=officialLink(other.patch.sourceLinks?.[getLanguage()]??(getLanguage()==='en'?other.patch.sourceUrlEn:other.patch.sourceUrl));source.target='_blank';source.rel='noopener noreferrer';group.append(source);return group;}
 export function renderHeroPatch(archive,key,options={}){
- const state=heroPatchCardState(archive,key,options),result=state.result;
- const results=['live-5v5','live-6v6','stadium'].filter(mode=>mode!==result?.gameMode).map(mode=>latestHeroPatch(archive,key,mode)).filter(Boolean);
+ const state=heroPatchCardState(archive,key,{...options,language:getLanguage()}),result=state.result;
+ const results=['live-5v5','live-6v6','stadium'].filter(mode=>mode!==result?.gameMode).map(mode=>latestHeroPatch(archive,key,mode,getLanguage())).filter(Boolean);
  if(!result){const section=node('section',undefined,'hero-patch-panel');section.dataset.heroKey=key;section.dataset.patchState=state.status;section.dataset.primaryCount='0';section.setAttribute('aria-label',t('최근 패치 변경사항'));section.append(node('h2',t('최근 패치 변경사항')),node('p',state.status==='pending'?t("patch.source.e80a2a9507"):t(state.status==='error'?'patch.heroError':state.status==='loading'?'patch.heroLoading':'patch.heroEmpty'),'hero-patch-status'));return section;}
  const {patch,changeType}=result,section=node('section',undefined,'hero-patch-panel');section.setAttribute('aria-label',t("최근 패치 변경사항"));
  section.dataset.heroKey=key;

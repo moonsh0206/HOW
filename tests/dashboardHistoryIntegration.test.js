@@ -10,7 +10,7 @@ import {DEFAULT_FILTERS} from '../src/models/statisticsModel.js';
 import {createHeroModel,normalizeHeroes} from '../src/models/heroModel.js';
 import {createMetaDashboardController} from '../src/controllers/metaDashboardController.js';
 import {createCounterService} from '../src/services/counterService.js';
-import {dashboardHistoryChart} from '../src/views/dashboardHistoryView.js';
+import {dashboardHistoryChart,selectHistoryRole} from '../src/views/dashboardHistoryView.js';
 import {dashboardPlayerSearch} from '../src/views/dashboardPlayerSearch.js';
 import {setLanguage} from '../src/i18n/i18n.js';
 const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
@@ -51,7 +51,35 @@ test('dashboard return accepts its pending exact-cohort history; touch focus doe
  try{const model=createHeroModel(),heroes=normalizeHeroes(await read('tests/fixtures/overfast-heroes.json'));Object.assign(model.state,{heroes,status:'ready',statsStatus:'ready',statistics:{filters:DEFAULT_FILTERS,records:heroes.map(h=>({hero:h.key,winRate:50,pickRate:8,banRate:1}))}});
  let release,calls=0;const gate=new Promise(resolve=>release=resolve),archive=await read('public/data/role-means/observations.json'),real=createRoleMeanService({now:()=>Date.parse('2026-11-21T01:00:00Z'),fetcher:async()=>({ok:true,json:async()=>archive})});
  controller=createMetaDashboardController({model,counterService:createCounterService(),statisticsService:{async getStatistics(filters){return {filters,records:[]};}},roleMeanService:{async getHistory(filters,options){calls++;await gate;return real.getHistory(filters,options);}}});controller.setActive(true);await flush();controller.setActive(false);controller.setActive(true);release();await flush();assert.equal(calls,1);assert(document.querySelectorAll('.dashboard-dot').length>=3);
+ const plot=document.querySelector('.dashboard-history-chart svg');
+ // The segmented motion overlay is a sibling of the active button.
+ document.querySelector('.dashboard-role-filters').append(document.createElement('span'));
+ for(const [role,title] of [['tank','돌격'],['damage','공격'],['support','지원'],['all','역할별']]){
+  document.querySelector('[data-dashboard-role='+role+']').click();
+  assert.equal(document.querySelector('#dashboard-history h2').textContent,title+' 영웅 평균 승률 추이');
+  assert.equal(document.querySelector('.dashboard-history-chart svg'),plot);
+  assert.equal(plot.querySelectorAll('g[data-trace-role]:not(.is-muted-role)').length,role==='all'?3:1);
+  assert.equal(document.querySelectorAll('[data-legend-role]:not([hidden])').length,role==='all'?3:1);
+  assert.equal(calls,1);
+ }
  const root=document.querySelector('#dashboard-page'),area=root.querySelector('.dashboard-highlights'),play=root.querySelector('[data-dashboard-cycle]');area.dispatchEvent(new dom.window.Event('pointerenter'));assert(root.classList.contains('dashboard-motion-paused'));
  const touch=new dom.window.Event('pointerdown',{bubbles:true});Object.defineProperty(touch,'pointerType',{value:'touch'});play.dispatchEvent(touch);play.focus();assert(!root.classList.contains('dashboard-motion-paused'));document.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Tab',bubbles:true}));assert(root.classList.contains('dashboard-motion-paused'));
  }finally{controller?.stop();dom.window.close();globalThis.document=old;}
+});
+
+test('role history keeps missing attack observations disconnected and updates the selected series in place',()=>{
+ const dom=new JSDOM(),old=globalThis.document;globalThis.document=dom.window.document;
+ try{
+  const series=['tank','damage','support'].map(role=>({role,points:(role==='damage'?[null,49]:[51,52]).map((value,i)=>({day:'2026-12-1'+i,value,time:i,count:24}))}));
+  const chart=dashboardHistoryChart({series,available:true},'damage');
+  assert.equal(chart.querySelectorAll('.dashboard-dot.dashboard-damage').length,1);
+  assert.doesNotMatch(chart.querySelector('.dashboard-line.dashboard-damage').getAttribute('d'),/L/);
+  assert.equal(chart.querySelector('[data-observation-note]').hidden,false);
+  assert.equal(chart.querySelector('[data-legend-role=damage] strong').textContent,'49.0%');
+  selectHistoryRole(chart,'tank');
+  assert.equal(chart.querySelector('[data-observation-note]').hidden,true);
+  assert.equal(chart.querySelector('.dashboard-dot.dashboard-damage').getAttribute('tabindex'),'-1');
+  series[1].points[0].value=48;
+  assert.match(dashboardHistoryChart({series},'damage').querySelector('.dashboard-line.dashboard-damage').getAttribute('d'),/L/);
+ }finally{dom.window.close();globalThis.document=old;}
 });

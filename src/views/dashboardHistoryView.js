@@ -24,12 +24,46 @@ function roleLegend(data){
  }
  return legend;
 }
-export function dashboardHistoryChart(data){
+export function historyTitle(role){
+ return role==='all'?t('dashboard.history'):t('dashboard.roleHistory',{role:roleName(role)});
+}
+
+// Keep the common time and percentage scales mounted across role switches.
+export function selectHistoryRole(chart,role){
+ if(!chart||chart.dataset.selectedRole===role)return;
+ chart.dataset.selectedRole=role;
+ const visible=key=>role==='all'||key===role;
+ for(const group of chart.querySelectorAll('[data-trace-role]')){
+  const off=!visible(group.dataset.traceRole);
+  group.classList.toggle('is-muted-role',off);
+  group.setAttribute('aria-hidden',String(off));
+  for(const dot of group.querySelectorAll('circle'))dot.setAttribute('tabindex',off?'-1':'0');
+ }
+ for(const entry of chart.querySelectorAll('[data-legend-role],[data-row-role]'))
+  entry.hidden=!visible(entry.dataset.legendRole??entry.dataset.rowRole);
+ const tooltip=chart.querySelector('output');
+ if(tooltip)tooltip.hidden=true;
+ chart.classList.toggle('is-filtered',role!=='all');
+ const svg=chart.querySelector('svg');
+ if(!svg)return;
+ const label=role==='all'?t('dashboard.graphLabel'):historyTitle(role);
+ svg.setAttribute('aria-label',label);
+ svg.querySelector('title').textContent=label;
+ chart.querySelector('caption').textContent=label;
+ const points=[...svg.querySelectorAll('[data-trace-role]:not(.is-muted-role) circle')];
+ const note=chart.querySelector('[data-observation-note]');
+ const days=new Set(points.map(p=>p.dataset.day));
+ note.hidden=days.size>1;
+ note.textContent=!days.size?t('dashboard.historyEmpty'):role==='all'?t('dashboard.singleObservation'):t('dashboard.oneRolePoint');
+ const time=Math.max(...points.map(p=>Number(p.dataset.time)).filter(Number.isFinite));
+ chart.querySelector('small').textContent=Number.isFinite(time)?t('dashboard.lastObservation',{time:new Date(time).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'})}):'';
+}
+export function dashboardHistoryChart(data,role='all'){
  const root=node('div',undefined,'dashboard-history-chart');
  const hasPoint=data?.series?.some(s=>s.points.some(p=>Number.isFinite(p.value)));
- if(!hasPoint){root.append(node('p',t('dashboard.historyEmpty'),'dashboard-empty'),roleLegend(data));if(data?.days===7&&data.hasOlderObservations){const more=node('button',t('dashboard.view30Days'),'secondary-button');more.type='button';more.dataset.dashboardHistoryExpand='';root.append(more);}return root;}
- if(!data.available)root.append(node('p',t('dashboard.singleObservation'),'dashboard-caption'));
- const points=data.series.flatMap(s=>s.points.filter(p=>p.value!==null));
+ if(!hasPoint){root.append(node('p',t('dashboard.historyEmpty'),'dashboard-empty'),roleLegend(data));if(data?.days===7&&data.hasOlderObservations){const more=node('button',t('dashboard.view30Days'),'secondary-button');more.type='button';more.dataset.dashboardHistoryExpand='';root.append(more);}selectHistoryRole(root,role);return root;}
+ const note=node('p',undefined,'dashboard-caption');note.dataset.observationNote='';root.append(note);
+ const points=data.series.flatMap(s=>s.points.filter(p=>Number.isFinite(p.value)));
  const minDay=Math.min(...points.map(p=>dayIndex(p.day))),maxDay=Math.max(...points.map(p=>dayIndex(p.day)));
  const min=Math.max(0,Math.floor((Math.min(...points.map(p=>p.value))-2)/5)*5),max=Math.min(100,Math.ceil((Math.max(...points.map(p=>p.value))+2)/5)*5);
  root.classList.toggle('is-single-observation',minDay===maxDay);
@@ -37,15 +71,15 @@ export function dashboardHistoryChart(data){
  const svg=svgNode('svg',{viewBox:'0 0 510 220',preserveAspectRatio:'xMidYMid meet',role:'img','aria-label':t('dashboard.graphLabel')});
  const title=svgNode('title');title.textContent=t('dashboard.graphLabel');svg.append(title);
  for(let i=0;i<4;i++){const value=min+(max-min)*i/3,py=175-145*i/3;svg.append(svgNode('line',{x1:76,x2:480,y1:py,y2:py,class:'dashboard-gridline'}));const text=svgNode('text',{x:69,y:py+4,'text-anchor':'end'});text.textContent=value.toFixed(1)+'%';svg.append(text);}
- for(const day of [...new Set(points.map(p=>p.day))].filter((_,i,all)=>i===0||i===all.length-1||i===Math.floor(all.length/2))){const text=svgNode('text',{x:x({day}),y:202,'text-anchor':'middle'});text.textContent=new Date(day+'T00:00:00Z').toLocaleDateString(formatLocale(),{month:'numeric',day:'numeric',timeZone:'UTC'});svg.append(text);}
+ for(const day of [...new Set(points.map(p=>p.day))].sort().filter((_,i,all)=>i===0||i===all.length-1||i===Math.floor(all.length/2))){const text=svgNode('text',{x:x({day}),y:202,'text-anchor':'middle'});text.textContent=new Date(day+'T00:00:00Z').toLocaleDateString(formatLocale(),{month:'numeric',day:'numeric',timeZone:'UTC'});svg.append(text);}
  const defs=svgNode('defs'),clip=svgNode('clipPath',{id:'dashboard-history-reveal'}),rect=svgNode('rect',{x:72,y:20,width:414,height:165});rect.dataset.dashboardReveal='';clip.append(rect);defs.append(clip);svg.append(defs);
  const traces=svgNode('g',{'clip-path':'url(#dashboard-history-reveal)'});
  for(const patch of PATCH_CATALOG){const day=patch.publishedDate??patch.date;if(dayIndex(day)<minDay||dayIndex(day)>maxDay)continue;const marker=svgNode('line',{x1:x({day}),x2:x({day}),y1:25,y2:175,class:'dashboard-patch-marker'});const hint=svgNode('title');hint.textContent=`${day} · ${patch.id} · ${t('dashboard.patchBoundary')}`;marker.append(hint);svg.append(marker);}
  const table=node('table'),accessible=node('div',undefined,'sr-only');accessible.append(table);table.append(node('caption',t('dashboard.graphLabel')));
- for(const series of data.series){let last=null,d='';for(const p of series.points){if(p.value===null){last=null;continue;}const contiguous=last&&p.connectPrevious!==false;d+=`${contiguous?'L':'M'}${x(p).toFixed(2)},${y(p).toFixed(2)} `;last=p;
-   const dot=svgNode('circle',{cx:x(p),cy:y(p),r:3,tabindex:0,role:'img',class:'dashboard-dot dashboard-'+series.role});const hint=svgNode('title');hint.textContent=`${roleName(series.role)} · ${p.day} · ${p.value.toFixed(2)}% · ${t('dashboard.meanCoverage',{count:p.count,total:p.targetCount??p.count})} · ${p.observedAt??p.day}`;hint.textContent+=verifiedPatch(p)?` · ${p.patch}`:t(' · 패치 미확인');dot.setAttribute('aria-label',hint.textContent);dot.append(hint);traces.append(dot);
-   const row=node('tr');row.append(node('th',roleName(series.role)+' · '+p.day),node('td',p.value.toFixed(2)+'% · '+t('dashboard.meanCoverage',{count:p.count,total:p.targetCount??p.count})));table.append(row);
-  }const path=svgNode('path',{d,fill:'none',class:'dashboard-line dashboard-'+series.role});traces.prepend(path);
+ for(const series of data.series){const group=svgNode('g',{'data-trace-role':series.role});let last=null,d='';for(const p of series.points){if(!Number.isFinite(p.value)){last=null;continue;}const contiguous=last&&p.connectPrevious!==false;d+=`${contiguous?'L':'M'}${x(p).toFixed(2)},${y(p).toFixed(2)} `;last=p;
+   const dot=svgNode('circle',{cx:x(p),cy:y(p),r:3,tabindex:0,role:'img',class:'dashboard-dot dashboard-'+series.role});const hint=svgNode('title');hint.textContent=`${roleName(series.role)} · ${p.day} · ${p.value.toFixed(2)}% · ${t('dashboard.meanCoverage',{count:p.count,total:p.targetCount??p.count})} · ${p.observedAt??p.day}`;hint.textContent+=verifiedPatch(p)?` · ${p.patch}`:t(' · 패치 미확인');dot.setAttribute('aria-label',hint.textContent);dot.append(hint);dot.dataset.day=p.day;dot.dataset.time=p.time;group.append(dot);
+   const row=node('tr');row.dataset.rowRole=series.role;row.append(node('th',roleName(series.role)+' · '+p.day),node('td',p.value.toFixed(2)+'% · '+t('dashboard.meanCoverage',{count:p.count,total:p.targetCount??p.count})));table.append(row);
+  }const path=svgNode('path',{d,fill:'none',class:'dashboard-line dashboard-'+series.role});group.prepend(path);traces.append(group);
  }
  svg.append(traces);root.append(svg,accessible);textObserver?.observe(svg);
  const tooltip=node('output',undefined,'dashboard-history-tooltip');tooltip.hidden=true;root.append(tooltip);
@@ -53,7 +87,7 @@ export function dashboardHistoryChart(data){
  const hide=event=>{if(!event.relatedTarget?.closest?.('.dashboard-dot'))tooltip.hidden=true;};
  root.addEventListener('focusin',show);root.addEventListener('pointerover',show);root.addEventListener('focusout',hide);root.addEventListener('pointerout',hide);
  root.append(roleLegend(data));
- root.append(node('small',t('dashboard.lastObservation',{time:new Date(Math.max(...points.map(p=>p.time))).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'})})));
+ root.append(node('small'));selectHistoryRole(root,role);
  return root;
 }
 export function animateDashboardHistory(root){

@@ -1,4 +1,6 @@
 const messages={
+ 'dashboard.roleHistory':['{role} 영웅 평균 승률 추이','{role} hero mean win rate trend','{role}ヒーロー平均勝率の推移'],
+ 'dashboard.oneRolePoint':['유효 관측 1건','1 valid observation','有効な観測は1件です'],
  'dashboard.previousMap':['{map} · 새 전장 통계 확인 중','{map} · Loading the next map','{map} · 次のマップの統計を確認中'],
  'ui.statsReady':['통계 연결 완료','Statistics ready','統計の取得完了'],
  'ui.composite':['HOW 등급별 균등 평균 · 공식 통합 통계 아님','HOW equal-weight rank average · not official combined statistics','HOWのランク別均等平均 · 公式の統合統計ではありません'],

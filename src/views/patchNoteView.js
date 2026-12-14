@@ -15,7 +15,7 @@ export function renderPatchNote(note=null){
   const info=node('small',t("통계 집계 패치와 별도"),'patch-note-info');info.title=t("패치노트 날짜만으로 현재 통계의 집계 구간을 확정하지 않습니다.");card.append(info);return card;
 }
 export function updatePatchNote(card,note){
- if(!note)return;const signature=getLanguage()+(note.sourceRecord?note.sourceRecord.revision:JSON.stringify(note));if(card.dataset.signature===signature)return;
+ if(!note)return;const signature=getLanguage()+(note.sourceRecord?[note.sourceRecord.revision,note.previousLocaleRecords?.[getLanguage()]?.revision].join('|'):JSON.stringify(note));if(card.dataset.signature===signature)return;
  const open=card.querySelector('details')?.open,focus=card.contains(document.activeElement)?document.activeElement:null;
  const selector=focus?.tagName==='SUMMARY'?'summary':focus?.tagName==='A'?'.patch-note-link':null;
  const mobile=!!card.querySelector('details .patch-note-link'),next=renderPatchNote(note);card.replaceChildren(...next.childNodes);delete card.dataset.patchId;delete card.dataset.revision;Object.assign(card.dataset,next.dataset);card.dataset.signature=signature;const details=card.querySelector('details');if(details)details.open=!!open;setPatchNoteMobile(card,mobile);if(selector)(card.querySelector(selector)??card.querySelector('.patch-note-link'))?.focus({preventScroll:true});
