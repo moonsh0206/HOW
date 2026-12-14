@@ -12,3 +12,11 @@ export function latestOfficialRecords(archive){const byId=new Map();for(const r 
 export function recordAsPatch(r){const source=r.sources.find(s=>s.locale==='en-us')??r.sources[0],ko=r.sources.find(s=>s.locale==='ko-kr');return {patchId:r.patchId,publishedDate:r.publishedDate,reviewedAt:r.collectedAt.slice(0,10),collectedAt:r.collectedAt,officialTitle:r.officialTitle,sourceUrl:ko?.sourceUrl??source.sourceUrl,sourceUrlEn:source.sourceUrl,sourceLinks:Object.fromEntries(['ko','en','ja'].map(lang=>[lang,officialRecordLink(r,lang)])),type:'balance',summaryKo:`공식 원문 영웅 변경 ${r.facts.length}건 · 방향 판정 보류 ${r.coverage.directionPending}건 · 식별 검토 ${r.review.length}건`,changes:r.facts.map(c=>({...c,verificationStatus:'verified',verificationMethod:'official-source-v3',summaryKo:'공식 원문 · '+c.evidenceText})),systemChanges:r.systems,verificationStatus:'verified',statisticsWindowStatus:'unverified',analysisStatus:r.review.length?'partial':'complete',factCoverage:r.coverage,sourceRecord:true};}
 
 export function officialRecordLink(r,language){return r.localizations?.[language]?.sourceUrl??r.sources.find(s=>s.locale.startsWith(language))?.sourceUrl??r.sources.find(s=>s.locale==='en-us')?.sourceUrl??r.sources[0].sourceUrl;}
+
+// Presentation uses the requested official locale, never another locale's numbers.
+export function projectOfficialLocale(r,lang){
+ if(r.localizationPolicy!=='official-independent-v2')return r;
+ const local=r.localeRecords?.[lang];
+ const facts=(local?.facts??[]).filter(c=>c.contentLanguage===lang),systems=(local?.systems??[]).filter(c=>c.contentLanguage===lang),review=local?.review??[];
+ return {...r,facts,systems,review,officialTitle:local?.officialTitle??r.officialTitle,localizations:{...r.localizations,[lang]:local?{...local,status:local.status}: {status:'missing'}},coverage:{...r.coverage,facts:facts.length,review:review.length,directionPending:facts.filter(c=>c.directionStatus==='pending').length}};
+}
