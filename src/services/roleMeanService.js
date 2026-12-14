@@ -9,7 +9,7 @@ export function createRoleMeanService({base='/',fetcher=globalThis.fetch,now=Dat
  }
  return {async getHistory(filters,{days=7,heroes,refresh=false}={}){
   if(refresh)expires=0;
-  if(![7,30].includes(days))throw Error('Invalid role history period');const primary=await read().then(archive=>({archive}),error=>({error})),dailyArchive=dailyService?await dailyService.get().then(r=>r.daily).catch(()=>null):null,roster=roleRoster(heroes);
+  if(![7,30,90].includes(days))throw Error('Invalid role history period');const primary=await read().then(archive=>({archive}),error=>({error})),dailyArchive=dailyService?await dailyService.get().then(r=>r.daily).catch(()=>null):null,roster=roleRoster(heroes);
   if(primary.error&&!dailyArchive?.means?.length)throw primary.error;
   // Historical observations retain their observation-time roster, not today's roster.
   const archive=primary.archive??{roster,observations:[],aggregateVersion:ROLE_MEAN_VERSION,method:'equal-hero-weight-complete-roster'};
@@ -32,6 +32,6 @@ export function createRoleMeanService({base='/',fetcher=globalThis.fetch,now=Dat
    const current=coverage(row,role),prev=i>0?coverage(dailyRows[i-1],role):null;
    return {day:row.date,time:Date.parse(row.collectedAt),observedAt:row.collectedAt,...current,sources:row.sources,patch:row.patch,patchVerification:row.patchVerification,statisticsWindow:row.statisticsWindow,connectPrevious:!!prev&&Number.isFinite(prev.value)&&Number.isFinite(current.value)&&JSON.stringify([...prev.members].sort())===JSON.stringify([...current.members].sort())&&compatibleDashboardObservation(dailyRows[i-1],row,filters)&&!rows.some(g=>Date.parse(g.collectedAt)>Date.parse(dailyRows[i-1].collectedAt)&&Date.parse(g.collectedAt)<Date.parse(row.collectedAt)&&!compatibleDashboardObservation(g,g,filters))};
   })}));
-  return {series,days,hasOlderObservations:matching.some(r=>Date.parse(r.collectedAt)<start&&Date.parse(r.collectedAt)>=end-30*86400000),latestAt:matching.map(r=>r.collectedAt).sort().at(-1)??null,aggregateVersion:archive.aggregateVersion,method:archive.method,available:series.some(s=>s.points.filter(p=>p.value!==null).length>=2),observedUntil:new Date(end).toISOString(),warningCount:Number(!!primary.error)+Number(!!dailyService&&!dailyArchive)};
+  return {series,days,hasOlderObservations:matching.some(r=>Date.parse(r.collectedAt)<start&&Date.parse(r.collectedAt)>=end-90*86400000),latestAt:matching.map(r=>r.collectedAt).sort().at(-1)??null,aggregateVersion:archive.aggregateVersion,method:archive.method,available:series.some(s=>s.points.filter(p=>p.value!==null).length>=2),observedUntil:new Date(end).toISOString(),warningCount:Number(!!primary.error)+Number(!!dailyService&&!dailyArchive)};
  }};
 }
