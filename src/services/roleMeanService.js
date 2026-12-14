@@ -1,4 +1,5 @@
 import {normalizeRoleMeanArchive,roleRoster,MEAN_ROLES,ROLE_MEAN_VERSION} from '../models/roleMeanModel.js';
+import {roleMeanRecovery} from '../data/roleMeanRecovery.js';
 import {statisticsQuery} from '../models/statisticsModel.js';
 import {compatibleDashboardObservation} from '../models/metaDashboardModel.js';
 export function createRoleMeanService({base='/',fetcher=globalThis.fetch,now=Date.now,dailyService}={}){
@@ -10,13 +11,27 @@ export function createRoleMeanService({base='/',fetcher=globalThis.fetch,now=Dat
   if(refresh)expires=0;
   if(![7,30].includes(days))throw Error('Invalid role history period');const primary=await read().then(archive=>({archive}),error=>({error})),dailyArchive=dailyService?await dailyService.get().then(r=>r.daily).catch(()=>null):null,roster=roleRoster(heroes);
   if(primary.error&&!dailyArchive?.means?.length)throw primary.error;
-  const archive=primary.archive?{...primary.archive,observations:[...primary.archive.observations]}:{roster,observations:[],aggregateVersion:'how-role-hero-mean-v1',method:'equal-hero-weight-complete-roster'};
-  const light=(dailyArchive?.means??[]).filter(m=>m.aggregateVersion===ROLE_MEAN_VERSION&&MEAN_ROLES.every(role=>JSON.stringify(dailyArchive.rosters[m.rosterId][role])===JSON.stringify(roster[role]))).map(m=>({...m,sources:[{kind:'daily-light',observationId:m.id}],roles:m.roles}));
-  if(light.length){const merged=new Map(light.map(m=>[statisticsQuery(m.filters)+':'+m.collectedAt,m]));for(const row of archive.observations)merged.set(statisticsQuery(row.filters)+':'+row.collectedAt,row);archive.observations=[...merged.values()];}if(MEAN_ROLES.some(role=>JSON.stringify(roster[role])!==JSON.stringify(archive.roster[role]))){if(!light.length)throw Error('Role roster changed');archive.roster=roster;archive.observations=light;}
-  const end=now(),start=end-days*86400000,query=statisticsQuery(filters),matching=archive.observations.filter(r=>statisticsQuery(r.filters)===query&&Date.parse(r.collectedAt)<=end),rows=matching.filter(r=>Date.parse(r.collectedAt)>=start).sort((a,b)=>Date.parse(a.collectedAt)-Date.parse(b.collectedAt));
+  // Historical observations retain their observation-time roster, not today's roster.
+  const archive=primary.archive??{roster,observations:[],aggregateVersion:ROLE_MEAN_VERSION,method:'equal-hero-weight-complete-roster'};
+  const light=(dailyArchive?.means??[]).filter(m=>m.aggregateVersion===ROLE_MEAN_VERSION&&dailyArchive.rosters[m.rosterId]).map(m=>({...m,sources:[{kind:'daily-light',observationId:m.id}],observationRoster:dailyArchive.rosters[m.rosterId]}));
+  const merged=new Map(archive.observations.map(m=>[statisticsQuery(m.filters)+':'+m.collectedAt,{...m,observationRoster:archive.roster}]));
+  for(const m of light)merged.set(statisticsQuery(m.filters)+':'+m.collectedAt,m);
+  const end=now(),start=end-days*86400000,query=statisticsQuery(filters),matching=[...merged.values()].filter(r=>statisticsQuery(r.filters)===query&&Date.parse(r.collectedAt)<=end),rows=matching.filter(r=>Date.parse(r.collectedAt)>=start).sort((a,b)=>Date.parse(a.collectedAt)-Date.parse(b.collectedAt));
   const daily=new Map();for(const row of rows)if(compatibleDashboardObservation(row,row,filters))daily.set(row.date,row);
   const dailyRows=[...daily.values()];
-  const series=MEAN_ROLES.map(role=>({role,points:dailyRows.map((row,i)=>({day:row.date,time:Date.parse(row.collectedAt),observedAt:row.collectedAt,...row.roles[role],sources:row.sources,patch:row.patch,patchVerification:row.patchVerification,statisticsWindow:row.statisticsWindow,connectPrevious:i>0&&compatibleDashboardObservation(dailyRows[i-1],row,filters)&&!rows.some(g=>Date.parse(g.collectedAt)>Date.parse(dailyRows[i-1].collectedAt)&&Date.parse(g.collectedAt)<Date.parse(row.collectedAt)&&!compatibleDashboardObservation(g,g,filters))}))}));
-  return {series,days,hasOlderObservations:matching.some(r=>Date.parse(r.collectedAt)<start&&Date.parse(r.collectedAt)>=end-30*86400000),latestAt:matching.map(r=>r.collectedAt).sort().at(-1)??null,aggregateVersion:archive.aggregateVersion,method:archive.method,available:series.some(s=>s.points.filter(p=>p.value!==null).length>=2),observedUntil:new Date(end).toISOString(),warningCount:0};
+  const coverage=(row,role)=>{
+   const mean=row.roles[role],members=row.observationRoster[role];
+   if(mean.value!==null)return {...mean,members};
+   const recovered=roleMeanRecovery.find(r=>r.id===row.id&&r.rosterId===row.rosterId&&r.role===role&&r.collectedAt===row.collectedAt);
+   if(recovered&&recovered.members.length===mean.count&&recovered.excluded.length===mean.excludedCount&&members.length===mean.targetCount&&JSON.stringify([...recovered.members.map(m=>m.key),...recovered.excluded].sort())===JSON.stringify([...members].sort())&&recovered.members.every(m=>Number.isFinite(m.winRate)&&m.winRate>=0&&m.winRate<=100)){
+    return {...mean,value:recovered.members.reduce((sum,m)=>sum+m.winRate,0)/mean.count,members:recovered.members.map(m=>m.key).sort(),partial:true,excludedHeroes:recovered.excluded};
+   }
+   return {...mean,members};
+  };
+  const series=MEAN_ROLES.map(role=>({role,points:dailyRows.map((row,i)=>{
+   const current=coverage(row,role),prev=i>0?coverage(dailyRows[i-1],role):null;
+   return {day:row.date,time:Date.parse(row.collectedAt),observedAt:row.collectedAt,...current,sources:row.sources,patch:row.patch,patchVerification:row.patchVerification,statisticsWindow:row.statisticsWindow,connectPrevious:!!prev&&Number.isFinite(prev.value)&&Number.isFinite(current.value)&&JSON.stringify([...prev.members].sort())===JSON.stringify([...current.members].sort())&&compatibleDashboardObservation(dailyRows[i-1],row,filters)&&!rows.some(g=>Date.parse(g.collectedAt)>Date.parse(dailyRows[i-1].collectedAt)&&Date.parse(g.collectedAt)<Date.parse(row.collectedAt)&&!compatibleDashboardObservation(g,g,filters))};
+  })}));
+  return {series,days,hasOlderObservations:matching.some(r=>Date.parse(r.collectedAt)<start&&Date.parse(r.collectedAt)>=end-30*86400000),latestAt:matching.map(r=>r.collectedAt).sort().at(-1)??null,aggregateVersion:archive.aggregateVersion,method:archive.method,available:series.some(s=>s.points.filter(p=>p.value!==null).length>=2),observedUntil:new Date(end).toISOString(),warningCount:Number(!!primary.error)+Number(!!dailyService&&!dailyArchive)};
  }};
 }
