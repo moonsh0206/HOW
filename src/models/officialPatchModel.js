@@ -1,5 +1,5 @@
 import {validateOfficialHeroRegistry,validateOfficialHeroNames} from './officialHeroRegistryModel.js';
-import {validateOfficialRecords,latestOfficialRecords,recordAsPatch} from './officialFactModel.js';
+import {validateOfficialRecords,latestOfficialRecords,recordAsPatch,projectOfficialLocale} from './officialFactModel.js';
 export const PATCH_CHANGE_TYPES=['buff','nerf','mixed','adjustment','bugfix'];
 const date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
 export function officialPatchUrl(value,id){try{const u=new URL(value);return u.origin==='https://overwatch.blizzard.com'&&/^\/(ko-kr|en-us)\/news\/patch-notes\/live\/\d{4}\/\d{2}\/$/.test(u.pathname)&&u.hash==='#'+id;}catch{return false;}}
@@ -41,15 +41,15 @@ export function selectCurrentPatchNote(archive){
  if(!p)return null;
  return {officialTitle:p.officialTitle,dateKo:p.publishedDate,localizedTitleDate:p.localizedTitleDate,label:{hotfix:'라이브 핫픽스',balance:'라이브 밸런스 패치',bugfix:'버그 수정',adjustment:'공식 패치 조정'}[p.type],type:p.type,summary:p.summaryKo,systemChanges:p.systemChanges??[],heroChangeCount:p.changes.length,changes:p.highlightsKo??[...p.changes.filter(c=>c.gameMode==='live-5v5'),...(p.systemChanges??[])].slice(0,3).map(c=>c.summaryKo),sourceUrl:p.sourceUrl,sourceId:p.patchId,reviewedAt:p.reviewedAt,statisticsWindowStatus:p.statisticsWindowStatus};
 }
-export function latestHeroPatch(archive,key,gameMode='live-5v5'){
- const source=(archive?.officialRecords??[]).map(recordAsPatch),covered=new Set(source.map(r=>r.patchId));
+export function latestHeroPatch(archive,key,gameMode='live-5v5',language=null){
+ const source=(archive?.officialRecords??[]).map(r=>recordAsPatch(language?projectOfficialLocale(r,language):r)),covered=new Set(source.map(r=>r.patchId));
  for(const patch of newest([...source,...(archive?.patches??[]).filter(p=>!covered.has(p.patchId))])){const changes=patch.changes.filter(c=>c.heroKey===key&&c.gameMode===gameMode&&c.verificationStatus==='verified'&&c.timing!=='previous-update');if(changes.length)return {patch,changes,gameMode,changeType:aggregateChangeType(changes)};}
  return null;
 }
 // Per-hero history only: no global latest/last-change hybrid policy.
-export function heroPatchCardState(archive,key,{status='loading'}={}){
+export function heroPatchCardState(archive,key,{status='loading',language=null}={}){
  if(!archive)return {status:status==='error'?'error':'loading',result:null};
- const result=['live-5v5','live-6v6','stadium'].map(mode=>latestHeroPatch(archive,key,mode)).find(Boolean)??null;
+ const result=['live-5v5','live-6v6','stadium'].map(mode=>latestHeroPatch(archive,key,mode,language)).find(Boolean)??null;
  const newest=latestOfficialRecords(archive)[0];const pending=newest?.review.some(r=>r.heroKey===key||r.heroName===key||r.reason==='detail-parser');return {status:status==='error'?'error':result?'ready':pending?'pending':'empty',result,error:status==='error',pending:!!pending};
 }
 export function aggregateChangeType(changes){const relevant=changes.filter(c=>c.changeType!=='bugfix'&&!['quality-of-life','cosmetic'].includes(c.category));const types=new Set((relevant.length?relevant:changes).map(c=>c.changeType));return types.size===1?[...types][0]:types.has('mixed')||types.has('buff')&&types.has('nerf')?'mixed':'adjustment';}
