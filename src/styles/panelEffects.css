@@ -123,3 +123,11 @@
 @media (min-width: 1200px) {
   .dashboard-middle, .dashboard-bottom { gap: clamp(16px, 1.6vw, 28px); }
 }
+
+/* Match the four desktop summary cards without changing mobile stacking. */
+@media (min-width:1200px){
+ .dashboard-highlights{--dashboard-summary-height:160px;column-gap:12px;align-items:stretch}
+ .dashboard-highlights>.dashboard-card-slot,.dashboard-highlights>.dashboard-spotlight{box-sizing:border-box;block-size:var(--dashboard-summary-height);min-block-size:var(--dashboard-summary-height);margin:0}
+ .dashboard-highlights>.dashboard-card-slot{border-radius:var(--radius-card)}
+ .dashboard-card-slot>.dashboard-feature{border-radius:var(--radius-card);border-inline-end:1px solid var(--card-frame)}
+}
