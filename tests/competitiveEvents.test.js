@@ -27,7 +27,7 @@ test('drive expiry returns to the season in place; second ticks do not recreate 
  const host=document.querySelector('header'),view=createCompetitiveEventView(host),data={schemaVersion:1,competitiveSeason:season,competitiveDrive:drive};
  try{view.setActive(true);view.render(data,now);const before=host.querySelector('.live-drive');assert(before);assert.equal(before.dataset.active,'true');view.render(data,now+500);assert.equal(host.querySelector('.live-drive'),before);
  view.render(data,now+1000);assert(host.querySelector('.live-season'));const steady=host.firstElementChild;view.render(data,now+2000);assert.equal(host.firstElementChild,steady);
- for(const lang of ['ko','en','ja']){setLanguage(lang);view.render(data,now+2000);assert(host.querySelector('strong').textContent.includes('6'));assert(host.querySelector('time').textContent.includes('초')||lang!=='ko');}
+ for(const lang of ['ko','en','ja']){setLanguage(lang);view.render(data,now+2000);assert(host.querySelector('strong').textContent.includes('6'));assert.match(host.querySelector('time').textContent,/06:06:00:02$/);}
  view.render({schemaVersion:1,competitiveSeason:{...season,startAt:null,endAt:null}},now);assert.equal(host.querySelector('time').hasAttribute('datetime'),false);
  view.setActive(false);assert.equal(host.firstElementChild.dataset.active,'false');
  }finally{view.destroy();setLanguage('ko');globalThis.document=old;dom.window.close();}

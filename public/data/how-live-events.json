@@ -5,6 +5,22 @@
     "active": true,
     "seasonNumber": 6,
     "startDate": "2026-12-08",
+    "themeNames": {
+      "ko": "그림자 추적",
+      "en": "Chasing Shadows",
+      "ja": "影の行方"
+    },
+    "themeColors": {
+      "primary": "#b8a5eb",
+      "secondary": "#8cbbef",
+      "highlight": "#e0e6f4"
+    },
+    "newHeroKey": "hudson",
+    "themeSourceUrls": {
+      "ko": "https://overwatch.blizzard.com/ko-kr/news/24316571/",
+      "en": "https://overwatch.blizzard.com/en-us/news/24316571/",
+      "ja": "https://overwatch.blizzard.com/ja-jp/news/24316571/"
+    },
     "startAt": "2026-12-08T19:00:00Z",
     "startSourceUrls": [
       "https://overwatch.blizzard.com/en-us/news/24316571/",
@@ -26,5 +42,5 @@
     "dateNotice": "Team Drives are back from January 14-17",
     "endVerification": "unconfirmed"
   },
-  "checkedAt": "2026-12-15T01:49:16.977Z"
+  "checkedAt": "2026-12-15T02:00:44.848Z"
 }

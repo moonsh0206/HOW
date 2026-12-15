@@ -1,5 +1,5 @@
 const messages={
- 'live.elapsed':['시즌 시작 후 {days}일 {hours}시간 {minutes}분 {seconds}초','Season live for {days}d {hours}h {minutes}m {seconds}s','シーズン開始から{days}日 {hours}時間 {minutes}分 {seconds}秒'],
+ 'live.elapsed':['시즌 시작 {days}:{hours}:{minutes}:{seconds}','Season live {days}:{hours}:{minutes}:{seconds}','シーズン開始 {days}:{hours}:{minutes}:{seconds}'],
  'live.startPending':['공식 시작 시각 확인 중','Official start time not confirmed','公式の開始時刻は未確認です'],
  'live.startedAt':['시즌 시작: {time}','Season started: {time}','シーズン開始：{time}'],
  'live.currentSeason':['경쟁전 시즌 {number}','Competitive Season {number}','ライバル・プレイ シーズン{number}'],
