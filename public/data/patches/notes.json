@@ -106860,6 +106860,168 @@
         "directionPending": 28,
         "excluded": 0
       }
+    },
+    {
+      "patchId": "patch-2026-12-11",
+      "publishedDate": "2026-12-11",
+      "officialTitle": "오버워치 패치 노트 - 2026년 12월 12일",
+      "policyVersion": "official-source-v3",
+      "localizationPolicy": "official-independent-v2",
+      "revision": "5eb572c8cf31db54678474177d31f0c7fbc02ce335dad17fc43dbe17171c085e",
+      "collectedAt": "2026-12-15T05:40:18.655Z",
+      "sources": [
+        {
+          "locale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-11",
+          "sourceHash": "62fd11a40d91bed9762377a1fffdf7d15a75b7fe80a0c3c46c8c52eee9f7f46a"
+        }
+      ],
+      "localizations": {
+        "ko": {
+          "status": "available",
+          "officialTitle": "오버워치 패치 노트 - 2026년 12월 12일",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-11",
+          "sourceHash": "62fd11a40d91bed9762377a1fffdf7d15a75b7fe80a0c3c46c8c52eee9f7f46a",
+          "collectedAt": "2026-12-15T05:40:18.655Z"
+        }
+      },
+      "facts": [],
+      "systems": [
+        {
+          "id": "e2ba4739407e540718b7b03edd28b4351a471cf0bdba16e0091b7a45dc795f37",
+          "section": "버그 수정 업데이트",
+          "category": "bugfix",
+          "evidenceText": "버그 수정 업데이트입니다. 12월 9일 패치부터 생성된 리플레이 코드는 계속 이용할 수 있습니다.",
+          "evidenceHash": "26f57dff80b376b5d157a1638c6f705c57ffd1be4f79ee15c099f466653f6773",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-11",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ko"
+        },
+        {
+          "id": "c95effbcc2973eb6b9e46ea70674be0934f13f2a15113f256a5f31a3009ffad2",
+          "section": "버그 수정",
+          "category": "bugfix",
+          "evidenceText": "도미나와 시그마가 특정 상황에서 허드슨의 주먹다짐으로 의도된 것보다 더 많은 피해를 받던 문제를 수정했습니다.",
+          "evidenceHash": "b81c5b72fd33860d08372f344bfb605cef93db0cb360e23e2dbe945f857f9e26",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-11",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ko"
+        },
+        {
+          "id": "75b614b9902db7467ce34c7ef303f1cd33bd863ac8ed9ebc0409d16a8fac6f23",
+          "section": "버그 수정",
+          "category": "bugfix",
+          "evidenceText": "벽 옆에서 주먹다짐을 사용할 경우, 주먹다짐이 갑자기 종료되던 문제를 수정했습니다.",
+          "evidenceHash": "3dc13563685dee12678323d1e6582250fb130686328771277adfdc4e57fa5094",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-11",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ko"
+        },
+        {
+          "id": "d7eb3f59c1b096006f9116c97900eba8c813d26e0bfd6adb2e5ac23ef804faee",
+          "section": "버그 수정",
+          "category": "bugfix",
+          "evidenceText": "주먹다짐이 오리사의 방어 강화와 상호작용해 의도하지 않은 둔화를 부여하던 문제를 수정했습니다.",
+          "evidenceHash": "714cff682616f44f05a426a5d1932b58a46a8bba622d7ea3e2a5e272f64c87e1",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-11",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ko"
+        }
+      ],
+      "review": [],
+      "excluded": [],
+      "coverage": {
+        "facts": 0,
+        "review": 0,
+        "directionPending": 0,
+        "excluded": 0
+      }
+    },
+    {
+      "patchId": "patch-2026-12-11",
+      "publishedDate": "2026-12-11",
+      "officialTitle": "[オーバーウォッチ] 2026年12月12日配信パッチ内容のおしらせ",
+      "policyVersion": "official-source-v3",
+      "localizationPolicy": "official-independent-v2",
+      "revision": "c3b1ccb78fe668660f6cc59660e772173ef722dd8c5e7f776a7a566c25941185",
+      "collectedAt": "2026-12-15T05:40:18.655Z",
+      "sources": [
+        {
+          "locale": "ja-jp",
+          "sourceUrl": "https://overwatch.blizzard.com/ja-jp/news/patch-notes/live/2026/12/#patch-2026-12-11",
+          "sourceHash": "2a8ade4e21bee727f46ec2865036e10fa475d5cb5009afe36e1574e746216501"
+        }
+      ],
+      "localizations": {
+        "ja": {
+          "status": "available",
+          "officialTitle": "[オーバーウォッチ] 2026年12月12日配信パッチ内容のおしらせ",
+          "sourceLocale": "ja-jp",
+          "sourceUrl": "https://overwatch.blizzard.com/ja-jp/news/patch-notes/live/2026/12/#patch-2026-12-11",
+          "sourceHash": "2a8ade4e21bee727f46ec2865036e10fa475d5cb5009afe36e1574e746216501",
+          "collectedAt": "2026-12-15T05:40:18.655Z"
+        }
+      },
+      "facts": [],
+      "systems": [
+        {
+          "id": "5ff8b49222e3b5a881e51e2c0dd5027201ce3cd03a3889d75d045dd78ddd6174",
+          "section": "不具合の修正のおしらせ",
+          "category": "bugfix",
+          "evidenceText": "こちらは不具合の修正を目的としたホットフィックスのアップデートです。2026年12月9日分のパッチ導入後のリプレイ・コードはまだ利用可能です。",
+          "evidenceHash": "e3bc42f9d701edc223ed544d24f45ce2a4dd37408d43861333d70c321124f1f3",
+          "sourceLocale": "ja-jp",
+          "sourceUrl": "https://overwatch.blizzard.com/ja-jp/news/patch-notes/live/2026/12/#patch-2026-12-11",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ja"
+        },
+        {
+          "id": "b5df9376bbb0cd30806238aa5722b70cd3425809a98936e895cf0ba6d662575a",
+          "section": "不具合の修正",
+          "category": "bugfix",
+          "evidenceText": "ドミナとシグマが特定の状況において、ハドソンの〈ラフハウス〉のダメージを想定以上に受けてしまう不具合を修正",
+          "evidenceHash": "121768b2d644fa9bbe1c649b1c127a2fb26b6ba7d585e0e1ab01f0ad4681ca02",
+          "sourceLocale": "ja-jp",
+          "sourceUrl": "https://overwatch.blizzard.com/ja-jp/news/patch-notes/live/2026/12/#patch-2026-12-11",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ja"
+        },
+        {
+          "id": "88dc104a7704f7d3da92218353d04b6bf303d6c8ad9e45d2cbd476021142b0b2",
+          "section": "不具合の修正",
+          "category": "bugfix",
+          "evidenceText": "〈ラフハウス〉を壁のそばで使うと、同アビリティが強制的に終了してしまう不具合を修正",
+          "evidenceHash": "1bae9114a1534f127603984c47e10b1c39219dda0845bda2114c51939c7a754a",
+          "sourceLocale": "ja-jp",
+          "sourceUrl": "https://overwatch.blizzard.com/ja-jp/news/patch-notes/live/2026/12/#patch-2026-12-11",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ja"
+        },
+        {
+          "id": "ec57440d4b47b6690b83bc572be2a5c357348495c99b7b20b27cb81e6f24f11e",
+          "section": "不具合の修正",
+          "category": "bugfix",
+          "evidenceText": "〈ラフハウス〉のスロウ効果が〈フォーティファイ〉中のオリーサにも適用されてしまう不具合を修正",
+          "evidenceHash": "1ce5262bf5cb21c3983749f0e9da44034d890f88d511ba68c922c6ed2955283a",
+          "sourceLocale": "ja-jp",
+          "sourceUrl": "https://overwatch.blizzard.com/ja-jp/news/patch-notes/live/2026/12/#patch-2026-12-11",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ja"
+        }
+      ],
+      "review": [],
+      "excluded": [],
+      "coverage": {
+        "facts": 0,
+        "review": 0,
+        "directionPending": 0,
+        "excluded": 0
+      }
     }
   ],
   "officialHeroNames": [
@@ -106875,17 +107037,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -106901,17 +107063,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -106927,17 +107089,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -106953,17 +107115,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -106979,17 +107141,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107005,17 +107167,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107031,17 +107193,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107057,17 +107219,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107083,17 +107245,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107109,17 +107271,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107135,17 +107297,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107161,17 +107323,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107187,17 +107349,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107213,17 +107375,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107239,17 +107401,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107265,17 +107427,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107291,17 +107453,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107317,17 +107479,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107343,17 +107505,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107369,17 +107531,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107395,17 +107557,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107421,17 +107583,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107447,17 +107609,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107473,17 +107635,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107499,17 +107661,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107525,17 +107687,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107551,17 +107713,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107577,17 +107739,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107603,17 +107765,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107629,17 +107791,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107655,17 +107817,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107681,17 +107843,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107707,17 +107869,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107733,17 +107895,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107759,17 +107921,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107785,17 +107947,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107811,17 +107973,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107837,17 +107999,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107863,17 +108025,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107889,17 +108051,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107915,17 +108077,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107941,17 +108103,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107967,17 +108129,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -107993,17 +108155,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -108019,17 +108181,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -108045,17 +108207,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -108071,17 +108233,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -108097,17 +108259,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -108123,17 +108285,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -108149,17 +108311,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -108175,17 +108337,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -108201,17 +108363,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -108227,17 +108389,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -108253,17 +108415,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     },
@@ -108279,17 +108441,17 @@
         {
           "locale": "en-us",
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/",
-          "sourceHash": "99440073e1b68ef28d8f3df32e140c80b8dc14162b6571a676d09188bd7b2d59"
+          "sourceHash": "422c841cc10465a38b30d35924ebd0c2e98ce6470d652c0b87938be0de949793"
         },
         {
           "locale": "ko-kr",
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/",
-          "sourceHash": "8bdd7ed781857c3738420b329170d3d8c24cbaf6749370ba68763039732eb167"
+          "sourceHash": "75395a96b689f5d8fe74820f132a2af6d546a1c766b7910475b8e966d01d67a7"
         },
         {
           "locale": "ja-jp",
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/",
-          "sourceHash": "376ecd5f5515424d79f7c4d3b561244b806f1f8537a2ce133983dab82f515319"
+          "sourceHash": "cec4321782081cbafb278a9aea1a3fc0f3630b2c30114f1a863d350b295d171f"
         }
       ]
     }
