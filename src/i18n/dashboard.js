@@ -1,4 +1,6 @@
 const messages={
+ 'shop.pause':['상품 자동 이동 일시정지','Pause automatic shop scrolling','商品の自動スクロールを一時停止'],
+ 'shop.resume':['상품 자동 이동 재개','Resume automatic shop scrolling','商品の自動スクロールを再開'],
  'shop.saving':['{amount} 절약','Save {amount}','{amount}お得'],
  'shop.scopeShort':['Battle.net 상점 기준','Battle.net store','Battle.netストア'],
  'ui.dataInfo':['데이터 안내','About this data','データについて'],
