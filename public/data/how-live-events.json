@@ -1,5 +1,25 @@
 {
   "schemaVersion": 1,
-  "competitiveSeason": { "active": false },
-  "competitiveDrive": { "active": false }
+  "policyVersion": "official-competitive-events-v1",
+  "competitiveSeason": {
+    "active": true,
+    "seasonNumber": 6,
+    "startDate": "2026-12-08",
+    "startAt": null,
+    "endAt": null,
+    "endVerification": "unconfirmed",
+    "featuredUntil": "2026-12-11T00:00:00.000Z",
+    "verificationStatus": "official",
+    "sourceUrl": "https://overwatch.blizzard.com/en-us/news/24316571/crack-the-case-in-overwatch-season-6-chasing-shadows",
+    "sourceHash": "2672f7226aeb658d54888438748259114ad1a728d2046dec3afec9f1b64f2546",
+    "launchSourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/#patch-2026-12-08",
+    "launchSourceHash": "41bf5c02ce553922d4303c3b21383618dc90e859c0f41261076b6ba8b961f209"
+  },
+  "competitiveDrive": {
+    "active": false,
+    "sourceUrl": "https://overwatch.blizzard.com/en-us/news/24316571/crack-the-case-in-overwatch-season-6-chasing-shadows",
+    "dateNotice": "Team Drives are back from January 14-17",
+    "endVerification": "unconfirmed"
+  },
+  "checkedAt": "2026-12-15T01:23:52.802Z"
 }

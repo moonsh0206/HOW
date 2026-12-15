@@ -1,4 +1,8 @@
 const messages={
+ 'live.currentSeason':['경쟁전 시즌 {number}','Competitive Season {number}','ライバル・プレイ シーズン{number}'],
+ 'live.schedulePending':['공식 종료 일정 확인 중','Official end time not confirmed','公式の終了日時は未確認です'],
+ 'live.countdown':['종료까지 {days}일 {hours}시간 {minutes}분 {seconds}초','Ends in {days}d {hours}h {minutes}m {seconds}s','終了まで{days}日 {hours}時間 {minutes}分 {seconds}秒'],
+ 'live.officialSource':['공식 시즌 및 이벤트 일정','Official season and event schedule','公式シーズン・イベント情報'],
  'shop.pause':['상품 자동 이동 일시정지','Pause automatic shop scrolling','商品の自動スクロールを一時停止'],
  'shop.resume':['상품 자동 이동 재개','Resume automatic shop scrolling','商品の自動スクロールを再開'],
  'shop.saving':['{amount} 절약','Save {amount}','{amount}お得'],

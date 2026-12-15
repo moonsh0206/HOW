@@ -1,27 +1,19 @@
 import {node} from './dom.js';
 import {t,formatLocale,getLanguage} from '../i18n/i18n.js';
-import {liveEvent,remainingParts} from '../models/dashboardLiveModel.js';
+import {remainingParts} from '../models/dashboardLiveModel.js';
 import {shopItems,shopStale,httpsURL,shopImageCandidates,localizedShopName} from '../models/shopModel.js';
 import {createDashboardFeedsService} from '../services/dashboardFeedsService.js';
 import {shopCurrencyIcon} from './shopCurrencyIcon.js';
 import {createShopCarousel} from '../controllers/shopCarousel.js';
+import {createCompetitiveEventView} from './competitiveEventView.js';
 
 export function createDashboardLiveView({eventHost,shopHost,service=createDashboardFeedsService(),now=Date.now,doc=eventHost.ownerDocument}={}){
- let active=false,destroyed=false,timer=null,events=null,shop=null,names=null,loading=false,lastLoad=-Infinity,eventKey='',shopKey='',resizeObserver=null,updateNav=()=>{};
+ let active=false,destroyed=false,timer=null,events=null,shop=null,names=null,loading=false,lastLoad=-Infinity,shopKey='',resizeObserver=null,updateNav=()=>{};
  let carousel=null,carouselPaused=false;
+ const competition=createCompetitiveEventView(eventHost);
  function render(){
   if(destroyed)return;
-  const current=now(),event=liveEvent(events,current),parts=event?remainingParts(event.endAt,current):null;
-  const next=JSON.stringify([formatLocale(),event,parts]);
-  if(eventKey!==next){eventKey=next;eventHost.replaceChildren();eventHost.hidden=!event;
-   if(event){const banner=node('aside',undefined,'dashboard-live-banner live-'+event.kind);banner.setAttribute('aria-label',t('live.'+event.kind));
-    banner.append(node('span',event.kind==='drive'?'COMPETITIVE DRIVE LIVE':'NEW COMPETITIVE SEASON','live-eyebrow'),node('strong',t('live.'+event.kind)));
-    if(event.title||event.seasonNumber)banner.append(node('span',event.title??t('live.seasonNumber',{number:event.seasonNumber})));
-    if(event.kind==='drive'){const countdown=node('span',t('live.remaining',parts),'live-countdown');banner.append(countdown);}
-    const date=value=>new Date(value).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
-    banner.title=date(event.startAt)+' – '+date(event.endAt)+' KST';eventHost.append(banner);
-   }
-  }
+  const current=now();competition.render(events,current);
   const items=shopItems(shop,current),stale=shopStale(shop,current);
   const key=JSON.stringify([formatLocale(),items,stale,shop?.checkedAt,shop?.imagesEnabled,names]);
   for(const el of shopHost.querySelectorAll('[data-shop-until]'))el.textContent=t('live.remaining',remainingParts(el.dataset.shopUntil,current));
@@ -67,8 +59,8 @@ export function createDashboardLiveView({eventHost,shopHost,service=createDashbo
  }
  async function load(){if(loading||destroyed)return;loading=true;lastLoad=now();const [e,s,n]=await Promise.all([service.get('how-live-events.json'),service.get('shop/overwatch.json'),service.get('shop/localizations.json')]);if(!destroyed){events=e;if(s!==null)shop=s;if(n!==null)names=n;render();}loading=false;}
  const tick=()=>{if(active&&!doc.hidden){render();if(now()-lastLoad>=300000)load();}};
- function schedule(){clearInterval(timer);timer=null;if(active&&!doc.hidden){render();timer=setInterval(tick,1000);timer.unref?.();}}
+ function schedule(){clearInterval(timer);timer=null;competition.setActive(active&&!doc.hidden);if(active&&!doc.hidden){render();timer=setInterval(tick,1000);timer.unref?.();}}
  doc.addEventListener('visibilitychange',schedule);
  eventHost.hidden=true;shopHost.hidden=true;
- return {translate:render,setActive(value){active=!!value;carousel?.setActive(active);schedule();if(active){load();doc.defaultView?.requestAnimationFrame?.(()=>{if(!destroyed)updateNav();});}},destroy(){destroyed=true;clearInterval(timer);carousel?.destroy();resizeObserver?.disconnect();doc.removeEventListener('visibilitychange',schedule);}};
+ return {translate:render,setActive(value){active=!!value;carousel?.setActive(active);schedule();if(active){load();doc.defaultView?.requestAnimationFrame?.(()=>{if(!destroyed)updateNav();});}},destroy(){destroyed=true;clearInterval(timer);competition.destroy();carousel?.destroy();resizeObserver?.disconnect();doc.removeEventListener('visibilitychange',schedule);}};
 }

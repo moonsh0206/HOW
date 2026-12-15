@@ -1,0 +1,24 @@
+import {node} from './dom.js';
+import {t,formatLocale} from '../i18n/i18n.js';
+import {liveEvent,eventCountdown} from '../models/dashboardLiveModel.js';
+export function createCompetitiveEventView(host){
+ let key='',clock=null,banner=null,active=false;
+ return {render(data,now){
+  const event=liveEvent(data,now),next=JSON.stringify([formatLocale(),event?.kind,event?.featured,event?.seasonNumber,event?.sourceUrl]);
+  host.hidden=!event;
+  if(!event){if(key!==next)host.replaceChildren();key=next;clock=null;banner=null;return;}
+  if(key!==next){key=next;host.replaceChildren();
+   banner=node('aside',undefined,'dashboard-live-banner live-'+event.kind+(event.featured?' live-season-start':''));banner.dataset.active=String(active);
+   const icon=node('span',event.kind==='drive'?'◆':'◈','event-symbol');icon.setAttribute('aria-hidden','true');
+   const copy=node('div',undefined,'event-copy'),label=node('span',event.kind==='drive'?'COMPETITIVE DRIVE':event.featured?'NEW COMPETITIVE SEASON':'COMPETITIVE SEASON','live-eyebrow');
+   const heading=node('strong',event.kind==='drive'?t('live.drive'):t('live.currentSeason',{number:event.seasonNumber}));heading.setAttribute('aria-live','polite');
+   clock=node('time',undefined,'live-countdown');clock.setAttribute('aria-live','off');copy.append(label,heading,clock);
+   const source=node('a','↗','event-source');source.href=event.sourceUrl;source.target='_blank';source.rel='noopener noreferrer';source.setAttribute('aria-label',t('live.officialSource'));source.title=t('live.officialSource');
+   const flames=node('span',undefined,'event-flames');flames.setAttribute('aria-hidden','true');for(let i=0;i<4;i++){const flame=node('i');flame.style.setProperty('--flame-index',i);flames.append(flame);}
+   const sparks=node('span',undefined,'event-sparks');sparks.setAttribute('aria-hidden','true');for(let i=0;i<6;i++){const spark=node('i');spark.style.setProperty('--spark-index',i);sparks.append(spark);}
+   banner.append(flames,sparks,icon,copy,source);host.append(banner);
+  }
+  if(event.endAt){clock.dateTime=event.endAt;clock.textContent=t('live.countdown',eventCountdown(event.endAt,now));clock.title=new Date(event.endAt).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'})+' KST';}
+  else{clock.removeAttribute('datetime');clock.textContent=t('live.schedulePending');clock.removeAttribute('title');}
+ },setActive(value){active=!!value;if(banner)banner.dataset.active=String(active);},destroy(){host.replaceChildren();key='';clock=null;banner=null;}};
+}

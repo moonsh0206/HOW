@@ -11,7 +11,7 @@ import {createDashboardLiveView} from '../src/views/dashboardLiveView.js';
 import {createDashboardFeedsService} from '../src/services/dashboardFeedsService.js';
 import {collectShop} from '../scripts/collect-shop.js';
 const now=Date.parse('2026-12-14T08:00:00Z');
-const event={active:true,startAt:'2026-12-14T07:00:00Z',endAt:'2026-12-14T09:00:00Z'};
+const event={active:true,startAt:'2026-12-14T07:00:00Z',endAt:'2026-12-14T09:00:00Z',verificationStatus:'official',endVerification:'official',sourceUrl:'https://overwatch.blizzard.com/en-us/news/123/season/'};
 const item={id:'test',itemKey:'ow:test',name:'Test skin',type:'Skin',price:{amount:1000,regular:2000,currency:'Coins'},availability:{until:'2026-12-15T08:00:00Z'},sourceUrl:'https://us.shop.battle.net/en-us/test',contents:[],images:{card:'https://example.com/test.jpg'}};
 const raw=(items=[item])=>({data:{game:'overwatch',updatedAt:new Date(now).toISOString(),stale:false,sections:[{items}]},meta:{attribution:{url:'https://itemshop.gg/overwatch'}}});
 test('recorded public API subset keeps the real USD skin bundle and ignores contradictory discount badges',async()=>{
