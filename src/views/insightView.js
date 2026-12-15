@@ -66,15 +66,15 @@ export function createInsightView({patchModel}={}) {
       const current = state.statsStatus === 'loading' || state.statsStatus === 'error' ? null : state.statistics;
       const trend = hotTrend(heroes, current, state.previousSnapshot);
       const qualityUnavailable=trend.available&&heroes.length>0&&trend.usableHeroes===0;
-      const hotNotes = [t('hotv3.criteria')];
+      const hotNotes = [];
       hot.title=t('hotv3.score');
-      if(trend.warning)hotNotes.push(trend.warning);
+
       const diagnostic=state.hotDiagnostic;
       if(!trend.available&&diagnostic?.latestAt)hotNotes.push(t('hot.latest',{time:new Date(diagnostic.latestAt).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'})+' KST'}));
       if (trend.available) hotNotes.unshift(t("message.f654fd40da59",{"0":(new Date(trend.previousAt).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'})+' KST'),"1":(new Date(trend.currentAt).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'})+' KST')}));
       const waiting=state.statsStatus==='loading'?t("통계 확인 중"):state.statsStatus==='error'?t("통계 연결 오류"):current?.stale?t("통계 갱신 필요"):t("통계 미제공");
       content(hot, trend.available ? trend.heroes : [], hotNotes, trend.available ? t('hotv3.empty') : state.snapshotStatus === 'loading' ? t("이전 실제 통계 확인 중") : state.snapshotStatus === 'error' ? t("message.9681ebfba32c",{"0":(errorText(state.snapshotError))}) : translateLabel(trend.reason), true,'',!current?waiting:state.snapshotStatus==='loading'?t("기록 확인 중"):state.snapshotStatus==='error'?t("기록 연결 오류"):trend.available?t('hotv3.empty'):t("이전 기록 부족"));
-      if(trend.available&&trend.warning&&!mobile)hot.prepend(node('small',t("집계창 미확인 · 관측 비교"),'insight-window-note'));
+      const info=node('details',undefined,'insight-data-info'),summary=node('summary','ⓘ');summary.setAttribute('aria-label',t('ui.dataInfo'));info.append(summary,node('p',[t('hotv3.criteria'),trend.warning].filter(Boolean).join(' · ')));hot.append(info);
       const candidates = current && !current.stale ? hiddenGems(heroes) : [];
       hot.dataset.hotStatus=state.statsStatus==='loading'?'statistics-loading':state.statsStatus==='error'?'statistics-error':current?.stale?'stale-statistics':state.snapshotStatus==='loading'?'history-loading':state.snapshotStatus==='error'?'history-error':trend.available?(trend.heroes.length?'ready':'no-matches'):diagnostic?.reason??'unavailable';
       if(!trend.available&&current&&!['loading','error'].includes(state.snapshotStatus)){

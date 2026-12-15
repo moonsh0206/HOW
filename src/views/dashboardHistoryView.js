@@ -7,18 +7,48 @@ const ns='http://www.w3.org/2000/svg';
 const svgNode=(tag,attrs={})=>{const e=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,String(v));return e;};
 let chartSequence=0;
 const roleColors={tank:'#55A8F6',damage:'#F2A448',support:'#57C4A3'};
+export function dashboardPlotLayout(width,height){
+ const scale=Math.min(width/510,height/220);
+ const axis=Math.max(58,40/scale);
+ return {left:axis+40/scale,right:510-30/scale,axis,scale};
+}
+function layoutPlot(svg,width,height){
+ const {left,right,axis}=dashboardPlotLayout(width,height);
+ const map=x=>left+(x-76)*(right-left)/404;
+ for(const el of svg.querySelectorAll('circle,line,text')){
+  if(el.classList.contains('dashboard-axis-value')){el.setAttribute('x',axis);continue;}
+  for(const attr of ['x','x1','x2','cx']){
+   if(!el.hasAttribute(attr))continue;
+   const key='base-'+attr,original=Number(el.getAttribute('data-'+key)??el.getAttribute(attr));
+   el.setAttribute('data-'+key,original);el.setAttribute(attr,map(original));
+  }
+  if(el.matches('.dashboard-point-value')){
+   const original=Number(el.dataset.basePointX??el.dataset.x);el.dataset.basePointX=original;el.dataset.x=map(original);
+  }
+ }
+ for(const path of svg.querySelectorAll('.dashboard-line')){
+  const d=path.dataset.baseD??path.getAttribute('d');path.dataset.baseD=d;
+  path.setAttribute('d',d.replace(/([ML])([\d.]+),/g,(_,command,x)=>command+map(Number(x)).toFixed(2)+','));
+ }
+ for(const area of svg.querySelectorAll('.dashboard-history-area')){
+  const points=area.dataset.basePoints??area.getAttribute('points');area.dataset.basePoints=points;
+  area.setAttribute('points',points.split(' ').map(pair=>{const [x,y]=pair.split(',');return map(Number(x))+','+y;}).join(' '));
+ }
+}
 function layoutValues(svg,width,height){
  const scale=Math.min(width/510,height/220),placed=[];
  const labels=[...svg.querySelectorAll('.dashboard-point-value')];
  for(const label of labels)label.setAttribute('visibility','hidden');
  const visible=labels.filter(el=>!el.closest('.is-muted-role'));
- const ordered=visible.sort((a,b)=>Number(b.dataset.x)-Number(a.dataset.x)||Number(a.dataset.y)-Number(b.dataset.y));
+ // Reserve both endpoints before dense interior labels consume their space.
+ const first=Math.min(...visible.map(el=>Number(el.dataset.x))),last=Math.max(...visible.map(el=>Number(el.dataset.x)));
+ const priority=el=>Number(el.dataset.x)===last?2:Number(el.dataset.x)===first?1:0;
+ const ordered=visible.sort((a,b)=>priority(b)-priority(a)||Number(b.dataset.x)-Number(a.dataset.x)||Number(a.dataset.y)-Number(b.dataset.y));
  for(const el of ordered){
   const x=Number(el.dataset.x),y=Number(el.dataset.y);
-  // Axis labels end at x=69. Keep observation text beyond that edge
-  // in screen pixels even when the SVG shrinks on mobile.
+  // Keep labels within the allocated plot gutter in physical pixels.
   const half=Math.max(25,(el.getComputedTextLength?.()||44)/2+3);
-  const left=69*scale+10+half;
+  const left=dashboardPlotLayout(width,height).axis*scale+10+half;
   const px=Math.max(left,Math.min(510*scale-half,x*scale)),lx=px/scale;
   const offsets=[-13,16,-32,35,-51,54,-70,73];
   for(const dy of offsets){
@@ -34,6 +64,7 @@ const dayIndex=day=>Date.parse(day+'T00:00:00Z')/86400000;
 // with the SVG's independent horizontal/vertical scale factors.
 export function syncDashboardTextScale(svg,width,height){
  if(!(width>0&&height>0))return;
+ layoutPlot(svg,width,height);
  layoutValues(svg,width,height);
  for(const text of svg.querySelectorAll('text')){const x=Number(text.getAttribute('x')),y=Number(text.getAttribute('y'));text.setAttribute('transform',`translate(${x} ${y}) scale(${1/Math.min(width/510,height/220)}) translate(${-x} ${-y})`);}
 }
@@ -97,7 +128,7 @@ export function dashboardHistoryChart(data,role='all'){
  const x=p=>{if(observedDays.length===1)return 278;const day=dayIndex(p.day);const next=observedDays.findIndex(d=>d>=day);if(next<=0)return next===0?76:480;const before=observedDays[next-1],after=observedDays[next];return 76+(next-1+(day-before)/(after-before))*404/(observedDays.length-1);},y=p=>175-(p.value-min)/Math.max(1,max-min)*145;
  const svg=svgNode('svg',{viewBox:'0 0 510 220',preserveAspectRatio:'xMidYMid meet',role:'img','aria-label':t('dashboard.graphLabel')});
  const title=svgNode('title');title.textContent=t('dashboard.graphLabel');svg.append(title);
- for(let i=0;i<4;i++){const value=min+(max-min)*i/3,py=175-145*i/3;svg.append(svgNode('line',{x1:76,x2:480,y1:py,y2:py,class:'dashboard-gridline'}));const text=svgNode('text',{x:69,y:py+4,'text-anchor':'end'});text.textContent=value.toFixed(1)+'%';svg.append(text);}
+ for(let i=0;i<4;i++){const value=min+(max-min)*i/3,py=175-145*i/3;svg.append(svgNode('line',{x1:76,x2:480,y1:py,y2:py,class:'dashboard-gridline'}));const text=svgNode('text',{x:58,y:py+4,'text-anchor':'end',class:'dashboard-axis-value'});text.textContent=value.toFixed(1)+'%';svg.append(text);}
  for(const day of [...new Set(points.map(p=>p.day))].sort().filter((_,i,all)=>all.length<=5||i===0||i===all.length-1||i===Math.floor(all.length/2))){const text=svgNode('text',{x:x({day}),y:202,'text-anchor':'middle'});text.textContent=new Date(day+'T00:00:00Z').toLocaleDateString(formatLocale(),{month:'numeric',day:'numeric',timeZone:'UTC'});svg.append(text);}
  const uid='dashboard-history-'+(++chartSequence),defs=svgNode('defs'),clip=svgNode('clipPath',{id:uid}),rect=svgNode('rect',{x:0,y:0,width:510,height:195});rect.dataset.dashboardReveal='';clip.append(rect);defs.append(clip);svg.append(defs);
  const traces=svgNode('g',{'clip-path':`url(#${uid})`}),valueLayer=svgNode('g',{'aria-hidden':'true'});

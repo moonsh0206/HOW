@@ -42,7 +42,7 @@ test('HOT v2 KO/EN PC/mobile: exact empty text, threshold note, both changes and
   const model=createHeroModel();const row=hero(2,0);Object.assign(model.state,{heroes:[row],statsStatus:'ready',statsFilters:filters,statistics:{...current,records:[row.statistics]},previousSnapshot:old,snapshotStatus:'ready'});
   const view=createInsightView();
   try{view.render(model);const hot=document.querySelector('#hot-content');assert.equal(hot.querySelector('p').textContent,t('hotv3.empty'));assert(hot.textContent.includes(t('hotv3.criteria')));assert.match(hot.textContent,/KST/);assert.equal(hot.title,t('hotv3.score'));
-   model.state.statistics.records=[hero(2,1).statistics];view.render(model);assert.equal(hot.querySelectorAll('.insight-hero').length,1);assert.match(hot.textContent,/\+2\.0/);assert.match(hot.textContent,/\+1\.0/);assert.equal(hot.querySelector('details'),null);
+   model.state.statistics.records=[hero(2,1).statistics];view.render(model);assert.equal(hot.querySelectorAll('.insight-hero').length,1);assert.match(hot.textContent,/\+2\.0/);assert.match(hot.textContent,/\+1\.0/);assert.equal(hot.querySelector('details.insight-data-info').open,false);assert(hot.querySelector('details.insight-data-info p').textContent.includes(t('hotv3.criteria')));assert.equal(hot.querySelector('.insight-window-note'),null);
   }finally{view.destroy();dom.window.close();Object.assign(globalThis,saved);setLanguage('ko');}
  }
 });

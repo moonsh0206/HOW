@@ -10,7 +10,7 @@ import {DEFAULT_FILTERS} from '../src/models/statisticsModel.js';
 import {createHeroModel,normalizeHeroes} from '../src/models/heroModel.js';
 import {createMetaDashboardController} from '../src/controllers/metaDashboardController.js';
 import {createCounterService} from '../src/services/counterService.js';
-import {dashboardHistoryChart,selectHistoryRole,syncDashboardTextScale} from '../src/views/dashboardHistoryView.js';
+import {dashboardHistoryChart,selectHistoryRole,syncDashboardTextScale,dashboardPlotLayout} from '../src/views/dashboardHistoryView.js';
 import {dashboardPlayerSearch} from '../src/views/dashboardPlayerSearch.js';
 import {setLanguage} from '../src/i18n/i18n.js';
 const read=async p=>JSON.parse(await fs.readFile(p,'utf8'));
@@ -95,7 +95,7 @@ test('dashboard history endpoint values are outside the reveal clip and latest r
 
 test('irregular observation dates have equal horizontal spacing and retain actual day labels',()=>{
  const dom=new JSDOM(),old=globalThis.document;globalThis.document=dom.window.document;
- try{const days=['2026-12-07','2026-12-08','2026-12-09','2026-12-13'];const chart=dashboardHistoryChart({series:[{role:'damage',points:days.map((day,i)=>({day,value:49+i*.1,time:i,count:10}))}]});const dots=[...chart.querySelectorAll('.dashboard-dot')];assert.deepEqual(dots.map(d=>d.dataset.day),days);const xs=dots.map(d=>Number(d.getAttribute('cx')));assert.equal(xs[0],76);assert.equal(xs.at(-1),480);for(let i=2;i<xs.length;i++)assert(Math.abs((xs[i]-xs[i-1])-(xs[1]-xs[0]))<1e-8);}
+ try{const days=['2026-12-07','2026-12-08','2026-12-09','2026-12-13'];const chart=dashboardHistoryChart({series:[{role:'damage',points:days.map((day,i)=>({day,value:49+i*.1,time:i,count:10}))}]});const dots=[...chart.querySelectorAll('.dashboard-dot')];assert.deepEqual(dots.map(d=>d.dataset.day),days);const xs=dots.map(d=>Number(d.getAttribute('cx')));assert.equal(xs[0],dashboardPlotLayout(510,220).left);assert.equal(xs.at(-1),480);for(let i=2;i<xs.length;i++)assert(Math.abs((xs[i]-xs[i-1])-(xs[1]-xs[0]))<1e-8);}
  finally{globalThis.document=old;dom.window.close();}
 });
 
@@ -106,9 +106,19 @@ test('first observation labels stay beyond Y-axis values at desktop and mobile s
  for(const width of [280,350,600,1200]){
  const svg=dashboardHistoryChart({series}).querySelector('svg'),height=width*220/510;
  syncDashboardTextScale(svg,width,height);
- const first=[...svg.querySelectorAll('.dashboard-point-value')].filter(el=>Number(el.dataset.x)===76);
+ const labelsOf=svg=>[...svg.querySelectorAll('.dashboard-point-value')];
+ const first=labelsOf(svg).filter(el=>Number(el.dataset.x)===Math.min(...labelsOf(svg).map(l=>Number(l.dataset.x))));
  assert.equal(first.filter(el=>el.getAttribute('visibility')==='visible').length,3);
- for(const el of first)assert(Number(el.getAttribute('x'))*width/510-25>=69*width/510+9.99);
+ for(const el of first)assert(Number(el.getAttribute('x'))*width/510-25>=58*width/510+9.99);
  }
  }finally{dom.window.close();globalThis.document=old;}
+});
+test('dense thirty-day plots reserve all first and latest role labels before interior values',()=>{
+ const dom=new JSDOM(),old=globalThis.document;globalThis.document=dom.window.document;
+ try{for(const width of [280,600]){
+ const series=['tank','damage','support'].map((role,i)=>({role,points:Array.from({length:30},(_,d)=>({day:'2026-11-'+String(d+1).padStart(2,'0'),value:50+i*.1,time:d,count:10}))}));
+ const svg=dashboardHistoryChart({series}).querySelector('svg');syncDashboardTextScale(svg,width,width*220/510);
+ const labels=[...svg.querySelectorAll('.dashboard-point-value')],xs=labels.map(el=>Number(el.dataset.x));
+ for(const x of [Math.min(...xs),Math.max(...xs)])assert.equal(labels.filter(el=>Number(el.dataset.x)===x&&el.getAttribute('visibility')==='visible').length,3);
+ }}finally{dom.window.close();globalThis.document=old;}
 });

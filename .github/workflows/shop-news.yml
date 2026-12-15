@@ -1,0 +1,89 @@
+name: Hourly Battle.net shop news
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.collect.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/cache/restore@v4
+        with:
+          path: .artifacts/shop-http-state.json
+          key: shop-http-${{ github.run_id }}
+          restore-keys: shop-http-
+      - name: Collect independent shop feed
+        id: collect
+        run: node scripts/collect-shop.js --apply
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .artifacts/shop-http-state.json
+          key: shop-http-${{ github.run_id }}
+      - run: npm ci
+        if: steps.collect.outputs.changed == 'true'
+      - run: npm test
+        if: steps.collect.outputs.changed == 'true'
+      - name: Restore existing graph data
+        if: steps.collect.outputs.changed == 'true' && vars.HOW_GRAPH_ARCHIVE_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/graph-archive.js restore
+      - name: Restore existing ranks
+        if: steps.collect.outputs.changed == 'true' && vars.HOW_RANKS_ENABLED == 'true'
+        env:
+          RANKS_URL: ${{ vars.HOW_RANKS_URL }}
+        run: node scripts/collect-daily-ranks.js --apply --restore-only --restore-url "$RANKS_URL"
+      - run: npm run build
+        if: steps.collect.outputs.changed == 'true'
+        env:
+          VITE_BASE_PATH: /HOW/
+      - run: npm run verify:pages
+        if: steps.collect.outputs.changed == 'true'
+        env:
+          VITE_BASE_PATH: /HOW/
+      - name: Publish only the tested shop JSON
+        if: steps.collect.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git add -- public/data/shop/overwatch.json
+          test "$(git diff --cached --name-only)" = 'public/data/shop/overwatch.json'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update Battle.net shop observation'
+          git push origin HEAD:main
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        if: steps.collect.outputs.changed == 'true'
+        with:
+          path: dist
+  deploy:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        id: pages

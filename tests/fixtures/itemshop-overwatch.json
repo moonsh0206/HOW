@@ -1,0 +1,327 @@
+{
+  "data": {
+    "game": "overwatch",
+    "shopDate": "2026-12-14",
+    "updatedAt": "2026-12-14T07:34:05.297Z",
+    "expiresAt": "2026-12-15T19:15:00.000Z",
+    "stale": false,
+    "itemCount": 65,
+    "images": [
+      "https://itemshop.gg/api/shop-image/overwatch.png?v=2026-12-14-05d8e24c17"
+    ],
+    "sections": [
+      {
+        "title": "Recorded API subset",
+        "items": [
+          {
+            "id": "overwatch-shop-2139874",
+            "itemKey": "ow:bundle:2139874",
+            "name": "Zarya - Complete Mythic Weapon Skin Bundle",
+            "type": "Seasonal Packs",
+            "rarity": null,
+            "price": {
+              "amount": 39.99,
+              "label": null,
+              "currency": "USD",
+              "currencyIcon": null,
+              "regular": null
+            },
+            "images": {
+              "card": "https://blz-contentstack-images.akamaized.net/v3/assets/bltf408a0557f4e4998/bltf3955fb2473b0bac/6b1314a3b9047b27e3a014ee/shop_browsing_card_ow_26_s6_mythicweapon.png",
+              "render": null
+            },
+            "badge": "New",
+            "availability": {
+              "from": null,
+              "until": "2026-12-15T19:15:00.000Z",
+              "untilLabel": null
+            },
+            "bundle": null,
+            "contents": [
+              {
+                "name": "20 Battle Pass Tiers",
+                "type": null,
+                "rarity": null,
+                "image": "https://catalog.blzstatic.com//f90/ae7736f5ee9471db040de44cbf66b5bc-BattlePass_TierSkip_Shop_20_ux.png",
+                "quantity": 1,
+                "itemKey": "ow:item:809988",
+                "paint": null
+              },
+              {
+                "name": "Nova Reactor",
+                "type": null,
+                "rarity": null,
+                "image": "https://catalog.blzstatic.com//fba/9e1149936f932c98e83a006de0536b61-S26_MythicWeapon_MRUS_web_ux.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2160471",
+                "paint": null
+              }
+            ],
+            "soldOut": false,
+            "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2139874",
+            "paint": null
+          },
+          {
+            "id": "overwatch-shop-2152827",
+            "itemKey": "ow:bundle:2160168",
+            "name": "Royal Suit Mega Bundle",
+            "type": null,
+            "rarity": {
+              "name": "Legendary",
+              "color": "#f0a232"
+            },
+            "price": {
+              "amount": 6900,
+              "label": null,
+              "currency": "Coins",
+              "currencyIcon": "https://itemshop.gg/currency/coins.png",
+              "regular": 6900
+            },
+            "images": {
+              "card": "https://catalog.blzstatic.com//f8e/1795794e0122643d2dd2659d94886661-Web_1920x1080_S26_RoyalSuitMegabundle.png",
+              "render": null
+            },
+            "badge": "47% off",
+            "availability": {
+              "from": null,
+              "until": "2026-12-15T19:15:00.000Z",
+              "untilLabel": null
+            },
+            "bundle": null,
+            "contents": [
+              {
+                "name": "Wild Card",
+                "type": "Skins · Junkrat",
+                "rarity": {
+                  "name": "Legendary",
+                  "color": "#f0a232"
+                },
+                "image": "https://catalog.blzstatic.com//61/2c1c21de8143c812ee293e585316ba88-Web_1920x1080_S26_RoyalSuitJunkrat.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152967",
+                "paint": null
+              },
+              {
+                "name": "King of Diamonds",
+                "type": "Skins · D.Va",
+                "rarity": {
+                  "name": "Legendary",
+                  "color": "#f0a232"
+                },
+                "image": "https://catalog.blzstatic.com//2a/93aee82bc543afb9ee94c10d73a14c80-Web_1920x1080_S26_RoyalSuitDva.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152983",
+                "paint": null
+              },
+              {
+                "name": "Queen of Hearts",
+                "type": "Skins · Widowmaker",
+                "rarity": {
+                  "name": "Legendary",
+                  "color": "#f0a232"
+                },
+                "image": "https://catalog.blzstatic.com//f80/de971981a343ea07e78d989990605ba7-Web_1920x1080_S26_RoyalSuitWidowmaker.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152322",
+                "paint": null
+              },
+              {
+                "name": "Queen of Spades",
+                "type": "Skins · Kiriko",
+                "rarity": {
+                  "name": "Legendary",
+                  "color": "#f0a232"
+                },
+                "image": "https://catalog.blzstatic.com//f84/305c8e60b9c61307032451e11a85cf08-Web_1920x1080_S26_RoyalSuitKiriko.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152968",
+                "paint": null
+              },
+              {
+                "name": "Jack of Clubs",
+                "type": "Skins · Tracer",
+                "rarity": {
+                  "name": "Legendary",
+                  "color": "#f0a232"
+                },
+                "image": "https://catalog.blzstatic.com//4e/1d31bf71c169b6c8d49094e6fc7fef8e-Web_1920x1080_S26_RoyalSuitTracer.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152969",
+                "paint": null
+              },
+              {
+                "name": "Ace of Spades",
+                "type": "Skins · Jetpack Cat",
+                "rarity": {
+                  "name": "Epic",
+                  "color": "#b45cf0"
+                },
+                "image": "https://catalog.blzstatic.com//71/ce34c6dbdf48ba8baa3161f245fa869f-Web_1920x1080_S26_RoyalSuitJetPackCat.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2154438",
+                "paint": null
+              },
+              {
+                "name": "Card Hopper",
+                "type": "Highlight Intros · Kiriko",
+                "rarity": {
+                  "name": "Epic",
+                  "color": "#b45cf0"
+                },
+                "image": "https://catalog.blzstatic.com//a/bd0ac489ce1eb0f59f2d8dd8cdc6830a-001.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2160481",
+                "paint": null
+              },
+              {
+                "name": "Royal Hearts",
+                "type": "Name Cards",
+                "rarity": {
+                  "name": "Rare",
+                  "color": "#3aa0ff"
+                },
+                "image": "https://catalog.blzstatic.com//48/86a10626f034ec97b6dfbe26f2d984ee-011.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152849",
+                "paint": null
+              },
+              {
+                "name": "Royal Diamonds",
+                "type": "Name Cards",
+                "rarity": {
+                  "name": "Rare",
+                  "color": "#3aa0ff"
+                },
+                "image": "https://catalog.blzstatic.com//fe2/f1d6d8819e7b6393591970daba67a463-010.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152848",
+                "paint": null
+              },
+              {
+                "name": "Royal Clubs",
+                "type": "Name Cards",
+                "rarity": {
+                  "name": "Rare",
+                  "color": "#3aa0ff"
+                },
+                "image": "https://catalog.blzstatic.com//ffd/9723b26a21c1f34674e95d255ee8e0f0-012.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152850",
+                "paint": null
+              },
+              {
+                "name": "Royal Spades",
+                "type": "Name Cards",
+                "rarity": {
+                  "name": "Rare",
+                  "color": "#3aa0ff"
+                },
+                "image": "https://catalog.blzstatic.com//f9d/04a72256b837237678c47bc5eff28237-009.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152847",
+                "paint": null
+              },
+              {
+                "name": "King of Diamonds D.Va",
+                "type": "Player Icons · D.Va",
+                "rarity": {
+                  "name": "Rare",
+                  "color": "#3aa0ff"
+                },
+                "image": "https://catalog.blzstatic.com//78/14fb4ad1357fdb502bfcaa745cc6e244-001.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152271",
+                "paint": null
+              },
+              {
+                "name": "Ace of Clubs Tracer",
+                "type": "Player Icons · Tracer",
+                "rarity": {
+                  "name": "Rare",
+                  "color": "#3aa0ff"
+                },
+                "image": "https://catalog.blzstatic.com//75/faf4efcf77a3e9ebda75e31a04b7a452-001.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152835",
+                "paint": null
+              },
+              {
+                "name": "Queen of Spades Kiriko",
+                "type": "Player Icons · Kiriko",
+                "rarity": {
+                  "name": "Rare",
+                  "color": "#3aa0ff"
+                },
+                "image": "https://catalog.blzstatic.com//6a/a2783bbea662e9c10bd1569ac37a5f7a-002.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152834",
+                "paint": null
+              },
+              {
+                "name": "Queen of Hearts Widowmaker",
+                "type": "Player Icons · Widowmaker",
+                "rarity": {
+                  "name": "Rare",
+                  "color": "#3aa0ff"
+                },
+                "image": "https://catalog.blzstatic.com//3e/1d39b2aa5796d76c312271a920bf34b1-001.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152827",
+                "paint": null
+              },
+              {
+                "name": "Queen of Hearts",
+                "type": "Sprays · Widowmaker",
+                "rarity": {
+                  "name": "Common",
+                  "color": "#bfc4cc"
+                },
+                "image": "https://catalog.blzstatic.com//fb3/88090a4ebbd1b004f340a40680207994-001.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152863",
+                "paint": null
+              },
+              {
+                "name": "Jack of Clubs",
+                "type": "Sprays · Tracer",
+                "rarity": {
+                  "name": "Common",
+                  "color": "#bfc4cc"
+                },
+                "image": "https://catalog.blzstatic.com//fb6/000d59a6ec3444eb3a488dc5c97335d8-001.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152864",
+                "paint": null
+              },
+              {
+                "name": "King of Diamonds",
+                "type": "Sprays · D.Va",
+                "rarity": {
+                  "name": "Common",
+                  "color": "#bfc4cc"
+                },
+                "image": "https://catalog.blzstatic.com//72/a42206ff2c3406a1130b9605c645e35e-001.png",
+                "quantity": 1,
+                "itemKey": "ow:item:2152284",
+                "paint": null
+              }
+            ],
+            "soldOut": false,
+            "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2160168/royal-suit-mega-bundle",
+            "paint": null
+          }
+        ]
+      }
+    ],
+    "nextRotations": []
+  },
+  "meta": {
+    "generatedAt": "2026-12-14T07:39:06.593Z",
+    "attribution": {
+      "text": "Data from itemshop.gg",
+      "url": "https://itemshop.gg/overwatch"
+    },
+    "docs": "https://itemshop.gg/developers",
+    "terms": "https://itemshop.gg/terms#api"
+  }
+}

@@ -91,3 +91,4 @@ controller.start();
 installExpandableMotion(document);
 const segmentedMotion=installSegmentedMotion(document);
 import.meta.hot?.dispose(()=>segmentedMotion.destroy());
+import './styles/dashboardLive.css';

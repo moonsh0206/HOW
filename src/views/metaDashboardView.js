@@ -1,3 +1,4 @@
+import {createDashboardLiveView} from './dashboardLiveView.js';
 import {skeleton} from '../ui/state.js';
 import {animateMeasuredLayout} from './expandableMotion.js';
 import {rankDiagnosticText} from './rankDiagnosticView.js';
@@ -59,7 +60,9 @@ export function createMetaDashboardView(root){
  const cycleDots=node('div',undefined,'dashboard-cycle-dots');cycleDots.setAttribute('role','img');for(const metric of ['pickRate','winRate','banRate']){const dot=node('span');dot.dataset.cycleDot=metric;dot.setAttribute('aria-hidden','true');cycleDots.append(dot);}
  const context=node('div',undefined,'dashboard-context');context.append(scope,source,stateNote);
  const atmosphere=node('div',undefined,'dashboard-atmosphere');atmosphere.setAttribute('aria-hidden','true');
- root.replaceChildren(atmosphere,heading,filterHost,context,highlights,middle,bottom);
+ const eventHost=node('div',undefined,'dashboard-live-slot'),shopHost=node('section',undefined,'dashboard-shop');heading.append(eventHost);
+ const live=createDashboardLiveView({eventHost,shopHost});
+ root.replaceChildren(atmosphere,heading,filterHost,context,highlights,middle,shopHost,bottom);
  const embers=createDashboardEmbers(atmosphere);
  const ranking=panel(middle,'dashboard-ranking','dashboard.ranking'),roleMenu=node('div',undefined,'role-filters dashboard-role-filters');roleMenu.setAttribute('role','group');
  for(const role of ['all','tank','damage','support']){const b=node('button');b.type='button';b.dataset.dashboardRole=role;roleMenu.append(b);}
@@ -97,14 +100,14 @@ export function createMetaDashboardView(root){
  function error(state,kind){const box=node('div');box.append(node('p',t('dashboard.error'),'dashboard-empty'));if(state.error)box.append(node('small',errorText(state.error)));const button=node('button',t('dashboard.retry'),'dashboard-retry');button.type='button';button.dataset.dashboardRetry=kind;box.append(button);return box;}
  return {
   prepareEntrance(){titleMotion.prepare();},
-  setActive(next){embers.setActive(next);titleMotion.setActive(next);playerSearch.setActive(next);},
+  setActive(next){live.setActive(next);embers.setActive(next);titleMotion.setActive(next);playerSearch.setActive(next);},
   updateCycle,
   render(model,local,data){
    const currentSignature=JSON.stringify([getLanguage(),local.role,local.days,local.historyDivision,local.mapKey,model.state.status,model.state.statsStatus,model.state.statsFilters,data.sorted.map(h=>[h.key,h.name,h.tier,h.metaScore,h.statistics]),data.hot,data.spotlight?.key,data.changes&&[...data.changes],local.history,local.map,local.maps,local.counter]);
    updateCycle(local.cycle);const metric=local.metric??'pickRate';if(signature===currentSignature&&selectedMetric===metric)return;
    const metricOnly=signature===currentSignature;signature=currentSignature;selectedMetric=metric;if(metricOnly)return features(model,local,data,true);
    const focus=root.contains(document.activeElement)?document.activeElement:null,href=focus?.closest('a')?.getAttribute('href');
-   playerSearch.translate();title.textContent=t('dashboard.title');intro.textContent=t('dashboard.intro');root.querySelectorAll('[data-dashboard-title]').forEach(e=>e.textContent=t(e.dataset.dashboardTitle));
+   live.translate();playerSearch.translate();title.textContent=t('dashboard.title');intro.textContent=t('dashboard.intro');root.querySelectorAll('[data-dashboard-title]').forEach(e=>e.textContent=t(e.dataset.dashboardTitle));
    scope.textContent=filterLabel(model.state.statsFilters)+(model.state.metaPolicy?.preview?t(' · 로컬 실험 모델'):'');source.textContent=model.state.statistics?t('dashboard.source',{time:dashboardTime(model.state.statistics.fetchedAt)}):t('dashboard.loading');
    stateNote.replaceChildren();if(model.state.status==='error'||model.state.statsStatus==='error')stateNote.append(error({error:model.state.statsError||model.state.error},'current'));else if(model.state.statsStatus==='stale')stateNote.append(node('p',t('dashboard.stale')));else if(model.state.status==='loading'||model.state.statsStatus==='loading')stateNote.append(loading());
    const featureMotion=features(model,local,data,false);
@@ -148,7 +151,7 @@ export function createMetaDashboardView(root){
 
   },
   cancelMotion(){mapMotion.cancel();clearFeatures();spotlightEntered=false;spotlightKey='';featureSignature='';cancelChart();if(frame!==null)globalThis.cancelAnimationFrame?.(frame);frame=null;chartKey='';signature='';},
-  destroy(){embers.destroy();playerSearch.destroy();titleMotion.destroy();mapMotion.destroy();hologramObserver?.disconnect();clearFeatures();motionMedia?.removeEventListener?.('change',motionChanged);cancelChart();if(frame!==null)globalThis.cancelAnimationFrame?.(frame);rankCombo.destroy();daysCombo.destroy();mapCombo.destroy();},
+  destroy(){live.destroy();embers.destroy();playerSearch.destroy();titleMotion.destroy();mapMotion.destroy();hologramObserver?.disconnect();clearFeatures();motionMedia?.removeEventListener?.('change',motionChanged);cancelChart();if(frame!==null)globalThis.cancelAnimationFrame?.(frame);rankCombo.destroy();daysCombo.destroy();mapCombo.destroy();},
  };
 }
 
