@@ -44,3 +44,72 @@ The old failure assumed that Kiriko could never have an official change while re
 .artifacts/auto-save-repair contains the full test/build/Pages logs, actual public/durable JSON, browser.json and after-320/390/1440 screenshots. Browser checks cover KO/EN/JA × 320/390/1440. Mobile symbol+text center differs from viewport center by at most 0.008px; no horizontal overflow or page exceptions. UTC count-up and animation element identity survive second updates. The graph shows four actual available dates in this setup and the six-point boundary is covered separately by deterministic tests. 320px uses reduced motion. Actual handset testing is not claimed.
 
 Remote collection/deployment results are appended after the run; this document must not be read as a deployment receipt until that evidence exists.
+
+
+## Confirmed live collection and publication
+
+[Daily run 49471811303](https://github.com/moonsh0206/HOW/actions/runs/49471811303), source revision a5e5ad5, completed successfully. Its actual log records daily reason collected, updated=1, plannedRequests=3. The observation is 2026-12-15T05:35:34.769Z (14:35:34 KST). Durable archive commit is 0cc3135663aa41df68d6e8e004893c04a0a55137. Lightweight frames and persistent role means increased from 23 to 28, preserving all old records and adding the five grade conditions from the same three original requests. The patch decision was no-current-milestone; detailed statistics requests were zero. Season 6 D+7 opens at 2026-12-15T19:00:00Z; no earlier record was relabelled as that milestone.
+
+This run passed all 647 tests *against the actual newly collected candidate*. It confirmed same-run Pages artifact 16848255646, deployed Pages, confirmed exact public rank JSON at 05:37:04Z and seven original graph files plus derived means at 05:37:05Z. Direct HTTP comparison separately confirmed public and durable daily JSON match, with today's cohort and actual baseline December 13. All role counts are 15 tank / 24 damage / 16 support. Daily deltas are tank 6 up / 3 down / 6 unchanged, damage 10 up / 11 down / 3 unchanged, support 6 up / 5 down / 5 unchanged.
+
+The existing explicit local sync command restored the same new rank file with providerRequests=0, unchanged seven source snapshots and a backup at .artifacts/graph-sync-backups/2026-12-15T05-36-35.332Z-7716. The tracked rank file is a copy of the validated durable observation, not a second collection or a fabricated backfill.
+
+Actual public Chrome checks at 1440 and 390px confirmed December 8/9/13/15 graph dates, changes in every role and real December 13→15 timestamps in tooltips. No page errors or horizontal overflow occurred. Public screenshots are public-1440.png, public-390.png and public-graph-*.png under the artifact folder. Mobile testing is browser emulation, not a physical device.
+
+The former text claiming yesterday/today or stored-at-10:00 was corrected in KO/EN/JA to daily observed ranks / latest comparable observation. 10:00 is the reporting boundary and schedule, not a claim that a delayed observation was fetched at exactly 10:00. Tooltip timestamps remain the real collection instants.
+
+Local final verification on the restored real candidate passed 647/647 tests, build, Pages base=/HOW/ (43 assets) and git diff --check. An existing large-bundle warning remains unrelated to this repair. Next same-day catch-up opportunities are 16:00 and 22:00 KST; they should reuse today's preserved observation with no statistics requests. The next primary schedule is December 16, 10:00 KST. Future execution time remains subject to GitHub scheduling delays.
+
+
+## Official automation and final public checks
+
+[Official patch run 49472704460](https://github.com/moonsh0206/HOW/actions/runs/49472704460) completed prepare and publish successfully. The actual changed candidate passed all 647 tests and build, same-run artifact visibility was confirmed, and commit 6d50775 published verified source updates. Publication receipt reports current digest 29eca3c2b02ae4ee9796c5f550b8de59b1b6aa219913ce27b5992180155e13e7 and patch-2026-12-11. Legacy raw patches and new officialRecords are separate structures; inspecting only the legacy patches array incorrectly reports December 8 as latest. After this independent patch deployment, public ranks still exactly matched the durable December 15 observation; no saved rank/graph regression occurred.
+
+Public 1440/390 checks additionally exercised 30-day views for diamond, master, grandmaster, diamond_plus and master_plus. Every grade displayed six actual dates with December 15 last. Switching back to 7 days displayed the four available dates. Public browser tests and screenshots passed with no page exceptions or horizontal overflow. Full records are in public-browser.json; screenshots include public-graph-1440.png and public-graph-390.png. The programmatic grade/period changes target the underlying native select used by the existing custom control; this check is distinct from a manual handset interaction.
+
+The newly confirmed December 11 patch still requires an official verified exact deployment timestamp before detailed D+1/7/14 attribution. Its note date is not used as a deployment hour. The existing guard withholds an older patch's milestone while a newer patch's effective time is unknown. Daily lightweight collection and deployment are fully active independently of that uncertainty.
+
+
+A final audit found another V2 integration omission: officialPatchEvents read legacy patches/announcements but ignored officialRecords. It now merges official source-only V2 records by patch ID before calculating the existing milestone policy. December 11 therefore correctly participates in supersession checks, with unknown effective time remaining unknown. This is covered by an explicit source-only-record regression test; it prevents both missed new patches and false D+7 attribution to December 8 after the later patch announcement.
+
+
+## Final local verification and files
+
+After incorporating bot commit 6d50775 and the official-record scheduling fix, the final full suite passed 648/648, with zero failures, skips or cancellations. Production build and Pages verification passed. Both source/data branches and all immutable original observations were preserved.
+
+- .github/workflows/competitive-events.yml
+- .github/workflows/daily-ranks.yml
+- .github/workflows/graph-snapshots.yml
+- .github/workflows/official-patch-notes.yml
+- .github/workflows/pages.yml
+- .github/workflows/shop-news.yml
+- docs/AUTO-SAVE-RELIABILITY-2026-12.md
+- public/data/patches/notes.json
+- public/data/ranks/current.json
+- scripts/collect-daily-ranks.js
+- scripts/graph-archive.js
+- scripts/lib/dailyCollectionV3.js
+- scripts/lib/pagesArtifact.js
+- scripts/wait-pages-artifact.js
+- src/controllers/metaDashboardController.js
+- src/data/patchCatalog.js
+- src/i18n/dashboard.js
+- src/i18n/en.js
+- src/i18n/ja.js
+- src/i18n/ko.js
+- src/models/dailyLightModel.js
+- src/models/dailyRankModel.js
+- src/models/dashboardHistoryDisplay.js
+- src/models/patchObservationV3Model.js
+- src/models/rankArchiveModel.js
+- src/services/roleMeanService.js
+- src/styles/dashboardLive.css
+- src/views/rankChangeView.js
+- tests/autoSaveReliability.test.js
+- tests/dailyRank.test.js
+- tests/dashboardHistoryIntegration.test.js
+- tests/dataCollectionV3.test.js
+- tests/graphArchive.test.js
+- tests/lightweightRanks.test.js
+- tests/pagesArtifact.test.js
+- tests/patchAutomation.test.js

@@ -5,6 +5,8 @@ export const PATCH_OBSERVATION_V3=Object.freeze({version:'patch-observations-v3'
 const time=v=>Date.parse(v),DAY=86400000;
 export function officialPatchEvents(archive,catalog){
  const rows=new Map();for(const p of [...(archive.patches??[]),...(archive.announcements??[])])rows.set(p.patchId,p);
+ // V2 official records may contain a newly announced patch before any legacy hero changes exist.
+ for(const p of archive.officialRecords??[]){const previous=rows.get(p.patchId),source=p.sources?.find(s=>/^https:\/\/overwatch\.blizzard\.com\//.test(s.sourceUrl??''));if(source)rows.set(p.patchId,{...previous,patchId:p.patchId,publishedDate:p.publishedDate,type:previous?.type??'adjustment',sourceUrl:source.sourceUrl});}
  return [...rows.values()].map(p=>{const c=catalog.find(c=>(c.officialId??c.id)===p.patchId);return {id:p.patchId,publishedDate:p.publishedDate,type:p.type,sourceUrl:p.sourceUrl,effectiveAt:c?.effectiveAt??null,effectiveVerified:c?.deploymentVerification?.status==='verified'&&typeof c.deploymentVerification.evidence==='string'&&c.deploymentVerification.evidence.trim().length>0&&/^https:\/\/overwatch\.blizzard\.com\//.test(c.deploymentVerification.sourceUrl??'')&&Number.isFinite(Date.parse(c.effectiveAt)),deploymentSource:c?.deploymentVerification?.sourceUrl??null};}).sort((a,b)=>a.publishedDate.localeCompare(b.publishedDate));
 }
 export function patchObservationDecision({patch,events=[],observations=[],now=Date.now()}){
