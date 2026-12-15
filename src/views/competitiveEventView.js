@@ -1,15 +1,18 @@
 import {node} from './dom.js';
 import {t,formatLocale} from '../i18n/i18n.js';
 import {liveEvent,eventCountdown} from '../models/dashboardLiveModel.js';
+import {createSeasonSymbol} from './seasonSymbol.js';
+import {seasonSymbolKey} from '../data/seasonSymbols.js';
 export function createCompetitiveEventView(host){
  let key='',clock=null,banner=null,active=false;
  return {render(data,now){
-  const event=liveEvent(data,now),next=JSON.stringify([formatLocale(),event?.kind,event?.featured,event?.seasonNumber,event?.sourceUrl]);
+  const event=liveEvent(data,now),theme={seasonNumber:event?.seasonNumber??data?.competitiveSeason?.seasonNumber,newHeroKey:data?.competitiveSeason?.newHeroKey};
+  const next=JSON.stringify([formatLocale(),event?.kind,event?.featured,event?.seasonNumber,event?.sourceUrl,seasonSymbolKey(theme)]);
   host.hidden=!event;
   if(!event){if(key!==next)host.replaceChildren();key=next;clock=null;banner=null;return;}
   if(key!==next){key=next;host.replaceChildren();
    banner=node('aside',undefined,'dashboard-live-banner live-'+event.kind+(event.featured?' live-season-start':''));banner.dataset.active=String(active);
-   const icon=node('span',event.kind==='drive'?'◆':'◈','event-symbol');icon.setAttribute('aria-hidden','true');
+   const icon=createSeasonSymbol(theme,host.ownerDocument);
    const copy=node('div',undefined,'event-copy'),label=node('span',event.kind==='drive'?'COMPETITIVE DRIVE':event.featured?'NEW COMPETITIVE SEASON':'COMPETITIVE SEASON','live-eyebrow');
    const heading=node('strong',event.kind==='drive'?t('live.drive'):t('live.currentSeason',{number:event.seasonNumber}));heading.setAttribute('aria-live','polite');
    clock=node('time',undefined,'live-countdown');clock.setAttribute('aria-live','off');copy.append(label,heading,clock);

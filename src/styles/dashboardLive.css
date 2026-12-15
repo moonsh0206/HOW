@@ -1,14 +1,14 @@
 .dashboard-live-slot[hidden],.dashboard-shop[hidden]{display:none!important}
 #dashboard-page .dashboard-live-slot{grid-column:3;grid-row:1;min-width:0;margin-right:48px}
 
-.dashboard-live-banner{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);height:58px;isolation:isolate;border:0;border-radius:0;background:none;box-shadow:none;display:grid;grid-template-columns:24px minmax(0,230px) 12px;justify-content:center;align-items:center;gap:8px;padding:0 9px;overflow:visible}
+.dashboard-live-banner{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);height:58px;isolation:isolate;border:0;border-radius:0;background:none;box-shadow:none;display:grid;grid-template-columns:26px minmax(0,210px) 12px;justify-content:center;align-items:center;gap:5px;padding:0 9px;overflow:visible}
 #dashboard-page .dashboard-live-slot{position:relative;height:0;align-self:center}
 .dashboard-live-banner>*{position:relative;z-index:1}
-.event-copy{min-width:0;display:grid;gap:2px;text-align:center}
+.event-copy{min-width:0;display:grid;gap:1px;text-align:left}
 .dashboard-live-banner strong{font-size:18px;line-height:1.15;color:#efbc77;font-weight:750;letter-spacing:-.025em}
 .live-eyebrow{font-size:8px;letter-spacing:.14em;color:#9daabd;line-height:1.2}
 .live-countdown{display:block;font-size:11px;line-height:1.4;min-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:'tnum';color:#bac9da}
-.event-symbol{font-size:26px;color:#c79459;text-shadow:0 0 14px #f7a84424}
+.event-symbol{display:block;width:26px;height:28px;color:#ffae51;filter:drop-shadow(0 0 2px #ff9a3959);overflow:visible}
 .event-source{align-self:start;margin-top:8px;font-size:11px;line-height:1.2;color:var(--text-secondary)}
 .dashboard-live-banner:before,.dashboard-live-banner:after{content:'';position:absolute;pointer-events:none;z-index:0;inset:-12px -8px;background:radial-gradient(ellipse at 55% 65%,#597e9c17,transparent 70%);mask-image:linear-gradient(90deg,transparent,#000 22% 78%,transparent);animation:season-light 8s ease-in-out infinite alternate}
 .dashboard-live-banner:after{background:radial-gradient(ellipse at 48% 95%,#e6a45513,transparent 60%);animation-delay:-3s}
@@ -16,6 +16,7 @@
 .live-season-start:after{background:radial-gradient(ellipse at 50% 70%,#f7bb592e,transparent 70%);animation-duration:4.9s}
 .live-drive strong{color:#ffdc9a;text-shadow:0 0 10px #fa962267}
 .live-drive .live-countdown,.live-drive .event-symbol{color:#ffc572}
+.live-drive .event-symbol{filter:drop-shadow(0 0 3px #ffb34a80) drop-shadow(0 0 6px #f97f2940)}
 .live-drive:before{background:radial-gradient(ellipse at 30% 100%,#ff6b1f38,transparent 68%),radial-gradient(ellipse at 75% 90%,#f9bc372e,transparent 60%);animation:drive-heat 3.7s ease-in-out infinite alternate}
 .live-drive:after{background:radial-gradient(ellipse at 50% 110%,#ffbf4933,transparent 65%);animation:drive-heat 5.1s ease-in-out -2.4s infinite alternate-reverse}
 .event-flames,.event-sparks{position:absolute;inset:-8px 0;overflow:hidden;pointer-events:none;z-index:0;mask-image:linear-gradient(90deg,transparent,#000 20% 80%,transparent)}

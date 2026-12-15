@@ -64,3 +64,19 @@ season-1440.png, season-390.png, season-320.png는 실제 확인된 시즌 표�
 - docs/COMPETITIVE-EVENTS.md
 
 최종 전체 테스트 635개가 모두 통과했다. 브라우저 9개 조합에서 페이지 예외·가로 넘침이 없었고, 세 언어 모두 PC의 제목·검색창 좌표가 비활성 상태와 정확히 같았다. 공개 JSON에는 검증된 시즌 6만 반영하며 임의의 종료 시각이나 현재 드라이브를 등록하지 않았다.
+
+## 시즌 신규 영웅 심볼
+
+허드슨 공식 영웅 페이지 https://overwatch.blizzard.com/en-us/heroes/hudson/ 의 렌더를 참고해 HOW용 SVG를 직접 작성했다. 공식 그림을 잘라 넣거나 공식 로고로 표시하지 않는다. 참고 원본은 .artifacts/season-symbol/에만 있고 배포 자산에 포함하지 않는다.
+
+모자형 헤드기어의 넓은 챙·측면 장비 돌기와 각진 오므닉 얼굴판, 좁은 발광 눈을 단순화했다. 18/22/26px에서 렌더링을 확인했다. 상단 실제 크기는 26×28px이며 주황·금색의 단색 SVG와 미세한 drop-shadow를 쓴다. 드라이브에서는 같은 SVG의 glow만 강해진다.
+
+src/data/seasonSymbols.js의 시즌 매핑은 6 → hudson이다. 등록된 newHeroKey 메타데이터를 직접 선택할 수도 있다. 미래 시즌은 새 SVG와 매핑을 추가해 확장한다. 미등록 시즌·잘못된 영웅 키는 마름모 대신 트로피를 사용한다. 외부 이미지 요청이 추가되지 않는다.
+
+가로 간격은 8px에서 5px, 라벨·시즌명 세로 간격은 2px에서 1px로 줄였다. 텍스트를 왼쪽으로 정렬해 심볼과 붙어 보이도록 했다. 기존 헤더 배치·카운트다운·공식 일정 수집은 변경하지 않았다.
+
+이번 변경 파일은 src/data/seasonSymbols.js, src/views/seasonSymbol.js, src/views/competitiveEventView.js, src/styles/dashboardLive.css, tests/seasonSymbol.test.js 및 이 문서다.
+
+검증 자료는 .artifacts/season-symbol/browser.json, sizes.png, season-1440.png, season-390.png, drive-1440.png다. KO/EN/JA × 320/390/1440px의 심볼, 5px 간격과 PC 제목·검색창 위치를 확인했다. 드라이브 캡처는 전환 검증용 일정이며 실제 진행 중인 이벤트를 의미하지 않는다. 실제 모바일 기기는 미검증이다. 전체 테스트와 빌드·Pages 로그는 같은 폴더의 tests.log, build.log, pages.log다.
+
+심볼 단계 최종 검증은 전체 테스트 637개 통과, 프로덕션 빌드 성공, Pages /HOW/ 자산 43개 통과, git diff --check 통과다. 브라우저 9개 언어·너비 조합에서 심볼 간격 5px, 가로 넘침 0, JavaScript 페이지 예외 0을 확인했다.
