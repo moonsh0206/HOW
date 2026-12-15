@@ -68,6 +68,7 @@ assert.deepEqual((await readdir(path.join(root, 'data'))).sort(), ['hero-map-rec
 const events=JSON.parse(await readFile(path.join(root,'data/how-live-events.json'),'utf8'));assert.equal(events.schemaVersion,1);
 const shop=JSON.parse(await readFile(path.join(root,'data/shop/overwatch.json'),'utf8'));assert.equal(shop.schemaVersion,1);assert(Array.isArray(shop.items));assert.equal(new URL(shop.attribution.url).hostname,'itemshop.gg');
 local.add(`${base}data/how-live-events.json`);local.add(`${base}data/shop/overwatch.json`);
+const shopNames=JSON.parse(await readFile(path.join(root,'data/shop/localizations.json'),'utf8'));assert.equal(shopNames.schemaVersion,1);assert(shopNames.items&&typeof shopNames.items==='object');local.add(`${base}data/shop/localizations.json`);
 const mapArchiveFile='asia-pc-competitive-diamond_plus.json';assert.deepEqual(await readdir(path.join(root,'data/hero-map-recommendations')),[mapArchiveFile]);const mapArchive=JSON.parse(await readFile(path.join(root,'data/hero-map-recommendations',mapArchiveFile),'utf8'));normalizeHeroMapArchive(mapArchive,mapArchive.filters,{now:Date.parse(mapArchive.generatedAt)+1000});local.add(`${base}data/hero-map-recommendations/${mapArchiveFile}`);
 assert.deepEqual(await readdir(path.join(root,'data/role-means')),['observations.json']);
 normalizeRoleMeanArchive(JSON.parse(await readFile(path.join(root,'data/role-means/observations.json'),'utf8')));

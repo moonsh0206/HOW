@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "translationPolicy": "HOW editorial translations, not verified official localized product names. Original proper names remain where no reviewed translation is supplied.",
+  "items": {
+    "ow:bundle:2139874": {
+      "originalName": "Zarya - Complete Mythic Weapon Skin Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "자리야 신화 무기 스킨 전체 묶음 상품",
+        "en": "Zarya - Complete Mythic Weapon Skin Bundle",
+        "ja": "ザリア ミシック武器スキン コンプリートバンドル"
+      }
+    },
+    "ow:item:2154438": {
+      "originalName": "Ace of Spades",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "스페이드 에이스",
+        "en": "Ace of Spades",
+        "ja": "スペードのエース"
+      }
+    },
+    "ow:bundle:2115722": {
+      "originalName": "All Gamers OWCS 2026 Partner Team Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "All Gamers OWCS 2026 파트너 팀 메가 묶음 상품",
+        "en": "All Gamers OWCS 2026 Partner Team Mega Bundle",
+        "ja": "All Gamers OWCS 2026 パートナーチーム メガバンドル"
+      }
+    },
+    "ow:bundle:1945202": {
+      "originalName": "Blanka Winston Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "블랑카 윈스턴 묶음 상품",
+        "en": "Blanka Winston Bundle",
+        "ja": "ブランカ ウィンストン バンドル"
+      }
+    },
+    "ow:bundle:1945206": {
+      "originalName": "Cammy Widowmaker Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "캐미 위도우메이커 묶음 상품",
+        "en": "Cammy Widowmaker Bundle",
+        "ja": "キャミィ ウィドウメイカー バンドル"
+      }
+    },
+    "ow:bundle:1945205": {
+      "originalName": "Chun-Li Juno Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "춘리 주노 묶음 상품",
+        "en": "Chun-Li Juno Bundle",
+        "ja": "春麗 ジュノ バンドル"
+      }
+    },
+    "ow:bundle:2115729": {
+      "originalName": "Classic Divinity Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "클래식 디비니티 메가 묶음 상품",
+        "en": "Classic Divinity Mega Bundle",
+        "ja": "クラシック・ディヴィニティ メガバンドル"
+      }
+    },
+    "ow:bundle:2115720": {
+      "originalName": "Crazy Raccoon OWCS 2026 Partner Team Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "Crazy Raccoon OWCS 2026 파트너 팀 메가 묶음 상품",
+        "en": "Crazy Raccoon OWCS 2026 Partner Team Mega Bundle",
+        "ja": "Crazy Raccoon OWCS 2026 パートナーチーム メガバンドル"
+      }
+    },
+    "ow:bundle:2115670": {
+      "originalName": "Dallas Fuel OWCS 2026 Partner Team Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "Dallas Fuel OWCS 2026 파트너 팀 메가 묶음 상품",
+        "en": "Dallas Fuel OWCS 2026 Partner Team Mega Bundle",
+        "ja": "Dallas Fuel OWCS 2026 パートナーチーム メガバンドル"
+      }
+    },
+    "ow:bundle:1945204": {
+      "originalName": "Dhalsim Zenyatta Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "달심 젠야타 묶음 상품",
+        "en": "Dhalsim Zenyatta Bundle",
+        "ja": "ダルシム ゼニヤッタ バンドル"
+      }
+    },
+    "ow:bundle:2115671": {
+      "originalName": "Disguised OWCS 2026 Partner Team Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "Disguised OWCS 2026 파트너 팀 메가 묶음 상품",
+        "en": "Disguised OWCS 2026 Partner Team Mega Bundle",
+        "ja": "Disguised OWCS 2026 パートナーチーム メガバンドル"
+      }
+    },
+    "ow:bundle:1945647": {
+      "originalName": "Guile Soldier: 76 Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "가일 솔저: 76 묶음 상품",
+        "en": "Guile Soldier: 76 Bundle",
+        "ja": "ガイル ソルジャー76 バンドル"
+      }
+    },
+    "ow:item:2152969": {
+      "originalName": "Jack of Clubs",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "클로버 잭",
+        "en": "Jack of Clubs",
+        "ja": "クラブのジャック"
+      }
+    },
+    "ow:bundle:2115673": {
+      "originalName": "JDG OWCS 2026 Partner Team Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "JDG OWCS 2026 파트너 팀 메가 묶음 상품",
+        "en": "JDG OWCS 2026 Partner Team Mega Bundle",
+        "ja": "JDG OWCS 2026 パートナーチーム メガバンドル"
+      }
+    },
+    "ow:bundle:1945203": {
+      "originalName": "Juri Kiriko Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "주리 키리코 묶음 상품",
+        "en": "Juri Kiriko Bundle",
+        "ja": "ジュリ キリコ バンドル"
+      }
+    },
+    "ow:item:2152983": {
+      "originalName": "King of Diamonds",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "다이아몬드 킹",
+        "en": "King of Diamonds",
+        "ja": "ダイヤのキング"
+      }
+    },
+    "ow:bundle:1945649": {
+      "originalName": "M. Bison Sigma Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "M. 바이슨 시그마 묶음 상품",
+        "en": "M. Bison Sigma Bundle",
+        "ja": "ベガ シグマ バンドル"
+      }
+    },
+    "ow:item:2155193": {
+      "originalName": "Nutcracker",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "호두까기 인형",
+        "en": "Nutcracker",
+        "ja": "くるみ割り人形"
+      }
+    },
+    "ow:item:2152322": {
+      "originalName": "Queen of Hearts",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "하트 퀸",
+        "en": "Queen of Hearts",
+        "ja": "ハートのクイーン"
+      }
+    },
+    "ow:item:2154414": {
+      "originalName": "Reindeer",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "순록",
+        "en": "Reindeer",
+        "ja": "トナカイ"
+      }
+    },
+    "ow:bundle:2160168": {
+      "originalName": "Royal Suit Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "로열 수트 메가 묶음 상품",
+        "en": "Royal Suit Mega Bundle",
+        "ja": "ロイヤルスート メガバンドル"
+      }
+    },
+    "ow:bundle:1945648": {
+      "originalName": "Ryu Hanzo Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "류 한조 묶음 상품",
+        "en": "Ryu Hanzo Bundle",
+        "ja": "リュウ ハンゾー バンドル"
+      }
+    },
+    "ow:bundle:1997921": {
+      "originalName": "Scarlet Flare Unvault Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "스칼렛 플레어 재판매 메가 묶음 상품",
+        "en": "Scarlet Flare Unvault Mega Bundle",
+        "ja": "スカーレット・フレア 復刻メガバンドル"
+      }
+    },
+    "ow:bundle:2115674": {
+      "originalName": "Spacestation Gaming OWCS 2026 Partner Team Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "Spacestation Gaming OWCS 2026 파트너 팀 메가 묶음 상품",
+        "en": "Spacestation Gaming OWCS 2026 Partner Team Mega Bundle",
+        "ja": "Spacestation Gaming OWCS 2026 パートナーチーム メガバンドル"
+      }
+    },
+    "ow:bundle:2115730": {
+      "originalName": "Starter Pack Collection",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "스타터 팩 컬렉션",
+        "en": "Starter Pack Collection",
+        "ja": "スターターパック コレクション"
+      }
+    },
+    "ow:bundle:1943565": {
+      "originalName": "Street Fighter 6 Collectors Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "스트리트 파이터 6 컬렉터 묶음 상품",
+        "en": "Street Fighter 6 Collectors Bundle",
+        "ja": "ストリートファイター6 コレクターズバンドル"
+      }
+    },
+    "ow:bundle:2160768": {
+      "originalName": "Street Fighter 6 Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "스트리트 파이터 6 메가 묶음 상품",
+        "en": "Street Fighter 6 Mega Bundle",
+        "ja": "ストリートファイター6 メガバンドル"
+      }
+    },
+    "ow:bundle:2115727": {
+      "originalName": "T1 OWCS 2026 Partner Team Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "T1 OWCS 2026 파트너 팀 메가 묶음 상품",
+        "en": "T1 OWCS 2026 Partner Team Mega Bundle",
+        "ja": "T1 OWCS 2026 パートナーチーム メガバンドル"
+      }
+    },
+    "ow:bundle:2115675": {
+      "originalName": "Team Falcons OWCS 2026 Partner Team Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "Team Falcons OWCS 2026 파트너 팀 메가 묶음 상품",
+        "en": "Team Falcons OWCS 2026 Partner Team Mega Bundle",
+        "ja": "Team Falcons OWCS 2026 パートナーチーム メガバンドル"
+      }
+    },
+    "ow:bundle:2115739": {
+      "originalName": "Team Liquid OWCS 2026 Partner Team Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "Team Liquid OWCS 2026 파트너 팀 메가 묶음 상품",
+        "en": "Team Liquid OWCS 2026 Partner Team Mega Bundle",
+        "ja": "Team Liquid OWCS 2026 パートナーチーム メガバンドル"
+      }
+    },
+    "ow:bundle:2115740": {
+      "originalName": "Team Peps OWCS 2026 Partner Team Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "Team Peps OWCS 2026 파트너 팀 메가 묶음 상품",
+        "en": "Team Peps OWCS 2026 Partner Team Mega Bundle",
+        "ja": "Team Peps OWCS 2026 パートナーチーム メガバンドル"
+      }
+    },
+    "ow:bundle:2115741": {
+      "originalName": "Twisted Minds OWCS 2026 Partner Team Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "Twisted Minds OWCS 2026 파트너 팀 메가 묶음 상품",
+        "en": "Twisted Minds OWCS 2026 Partner Team Mega Bundle",
+        "ja": "Twisted Minds OWCS 2026 パートナーチーム メガバンドル"
+      }
+    },
+    "ow:bundle:2115756": {
+      "originalName": "Virtus.pro OWCS 2026 Partner Team Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "Virtus.pro OWCS 2026 파트너 팀 메가 묶음 상품",
+        "en": "Virtus.pro OWCS 2026 Partner Team Mega Bundle",
+        "ja": "Virtus.pro OWCS 2026 パートナーチーム メガバンドル"
+      }
+    },
+    "ow:bundle:2115747": {
+      "originalName": "Weibo Gaming OWCS 2026 Partner Team Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "Weibo Gaming OWCS 2026 파트너 팀 메가 묶음 상품",
+        "en": "Weibo Gaming OWCS 2026 Partner Team Mega Bundle",
+        "ja": "Weibo Gaming OWCS 2026 パートナーチーム メガバンドル"
+      }
+    },
+    "ow:item:2152967": {
+      "originalName": "Wild Card",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "와일드카드",
+        "en": "Wild Card",
+        "ja": "ワイルドカード"
+      }
+    },
+    "ow:bundle:2160169": {
+      "originalName": "Winter Wonderland Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "환상의 겨울나라 메가 묶음 상품",
+        "en": "Winter Wonderland Mega Bundle",
+        "ja": "ウィンター・ワンダーランド メガバンドル"
+      }
+    },
+    "ow:bundle:2115761": {
+      "originalName": "Zeta Division OWCS 2026 Partner Team Mega Bundle",
+      "origin": "how-editorial",
+      "names": {
+        "ko": "Zeta Division OWCS 2026 파트너 팀 메가 묶음 상품",
+        "en": "Zeta Division OWCS 2026 Partner Team Mega Bundle",
+        "ja": "Zeta Division OWCS 2026 パートナーチーム メガバンドル"
+      }
+    }
+  }
+}

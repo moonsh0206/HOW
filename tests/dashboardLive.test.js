@@ -5,7 +5,8 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {liveEvent,remainingParts} from '../src/models/dashboardLiveModel.js';
-import {normalizeShop,shopItems,shopStale} from '../src/models/shopModel.js';
+import {normalizeShop,shopItems,shopStale,shopImageCandidates,localizedShopName} from '../src/models/shopModel.js';
+import {setLanguage} from '../src/i18n/i18n.js';
 import {createDashboardLiveView} from '../src/views/dashboardLiveView.js';
 import {createDashboardFeedsService} from '../src/services/dashboardFeedsService.js';
 import {collectShop} from '../scripts/collect-shop.js';
@@ -91,4 +92,23 @@ test('HTTP state from an unpublished candidate never validates a different publi
  try{await collectShop({file,stateFile,fetcher,now,apply:true});const old=JSON.parse(await fs.readFile(file,'utf8'));old.items[0].name='Older published body';await fs.writeFile(file,JSON.stringify(old));requests=0;
  const result=await collectShop({file,stateFile,fetcher,now:now+1000,apply:true});assert(result.changed);assert.equal(requests,2);assert.equal(JSON.parse(await fs.readFile(file,'utf8')).items[0].name,'Test skin');
  }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+test('image discovery prefers card landscape variants and follows render/icon/content candidates without mutating the source',()=>{
+ const source={images:{card:[{url:'https://example.com/portrait',width:400,height:900},{url:'https://example.com/card',width:900,height:500}],render:'https://example.com/render',icon:'javascript:alert(1)'},contents:[{type:'Skin',image:'https://example.com/skin'},{type:'Coins',images:{icon:'https://example.com/coin'}}]};
+ const before=structuredClone(source);assert.deepEqual(shopImageCandidates(source),['https://example.com/card','https://example.com/portrait','https://example.com/render','https://example.com/skin']);assert.deepEqual(source,before);
+ const normalized=normalizeShop(raw([{...item,...source}]),{now});assert.deepEqual(normalized.items[0].imageCandidates,shopImageCandidates(source));
+});
+test('shop names prefer supplied API localization, then versioned itemKey mapping, then the unchanged original',async()=>{
+ const catalog=JSON.parse(await fs.readFile('public/data/shop/localizations.json','utf8')),row={itemKey:'ow:bundle:2139874',name:'Zarya - Complete Mythic Weapon Skin Bundle'};
+ assert.match(localizedShopName(row,'ko',catalog),/자리야/);assert.match(localizedShopName(row,'ja',catalog),/ザリア/);assert.equal(localizedShopName(row,'en',catalog),row.name);
+ assert.equal(localizedShopName({...row,localizedNames:{ko:'API 공식 이름'}},'ko',catalog),'API 공식 이름');
+ assert.equal(localizedShopName({...row,name:'Revised product name'},'ko',catalog),'Revised product name');
+ assert.equal(localizedShopName({...row,itemKey:'unknown'},'ja',catalog),row.name);
+});
+test('localized cards are a single keyboard accessible link with no repeated official-item text',async()=>{
+ const dom=new JSDOM('<header></header><section></section>'),old=globalThis.document;globalThis.document=dom.window.document;
+ const catalog=JSON.parse(await fs.readFile('public/data/shop/localizations.json','utf8')),snapshot=normalizeShop(raw([{...item,itemKey:'ow:bundle:2139874',name:'Zarya - Complete Mythic Weapon Skin Bundle'}]),{now});
+ const widget=createDashboardLiveView({eventHost:document.querySelector('header'),shopHost:document.querySelector('section'),now:()=>now,service:{get:async file=>file==='shop/localizations.json'?catalog:file==='shop/overwatch.json'?snapshot:null}});
+ try{widget.setActive(true);await new Promise(r=>setImmediate(r));for(const [language,text] of [['ko','자리야'],['ja','ザリア'],['en','Zarya']]){setLanguage(language);widget.translate();const card=document.querySelector('.shop-card');assert.equal(card.tagName,'A');assert.match(card.querySelector('h3').textContent,new RegExp(text));assert.equal(card.target,'_blank');assert.match(card.rel,/noopener/);assert.equal(card.querySelector('a'),null);assert.equal(document.querySelector('.shop-official'),null);assert(card.querySelector('.shop-link-icon'));assert.equal(card.querySelector('.shop-prices').firstElementChild.tagName,'S');}}
+ finally{widget.destroy();setLanguage('ko');globalThis.document=old;dom.window.close();}
 });

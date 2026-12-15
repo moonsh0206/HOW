@@ -21,7 +21,7 @@ export async function collectShop({file='public/data/shop/overwatch.json',stateF
   if(rotation.status!==304){const data=await rotation.json();if(typeof data?.data?.overwatch?.fingerprint!=='string')throw Error('Invalid rotations');state.latestFingerprint=data.data.overwatch.fingerprint;state.rotationETag=rotation.headers.get('etag');}
   // Rotate once per hour, revalidate the cached body at least every six hours.
   // A freshness renewal changes the public observation timestamp, not its prices.
-  const matchingCache=previous&&state.snapshotDigest===digest(previous);
+  const matchingCache=previous?.contentVersion===2&&state.snapshotDigest===digest(previous);
   if(matchingCache&&state.fingerprint===state.latestFingerprint&&now-Date.parse(previous.checkedAt)<21600000)return {changed:false,status:'unchanged',requests:1};
   const response=await get('/shop/overwatch',matchingCache?state.etag:null);
   let candidate;
