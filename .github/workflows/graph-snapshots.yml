@@ -1,4 +1,4 @@
-# Disabled until reviewed activation; data branch writes occur only after that approval.
+# Patch milestones remain bounded by the durable attempt ledger.
 name: Preserve and publish graph observations
 on:
   schedule:
@@ -10,16 +10,18 @@ on:
         type: boolean
         default: false
 permissions:
+  actions: read
   contents: read
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
   publish:
-    if: vars.HOW_GRAPH_ARCHIVE_ENABLED == 'true' && github.ref == 'refs/heads/main' && (vars.HOW_RANKS_ENABLED != 'true' || inputs.bootstrap == true)
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
+      actions: read
       contents: write # Dedicated data branch only; main is never committed here.
       pages: write
       id-token: write
@@ -28,7 +30,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     env:
       GH_TOKEN: ${{ github.token }}
-      HOW_GRAPH_ARCHIVE_ENABLED: ${{ vars.HOW_GRAPH_ARCHIVE_ENABLED }}
       HOW_GRAPH_PUBLIC_URL: ${{ vars.HOW_GRAPH_PUBLIC_URL }}
       BOOTSTRAP: ${{ inputs.bootstrap }}
     steps:
@@ -75,7 +76,7 @@ jobs:
       - name: Refuse stale application revision
         run: test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
       - name: Preserve independent daily-rank publication
-        if: steps.publication.outputs.needed == 'true' && vars.HOW_RANKS_ENABLED == 'true'
+        if: steps.publication.outputs.needed == 'true'
         env:
           RANKS_URL: ${{ vars.HOW_RANKS_URL }}
         run: node scripts/collect-daily-ranks.js --apply --restore-only --restore-url "$RANKS_URL"
@@ -94,6 +95,11 @@ jobs:
         if: steps.publication.outputs.needed == 'true'
         with:
           path: dist
+      - name: Confirm Pages artifact visibility before deployment
+        if: steps.publication.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/wait-pages-artifact.js
       - name: Recheck main immediately before Pages publication
         if: steps.publication.outputs.needed == 'true'
         run: test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"

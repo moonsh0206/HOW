@@ -9,7 +9,9 @@ export function rankChangeMarker(change){
  const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',delta>0?'M2.5 7.5 6 4 9.5 7.5':delta<0?'M2.5 4.5 6 8 9.5 4.5':'M3 6h6');svg.append(path);
  marker.append(svg,node('span',delta===0?'':String(Math.abs(delta)),'rank-delta-value'));
  const date=value=>new Date(value).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'});
- const text=change.basis==='daily-observation'?t('rank.dailyPositions',{previousRank:change.previousRank,currentRank:change.currentRank,previous:date(change.previousAt),current:date(change.currentAt)}):t('rank.daily',{previous:change.previousAt,current:change.currentAt});
+ let text=change.basis==='daily-observation'?t('rank.dailyPositions',{previousRank:change.previousRank,currentRank:change.currentRank,previous:date(change.previousAt),current:date(change.currentAt)}):t('rank.daily',{previous:change.previousAt,current:change.currentAt});
+ if(change.commonHeroes)text+=' · '+t('rank.commonHeroes');
+ if(change.patchChanged)text+=' · '+t('rank.crossPatch');
  marker.tabIndex=0;marker.setAttribute('role','img');marker.setAttribute('aria-label',`${text}: ${delta>0?'+':''}${delta}`);marker.title=text;marker.dataset.tooltip=text;marker.dataset.delta=String(delta);return marker;
 }
 export function rankPosition(ordinal,change){const group=node('span',undefined,'rank-position');group.append(node('span',ordinal==null?'—':String(ordinal),'rank-current'),rankChangeMarker(change));return group;}

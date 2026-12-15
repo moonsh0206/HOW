@@ -3,8 +3,8 @@ import {appendDailyBatch,emptyDailyLight} from '../../src/models/dailyLightModel
 import {buildRankFrame,validateRankArchive,rankRoster,scorePolicyId,recommendationPolicyId} from '../../src/models/rankArchiveModel.js';
 import {RANK_POLICY_ID,rankDay} from '../../src/models/dailyRankModel.js';
 export async function collectDailyV3({service,heroes,previous,filters=DEFAULT_FILTERS,now=Date.now}){
- validateRankArchive(previous);const at=now(),date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(at));
- if(at<Date.parse(date+'T10:00:00+09:00'))return {archive:previous,updated:0,requests:0,reason:'before-daily-cutoff'};
+ validateRankArchive(previous);const at=now();
+ // rankDay already assigns delayed, post-midnight runs to the preceding 10:00 KST reporting day.
  const key=statisticsQuery(filters),old=previous.cohorts.find(r=>statisticsQuery(r.filters)===key),daily=previous.daily??emptyDailyLight();
  if(old?.date===rankDay(new Date(at).toISOString())&&old.policyId===RANK_POLICY_ID&&old.metaPolicyId===scorePolicyId()&&old.recommendationPolicyId===recommendationPolicyId()&&JSON.stringify(old.roster)===JSON.stringify(rankRoster(heroes))&&daily.frames.some(f=>f.collectedAt===old.collectedAt&&statisticsQuery(f.filters)===key))return {archive:previous,updated:0,requests:0,reason:'daily-already-preserved'};
  // One composite call shares its three original requests with patch collection.

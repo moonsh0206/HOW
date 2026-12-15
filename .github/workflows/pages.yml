@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -30,13 +31,11 @@ jobs:
         run: npm ci
       - name: Test
         run: npm test
-      - name: Restore durable graph observations when enabled
-        if: vars.HOW_GRAPH_ARCHIVE_ENABLED == 'true'
+      - name: Restore durable graph observations
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/graph-archive.js restore
-      - name: Restore published lightweight ranks when enabled
-        if: vars.HOW_RANKS_ENABLED == 'true'
+      - name: Restore published lightweight ranks
         env:
           RANKS_URL: ${{ vars.HOW_RANKS_URL }}
         run: node scripts/collect-daily-ranks.js --apply --restore-only --restore-url "$RANKS_URL"
@@ -52,6 +51,10 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: dist
+      - name: Confirm Pages artifact visibility before deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/wait-pages-artifact.js
 
   deploy:
     needs: build

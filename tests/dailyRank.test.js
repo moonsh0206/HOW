@@ -22,8 +22,10 @@ test('daily stored ranks: +2, -2, unchanged; first observation and 10 KST bounda
  assert.equal(dailyRankChanges({...args,snapshots:[previous,current,frame('2026-11-12T02:00:00.000Z',['c','b','a'])]}).get('a').delta,2);
 });
 test('missing, old, mismatched, quality-review and changed policy/role records suppress deltas',()=>{
- for(const snapshots of [[current],[{...previous,collectedAt:'2026-11-10T01:02:00.000Z'},current],[{...previous,rankPolicyId:'old'},current],[{...previous,filters:{...filters,region:'europe'}},current],[{...previous,records:previous.records.slice(1)},current],[{...previous,rankRoster:{a:'tank',b:'damage',c:'damage'}},current],[{...previous,records:previous.records.map(r=>({...r,winRate:0}))},current]])assert.equal(dailyRankChanges({...args,snapshots}).size,0);
+ for(const snapshots of [[current],[{...previous,rankPolicyId:'old'},current],[{...previous,filters:{...filters,region:'europe'}},current],[{...previous,records:previous.records.map(r=>({...r,winRate:0}))},current]])assert.equal(dailyRankChanges({...args,snapshots}).size,0);
 });
+test('gaps and partially comparable rosters preserve common-hero movements',()=>{assert.equal(dailyRankChanges({...args,snapshots:[{...previous,collectedAt:'2026-11-10T01:02:00.000Z'},current]}).size,3);assert.equal(dailyRankChanges({...args,snapshots:[{...previous,records:previous.records.slice(1)},current]}).size,2);assert.equal(dailyRankChanges({...args,snapshots:[{...previous,rankRoster:{a:'tank',b:'damage',c:'damage'}},current]}).size,2);});
+
 test('list eligibility: role and tier sort only; search preserves movement ordinal',()=>{
  const model=createHeroModel();Object.assign(model.state,{heroes,statistics:{filters,records:current.records},statsFilters:filters,dailyRankSnapshots:[{...previous,collectedAt:new Date(Date.parse(rankDay(new Date().toISOString())+'T01:00:00Z')-86400000).toISOString()},{...current,collectedAt:rankDay(new Date().toISOString())+'T01:00:00.000Z'}]});
  assert.equal(model.listSelection().changes.size,0);model.state.role='damage';assert.equal(model.listSelection().changes.size,3);

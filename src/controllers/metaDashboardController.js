@@ -2,6 +2,7 @@ import {dashboardSelection,pickLeaders,roleWinHistory} from '../models/metaDashb
 import {statisticsQuery} from '../models/statisticsModel.js';
 import {createMetaDashboardView} from '../views/metaDashboardView.js';
 import {createDashboardCycle} from './dashboardCycle.js';
+import {dashboardHistoryDisplay} from '../models/dashboardHistoryDisplay.js';
 
 export function createMetaDashboardController({model,snapshotService,statisticsService,counterService,mapService,roleMeanService,root=document.querySelector('#dashboard-page')}) {
  const view=createMetaDashboardView(root);
@@ -12,6 +13,7 @@ export function createMetaDashboardController({model,snapshotService,statisticsS
  function draw(){if(!active||stopped)return;local.cycle=cycle.state();const data=dashboardSelection(model,local.role,local.metric);
    const target=data.current?(data.spotlight??data.sorted[0]):null;local.counter=target?{target,result:counterService.getHeroCounters(target.key,model.state.heroes)}:null;
    data.history=local.history.means??roleWinHistory(local.history.result,model.state.heroes,{...model.state.statsFilters,division:model.state.statsFilters.gamemode==='quickplay'?'all':local.historyDivision},{days:local.days});
+   data.history=dashboardHistoryDisplay(data.history,data.current,model.state.heroes,{...model.state.statsFilters,division:model.state.statsFilters.gamemode==='quickplay'?'all':local.historyDivision},{days:local.days});
    const byKey=new Map(local.map.result?.records?.map(r=>[r.hero,r])??[]);
    data.mapLeaders=pickLeaders(local.map.status==='ready'&&!local.map.result?.stale?model.state.heroes.map(h=>({...h,statistics:byKey.get(h.key)})):[]);
    return view.render(model,local,data);

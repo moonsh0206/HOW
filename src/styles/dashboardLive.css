@@ -92,5 +92,10 @@
 @media(min-width:768px) and (max-width:1023px){.shop-track{grid-auto-columns:calc((100% - 24px)/3)}}
 @media(max-width:1050px){#dashboard-page .dashboard-live-slot{grid-column:1/-1;grid-row:4;margin:8px 0 0;max-width:520px;height:auto}.dashboard-live-banner{position:relative;top:auto;transform:none;min-height:58px;padding:0 8px}.live-countdown{font-size:10.5px}}
 @media(max-width:767px){.shop-track{grid-auto-columns:64%;gap:8px}.dashboard-shop{margin-bottom:14px;padding-block:8px}.shop-heading h2{font-size:15px}}
+@media(max-width:767px){
+ #dashboard-page .dashboard-live-slot{width:100%;max-width:none;margin:10px 0 8px}
+ .dashboard-live-banner{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto;grid-template-columns:26px minmax(0,max-content);gap:10px;padding:0 20px;min-height:62px}
+ .dashboard-live-banner .event-source{position:absolute;right:0;top:8px;margin:0}
+}
 @media(prefers-reduced-motion:reduce){.dashboard-live-banner:before,.dashboard-live-banner:after,.shop-card{animation:none;transition:none}}
 .dashboard-motion-suspended .dashboard-live-banner:before,.dashboard-motion-suspended .dashboard-live-banner:after{animation-play-state:paused}

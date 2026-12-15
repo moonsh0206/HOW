@@ -12,7 +12,7 @@ if(mode==='restore'){
  await mkdir('node_modules/.cache',{recursive:true});await writeFile('node_modules/.cache/how-adaptive-attempts.json',JSON.stringify(remote.attempts));
  console.log(`Restored ${remote.bundle.files.size} durable graph files; existing observations preserved.`);
 }else if(mode==='persist'){
- if(!process.argv.includes('--apply')||process.env.HOW_GRAPH_ARCHIVE_ENABLED!=='true'||process.env.GITHUB_ACTIONS!=='true')throw Error('Graph remote persistence requires enabled Actions and --apply');
+ if(!process.argv.includes('--apply')||process.env.GITHUB_ACTIONS!=='true')throw Error('Graph remote persistence requires Actions and --apply');
  const previous=await repository.read({bootstrap}),bundle=await readGraphBundle(root);
  const attempts=JSON.parse(await readFile('node_modules/.cache/how-adaptive-attempts.json','utf8'));
  console.log(`Durable graph commit: ${await repository.persist(previous,bundle,attempts,validateRankArchive(JSON.parse(await readFile('public/data/ranks/current.json','utf8'))))}`);

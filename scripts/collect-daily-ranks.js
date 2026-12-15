@@ -22,7 +22,7 @@ else{
    if(args.includes('--legacy')){const result=await collectDailyRanks({service,heroes,previous});if(!result.updated&&result.failures.length)throw Error('No successful update');archive=result.archive;console.log(JSON.stringify({mode:'legacy',requests:result.requests,updated:result.updated,failures:result.failures}));}
    else{
     const result=await collectDailyV3({service,heroes,previous});archive=result.archive;const report={mode:'v3',daily:{reason:result.reason,updated:result.updated,plannedRequests:result.requests},patch:{updated:0,reason:'archive-not-enabled'}};
-    if(process.env.HOW_GRAPH_ARCHIVE_ENABLED==='true'){
+    {
      const ledger='node_modules/.cache/how-adaptive-attempts.json';let attempts=[];try{attempts=JSON.parse(await readFile(ledger,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
      const notes=normalizeOfficialPatches(JSON.parse(await readFile('public/data/patches/notes.json','utf8')));
      let patchLock;try{patchLock=await open('public/data/snapshots/snapshot-collector.lock','wx');report.patch=await collectPatchV3({root:'public/data/snapshots',events:officialPatchEvents(notes,PATCH_CATALOG),service,heroes,dryRun:false,attempts,saveAttempts:async rows=>{await mkdir('node_modules/.cache',{recursive:true});await writeFile(ledger,JSON.stringify(rows)+'\n');}});if(report.patch.updated)await deriveRoleMeans({apply:true});}

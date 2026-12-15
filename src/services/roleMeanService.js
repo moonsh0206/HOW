@@ -2,6 +2,8 @@ import {normalizeRoleMeanArchive,roleRoster,MEAN_ROLES,ROLE_MEAN_VERSION} from '
 import {roleMeanRecovery} from '../data/roleMeanRecovery.js';
 import {statisticsQuery} from '../models/statisticsModel.js';
 import {compatibleDashboardObservation} from '../models/metaDashboardModel.js';
+import {expandDailyLight} from '../models/dailyLightModel.js';
+import {coveredRoleMeans} from '../models/dashboardHistoryDisplay.js';
 export function createRoleMeanService({base='/',fetcher=globalThis.fetch,now=Date.now,dailyService}={}){
  let cached,pending,expires=0;
  async function read(){if(cached&&now()<expires)return cached;if(pending)return pending;
@@ -22,6 +24,8 @@ export function createRoleMeanService({base='/',fetcher=globalThis.fetch,now=Dat
   const coverage=(row,role)=>{
    const mean=row.roles[role],members=row.observationRoster[role];
    if(mean.value!==null)return {...mean,members};
+   const source=dailyArchive?.frames?.find(f=>f.id===row.id&&f.rosterId===row.rosterId);
+   if(source){const scopedHeroes=Object.entries(row.observationRoster).flatMap(([role,keys])=>keys.map(key=>({key,role}))),partial=coveredRoleMeans(expandDailyLight(source).records,scopedHeroes)[role];if(partial.count===mean.count&&partial.targetCount===mean.targetCount&&Number.isFinite(partial.value))return partial;}
    const recovered=roleMeanRecovery.find(r=>r.id===row.id&&r.rosterId===row.rosterId&&r.role===role&&r.collectedAt===row.collectedAt);
    if(recovered&&recovered.members.length===mean.count&&recovered.excluded.length===mean.excludedCount&&members.length===mean.targetCount&&JSON.stringify([...recovered.members.map(m=>m.key),...recovered.excluded].sort())===JSON.stringify([...members].sort())&&recovered.members.every(m=>Number.isFinite(m.winRate)&&m.winRate>=0&&m.winRate<=100)){
     return {...mean,value:recovered.members.reduce((sum,m)=>sum+m.winRate,0)/mean.count,members:recovered.members.map(m=>m.key).sort(),partial:true,excludedHeroes:recovered.excluded};

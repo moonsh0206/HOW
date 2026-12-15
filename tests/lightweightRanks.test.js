@@ -32,15 +32,15 @@ test('first day, second day, independent roles, +2/-2/zero and no source rates p
  const raw=JSON.stringify(second.archive);assert.doesNotMatch(raw,/winRate|pickRate|banRate|records/);assert.equal(row.cache[0].ageSeconds,30);
  assert.equal((await collectDailyRanks({service:service(13),heroes,previous:second.archive,now:()=>Date.parse(time(13))})).requests,0);
 });
-test('failures preserve last baseline, next valid day gap/policy/roster change suppresses comparisons',async()=>{
+test('failures preserve last baseline, next valid day policy mismatch blocks comparisons while gaps and roster additions use common heroes',async()=>{
  const old=buildRankFrame({heroes,current:frame(12)}),archive={schemaVersion:1,cohorts:[old]};
  const failed=await collectDailyRanks({service:service(13,false,true),heroes,previous:archive,now:()=>Date.parse(time(13))});assert.equal(failed.updated,0);assert.deepEqual(failed.archive.cohorts,[old]);
- assert.equal(buildRankFrame({heroes,current:frame(14),previous:old}).comparison,null);
+ assert.equal(buildRankFrame({heroes,current:frame(14),previous:old}).comparison.date,old.date);
  assert.equal(buildRankFrame({heroes,current:frame(13),previous:{...old,policyId:'older'}}).comparison,null);
- const changed=heroes.map(h=>h.key==='damage-0'?{...h,role:'support'}:h);assert.equal(buildRankFrame({heroes:changed,current:frame(13),previous:old}).comparison,null);
- const added=[...heroes,{key:'new-hero',name:'New hero',role:'support'}],newFrame=frame(13);newFrame.records.push({hero:'new-hero',winRate:52,pickRate:5,banRate:0});assert.equal(buildRankFrame({heroes:added,current:newFrame,previous:old}).comparison,null);
+ const changed=heroes.map(h=>h.key==='damage-0'?{...h,role:'support'}:h);assert.equal(buildRankFrame({heroes:changed,current:frame(13),previous:old}).comparison.commonRanks.damage.length,2);
+ const added=[...heroes,{key:'new-hero',name:'New hero',role:'support'}],newFrame=frame(13);newFrame.records.push({hero:'new-hero',winRate:52,pickRate:5,banRate:0});assert.equal(buildRankFrame({heroes:added,current:newFrame,previous:old}).comparison.commonRanks.support.length,3);
  assert.throws(()=>buildRankFrame({heroes,current:{...frame(13),records:[]}}),/Incomplete/);
- const missing=frame(13);missing.records[0].winRate=null;assert.equal(buildRankFrame({heroes,current:missing,previous:old}).ranks.tank,null);
+ const missing=frame(13);missing.records[0].winRate=null;assert.equal(buildRankFrame({heroes,current:missing,previous:old}).ranks.tank.length,2);
 });
 test('stored ranks drive existing UI eligibility, exact live order guard, stale dates and cohort filters',()=>{
  const old=buildRankFrame({heroes,current:frame(12)}),current=buildRankFrame({heroes,current:frame(13,true),previous:old}),archive={schemaVersion:1,cohorts:[current]};
@@ -61,11 +61,11 @@ test('rank archive validation rejects corrupt deltas and duplicate cohorts; serv
 test('gated operating publisher and all Pages builders preserve published ranks and one shared deployment lock',async()=>{
  const proposed=YAML.parse(await readFile('docs/proposals/daily-rank-publisher.yml.example','utf8'));assert.equal(proposed.on.schedule[0].cron,'0 1 * * *');assert.equal(proposed.concurrency.group,'pages');assert.equal(proposed.permissions.contents,'read');
  const steps=proposed.jobs.publish.steps;assert(steps.find(s=>s.run?.includes('--restore-url')));const deploy=steps.findIndex(s=>s.id==='deployment'),receipt=steps.findIndex(s=>s.run?.includes('publishedAt'));assert(receipt>deploy);assert(!JSON.stringify(proposed).includes('git push'));
- for(const file of ['pages.yml','official-patch-notes.yml']){const data=await readFile('.github/workflows/'+file,'utf8');assert.match(data,/--restore-only --restore-url/);assert.match(data,/HOW_RANKS_ENABLED/);assert.match(data,/group: pages/);}
+ for(const file of ['pages.yml','official-patch-notes.yml']){const data=await readFile('.github/workflows/'+file,'utf8');assert.match(data,/--restore-only --restore-url/);assert.doesNotMatch(data,/HOW_RANKS_ENABLED/);assert.match(data,/group: pages/);}
  const operating=YAML.parse(await readFile('.github/workflows/daily-ranks.yml','utf8'));
  assert.equal(operating.on.schedule[0].cron,'0 1 * * *');
  assert.equal(operating.concurrency.group,'pages');
- assert.match(operating.jobs.publish.if,/HOW_RANKS_ENABLED.*refs\/heads\/main/);
+ assert.equal(operating.jobs.publish.if,"github.ref == 'refs/heads/main'");assert.deepEqual(operating.on.schedule.map(s=>s.cron),['0 1 * * *','0 7,13 * * *']);
  const liveSteps=operating.jobs.publish.steps;
  assert(liveSteps.findIndex(s=>s.run==='node scripts/verify-rank-publication.js')>liveSteps.findIndex(s=>s.id==='deployment'));
  assert(!JSON.stringify(operating).includes('git push'));

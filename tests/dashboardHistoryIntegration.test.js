@@ -47,7 +47,7 @@ test('dashboard search reuses validation, preserves draft on translations, sends
 });
 
 test('dashboard return accepts its pending exact-cohort history; touch focus does not latch pause and keyboard focus still pauses',async()=>{
- const dom=new JSDOM('<section id="dashboard-page"></section>',{pretendToBeVisual:true}),old=globalThis.document;globalThis.document=dom.window.document;let controller;
+ const dom=new JSDOM('<section id="dashboard-page"></section>',{pretendToBeVisual:true}),old=globalThis.document;globalThis.document=dom.window.document;let controller;const oldNow=Date.now;Date.now=()=>Date.parse('2026-11-21T01:00:00Z');
  try{const model=createHeroModel(),heroes=normalizeHeroes(await read('tests/fixtures/overfast-heroes.json'));Object.assign(model.state,{heroes,status:'ready',statsStatus:'ready',statistics:{filters:DEFAULT_FILTERS,records:heroes.map(h=>({hero:h.key,winRate:50,pickRate:8,banRate:1}))}});
  let release,calls=0;const gate=new Promise(resolve=>release=resolve),archive=await read('public/data/role-means/observations.json'),real=createRoleMeanService({now:()=>Date.parse('2026-11-21T01:00:00Z'),fetcher:async()=>({ok:true,json:async()=>archive})});
  controller=createMetaDashboardController({model,counterService:createCounterService(),statisticsService:{async getStatistics(filters){return {filters,records:[]};}},roleMeanService:{async getHistory(filters,options){calls++;await gate;return real.getHistory(filters,options);}}});controller.setActive(true);await flush();controller.setActive(false);controller.setActive(true);release();await flush();assert.equal(calls,1);assert(document.querySelectorAll('.dashboard-dot').length>=3);
@@ -64,7 +64,7 @@ test('dashboard return accepts its pending exact-cohort history; touch focus doe
  }
  const root=document.querySelector('#dashboard-page'),area=root.querySelector('.dashboard-highlights'),play=root.querySelector('[data-dashboard-cycle]');area.dispatchEvent(new dom.window.Event('pointerenter'));assert(root.classList.contains('dashboard-motion-paused'));
  const touch=new dom.window.Event('pointerdown',{bubbles:true});Object.defineProperty(touch,'pointerType',{value:'touch'});play.dispatchEvent(touch);play.focus();assert(!root.classList.contains('dashboard-motion-paused'));document.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Tab',bubbles:true}));assert(root.classList.contains('dashboard-motion-paused'));
- }finally{controller?.stop();dom.window.close();globalThis.document=old;}
+ }finally{Date.now=oldNow;controller?.stop();dom.window.close();globalThis.document=old;}
 });
 
 test('role history omits missing attack observations and updates the selected series in place',()=>{

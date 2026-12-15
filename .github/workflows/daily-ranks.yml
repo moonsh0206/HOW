@@ -1,20 +1,23 @@
-# v3 daily ranks/HOT/means share one three-rank batch; approval gates remain disabled by default.
+# Daily ranks/HOT/means share one three-rank batch; successful reporting days are idempotent.
 name: Lightweight daily role ranks
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 1 * * *'
+    - cron: '0 1 * * *' # 10:00 KST primary collection
+    - cron: '0 7,13 * * *' # Two bounded catch-up opportunities; stored days make no statistics calls.
 permissions:
+  actions: read
   contents: read
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
   publish:
-    if: vars.HOW_RANKS_ENABLED == 'true' && vars.HOW_GRAPH_ARCHIVE_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
+      actions: read
       contents: write # Dedicated archive branch only; no main commits.
       pages: write
       id-token: write
@@ -28,20 +31,17 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - name: Restore durable graph observations when enabled
-        if: vars.HOW_GRAPH_ARCHIVE_ENABLED == 'true'
+      - name: Restore durable graph observations
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/graph-archive.js restore
       - name: Restore successful publication and compute in memory
         env:
           RANKS_URL: ${{ vars.HOW_RANKS_URL }}
-          HOW_GRAPH_ARCHIVE_ENABLED: ${{ vars.HOW_GRAPH_ARCHIVE_ENABLED }}
         run: node scripts/collect-daily-ranks.js --apply --restore-url "$RANKS_URL"
       - name: Preserve daily light archive and patch observations before deployment
         env:
           GH_TOKEN: ${{ github.token }}
-          HOW_GRAPH_ARCHIVE_ENABLED: ${{ vars.HOW_GRAPH_ARCHIVE_ENABLED }}
         run: node scripts/graph-archive.js persist --apply
       - name: Skip identical publication or recover a failed deployment
         id: publication
@@ -69,6 +69,11 @@ jobs:
         if: steps.publication.outputs.needed == 'true'
         with:
           path: dist
+      - name: Confirm Pages artifact visibility before deployment
+        if: steps.publication.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/wait-pages-artifact.js
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
         if: steps.publication.outputs.needed == 'true'
         id: deployment
@@ -78,6 +83,11 @@ jobs:
           DEPLOYED_URL: ${{ steps.deployment.outputs.page_url }}
           RANKS_URL: ${{ vars.HOW_RANKS_URL }}
         run: node scripts/verify-rank-publication.js
+      - name: Confirm graph source bytes and role means after successful deployment
+        if: steps.publication.outputs.needed == 'true'
+        env:
+          HOW_GRAPH_PUBLIC_URL: ${{ vars.HOW_GRAPH_PUBLIC_URL }}
+        run: node scripts/graph-archive.js verify-public
       - uses: actions/upload-artifact@v4
         if: steps.publication.outputs.needed == 'true'
         with:

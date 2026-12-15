@@ -4,6 +4,7 @@ on:
     - cron: '47 * * * *'
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
 concurrency:
   group: pages
@@ -14,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
+      actions: read
       contents: write
     outputs:
       changed: ${{ steps.collect.outputs.changed }}
@@ -43,12 +45,12 @@ jobs:
       - run: npm test
         if: steps.collect.outputs.changed == 'true'
       - name: Restore existing graph data
-        if: steps.collect.outputs.changed == 'true' && vars.HOW_GRAPH_ARCHIVE_ENABLED == 'true'
+        if: steps.collect.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/graph-archive.js restore
       - name: Restore existing ranks
-        if: steps.collect.outputs.changed == 'true' && vars.HOW_RANKS_ENABLED == 'true'
+        if: steps.collect.outputs.changed == 'true'
         env:
           RANKS_URL: ${{ vars.HOW_RANKS_URL }}
         run: node scripts/collect-daily-ranks.js --apply --restore-only --restore-url "$RANKS_URL"
@@ -74,6 +76,11 @@ jobs:
         if: steps.collect.outputs.changed == 'true'
         with:
           path: dist
+      - name: Confirm Pages artifact visibility before deployment
+        if: steps.collect.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/wait-pages-artifact.js
   deploy:
     needs: update
     if: needs.update.outputs.changed == 'true'

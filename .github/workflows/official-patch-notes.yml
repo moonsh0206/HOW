@@ -4,6 +4,7 @@ on:
     - cron: '17 * * * *' # Hourly, away from the top of the hour; delayed runs are possible.
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
 # Same lock as pages.yml: serialize all site publications.
 concurrency:
@@ -50,13 +51,13 @@ jobs:
         id: pages
         if: steps.patch.outputs.changed == 'true'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
-      - name: Restore published lightweight ranks when enabled
-        if: vars.HOW_RANKS_ENABLED == 'true' && steps.patch.outputs.changed == 'true'
+      - name: Restore published lightweight ranks
+        if: steps.patch.outputs.changed == 'true'
         env:
           RANKS_URL: ${{ vars.HOW_RANKS_URL }}
         run: node scripts/collect-daily-ranks.js --apply --restore-only --restore-url "$RANKS_URL"
-      - name: Restore durable graph observations when enabled
-        if: vars.HOW_GRAPH_ARCHIVE_ENABLED == 'true' && steps.patch.outputs.changed == 'true'
+      - name: Restore durable graph observations
+        if: steps.patch.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/graph-archive.js restore
@@ -85,6 +86,11 @@ jobs:
         with:
           path: dist
           retention-days: 7
+      - name: Confirm Pages artifact visibility before deployment
+        if: steps.patch.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/wait-pages-artifact.js
       - name: Retain review and failure reports without committing them
         if: always()
         uses: actions/upload-artifact@v4
@@ -102,6 +108,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      actions: read
       contents: write
       pages: write
       id-token: write

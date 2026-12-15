@@ -16,12 +16,11 @@ export function dailyRankChanges({snapshots,heroes,filters,role,now=new Date().t
   const matching=snapshots.filter(s=>s.rankPolicyId===RANK_POLICY_ID&&statisticsQuery(s.filters)===statisticsQuery(filters)&&Date.parse(s.collectedAt)<=Date.parse(now));
   // First successful observation after the daily cutoff; never replace it with a later peak.
   const choose=day=>matching.filter(s=>rankDay(s.collectedAt)===day).sort((a,b)=>Date.parse(a.collectedAt)-Date.parse(b.collectedAt))[0];
-  const current=choose(today),previous=choose(yesterday);
-  if(!current||!previous||current.patch!==previous.patch||current.statisticsWindow!==previous.statisticsWindow)return empty;
+  const current=choose(today),previous=choose(yesterday)??matching.filter(s=>rankDay(s.collectedAt)<today&&Date.parse(now)-Date.parse(s.collectedAt)<=30*86400000).sort((a,b)=>Date.parse(b.collectedAt)-Date.parse(a.collectedAt))[0];
+  if(!current||!previous||current.statisticsWindow!==previous.statisticsWindow)return empty;
   const rank=s=>{const model=createHeroModel([],{metaPolicy:DEFAULT_META_POLICY});Object.assign(model.state,{heroes,statistics:{filters,records:s.records},statsFilters:filters,role});return model.sortedHeroes();};
-  const a=rank(current),b=rank(previous);
-  if(!a.length||a.some(h=>!h.tier||h.metaScore==null)||b.some(h=>!h.tier||h.metaScore==null)||a.length!==b.length||a.some(h=>!b.some(old=>old.key===h.key)))return empty;
-  // Roster identities AND roles must agree in both persisted observations.
-  if([current,previous].some(s=>!s.rankRoster||a.some(h=>s.rankRoster[h.key]!==h.role)))return empty;
-  return new Map(a.map((hero,index)=>[hero.key,{delta:b.findIndex(h=>h.key===hero.key)-index,currentRank:index+1,currentAt:current.collectedAt,previousAt:previous.collectedAt,policy:DEFAULT_META_POLICY.version}]));
+  const a=rank(current).filter(h=>h.tier&&h.metaScore!=null&&current.rankRoster?.[h.key]===role),b=rank(previous).filter(h=>h.tier&&h.metaScore!=null&&previous.rankRoster?.[h.key]===role);
+  const common=a.filter(h=>b.some(old=>old.key===h.key)),before=b.filter(h=>common.some(c=>c.key===h.key));
+  return new Map(common.map((hero,index)=>[hero.key,{delta:before.findIndex(h=>h.key===hero.key)-index,currentRank:index+1,previousRank:before.findIndex(h=>h.key===hero.key)+1,currentAt:current.collectedAt,previousAt:previous.collectedAt,commonHeroes:common.length!==a.length,patchChanged:current.patch!==previous.patch,policy:DEFAULT_META_POLICY.version}]));
+
 }

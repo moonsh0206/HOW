@@ -11,6 +11,7 @@ export function patchObservationDecision({patch,events=[],observations=[],now=Da
  if(!patch?.effectiveVerified||!Number.isFinite(time(patch.effectiveAt)))return {collect:false,reason:'effective-time-unverified'};
  if(now<time(patch.effectiveAt))return {collect:false,reason:'before-effective-time'};
  if(events.some(e=>e.id!==patch.id&&e.effectiveVerified&&time(e.effectiveAt)>time(patch.effectiveAt)&&time(e.effectiveAt)<=now))return {collect:false,reason:'superseded-by-patch'};
+ if(events.some(e=>e.id!==patch.id&&!e.effectiveVerified&&e.publishedDate>patch.publishedDate&&e.publishedDate<=new Date(now).toISOString().slice(0,10)))return {collect:false,reason:'newer-patch-effective-time-unverified'};
  const elapsed=(now-time(patch.effectiveAt))/DAY,target=PATCH_OBSERVATION_V3.days.find(d=>elapsed>=d&&elapsed<d+1);
  if(target===undefined)return {collect:false,reason:'no-current-milestone'};
  const milestone='D+'+target;if(observations.some(o=>o.targetPatch===patch.id&&o.milestone===milestone))return {collect:false,reason:'milestone-already-preserved'};
