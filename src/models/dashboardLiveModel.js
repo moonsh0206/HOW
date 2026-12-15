@@ -20,6 +20,11 @@ export function eventCountdown(end,now=Date.now()){
  const total=Math.max(0,Math.ceil((Date.parse(end)-now)/1000));
  return {days:String(Math.floor(total/86400)).padStart(2,'0'),hours:String(Math.floor(total%86400/3600)).padStart(2,'0'),minutes:String(Math.floor(total%3600/60)).padStart(2,'0'),seconds:String(total%60).padStart(2,'0')};
 }
+export function eventElapsed(start,now=Date.now()){
+ const timestamp=time(start);if(!Number.isFinite(timestamp)||now<timestamp)return null;
+ const total=Math.floor((now-timestamp)/1000);
+ return {days:String(Math.floor(total/86400)).padStart(2,'0'),hours:String(Math.floor(total%86400/3600)).padStart(2,'0'),minutes:String(Math.floor(total%3600/60)).padStart(2,'0'),seconds:String(total%60).padStart(2,'0')};
+}
 export function remainingParts(end,now=Date.now()){
  const minutes=Math.max(0,Math.ceil((Date.parse(end)-now)/60000));
  return {days:Math.floor(minutes/1440),hours:Math.floor(minutes%1440/60),minutes:minutes%60};

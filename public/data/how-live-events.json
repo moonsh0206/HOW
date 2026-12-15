@@ -5,10 +5,15 @@
     "active": true,
     "seasonNumber": 6,
     "startDate": "2026-12-08",
-    "startAt": null,
+    "startAt": "2026-12-08T19:00:00Z",
+    "startSourceUrls": [
+      "https://overwatch.blizzard.com/en-us/news/24316571/",
+      "https://www.youtube.com/watch?v=cPGWzqtETfc"
+    ],
+    "startVerification": "official",
     "endAt": null,
     "endVerification": "unconfirmed",
-    "featuredUntil": "2026-12-11T00:00:00.000Z",
+    "featuredUntil": "2026-12-11T19:00:00.000Z",
     "verificationStatus": "official",
     "sourceUrl": "https://overwatch.blizzard.com/en-us/news/24316571/crack-the-case-in-overwatch-season-6-chasing-shadows",
     "sourceHash": "2672f7226aeb658d54888438748259114ad1a728d2046dec3afec9f1b64f2546",
@@ -21,5 +26,5 @@
     "dateNotice": "Team Drives are back from January 14-17",
     "endVerification": "unconfirmed"
   },
-  "checkedAt": "2026-12-15T01:23:52.802Z"
+  "checkedAt": "2026-12-15T01:49:16.977Z"
 }

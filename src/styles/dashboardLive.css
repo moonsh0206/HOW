@@ -1,10 +1,10 @@
 .dashboard-live-slot[hidden],.dashboard-shop[hidden]{display:none!important}
 #dashboard-page .dashboard-live-slot{grid-column:3;grid-row:1;min-width:0;margin-right:48px}
 
-.dashboard-live-banner{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);height:58px;isolation:isolate;border:0;border-radius:0;background:none;box-shadow:none;display:grid;grid-template-columns:26px minmax(0,210px) 12px;justify-content:center;align-items:center;gap:5px;padding:0 9px;overflow:visible}
+.dashboard-live-banner{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);height:58px;isolation:isolate;border:0;border-radius:0;background:none;box-shadow:none;display:grid;grid-template-columns:26px minmax(0,230px) 12px;justify-content:center;align-items:center;gap:10px;padding:0 9px;overflow:visible}
 #dashboard-page .dashboard-live-slot{position:relative;height:0;align-self:center}
 .dashboard-live-banner>*{position:relative;z-index:1}
-.event-copy{min-width:0;display:grid;gap:1px;text-align:left}
+.event-copy{min-width:0;display:grid;gap:0;text-align:left}
 .dashboard-live-banner strong{font-size:18px;line-height:1.15;color:#efbc77;font-weight:750;letter-spacing:-.025em}
 .live-eyebrow{font-size:8px;letter-spacing:.14em;color:#9daabd;line-height:1.2}
 .live-countdown{display:block;font-size:11px;line-height:1.4;min-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums;font-feature-settings:'tnum';color:#bac9da}
@@ -17,6 +17,8 @@
 .live-drive strong{color:#ffdc9a;text-shadow:0 0 10px #fa962267}
 .live-drive .live-countdown,.live-drive .event-symbol{color:#ffc572}
 .live-drive .event-symbol{filter:drop-shadow(0 0 3px #ffb34a80) drop-shadow(0 0 6px #f97f2940)}
+@media(prefers-reduced-motion:no-preference){.event-symbol{animation:season-symbol-light 6s ease-in-out infinite alternate}@keyframes season-symbol-light{from{opacity:.8}to{opacity:1}}}
+.dashboard-live-banner[data-active=false] .event-symbol,.dashboard-motion-suspended .event-symbol{animation-play-state:paused}
 .live-drive:before{background:radial-gradient(ellipse at 30% 100%,#ff6b1f38,transparent 68%),radial-gradient(ellipse at 75% 90%,#f9bc372e,transparent 60%);animation:drive-heat 3.7s ease-in-out infinite alternate}
 .live-drive:after{background:radial-gradient(ellipse at 50% 110%,#ffbf4933,transparent 65%);animation:drive-heat 5.1s ease-in-out -2.4s infinite alternate-reverse}
 .event-flames,.event-sparks{position:absolute;inset:-8px 0;overflow:hidden;pointer-events:none;z-index:0;mask-image:linear-gradient(90deg,transparent,#000 20% 80%,transparent)}
@@ -30,7 +32,7 @@
 @keyframes event-ember{0%{opacity:0;transform:translate(0,0) rotate(-12deg)}12%{opacity:.65}70%{opacity:.18}100%{opacity:0;transform:translate(calc(8px + var(--spark-index)*3px),-70px) rotate(25deg)}}
 @media(prefers-reduced-motion:no-preference){.event-copy{animation:event-intro 260ms ease-out both}@keyframes event-intro{from{opacity:0;translate:0 4px}to{opacity:1;translate:0}}}
 .dashboard-live-banner[data-active=false]:before,.dashboard-live-banner[data-active=false]:after,.dashboard-live-banner[data-active=false] i{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.dashboard-live-banner:before,.dashboard-live-banner:after,.dashboard-live-banner i,.event-copy{animation:none!important}.event-flames,.event-sparks{display:none!important}}
+@media(prefers-reduced-motion:reduce){.dashboard-live-banner:before,.dashboard-live-banner:after,.dashboard-live-banner i,.event-copy,.event-symbol{animation:none!important}.event-flames,.event-sparks{display:none!important}}
 .dashboard-shop{min-width:0;margin-block:2px 18px;padding-block:10px;border-block:1px solid var(--border-subtle)}
 .shop-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .shop-heading .eyebrow{margin:0 0 2px;font-size:9px}

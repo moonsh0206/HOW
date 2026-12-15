@@ -39,6 +39,8 @@ export function inspectCompetitiveArticle(html,number,{driveOnly=false}={}){
   // Explicit, timezone-qualified <time> elements can supply schedules without JSON-LD.
   const content=doc.querySelector('.article-body')??doc.querySelector('article')??doc.body;
   const rows=[...content.querySelectorAll('p,li')];
+  const launchSentence=rows.find(p=>new RegExp('\\bSeason\\s+'+number+'\\s+(?:launches|starts|begins|goes live)\\b','i').test(p.textContent));
+  const proseStart=launchSentence?([...launchSentence.querySelectorAll('time[datetime]')].map(t=>t.getAttribute('datetime')).find(exact)??explicitTimes(clean(launchSentence.textContent))[0]):null;
   const seasonTimes=rows.find(p=>new RegExp('\\bSeason\\s+'+number+'\\s+(?:ends|will end)\\b','i').test(p.textContent))?.querySelectorAll('time[datetime]');
   const end=seasonTimes&&[...seasonTimes].map(t=>t.getAttribute('datetime')).find(exact);
   const seasonSentence=rows.find(p=>new RegExp('\\bSeason\\s+'+number+'\\s+(?:ends|will end)\\b','i').test(p.textContent));
@@ -48,10 +50,10 @@ export function inspectCompetitiveArticle(html,number,{driveOnly=false}={}){
   doc.querySelectorAll('script,style,nav,footer').forEach(e=>e.remove());
   const text=clean(content.textContent);
   const dateNotice=text.match(/(?:Competitive|Team) Drives?[^.!?]{0,100}(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}[-–]\d{1,2}/i)?.[0]??null;
-  return {startAt:exact(season?.startDate)?season.startDate:null,endAt:exact(season?.endDate)?season.endDate:end??proseEnd??null,drives:drive,dateNotice,sourceHash:hash(title+'|'+text)};
+  return {startAt:exact(season?.startDate)?season.startDate:proseStart??null,endAt:exact(season?.endDate)?season.endDate:end??proseEnd??null,drives:drive,dateNotice,sourceHash:hash(title+'|'+text)};
  }finally{dom.window.close();}
 }
-export async function collectCompetitiveEvents({file='public/data/how-live-events.json',stateFile='.artifacts/competitive-event-http.json',fetcher=fetch,now=Date.now(),apply=false}={}){
+export async function collectCompetitiveEvents({file='public/data/how-live-events.json',stateFile='.artifacts/competitive-event-http.json',fetcher=fetch,now=Date.now(),apply=false,knownLaunches}={}){
  const previous=await read(file),state=await read(stateFile)??{};
  async function get(url){
   const cached=state[url];if(cached?.retryAt>now)throw Error('Official Retry-After cooldown');
@@ -73,9 +75,14 @@ export async function collectCompetitiveEvents({file='public/data/how-live-event
   for(const url of driveURLs)driveSources.push({url,data:inspectCompetitiveArticle(await get(url),launch.seasonNumber,{driveOnly:true})});
   const drives=driveSources.flatMap(source=>source.data.drives.map(d=>({...d,sourceUrl:source.url,sourceHash:source.data.sourceHash}))).filter(d=>Date.parse(d.endDate)>now);
   const drive=drives.find(d=>Date.parse(d.startDate)<=now)??drives.sort((a,b)=>Date.parse(a.startDate)-Date.parse(b.startDate))[0];
-  const featureStart=article.startAt?Date.parse(article.startAt):Date.parse(launch.startDate+'T00:00:00Z');
+  const known=(knownLaunches??await read(new URL('./data/competitive-season-starts.json',import.meta.url)))?.[launch.seasonNumber];
+  // A dated evidence entry must never leak into another season or a revised launch date.
+  const knownStart=known?.startDate===launch.startDate&&exact(known.startAt)?known:null;
+  const startAt=article.startAt??knownStart?.startAt??null;
+  const startSourceUrls=article.startAt?[articleURL]:knownStart?.sourceUrls??[];
+  const featureStart=startAt?Date.parse(startAt):Date.parse(launch.startDate+'T00:00:00Z');
   if(article.endAt&&Date.parse(article.endAt)<=featureStart)throw Error('Official season end precedes launch');
-  const candidate={schemaVersion:1,policyVersion:'official-competitive-events-v1',competitiveSeason:{active:true,seasonNumber:launch.seasonNumber,startDate:launch.startDate,startAt:article.startAt,endAt:article.endAt,endVerification:article.endAt?'official':'unconfirmed',featuredUntil:new Date(featureStart+3*86400000).toISOString(),verificationStatus:'official',sourceUrl:articleURL,sourceHash:article.sourceHash,launchSourceUrl:launch.sourceUrl,launchSourceHash:launch.sourceHash},competitiveDrive:drive?{active:true,startAt:drive.startDate,endAt:drive.endDate,endVerification:'official',verificationStatus:'official',sourceUrl:drive.sourceUrl,sourceHash:drive.sourceHash}:{active:false,sourceUrl:articleURL,dateNotice:article.dateNotice,endVerification:'unconfirmed'}};
+  const candidate={schemaVersion:1,policyVersion:'official-competitive-events-v1',competitiveSeason:{active:true,seasonNumber:launch.seasonNumber,startDate:launch.startDate,startAt,startSourceUrls,startVerification:startAt?'official':'unconfirmed',endAt:article.endAt,endVerification:article.endAt?'official':'unconfirmed',featuredUntil:new Date(featureStart+3*86400000).toISOString(),verificationStatus:'official',sourceUrl:articleURL,sourceHash:article.sourceHash,launchSourceUrl:launch.sourceUrl,launchSourceHash:launch.sourceHash},competitiveDrive:drive?{active:true,startAt:drive.startDate,endAt:drive.endDate,endVerification:'official',verificationStatus:'official',sourceUrl:drive.sourceUrl,sourceHash:drive.sourceHash}:{active:false,sourceUrl:articleURL,dateNotice:article.dateNotice,endVerification:'unconfirmed'}};
   const comparable=previous?{...previous}:null;if(comparable)delete comparable.checkedAt;
   const changed=JSON.stringify(comparable)!==JSON.stringify(candidate);
   if(apply&&changed)await atomic(file,{...candidate,checkedAt:new Date(now).toISOString()});

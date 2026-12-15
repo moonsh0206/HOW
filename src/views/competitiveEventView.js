@@ -1,6 +1,6 @@
 import {node} from './dom.js';
 import {t,formatLocale} from '../i18n/i18n.js';
-import {liveEvent,eventCountdown} from '../models/dashboardLiveModel.js';
+import {liveEvent,eventCountdown,eventElapsed} from '../models/dashboardLiveModel.js';
 import {createSeasonSymbol} from './seasonSymbol.js';
 import {seasonSymbolKey} from '../data/seasonSymbols.js';
 export function createCompetitiveEventView(host){
@@ -21,7 +21,10 @@ export function createCompetitiveEventView(host){
    const sparks=node('span',undefined,'event-sparks');sparks.setAttribute('aria-hidden','true');for(let i=0;i<6;i++){const spark=node('i');spark.style.setProperty('--spark-index',i);sparks.append(spark);}
    banner.append(flames,sparks,icon,copy,source);host.append(banner);
   }
-  if(event.endAt){clock.dateTime=event.endAt;clock.textContent=t('live.countdown',eventCountdown(event.endAt,now));clock.title=new Date(event.endAt).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'})+' KST';}
-  else{clock.removeAttribute('datetime');clock.textContent=t('live.schedulePending');clock.removeAttribute('title');}
+  const elapsed=event.kind==='season'?eventElapsed(event.startAt,now):null;
+  clock.dataset.mode=event.kind==='drive'?'countdown':'elapsed';
+  if(event.kind==='drive'){clock.dateTime=event.endAt;clock.textContent=t('live.countdown',eventCountdown(event.endAt,now));clock.title=new Date(event.endAt).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'})+' KST';}
+  else if(elapsed){clock.dateTime=event.startAt;clock.textContent=t('live.elapsed',elapsed);clock.title=t('live.startedAt',{time:new Date(event.startAt).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'})+' KST'});}
+  else{clock.removeAttribute('datetime');clock.textContent=t('live.startPending');clock.removeAttribute('title');}
  },setActive(value){active=!!value;if(banner)banner.dataset.active=String(active);},destroy(){host.replaceChildren();key='';clock=null;banner=null;}};
 }

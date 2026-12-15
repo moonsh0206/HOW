@@ -1,14 +1,13 @@
 import {seasonSymbolKey} from '../data/seasonSymbols.js';
 const shapes={
  // Reference: https://overwatch.blizzard.com/en-us/heroes/hudson/
- // Brimmed crown, asymmetric side antennae, angular mask and luminous eye slits.
- 'hudson-head':[
-  ['path',{d:'M9.5 18.5 10.5 27l5 7.5 4.5 3 4.5-3 5-7.5 1-8.5',fill:'currentColor','fill-opacity':'.07'}],
-  ['path',{d:'m10.5 13.5 2-9 5 2 7.5-1 3.5 8.5Z',fill:'currentColor','fill-opacity':'.19'}],
-  ['path',{d:'m8.5 13.5-1-7 3 4M29 12l7-5-3 7.5',fill:'currentColor','fill-opacity':'.24'}],
-  ['path',{d:'M3.5 14.5Q20 19 36.5 14.5l-2 3Q20 22 5.5 17.5Z',fill:'currentColor','fill-opacity':'.3'}],
-  ['path',{d:'m12 22 5 1.5-1.5 1.5-3.5-1Zm11 1.5 5-1.5v2l-3.5 1Z',fill:'currentColor',stroke:'none'}],
-  ['path',{d:'m15.5 30.5 4.5-1 4.5 1-2 3-2.5 1-2.5-1Z',fill:'currentColor','fill-opacity':'.55',stroke:'none'}]
+ // Segmented mechanical umbrella, hooked shaft and a detective's inspection lens.
+ 'hudson-insignia':[
+  ['path',{d:'m4.5 19 3-6.5 6.5-5h12l6.5 5 3 6.5-5.5-2-5 2-5-2-5 2-5-2Z',fill:'currentColor','fill-opacity':'.18'}],
+  ['path',{d:'M20 4v3.5m0 1v8M14 8l-3 9M26 8l3 9',opacity:'.85'}],
+  ['path',{d:'M20 19v10a5 5 0 0 0 10 0v-2'}],
+  ['circle',{cx:'11.5',cy:'27',r:'4.5',fill:'currentColor','fill-opacity':'.09'}],
+  ['path',{d:'m8.2 30.3-4 4.2','stroke-width':'2.3'}]
  ],
  'competitive-trophy':[
   ['path',{d:'M13 7h14v9a7 7 0 0 1-14 0ZM13 10H7v5c0 4 4 6 8 6m12-11h6v5c0 4-4 6-8 6M20 23v7m-7 4h14m-11-4h8'}]
