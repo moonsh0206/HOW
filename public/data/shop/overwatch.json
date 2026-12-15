@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "contentVersion": 2,
-  "checkedAt": "2026-12-15T00:30:57.684Z",
-  "updatedAt": "2026-12-15T00:24:32.538Z",
+  "checkedAt": "2026-12-15T19:49:43.488Z",
+  "updatedAt": "2026-12-15T19:42:38.521Z",
   "stale": false,
   "imagesEnabled": true,
   "attribution": {
@@ -91,7 +91,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2154438/ace-of-spades",
       "contents": [],
@@ -252,6 +252,397 @@
       "heroKeys": []
     },
     {
+      "id": "overwatch-shop-2154537",
+      "itemKey": "ow:item:2154537",
+      "name": "ANGEL-C0RE",
+      "localizedNames": {},
+      "type": "Skin - Shion",
+      "rarity": {
+        "name": "Legendary",
+        "color": "#f0a232"
+      },
+      "price": {
+        "amount": 1900,
+        "regular": null,
+        "currency": "Coins"
+      },
+      "discount": null,
+      "status": null,
+      "images": {
+        "card": "https://catalog.blzstatic.com//4a/91526c10b73dd45a7eea75f9244f2815-Web_1920x1080_S26_CyberAngels_Shion.png",
+        "render": null,
+        "icon": null
+      },
+      "imageCandidates": [
+        "https://catalog.blzstatic.com//4a/91526c10b73dd45a7eea75f9244f2815-Web_1920x1080_S26_CyberAngels_Shion.png"
+      ],
+      "availability": {
+        "from": null,
+        "until": "2026-12-22T19:15:00.000Z"
+      },
+      "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2154537/angel-c0re",
+      "contents": [],
+      "heroKeys": []
+    },
+    {
+      "id": "overwatch-shop-2154412",
+      "itemKey": "ow:item:2154412",
+      "name": "ANGEL-C0RE",
+      "localizedNames": {},
+      "type": "Skin - Mercy",
+      "rarity": {
+        "name": "Legendary",
+        "color": "#f0a232"
+      },
+      "price": {
+        "amount": 1900,
+        "regular": null,
+        "currency": "Coins"
+      },
+      "discount": null,
+      "status": null,
+      "images": {
+        "card": "https://catalog.blzstatic.com//f/9da97aa336654327a0e3cdb5b889d924-Web_1920x1080_S26_CyberAngels_Freja.png",
+        "render": null,
+        "icon": null
+      },
+      "imageCandidates": [
+        "https://catalog.blzstatic.com//f/9da97aa336654327a0e3cdb5b889d924-Web_1920x1080_S26_CyberAngels_Freja.png"
+      ],
+      "availability": {
+        "from": null,
+        "until": "2026-12-22T19:15:00.000Z"
+      },
+      "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2154412/angel-c0re",
+      "contents": [],
+      "heroKeys": []
+    },
+    {
+      "id": "overwatch-shop-2154409",
+      "itemKey": "ow:item:2154409",
+      "name": "ANGEL-C0RE",
+      "localizedNames": {},
+      "type": "Skin - Juno",
+      "rarity": {
+        "name": "Legendary",
+        "color": "#f0a232"
+      },
+      "price": {
+        "amount": 1900,
+        "regular": null,
+        "currency": "Coins"
+      },
+      "discount": null,
+      "status": null,
+      "images": {
+        "card": "https://catalog.blzstatic.com//f85/62044da0b0f07e25c45df05fa2826ae9-Web_1920x1080_S26_CyberAngels_Juno.png",
+        "render": null,
+        "icon": null
+      },
+      "imageCandidates": [
+        "https://catalog.blzstatic.com//f85/62044da0b0f07e25c45df05fa2826ae9-Web_1920x1080_S26_CyberAngels_Juno.png"
+      ],
+      "availability": {
+        "from": null,
+        "until": "2026-12-22T19:15:00.000Z"
+      },
+      "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2154409/angel-c0re",
+      "contents": [],
+      "heroKeys": []
+    },
+    {
+      "id": "overwatch-shop-2154413",
+      "itemKey": "ow:item:2154413",
+      "name": "ANGEL-C0RE",
+      "localizedNames": {},
+      "type": "Skin - Doomfist",
+      "rarity": {
+        "name": "Legendary",
+        "color": "#f0a232"
+      },
+      "price": {
+        "amount": 1900,
+        "regular": null,
+        "currency": "Coins"
+      },
+      "discount": null,
+      "status": null,
+      "images": {
+        "card": "https://catalog.blzstatic.com//fc3/1ad72591e4e6baf6ef3f3bd8e96dd125-Web_1920x1080_S26_CyberAngels_Doomfist.png",
+        "render": null,
+        "icon": null
+      },
+      "imageCandidates": [
+        "https://catalog.blzstatic.com//fc3/1ad72591e4e6baf6ef3f3bd8e96dd125-Web_1920x1080_S26_CyberAngels_Doomfist.png"
+      ],
+      "availability": {
+        "from": null,
+        "until": "2026-12-22T19:15:00.000Z"
+      },
+      "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2154413/angel-c0re",
+      "contents": [],
+      "heroKeys": []
+    },
+    {
+      "id": "overwatch-shop-2154408",
+      "itemKey": "ow:item:2154408",
+      "name": "ANGEL-C0RE",
+      "localizedNames": {},
+      "type": "Skin - Echo",
+      "rarity": {
+        "name": "Legendary",
+        "color": "#f0a232"
+      },
+      "price": {
+        "amount": 1900,
+        "regular": null,
+        "currency": "Coins"
+      },
+      "discount": null,
+      "status": null,
+      "images": {
+        "card": "https://catalog.blzstatic.com//f8e/ce7ffd547aea00dec1bec0b00434285e-Web_1920x1080_S26_CyberAngels_Echo.png",
+        "render": null,
+        "icon": null
+      },
+      "imageCandidates": [
+        "https://catalog.blzstatic.com//f8e/ce7ffd547aea00dec1bec0b00434285e-Web_1920x1080_S26_CyberAngels_Echo.png"
+      ],
+      "availability": {
+        "from": null,
+        "until": "2026-12-22T19:15:00.000Z"
+      },
+      "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2154408/angel-c0re",
+      "contents": [],
+      "heroKeys": []
+    },
+    {
+      "id": "overwatch-shop-2152857",
+      "itemKey": "ow:bundle:2160132",
+      "name": "ANGEL-C0RE Mega Bundle",
+      "localizedNames": {},
+      "type": null,
+      "rarity": {
+        "name": "Legendary",
+        "color": "#f0a232"
+      },
+      "price": {
+        "amount": 6900,
+        "regular": 6900,
+        "currency": "Coins"
+      },
+      "discount": null,
+      "status": null,
+      "images": {
+        "card": "https://catalog.blzstatic.com//ffd/d8fd99d21a57e32485013ad0535821da-Web_1920x1080_S26_CyberAngels_Bundle.png",
+        "render": null,
+        "icon": null
+      },
+      "imageCandidates": [
+        "https://catalog.blzstatic.com//ffd/d8fd99d21a57e32485013ad0535821da-Web_1920x1080_S26_CyberAngels_Bundle.png",
+        "https://catalog.blzstatic.com//f8e/ce7ffd547aea00dec1bec0b00434285e-Web_1920x1080_S26_CyberAngels_Echo.png",
+        "https://catalog.blzstatic.com//f/9da97aa336654327a0e3cdb5b889d924-Web_1920x1080_S26_CyberAngels_Freja.png",
+        "https://catalog.blzstatic.com//f85/62044da0b0f07e25c45df05fa2826ae9-Web_1920x1080_S26_CyberAngels_Juno.png",
+        "https://catalog.blzstatic.com//fc3/1ad72591e4e6baf6ef3f3bd8e96dd125-Web_1920x1080_S26_CyberAngels_Doomfist.png",
+        "https://catalog.blzstatic.com//4a/91526c10b73dd45a7eea75f9244f2815-Web_1920x1080_S26_CyberAngels_Shion.png",
+        "https://catalog.blzstatic.com//47/129020917e4c536b63794f5d165be2ee-cybangpurp01.png",
+        "https://catalog.blzstatic.com//fcb/cba5d12ec95d736c0b10eaad50934c97-cyberangelunlock.png",
+        "https://catalog.blzstatic.com//79/59d3888c680cc80a6ca0f28fee849693-001.png",
+        "https://catalog.blzstatic.com//fc0/bd0a40545d96fe6fef2d32b788194823-002.png",
+        "https://catalog.blzstatic.com//f95/a3c721f7dfb0b54281b9692a999e9a72-001.png",
+        "https://catalog.blzstatic.com//53/159c186d787da8d3bfbae275ead22afe-001.png",
+        "https://catalog.blzstatic.com//7/97470dca4f27bb37d316778e0624618b-001.png",
+        "https://catalog.blzstatic.com//fc5/6b6d4c45b87bced904b113d6fdfcdd72-001.png",
+        "https://catalog.blzstatic.com//38/36719309f5543c32f482c73dd6acc2e4-001.png",
+        "https://catalog.blzstatic.com//f93/2ffc614089185f2a2313ad0b8aec126e-001.png",
+        "https://catalog.blzstatic.com//66/9d47abe5d8c0af8b62c1e18e910ea16f-001.png"
+      ],
+      "availability": {
+        "from": null,
+        "until": "2026-12-22T19:15:00.000Z"
+      },
+      "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2160132/angel-c0re-mega-bundle",
+      "contents": [
+        {
+          "name": "ANGEL-C0RE",
+          "type": "Skins · Echo",
+          "itemKey": "ow:item:2154408",
+          "image": "https://catalog.blzstatic.com//f8e/ce7ffd547aea00dec1bec0b00434285e-Web_1920x1080_S26_CyberAngels_Echo.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "ANGEL-C0RE",
+          "type": "Skins · Mercy",
+          "itemKey": "ow:item:2154412",
+          "image": "https://catalog.blzstatic.com//f/9da97aa336654327a0e3cdb5b889d924-Web_1920x1080_S26_CyberAngels_Freja.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "ANGEL-C0RE",
+          "type": "Skins · Juno",
+          "itemKey": "ow:item:2154409",
+          "image": "https://catalog.blzstatic.com//f85/62044da0b0f07e25c45df05fa2826ae9-Web_1920x1080_S26_CyberAngels_Juno.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "ANGEL-C0RE",
+          "type": "Skins · Doomfist",
+          "itemKey": "ow:item:2154413",
+          "image": "https://catalog.blzstatic.com//fc3/1ad72591e4e6baf6ef3f3bd8e96dd125-Web_1920x1080_S26_CyberAngels_Doomfist.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "ANGEL-C0RE",
+          "type": "Skins · Shion",
+          "itemKey": "ow:item:2154537",
+          "image": "https://catalog.blzstatic.com//4a/91526c10b73dd45a7eea75f9244f2815-Web_1920x1080_S26_CyberAngels_Shion.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "PACHI-C0RE",
+          "type": "Weapon Charms",
+          "itemKey": "ow:item:2155180",
+          "image": "https://catalog.blzstatic.com//47/129020917e4c536b63794f5d165be2ee-cybangpurp01.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "Adrift",
+          "type": "Emotes · Shion",
+          "itemKey": "ow:item:2162877",
+          "image": "https://catalog.blzstatic.com//fcb/cba5d12ec95d736c0b10eaad50934c97-cyberangelunlock.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "ANGEL-C0RE Mercy",
+          "type": "Name Cards",
+          "itemKey": "ow:item:2152842",
+          "image": "https://catalog.blzstatic.com//79/59d3888c680cc80a6ca0f28fee849693-001.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "ANGEL-C0RE Star",
+          "type": "Name Cards",
+          "itemKey": "ow:item:2152276",
+          "image": "https://catalog.blzstatic.com//fc0/bd0a40545d96fe6fef2d32b788194823-002.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "ANGEL-C0RE Echo",
+          "type": "Player Icons · Echo",
+          "itemKey": "ow:item:2152269",
+          "image": "https://catalog.blzstatic.com//f95/a3c721f7dfb0b54281b9692a999e9a72-001.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "ANGEL-C0RE Juno",
+          "type": "Player Icons · Juno",
+          "itemKey": "ow:item:2152828",
+          "image": "https://catalog.blzstatic.com//53/159c186d787da8d3bfbae275ead22afe-001.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "ANGEL-C0RE Mercy",
+          "type": "Player Icons · Mercy",
+          "itemKey": "ow:item:2152829",
+          "image": "https://catalog.blzstatic.com//7/97470dca4f27bb37d316778e0624618b-001.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "ANGEL-C0RE Shion",
+          "type": "Player Icons · Shion",
+          "itemKey": "ow:item:2152830",
+          "image": "https://catalog.blzstatic.com//fc5/6b6d4c45b87bced904b113d6fdfcdd72-001.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "ANGEL-C0RE Doomfist",
+          "type": "Player Icons · Doomfist",
+          "itemKey": "ow:item:2152831",
+          "image": "https://catalog.blzstatic.com//38/36719309f5543c32f482c73dd6acc2e4-001.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "ANGEL-C0RE Shion",
+          "type": "Sprays · Shion",
+          "itemKey": "ow:item:2152857",
+          "image": "https://catalog.blzstatic.com//f93/2ffc614089185f2a2313ad0b8aec126e-001.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        },
+        {
+          "name": "ANGEL-C0RE Echo",
+          "type": "Sprays · Echo",
+          "itemKey": "ow:item:2152281",
+          "image": "https://catalog.blzstatic.com//66/9d47abe5d8c0af8b62c1e18e910ea16f-001.png",
+          "images": {
+            "card": null,
+            "render": null,
+            "icon": null
+          }
+        }
+      ],
+      "heroKeys": []
+    },
+    {
       "id": "overwatch-shop-1937037",
       "itemKey": "ow:bundle:1945202",
       "name": "Blanka Winston Bundle",
@@ -283,7 +674,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/1945202/blanka-winston-bundle",
       "contents": [
@@ -380,7 +771,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/1945206/cammy-widowmaker-bundle",
       "contents": [
@@ -511,7 +902,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/1945205/chun-li-juno-bundle",
       "contents": [
@@ -1065,7 +1456,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/1945204/dhalsim-zenyatta-bundle",
       "contents": [
@@ -1333,7 +1724,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2160088/frosty-dmon-bundle",
       "contents": [
@@ -1417,7 +1808,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/1945647/guile-soldier-76-bundle",
       "contents": [
@@ -1517,7 +1908,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2152969/jack-of-clubs",
       "contents": [],
@@ -1712,7 +2103,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/1945203/juri-kiriko-bundle",
       "contents": [
@@ -1834,7 +2225,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2152983/king-of-diamonds",
       "contents": [],
@@ -1872,7 +2263,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/1945649/m-bison-sigma-bundle",
       "contents": [
@@ -1961,7 +2352,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2155193/nutcracker",
       "contents": [],
@@ -1994,7 +2385,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2152322/queen-of-hearts",
       "contents": [],
@@ -2029,7 +2420,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2160265/queen-of-spades-kiriko-bundle",
       "contents": [
@@ -2096,7 +2487,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2154414/reindeer",
       "contents": [],
@@ -2147,7 +2538,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2160168/royal-suit-mega-bundle",
       "contents": [
@@ -2387,7 +2778,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/1945648/ryu-hanzo-bundle",
       "contents": [
@@ -2714,7 +3105,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2160108/sleighride-jetpack-cat-bundle",
       "contents": [
@@ -3190,7 +3581,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/1943565/street-fighter-6-collectors-bundle",
       "contents": [
@@ -3831,12 +4222,12 @@
       "discount": null,
       "status": null,
       "images": {
-        "card": "https://catalog.blzstatic.com//fb7/534a551e3e6e5c831deacec6ff9f6153-S26_Brawl_New_Mega_Bundle_web.png",
+        "card": "https://catalog.blzstatic.com//32/c807f851e1ddbe65f86985550730a734-S26_Brawl_New_Mega_Bundle_web.png",
         "render": null,
         "icon": null
       },
       "imageCandidates": [
-        "https://catalog.blzstatic.com//fb7/534a551e3e6e5c831deacec6ff9f6153-S26_Brawl_New_Mega_Bundle_web.png",
+        "https://catalog.blzstatic.com//32/c807f851e1ddbe65f86985550730a734-S26_Brawl_New_Mega_Bundle_web.png",
         "https://catalog.blzstatic.com//5/66dbc77485e76731236e6d814a9d03b5-lgnd.png",
         "https://catalog.blzstatic.com//f98/cfbaf78799f6bce8364bf2a17177c399-lgnd.png",
         "https://catalog.blzstatic.com//ffa/2f62720083bcbb30852775dccdfd873d-lgnd.png",
@@ -3878,7 +4269,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2160768/street-fighter-6-mega-bundle",
       "contents": [
@@ -5478,7 +5869,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2152967/wild-card",
       "contents": [],
@@ -5533,7 +5924,7 @@
       ],
       "availability": {
         "from": null,
-        "until": "2026-12-15T19:15:00.000Z"
+        "until": "2026-12-22T19:15:00.000Z"
       },
       "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2160169/winter-wonderland-mega-bundle",
       "contents": [
@@ -6145,6 +6536,36 @@
     },
     "ow:bundle:2115673": {
       "firstSeen": "2026-12-14T07:44:08.442Z",
+      "present": true,
+      "returned": false
+    },
+    "ow:bundle:2160132": {
+      "firstSeen": "2026-12-15T19:49:43.488Z",
+      "present": true,
+      "returned": false
+    },
+    "ow:item:2154537": {
+      "firstSeen": "2026-12-15T19:49:43.488Z",
+      "present": true,
+      "returned": false
+    },
+    "ow:item:2154412": {
+      "firstSeen": "2026-12-15T19:49:43.488Z",
+      "present": true,
+      "returned": false
+    },
+    "ow:item:2154409": {
+      "firstSeen": "2026-12-15T19:49:43.488Z",
+      "present": true,
+      "returned": false
+    },
+    "ow:item:2154413": {
+      "firstSeen": "2026-12-15T19:49:43.488Z",
+      "present": true,
+      "returned": false
+    },
+    "ow:item:2154408": {
+      "firstSeen": "2026-12-15T19:49:43.488Z",
       "present": true,
       "returned": false
     }
