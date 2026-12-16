@@ -9,6 +9,6 @@ export function createHeroUltimateRevealService({heroDetails,catalog=HERO_ULTIMA
   if(!ability||ability.video?.mp4!==entry.mp4)return null;
   const url=new URL(ability.video.mp4);if(url.protocol!=='https:'||url.hostname!=='blz-contentstack-assets.akamaized.net')return null;
   // Some provider WebM links identify another ability; do not silently fall back to them.
-  return {heroKey,url:url.href,poster:ability.video.thumbnail,mobilePosition:entry.mobilePosition,mobileFraming:entry.mobileFraming};
+  return {heroKey,url:url.href,poster:ability.video.thumbnail,mobilePosition:entry.mobilePosition};
  }};
 }

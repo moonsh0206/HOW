@@ -20,3 +20,7 @@ test('async result preparation holds full black; one reveal before release, dupl
 test('image preparation rejection/deadline and destroy never strand black or fire stale callbacks',async()=>{
  for(const kind of ['reject','deadline','destroy']){const h=setup();let reveals=0;try{const r=h.create(undefined,{onPrepare:()=>kind==='reject'?Promise.reject(Error('decode')):new Promise(()=>{}),onReveal(){reveals++;}});await flush();r.skip();await flush();if(kind==='destroy')r.destroy();h.advance(1500);assert.equal(reveals,kind==='destroy'?0:1);assert.equal(h.completed,kind==='destroy'?0:1);assert(!r.element.isConnected);}finally{h.close();}}
 });
+
+test('all catalog ultimates use a single viewport video in portrait and landscape, including former wide exceptions',async()=>{
+ for(const key of Object.keys(HERO_ULTIMATE_REVEALS)){const h=setup();try{Object.defineProperty(h.win,'innerWidth',{value:390,writable:true});Object.defineProperty(h.win,'innerHeight',{value:844,writable:true});const r=h.create(Promise.resolve({heroKey:key,url:HERO_ULTIMATE_REVEALS[key].mp4,mobileFraming:'wide'}),{hero:{key}});await flush();assert.equal(r.element.querySelectorAll('video').length,1,key);assert(!r.element.classList.contains('uses-wide-framing'),key);h.win.innerWidth=844;h.win.innerHeight=390;h.win.dispatchEvent(new h.win.Event('resize'));assert.equal(r.element.querySelectorAll('video').length,1,key);assert.equal(r.element.querySelector('video').currentTime,0);r.destroy();assert(!r.element.isConnected);}finally{h.close();}}
+});

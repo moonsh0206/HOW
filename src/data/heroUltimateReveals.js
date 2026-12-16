@@ -28,8 +28,7 @@ export const HERO_ULTIMATE_REVEALS={
   "webm": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltc1dff03c9903dad0/66798b1c9d84e7d1c2e03baf/OVERWATCH_WEBSITE_CHARACTER_CAPTURE_AsheBOB_WEB_16x9_1920x1080p30_WEBM.webm",
   "source": "https://overwatch.blizzard.com/ja-jp/heroes/ashe/",
   "reviewedAt": "2026-12-08",
-  "mobilePosition": "50% 50%",
-  "mobileFraming": "wide"
+  "mobilePosition": "50% 50%"
  },
  "baptiste": {
   "status": "identity-verified",
@@ -149,8 +148,7 @@ export const HERO_ULTIMATE_REVEALS={
   "webm": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt73601880f65c38f2/67ec70d7edf8b28f5ef9a860/0319_FREJA_BolaShot_GH_01.webm",
   "source": "https://overwatch.blizzard.com/ja-jp/heroes/freja/",
   "reviewedAt": "2026-12-08",
-  "mobilePosition": "50% 50%",
-  "mobileFraming": "wide"
+  "mobilePosition": "50% 50%"
  },
  "genji": {
   "status": "identity-verified",
@@ -260,8 +258,7 @@ export const HERO_ULTIMATE_REVEALS={
   "webm": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt8f6cb68cbc108b8a/6679a0ea4f84eba52024bbc7/OVERWATCH_WEBSITE_CHARACTER_CAPTURE_LucioSoundBarrier_WEB_16x9_1920x1080p30_WEBM.webm",
   "source": "https://overwatch.blizzard.com/ja-jp/heroes/lucio/",
   "reviewedAt": "2026-12-08",
-  "mobilePosition": "50% 50%",
-  "mobileFraming": "wide"
+  "mobilePosition": "50% 50%"
  },
  "mauga": {
   "status": "identity-verified",
@@ -401,8 +398,7 @@ export const HERO_ULTIMATE_REVEALS={
   "webm": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltecf5db9d67003b82/6679e10ae7bbdb6975c0cfbf/OVERWATCH_WEBSITE_CHARACTER_CAPTURE_SigmaGravaticFlux_WEB_16x9_1920x1080p30_WEBM.webm",
   "source": "https://overwatch.blizzard.com/ja-jp/heroes/sigma/",
   "reviewedAt": "2026-12-08",
-  "mobilePosition": "50% 50%",
-  "mobileFraming": "wide"
+  "mobilePosition": "50% 50%"
  },
  "sojourn": {
   "status": "identity-verified",

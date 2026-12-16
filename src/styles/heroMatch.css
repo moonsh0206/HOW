@@ -124,9 +124,6 @@
 .match-quiz-background{position:absolute;inset:0 calc(-1 * var(--page-gutter))}
 #hero-match-page:has(.match-quiz-scene){padding-top:0}
 /* Four clips move their subject across the full landscape; preserve their action in portrait. */
-.match-ultimate-reveal .match-reveal-backdrop{display:none;object-fit:cover!important;filter:blur(18px);transform:scale(1.07);opacity:.4!important}
-.match-ultimate-reveal.uses-wide-framing .match-reveal-backdrop{display:block}
-.match-ultimate-reveal.uses-wide-framing video:not(.match-reveal-backdrop){object-fit:contain!important}
 /* Result actions: two equal pairs and one shared official-site CTA. */
 .match-result-action-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
 .match-result-action-area .match-result-controls,.match-result-action-area .match-actions{display:contents;margin:0}
