@@ -22,7 +22,7 @@ test('one grade failure preserves eight originals and valid derived conditions; 
 });
 test('new hero null stays null without failing healthy grades; global 429 cooldown survives service restart',async()=>{
  const p=provider({missing:true}),result=await collectAllDailyV3({service:p.service,heroes,previous:empty(),now:()=>at});assert.equal(result.archive.cohorts.length,16);assert(result.archive.daily.frames.every(f=>f.rates[6][0]===null));assert(result.archive.daily.means.every(m=>m.roles.damage.count===4&&m.roles.damage.value===null));
- const attempts=[],r=await collectAllDailyV3({heroes,previous:empty(),now:()=>at,attempts,service:{getStatistics(){throw Object.assign(Error('HTTP 429'),{retryAt:at+3600000});}}});assert.equal(r.requests,1);assert(r.failedAll);assert.equal(attempts.length,1);
+ const attempts=[],r=await collectAllDailyV3({heroes,previous:empty(),now:()=>at,attempts,service:{getStatistics(){throw Object.assign(Error('HTTP 429'),{retryAt:at+3600000});}}});assert.equal(r.requests,1);assert(r.failedAll);assert.equal(attempts.length,1);const unavailable=await collectAllDailyV3({heroes,previous:empty(),now:()=>at,service:{getStatistics(){throw Object.assign(Error('HTTP 503'),{retryAt:at+3600000});}}});assert.equal(unavailable.requests,1);assert(unavailable.failedAll);
  const again=await collectAllDailyV3({heroes,previous:empty(),now:()=>at+1000,attempts,service:null});assert.equal(again.requests,0);assert(again.failedAll);
 });
 test('tight percentage-point axes include original precision and valid zero/100 without invented or degenerate scales',()=>{

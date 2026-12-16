@@ -23,3 +23,59 @@ Local Chrome QA covers KO/EN/JA × 320/390/1440px using captured provider fixtur
 ## Live results
 
 Pending actual archive/public verification after rollout; no fixture values are saved as production statistics.
+
+
+## Actual collection and publication results
+
+[Run 49688754648](https://github.com/moonsh0206/HOW/actions/runs/49688754648) completed successfully against source revision f6f3e37. Actual diagnostic: mode=v3-all-grades, updated=16, observations=16, plannedRequests=9, failures=[]. This was a fresh nine-original collection; the existing hero roster metadata request is separate. Derived grades/role means incurred zero additional statistics requests, and patch observation requests were zero. Original observation instants were 2026-12-16T01:01:23.920Z through 2026-12-16T01:01:26.224Z (10:01 KST); the batch generatedAt is 01:01:26.334Z.
+
+Durable archive commit: 49fbef63d6669f5a0f2e54e5fc6c52359711a5f6. All original protected graph files (seven) remain unchanged. Daily frames/means grew from 28 to 44; the 16 new condition records each contain all 55 hero keys and win/pick/ban tuples. Existing compact canonical snapshot means remain in their prior file; the new daily role means are stored in daily.means and merged by roleMeanService. No old date was added or replaced.
+
+The actual collected candidate passed 654 tests in Actions. Same-run Pages artifact 16947884446 was confirmed; exact public ranks were verified at 01:02:54Z, and graph original bytes/derived means at 01:02:55Z. Independent HTTP verification found public and durable JSON equal and recalculated every saved role mean and cumulative hero tuple from the nine originals, with no discrepancies. UTF-8 compact JSON size is 209735 bytes. The explicit local restore made zero provider requests and retained a backup in .artifacts/graph-sync-backups/2026-12-16T01-05-18.803Z-23940.
+
+| Condition | Tank mean | Damage mean | Support mean | Used/target heroes (tank, damage, support) |
+|---|---:|---:|---:|---|
+| all | 48.86% | 49.81% | 49.26% | 15/15, 24/24, 16/16 |
+| bronze | 48.97% | 50.03% | 48.82% | 15/15, 24/24, 16/16 |
+| silver | 48.89% | 49.87% | 49.22% | 15/15, 24/24, 16/16 |
+| gold | 48.76% | 49.76% | 49.27% | 15/15, 24/24, 16/16 |
+| platinum | 48.87% | 49.79% | 49.43% | 15/15, 24/24, 16/16 |
+| emerald | 48.84% | 49.79% | 49.22% | 15/15, 24/24, 16/16 |
+| diamond | 49.02% | 49.56% | 49.25% | 15/15, 24/24, 16/16 |
+| master | 48.95% | 49.22% | 49.08% | 15/15, 24/24, 16/16 |
+| grandmaster | 47.67% | 48.96% | 48.96% | 15/15, 24/24, 16/16 |
+| bronze_plus | 48.75% | 49.62% | 49.16% | 15/15, 24/24, 16/16 |
+| silver_plus | 48.72% | 49.56% | 49.20% | 15/15, 24/24, 16/16 |
+| gold_plus | 48.69% | 49.51% | 49.20% | 15/15, 24/24, 16/16 |
+| platinum_plus | 48.67% | 49.46% | 49.19% | 15/15, 24/24, 16/16 |
+| emerald_plus | 48.62% | 49.38% | 49.13% | 15/15, 24/24, 16/16 |
+| diamond_plus | 48.55% | 49.25% | 49.10% | 15/15, 24/24, 16/16 |
+| master_plus | 48.31% | 49.09% | 49.02% | 15/15, 24/24, 16/16 |
+
+The table rounds only for reading; source values remain unrounded. all is a provider aggregate; *_plus are HOW equal-rank composites. The new lower grades have only the real December 16 observation and therefore correctly display dots, not a fabricated historical line. Existing higher grades retain their actual prior observations and at most six displayed dates.
+
+## Public browser and final checks
+
+Actual public Chrome checks passed KO/EN/JA × 1440/390px, all sixteen grades, both 7/30-day periods (192 combinations). All show the December 16 observation, no more than six dates, two-decimal values, no axis/value collision, horizontal overflow or JavaScript page exception. Each page made three initial all-map statistics requests and the count remained three after changing all graph grades/periods: the graph switches reuse stored JSON rather than calling the provider. Map/roster requests are independent existing dashboard behavior. Browser evidence is .artifacts/all-grades/public-browser.json; representative real screenshots are public-diamond_plus-30-1440.png and public-bronze-7-390.png.
+
+Same-cohort background history revalidation now retains the mounted graph while it loads. If the observations are unchanged, refreshed metadata does not replay the rise animation. A real grade/period/data change still rebuilds and animates. A controller regression verifies DOM identity before and after background completion. HTTP 429 and 503 cooldowns persist in the existing durable retry ledger and stop subsequent raw requests for that run.
+
+Final verification on the actual all-grade data: npm test 654/654, zero failures/skips/cancellations; npm run build and npm run verify:pages (/HOW/, 43 assets) passed; git diff --check passed. Existing bundle-size warnings are unchanged. Physical mobile-device testing is not claimed. The primary daily schedule remains 10:00 KST, with 16:00/22:00 catch-ups; later successful same-reporting-day runs reuse the archived originals without statistics API calls. GitHub may delay scheduled job start, so actual collectedAt remains distinct from the reporting-day boundary.
+
+
+## Changed files
+
+- .github/workflows/daily-ranks.yml
+- docs/ALL-GRADE-DAILY-AND-GRAPH.md
+- public/data/ranks/current.json
+- scripts/collect-daily-ranks.js
+- scripts/lib/allDailyCollectionV3.js
+- scripts/lib/patchCollectionV3.js
+- src/controllers/metaDashboardController.js
+- src/models/dashboardAxisModel.js
+- src/views/dashboardHistoryView.js
+- src/views/metaDashboardView.js
+- tests/allGradeDaily.test.js
+- tests/dashboardDetailPolish.test.js
+- tests/dashboardHistoryIntegration.test.js
+- tests/dashboardRise.test.js

@@ -36,7 +36,7 @@ export async function collectAllDailyV3({service,heroes,previous,filters=DEFAULT
    if(statisticsQuery(current.filters)!==statisticsQuery(scoped)||rankDay(current.fetchedAt)!==reportDay)throw Error('Original outside requested reporting cohort');
    preserve(current);originals.set(division,current);
   }catch(error){failures.push({division,error:error.message,...(Number.isFinite(error.retryAt)?{retryAt:new Date(error.retryAt).toISOString()}:{})});
-   if(/\b429\b/i.test(error.message)&&Number.isFinite(error.retryAt)){blockedUntil=error.retryAt;attempts.push({kind:'daily-wide',region:base.region,at:new Date(now()).toISOString(),retryAt:new Date(blockedUntil).toISOString(),targetPatch:'daily-wide:'+reportDay});await saveAttempts(attempts);}
+   if(/\b(?:429|503)\b/i.test(error.message)&&Number.isFinite(error.retryAt)){blockedUntil=error.retryAt;attempts.push({kind:'daily-wide',region:base.region,at:new Date(now()).toISOString(),retryAt:new Date(blockedUntil).toISOString(),targetPatch:'daily-wide:'+reportDay});await saveAttempts(attempts);}
   }
  }
  let current;

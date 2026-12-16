@@ -26,7 +26,7 @@ export function createMetaDashboardController({model,snapshotService,statisticsS
    if(model.state.status==='ready'){
     const historyFilters={...filters,division:filters.gamemode==='quickplay'?'all':local.historyDivision};local.historyFilters=historyFilters;
     const key=statisticsQuery(historyFilters)+':'+local.days+':'+model.state.heroes.map(h=>h.key+':'+h.role).sort().join(',');
-    if(historyKey!==key||local.history.status!=='loading'&&Date.now()-historyLoadedAt>=600000){historyKey=key;historyLoadedAt=Date.now();const token=++historyToken;local.history={status:'loading'};
+    if(historyKey!==key||local.history.status!=='loading'&&Date.now()-historyLoadedAt>=600000){const retain=historyKey===key&&local.history.status==='ready';historyKey=key;historyLoadedAt=Date.now();const token=++historyToken;local.history=retain?{...local.history,refreshing:true}:{status:'loading'};
      const days=local.days,heroes=model.state.heroes;
      Promise.resolve().then(async()=>{
       if(roleMeanService){try{return {means:await roleMeanService.getHistory(historyFilters,{days,heroes})};}catch{}}
