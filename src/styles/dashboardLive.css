@@ -59,13 +59,13 @@
 .shop-controls button:not(:disabled):hover{color:var(--orange);border-color:#f99e1a70}
 .shop-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:6px 2px 8px;scrollbar-width:none}
 .shop-track::-webkit-scrollbar{display:none}
-.shop-card{--shop-accent:#8494ae;box-sizing:border-box;height:200px;min-width:0;position:relative;display:grid;grid-template-rows:120px 28px 22px 16px 12px;gap:0;border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:0;background:linear-gradient(135deg,#192435d9,#111b29ed);color:inherit;text-decoration:none;scroll-snap-align:start;transition:transform 180ms ease-out,border-color 180ms ease-out,box-shadow 180ms ease-out}
+.shop-card{--shop-accent:#8494ae;--shop-art-height:148px;box-sizing:border-box;height:calc(var(--shop-art-height) + 76px);min-width:0;position:relative;display:grid;grid-template-rows:var(--shop-art-height) 26px 20px 16px 12px;gap:0;border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:0;background:linear-gradient(135deg,#192435d9,#111b29ed);color:inherit;text-decoration:none;scroll-snap-align:start;transition:transform 180ms ease-out,border-color 180ms ease-out,box-shadow 180ms ease-out}
 .shop-new{--shop-accent:#6db5ff}.shop-sale{--shop-accent:#ffad51}.shop-returning{--shop-accent:#ba98ef}
 .shop-art{min-height:0;position:relative;overflow:hidden;border-radius:calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;background:radial-gradient(ellipse at 50% 80%,#5d728f20,transparent 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--shop-accent)}
-.shop-art:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#111b2910 0%,transparent 35%,#141f2c55 68%,#15202ef2 94%,#15202e 100%),linear-gradient(90deg,#15202e30,transparent 18% 82%,#15202e30);pointer-events:none}
+.shop-art:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#111b2910 0%,transparent 48%,#141f2c44 80%,#15202ef2 98%,#15202e 100%),linear-gradient(90deg,#15202e30,transparent 18% 82%,#15202e30);pointer-events:none}
 .shop-placeholder{font-size:28px;line-height:1}.shop-art small{font-size:8px;letter-spacing:.1em}
 .shop-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--shop-focal,50% 45%)}
-.shop-status{position:absolute;top:100px;right:9px;z-index:1;padding:2px 4px;border-radius:3px;background:#101722d9;font-size:9px;line-height:1.2;color:var(--shop-accent);font-weight:700}
+.shop-status{position:absolute;top:calc(var(--shop-art-height) - 20px);right:9px;z-index:1;padding:2px 4px;border-radius:3px;background:#101722d9;font-size:9px;line-height:1.2;color:var(--shop-accent);font-weight:700}
 .shop-card h3{font-size:11px;font-weight:600;line-height:13px;margin:0 10px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;color:var(--text-secondary)}
 .shop-prices{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden;white-space:nowrap;margin-inline:10px}
 .shop-price{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.shop-sale .shop-price{color:var(--orange)}
@@ -91,7 +91,7 @@
 @media(min-width:1600px){.shop-track{grid-auto-columns:calc((100% - 60px)/6)}}
 @media(min-width:768px) and (max-width:1023px){.shop-track{grid-auto-columns:calc((100% - 24px)/3)}}
 @media(max-width:1050px){#dashboard-page .dashboard-live-slot{grid-column:1/-1;grid-row:4;margin:8px 0 0;max-width:520px;height:auto}.dashboard-live-banner{position:relative;top:auto;transform:none;min-height:58px;padding:0 8px}.live-countdown{font-size:10.5px}}
-@media(max-width:767px){.shop-track{grid-auto-columns:64%;gap:8px}.dashboard-shop{margin-bottom:14px;padding-block:8px}.shop-heading h2{font-size:15px}}
+@media(max-width:767px){.shop-track{grid-auto-columns:64%;gap:8px}.shop-card{--shop-art-height:134px}.dashboard-shop{margin-bottom:14px;padding-block:8px}.shop-heading h2{font-size:15px}}
 @media(max-width:767px){
  #dashboard-page .dashboard-live-slot{width:100%;max-width:none;margin:10px 0 8px}
  .dashboard-live-banner{width:max-content;max-width:100%;box-sizing:border-box;margin-inline:auto;grid-template-columns:26px minmax(0,max-content);gap:10px;padding:0 20px;min-height:62px}
