@@ -52,7 +52,7 @@ The actual collected candidate passed 654 tests in Actions. Same-run Pages artif
 | diamond_plus | 48.55% | 49.25% | 49.10% | 15/15, 24/24, 16/16 |
 | master_plus | 48.31% | 49.09% | 49.02% | 15/15, 24/24, 16/16 |
 
-The table rounds only for reading; source values remain unrounded. all is a provider aggregate; *_plus are HOW equal-rank composites. The new lower grades have only the real December 16 observation and therefore correctly display dots, not a fabricated historical line. Existing higher grades retain their actual prior observations and at most six displayed dates.
+The table rounds only for reading; source values remain unrounded. all is a provider aggregate; *_plus are HOW equal-rank composites. In the seven-day view, the newly covered lower grades have only the real December 16 observation and correctly display dots. The thirty-day view also retains genuine November 20 points wherever available; it does not manufacture dates or missing hero/role values. Existing higher grades retain their actual prior observations and at most six displayed dates.
 
 ## Public browser and final checks
 
@@ -79,3 +79,6 @@ Final verification on the actual all-grade data: npm test 654/654, zero failures
 - tests/dashboardDetailPolish.test.js
 - tests/dashboardHistoryIntegration.test.js
 - tests/dashboardRise.test.js
+
+
+Final application revision aad16ae passed Pages run 49691524256. All requested graph and collection code is deployed, and the working tree was clean after the final code/data push. The historical-period wording above was clarified from actual public-browser evidence: the lower-grade seven-day view has one current point, while the thirty-day view can also include preserved November 20 observations.
