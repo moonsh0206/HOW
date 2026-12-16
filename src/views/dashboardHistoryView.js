@@ -1,3 +1,4 @@
+import {dashboardAxis} from '../models/dashboardAxisModel.js';
 import {node} from './dom.js';
 import {t,formatLocale} from '../i18n/i18n.js';
 import {roleName,roleText} from './roleIcon.js';
@@ -75,7 +76,7 @@ function roleLegend(data){
  for(const role of ['tank','damage','support']){
   // Use the common latest observation day; never present an older valid value as current.
   const point=series.find(s=>s.role===role)?.points.findLast(p=>p.day===latestDay);
-  const entry=node('span',undefined,'dashboard-'+role),name=roleText(role),value=node('strong',Number.isFinite(point?.value)?point.value.toFixed(1)+'%':t('미제공'));
+  const entry=node('span',undefined,'dashboard-'+role),name=roleText(role),value=node('strong',Number.isFinite(point?.value)?point.value.toFixed(2)+'%':t('미제공'));
   entry.dataset.legendRole=role;entry.append(name,value);legend.append(entry);
  }
  return legend;
@@ -122,13 +123,14 @@ export function dashboardHistoryChart(data,role='all'){
  const note=node('p',undefined,'dashboard-caption');note.dataset.observationNote='';root.append(note);
  const points=data.series.flatMap(s=>s.points.filter(p=>Number.isFinite(p.value)));
  const observedDays=[...new Set(points.map(p=>dayIndex(p.day)))].sort((a,b)=>a-b),minDay=observedDays[0],maxDay=observedDays.at(-1);
- const min=Math.max(0,Math.floor((Math.min(...points.map(p=>p.value))-2)/5)*5),max=Math.min(100,Math.ceil((Math.max(...points.map(p=>p.value))+2)/5)*5);
+ const {min,max,ticks,step}=dashboardAxis(points.map(p=>p.value));
  root.classList.toggle('is-single-observation',minDay===maxDay);
  // Equal spacing is by actual observation day, not elapsed calendar time.
- const x=p=>{if(observedDays.length===1)return 278;const day=dayIndex(p.day);const next=observedDays.findIndex(d=>d>=day);if(next<=0)return next===0?76:480;const before=observedDays[next-1],after=observedDays[next];return 76+(next-1+(day-before)/(after-before))*404/(observedDays.length-1);},y=p=>175-(p.value-min)/Math.max(1,max-min)*145;
+ const x=p=>{if(observedDays.length===1)return 278;const day=dayIndex(p.day);const next=observedDays.findIndex(d=>d>=day);if(next<=0)return next===0?76:480;const before=observedDays[next-1],after=observedDays[next];return 76+(next-1+(day-before)/(after-before))*404/(observedDays.length-1);},y=p=>175-(p.value-min)/Math.max(.0001,max-min)*145;
  const svg=svgNode('svg',{viewBox:'0 0 510 220',preserveAspectRatio:'xMidYMid meet',role:'img','aria-label':t('dashboard.graphLabel')});
+ svg.dataset.axisMin=min;svg.dataset.axisMax=max;svg.dataset.axisStep=step;
  const title=svgNode('title');title.textContent=t('dashboard.graphLabel');svg.append(title);
- for(let i=0;i<4;i++){const value=min+(max-min)*i/3,py=175-145*i/3;svg.append(svgNode('line',{x1:76,x2:480,y1:py,y2:py,class:'dashboard-gridline'}));const text=svgNode('text',{x:58,y:py+4,'text-anchor':'end',class:'dashboard-axis-value'});text.textContent=value.toFixed(1)+'%';svg.append(text);}
+ for(const value of ticks){const py=175-(value-min)/(max-min)*145;svg.append(svgNode('line',{x1:76,x2:480,y1:py,y2:py,class:'dashboard-gridline'}));const text=svgNode('text',{x:58,y:py+4,'text-anchor':'end',class:'dashboard-axis-value'});text.textContent=value.toFixed(2)+'%';svg.append(text);}
  for(const day of [...new Set(points.map(p=>p.day))].sort().filter((_,i,all)=>all.length<=5||i===0||i===all.length-1||i===Math.floor(all.length/2))){const text=svgNode('text',{x:x({day}),y:202,'text-anchor':'middle'});text.textContent=new Date(day+'T00:00:00Z').toLocaleDateString(formatLocale(),{month:'numeric',day:'numeric',timeZone:'UTC'});svg.append(text);}
  const uid='dashboard-history-'+(++chartSequence),defs=svgNode('defs'),clip=svgNode('clipPath',{id:uid}),rect=svgNode('rect',{x:0,y:0,width:510,height:195});rect.dataset.dashboardReveal='';clip.append(rect);defs.append(clip);svg.append(defs);
  const traces=svgNode('g',{'clip-path':`url(#${uid})`}),valueLayer=svgNode('g',{'aria-hidden':'true'});
@@ -136,11 +138,11 @@ export function dashboardHistoryChart(data,role='all'){
  const table=node('table'),accessible=node('div',undefined,'sr-only');accessible.append(table);table.append(node('caption',t('dashboard.graphLabel')));
  for(const series of data.series){const group=svgNode('g',{'data-trace-role':series.role}),values=svgNode('g',{'data-value-role':series.role});valueLayer.append(values);let last=null,d='',observed=[];for(const p of series.points){if(!Number.isFinite(p.value))continue;const contiguous=last!==null;d+=`${contiguous?'L':'M'}${x(p).toFixed(2)},${y(p).toFixed(2)} `;last=p;observed.push(p);
    const dot=svgNode('circle',{cx:x(p),cy:y(p),r:3.2,tabindex:0,role:'img',class:'dashboard-dot dashboard-'+series.role+(p.partial?' dashboard-dot-partial':'')});const hint=svgNode('title');hint.textContent=`${roleName(series.role)} · ${p.day} · ${p.value.toFixed(2)}% · ${t('dashboard.meanCoverage',{count:p.count,total:p.targetCount??p.count})} · ${p.observedAt??p.day}`;if(p.partial)hint.textContent+=' · '+(p.excludedHeroes??[]).join(', ')+' — '+t('미제공');hint.textContent+=verifiedPatch(p)?` · ${p.patch}`:t(' · 패치 미확인');if(p.partial){dot.setAttribute('fill-opacity','0.45');dot.setAttribute('stroke-width','2');dot.setAttribute('stroke-dasharray','2 1');}dot.setAttribute('aria-label',hint.textContent);dot.append(hint);dot.dataset.day=p.day;dot.dataset.time=p.time;group.append(dot);
-   const value=svgNode('text',{x:x(p),y:y(p)-12,'text-anchor':'middle',class:'dashboard-point-value dashboard-value-'+series.role,'aria-hidden':'true','data-x':x(p),'data-y':y(p)});value.textContent=p.value.toFixed(1)+'%';values.append(value);
+   const value=svgNode('text',{x:x(p),y:y(p)-12,'text-anchor':'middle',class:'dashboard-point-value dashboard-value-'+series.role,'aria-hidden':'true','data-x':x(p),'data-y':y(p)});value.textContent=p.value.toFixed(2)+'%';values.append(value);
    const row=node('tr');row.dataset.rowRole=series.role;row.append(node('th',roleName(series.role)+' · '+p.day),node('td',p.value.toFixed(2)+'% · '+t('dashboard.meanCoverage',{count:p.count,total:p.targetCount??p.count})));table.append(row);
   }const path=svgNode('path',{d,fill:'none',class:'dashboard-line dashboard-'+series.role});group.prepend(path);if(observed.length>1){const gradient=svgNode('linearGradient',{id:uid+'-'+series.role,x1:'0%',y1:'0%',x2:'0%',y2:'100%'});gradient.append(svgNode('stop',{offset:'0%','stop-color':roleColors[series.role],'stop-opacity':'.18'}),svgNode('stop',{offset:'100%','stop-color':roleColors[series.role],'stop-opacity':'0'}));defs.append(gradient);group.prepend(svgNode('polygon',{points:[[x(observed[0]),175],...observed.map(p=>[x(p),y(p)]),[x(observed.at(-1)),175]].map(p=>p.join(',')).join(' '),fill:`url(#${uid}-${series.role})`,class:'dashboard-history-area','aria-hidden':'true'}));}traces.append(group);
  }
- svg.append(traces,valueLayer);root.append(svg,accessible);textObserver?.observe(svg);
+ const rise=svgNode('g',{'data-dashboard-rise':''});rise.append(traces,valueLayer);svg.append(rise);root.append(svg,accessible);textObserver?.observe(svg);
  const tooltip=node('output',undefined,'dashboard-history-tooltip');tooltip.hidden=true;root.append(tooltip);
  const show=event=>{const dot=event.target.closest?.('.dashboard-dot');if(dot){tooltip.textContent=dot.getAttribute('aria-label');tooltip.hidden=false;}};
  const hide=event=>{if(!event.relatedTarget?.closest?.('.dashboard-dot'))tooltip.hidden=true;};
@@ -153,6 +155,6 @@ export function animateDashboardHistory(root){
  const svg=root?.querySelector('svg');if(svg?.isConnected){const rect=svg.getBoundingClientRect();syncDashboardTextScale(svg,rect.width,rect.height);}
  if(!root?.isConnected||root.closest('[hidden]')||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return ()=>{};
  const animations=[];
- try{const reveal=root.querySelector('[data-dashboard-reveal]');if(reveal?.animate)animations.push(reveal.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:520,easing:'cubic-bezier(0.22, 1, 0.36, 1)'}));for(const dot of root.querySelectorAll('.dashboard-dot'))if(dot.animate)animations.push(dot.animate([{opacity:0},{opacity:1}],{duration:240,delay:220,fill:'backwards'}));}catch{}
+ try{const rise=root.querySelector('[data-dashboard-rise]');if(rise?.animate)animations.push(rise.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],{duration:580,easing:'cubic-bezier(0.22, 1, 0.36, 1)',fill:'backwards'}));}catch{}
  return ()=>animations.forEach(a=>a.cancel());
 }

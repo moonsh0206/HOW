@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {collectAllDailyV3,DAILY_ALL_DIVISIONS,DAILY_ORIGINAL_DIVISIONS} from '../scripts/lib/allDailyCollectionV3.js';
+import {createStatisticsService} from '../src/services/statisticsService.js';
+import {DEFAULT_FILTERS,divisionMembers} from '../src/models/statisticsModel.js';
+import {dashboardAxis} from '../src/models/dashboardAxisModel.js';
+const at=Date.parse('2026-12-16T01:00:00Z'),heroes=['tank','damage','support'].flatMap(role=>Array.from({length:5},(_,i)=>({key:role+'-'+i,role,name:role+i}))),empty=()=>({schemaVersion:1,generatedAt:null,cohorts:[]});
+function provider({clock=()=>at,fail=null,missing=false}={}){let calls=[];const service=createStatisticsService({now:clock,fetcher:async url=>{const division=new URL(url).searchParams.get('competitive_division')??'all';calls.push(division);if(division===fail)return new Response('',{status:500});return Response.json(heroes.map((h,i)=>({hero:h.key,winrate:missing===true&&i===6||missing===h.role?null:50+DAILY_ORIGINAL_DIVISIONS.indexOf(division)*.1,pickrate:10,banrate:1})));}});return {service,calls};}
+test('a wholly missing role never causes successful reporting-day ranks or deltas to be rewritten on cache reuse',async()=>{
+ const p=provider({missing:'support'}),first=await collectAllDailyV3({service:p.service,heroes,previous:empty(),now:()=>at});assert(first.archive.cohorts.every(c=>c.ranks.support===null));
+ const second=await collectAllDailyV3({service:null,heroes,previous:first.archive,now:()=>at+1000});assert.equal(second.requests,0);assert.equal(second.updated,0);assert.deepEqual(second.archive,first.archive);
+});
+test('nine originals create all sixteen rank/rate/mean conditions; composites never call provider and reruns call nothing',async()=>{
+ const p=provider(),result=await collectAllDailyV3({service:p.service,heroes,previous:empty(),now:()=>at});assert.equal(p.calls.length,9);assert.equal(result.requests,9);assert.equal(result.failures.length,0);assert.equal(result.archive.cohorts.length,16);assert.equal(result.archive.daily.frames.length,16);assert.equal(result.archive.daily.means.length,16);
+ for(const division of DAILY_ALL_DIVISIONS){const mean=result.archive.daily.means.find(m=>m.filters.division===division);const expected=division.endsWith('_plus')?divisionMembers(division).reduce((sum,d)=>sum+50+DAILY_ORIGINAL_DIVISIONS.indexOf(d)*.1,0)/divisionMembers(division).length:50+DAILY_ORIGINAL_DIVISIONS.indexOf(division)*.1;assert(Math.abs(mean.roles.tank.value-expected)<1e-9);}
+ const again=await collectAllDailyV3({service:{getStatistics(){throw Error('Must reuse persisted originals');}},heroes,previous:result.archive,now:()=>at+1000});assert.equal(again.requests,0);assert.equal(again.observations,0);assert.deepEqual(again.archive,result.archive);
+});
+test('one grade failure preserves eight originals and valid derived conditions; bounded same-batch retry requests only missing grade',async()=>{
+ const p=provider({fail:'silver'}),first=await collectAllDailyV3({service:p.service,heroes,previous:empty(),now:()=>at});assert.equal(first.archive.daily.frames.length,13);assert(first.failures.some(f=>f.division==='silver'));assert(!first.archive.daily.frames.some(f=>f.filters.division==='bronze_plus'));
+ const next=provider({clock:()=>at+60000}),second=await collectAllDailyV3({service:next.service,heroes,previous:first.archive,now:()=>at+60000});assert.deepEqual(next.calls,['silver']);assert.equal(second.archive.cohorts.length,16);assert.equal(second.archive.daily.frames.length,16);
+ const later=provider({clock:()=>at+3600000}),delayed=await collectAllDailyV3({service:later.service,heroes,previous:first.archive,now:()=>at+3600000});assert.deepEqual(later.calls,['silver']);assert(delayed.failures.some(f=>f.error==='Incompatible original observation batch'));assert.equal(delayed.archive.daily.frames.length,14);
+});
+test('new hero null stays null without failing healthy grades; global 429 cooldown survives service restart',async()=>{
+ const p=provider({missing:true}),result=await collectAllDailyV3({service:p.service,heroes,previous:empty(),now:()=>at});assert.equal(result.archive.cohorts.length,16);assert(result.archive.daily.frames.every(f=>f.rates[6][0]===null));assert(result.archive.daily.means.every(m=>m.roles.damage.count===4&&m.roles.damage.value===null));
+ const attempts=[],r=await collectAllDailyV3({heroes,previous:empty(),now:()=>at,attempts,service:{getStatistics(){throw Object.assign(Error('HTTP 429'),{retryAt:at+3600000});}}});assert.equal(r.requests,1);assert(r.failedAll);assert.equal(attempts.length,1);
+ const again=await collectAllDailyV3({heroes,previous:empty(),now:()=>at+1000,attempts,service:null});assert.equal(again.requests,0);assert(again.failedAll);
+});
+test('tight percentage-point axes include original precision and valid zero/100 without invented or degenerate scales',()=>{
+ for(const input of [[49.31,49.34],[48.8,49.15],[49.9],[0],[100],[0,100]]){const d=dashboardAxis(input);assert(d.min<=Math.min(...input));assert(d.max>=Math.max(...input));assert(d.max>d.min);assert(d.min>=0&&d.max<=100);assert(d.ticks.length>=2&&d.ticks.length<=7);assert(d.ticks.every(v=>Number.isFinite(v)));}
+ assert.equal(dashboardAxis([49.31,49.34]).step,.05);assert(dashboardAxis([48.8,49.15]).step<=.2);assert(dashboardAxis([49.31,49.34]).max-dashboardAxis([49.31,49.34]).min<.2);
+});

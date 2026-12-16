@@ -75,7 +75,7 @@ test('role history omits missing attack observations and updates the selected se
   assert.equal(chart.querySelectorAll('.dashboard-dot.dashboard-damage').length,1);
   assert.doesNotMatch(chart.querySelector('.dashboard-line.dashboard-damage').getAttribute('d'),/L/);
   assert.equal(chart.querySelector('[data-observation-note]').hidden,false);
-  assert.equal(chart.querySelector('[data-legend-role=damage] strong').textContent,'49.0%');
+  assert.equal(chart.querySelector('[data-legend-role=damage] strong').textContent,'49.00%');
   selectHistoryRole(chart,'tank');
   assert.equal(chart.querySelector('[data-observation-note]').hidden,true);
   assert.equal(chart.querySelector('.dashboard-dot.dashboard-damage').getAttribute('tabindex'),'-1');

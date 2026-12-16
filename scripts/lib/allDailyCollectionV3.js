@@ -1,0 +1,53 @@
+import {DIVISIONS,RANK_ORDER,divisionMembers,statisticsQuery,DEFAULT_FILTERS} from '../../src/models/statisticsModel.js';
+import {appendDailyLight,emptyDailyLight,expandDailyLight,rosterId} from '../../src/models/dailyLightModel.js';
+import {combineDivisionStatistics} from '../../src/models/compositeStatisticsModel.js';
+import {derivedProvenance,OBSERVATION_TOLERANCE_MS} from '../../src/models/statisticsProvenance.js';
+import {buildRankFrame,validateRankArchive,rankRoster,scorePolicyId,recommendationPolicyId} from '../../src/models/rankArchiveModel.js';
+import {RANK_POLICY_ID,rankDay} from '../../src/models/dailyRankModel.js';
+export const DAILY_ORIGINAL_DIVISIONS=Object.freeze(Object.keys(DIVISIONS));
+export const DAILY_ALL_DIVISIONS=Object.freeze([...DAILY_ORIGINAL_DIVISIONS,...RANK_ORDER.slice(0,-1).map(d=>d+'_plus')]);
+export async function collectAllDailyV3({service,heroes,previous,filters=DEFAULT_FILTERS,now=Date.now,attempts=[],saveAttempts=async()=>{}}){
+ validateRankArchive(previous);const at=now(),reportDay=rankDay(new Date(at).toISOString()),roster=rankRoster(heroes),rid=rosterId(roster);
+ const base={...filters,division:'all'};if(base.region!=='asia'||base.platform!=='pc'||base.gamemode!=='competitive'||base.map!=='all')throw Error('Daily wide collection is Asia PC competitive all maps only');
+ let light=previous.daily??emptyDailyLight();const cohorts=new Map(previous.cohorts.map(r=>[statisticsQuery(r.filters),r])),originals=new Map(),failures=[];let requests=0,updated=0,observations=0;
+ const rows=light.frames.filter(f=>f.rosterId===rid&&rankDay(f.collectedAt)===reportDay&&statisticsQuery({...f.filters,division:'all'})===statisticsQuery(base)&&DAILY_ORIGINAL_DIVISIONS.includes(f.filters.division)&&f.rates.every(r=>r.length===3));
+ const wideRows=rows.filter(f=>['all','bronze','silver','gold','platinum','emerald'].includes(f.filters.division));
+ // A one-time scope expansion starts a coherent nine-original batch. Do not blend
+ // an earlier narrow batch with six newly fetched grades several hours later.
+ const anchor=wideRows.length?Math.min(...wideRows.map(f=>Date.parse(f.collectedAt))):Infinity;
+ const ready=row=>row?.date===reportDay&&row.policyId===RANK_POLICY_ID&&row.metaPolicyId===scorePolicyId()&&row.recommendationPolicyId===recommendationPolicyId()&&JSON.stringify(row.roster)===JSON.stringify(roster);
+ function preserve(current){
+  const existed=light.frames.some(f=>f.id===statisticsQuery(current.filters)+'|'+current.fetchedAt);light=appendDailyLight(light,current,heroes,{now:now()});observations+=Number(!existed);
+  const key=statisticsQuery(current.filters),old=cohorts.get(key);
+  // Daily positions retain the first valid classified observation of this reporting day.
+  if(!ready(old)) {cohorts.set(key,buildRankFrame({heroes,current,previous:old}));updated++;}
+ }
+ const cooldown=Math.max(-Infinity,...attempts.filter(a=>a.kind==='daily-wide'&&a.region===base.region).map(a=>Date.parse(a.retryAt)).filter(Number.isFinite));
+ let blockedUntil=cooldown>at?cooldown:null;
+ for(const division of DAILY_ORIGINAL_DIVISIONS){
+  const scoped={...base,division},prior=rows.filter(f=>f.filters.division===division&&Date.parse(f.collectedAt)>=anchor-OBSERVATION_TOLERANCE_MS).sort((a,b)=>b.collectedAt.localeCompare(a.collectedAt))[0];
+  try{
+   let current;
+   if(prior){current={...expandDailyLight(prior),components:undefined,providerAgeSeconds:prior.components[0]?.cacheAgeSeconds??null};}
+   else{
+    if(blockedUntil)throw Object.assign(Error('Provider Retry-After cooldown'),{retryAt:blockedUntil});
+    requests++;current=await service.getStatistics(scoped);
+   }
+   if(statisticsQuery(current.filters)!==statisticsQuery(scoped)||rankDay(current.fetchedAt)!==reportDay)throw Error('Original outside requested reporting cohort');
+   preserve(current);originals.set(division,current);
+  }catch(error){failures.push({division,error:error.message,...(Number.isFinite(error.retryAt)?{retryAt:new Date(error.retryAt).toISOString()}:{})});
+   if(/\b429\b/i.test(error.message)&&Number.isFinite(error.retryAt)){blockedUntil=error.retryAt;attempts.push({kind:'daily-wide',region:base.region,at:new Date(now()).toISOString(),retryAt:new Date(blockedUntil).toISOString(),targetPatch:'daily-wide:'+reportDay});await saveAttempts(attempts);}
+  }
+ }
+ let current;
+ for(const division of DAILY_ALL_DIVISIONS.filter(d=>d.endsWith('_plus'))){
+  const members=divisionMembers(division),components=members.map(d=>originals.get(d));
+  if(components.some(c=>!c)){failures.push({division,error:'Missing original members'});continue;}
+  const times=components.map(c=>Date.parse(c.fetchedAt));
+  if(Math.max(...times)-Math.min(...times)>OBSERVATION_TOLERANCE_MS||new Set(components.map(c=>c.patch??null)).size!==1||new Set(components.map(c=>c.statisticsWindow??'unverified-patch-window')).size!==1){failures.push({division,error:'Incompatible original observation batch'});continue;}
+  const scoped={...base,division},derived={filters:scoped,provenance:derivedProvenance(scoped),components,records:combineDivisionStatistics(scoped,components),fetchedAt:new Date(Math.max(...times)).toISOString(),observationStart:new Date(Math.min(...times)).toISOString(),source:'OverFast API · HOW 등급 균등 평균',patch:components[0].patch??null,patchVerification:null,statisticsWindow:components[0].statisticsWindow??'unverified-patch-window'};
+  try{preserve(derived);if(division===filters.division)current=derived;}catch(error){failures.push({division,error:error.message});}
+ }
+ const archive=validateRankArchive({schemaVersion:1,generatedAt:updated||observations?new Date(now()).toISOString():previous.generatedAt,cohorts:[...cohorts.values()],daily:light});
+ return {archive,updated,observations,requests,current,failures,failedAll:originals.size===0,reason:failures.length?'partial':updated||observations?'collected':'daily-already-preserved'};
+}
