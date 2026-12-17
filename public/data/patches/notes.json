@@ -107022,6 +107022,189 @@
         "directionPending": 0,
         "excluded": 0
       }
+    },
+    {
+      "patchId": "patch-2026-12-17",
+      "publishedDate": "2026-12-17",
+      "officialTitle": "오버워치 패치 노트 - 2026년 12월 18일",
+      "policyVersion": "official-source-v3",
+      "localizationPolicy": "official-independent-v2",
+      "revision": "371efa9b5db777b53afc5708593a244a0b94bec4091fad98f61599eec821b060",
+      "collectedAt": "2026-12-17T19:05:14.382Z",
+      "sources": [
+        {
+          "locale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "sourceHash": "6cbf340bb2c3ff9b9d5c1a7398b9576ff080b0bdbf391fde1c99b55bfe4847b6"
+        }
+      ],
+      "localizations": {
+        "ko": {
+          "status": "available",
+          "officialTitle": "오버워치 패치 노트 - 2026년 12월 18일",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "sourceHash": "6cbf340bb2c3ff9b9d5c1a7398b9576ff080b0bdbf391fde1c99b55bfe4847b6",
+          "collectedAt": "2026-12-17T19:05:14.382Z"
+        }
+      },
+      "facts": [],
+      "systems": [
+        {
+          "id": "cf3e3a5563e0216383054ae84eae164dc9113fb6b633eb4ee184d106231ad289",
+          "section": "버그 수정 업데이트",
+          "category": "bugfix",
+          "evidenceText": "버그 수정 업데이트입니다. 리플레이 코드는 모두 제거되었습니다.",
+          "evidenceHash": "650cbdfac0ba672b76c3aeaac56968baf85403905c242c0265971bcb768a99c1",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ko"
+        },
+        {
+          "id": "9c3d68146acea928f7d8f8b99bf579d77ab4ddf32fd0b194075db75a5830884c",
+          "section": "즐거운 연말",
+          "category": "system",
+          "evidenceText": "날짜: 12월 23일~2027년 1월 5일",
+          "evidenceHash": "15c462b55e5735b57a24b45a7794d687852daf603eab825b63c5bcea18083399",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ko"
+        },
+        {
+          "id": "c262fdec498d4ff6ac632b4454b5268953020bf1fa45db303d6cfe41cf3e6c6e",
+          "section": "즐거운 연말",
+          "category": "system",
+          "evidenceText": "또 한 해를 저희와 함께 보내 주셔서 감사합니다! 매일 도전 과제를 완료해 기분 좋은 선물(전설 전리품 상자 1개, 특급 전리품 상자 3개, 일반 전리품 상자 8개) 포장을 풀어 보세요!",
+          "evidenceHash": "b7b570fe44e1cf37b36a5b9798a5a26c739bb69006abe262bfd4ae540bbe776b",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ko"
+        },
+        {
+          "id": "581439d03d1bc6a30460d6d266588235f6322d1515d72fb047f0a36897f05a61",
+          "section": "버그 수정",
+          "category": "bugfix",
+          "evidenceText": "'기다리는 동안' 활동에서 누락된 이미지들을 수정했습니다.",
+          "evidenceHash": "01fb2e6758185b44afc854294a9edb4cafc0cfb3b66fc918859d51da78ff6e21",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ko"
+        },
+        {
+          "id": "75606b9a71d63cd8c03d6bd9ec04adb19a86b55d75a2323f3654d79354b7c321",
+          "section": "버그 수정",
+          "category": "bugfix",
+          "evidenceText": "시그니처 꾸미기 요소가 첫 번째 체크포인트가 아닌 네 번째 체크포인트에서 표시되도록 드라이브 보상 이미지를 수정했습니다.",
+          "evidenceHash": "0ec538bf232a4b9c33a73b5c89d211fed37443aa57554c746aa6212b338d6a26",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ko"
+        },
+        {
+          "id": "9cf2fa7e4fc7b9c405e9257537e470e61615443a5223ffadf9ff8e5bd88a2f27",
+          "section": "버그 수정",
+          "category": "bugfix",
+          "evidenceText": "2-2-2 경쟁전 정보 버튼에 계속 나타나던 '신규' 표시를 삭제했습니다.",
+          "evidenceHash": "5877b9e864c42b0db69faaacbd2088f3ff9eb0f454226c0e7924052f1c130241",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ko"
+        },
+        {
+          "id": "6d7b060f111c79287be428f3900dcc1cad3556e963db5a8ddf0f0cb00de802ea",
+          "section": "버그 수정",
+          "category": "bugfix",
+          "evidenceText": "추천 메뉴의 허드슨 초상화를 수정했습니다.",
+          "evidenceHash": "a8c47ba47f6d4ba286eed194d2f6aec35e8cdfd7145fc2693f44a30a173e4aea",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ko"
+        },
+        {
+          "id": "5f6f0080fb10170af814dfa500487fd7e08f5ff75ae47cf5cf76e32e36c4da6f",
+          "section": "버그 수정",
+          "category": "bugfix",
+          "evidenceText": "플레이어가 더 이상 워크샵 섬 플랫폼 주변 바위 위에 서 있을 수 없도록 바위의 미끄러움 정도를 되돌렸습니다.",
+          "evidenceHash": "a91900b02eda4f9949e359e857ed967de5eab9458da428550a607c60e199ac83",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ko"
+        },
+        {
+          "id": "d7c1ca6f19bf5f3cfd33b76e08318e92e8191c8ea654b8268442ac2f1fdee922",
+          "section": "버그 수정",
+          "category": "bugfix",
+          "evidenceText": "소전의 레일건 충전 사격 및 독트린의 주입된 영겁의 홀 사격이 의도한 것보다 잦은 빈도로 주변 지형에 걸리곤 하던 문제를 수정했습니다.",
+          "evidenceHash": "31b0b90bf6ebf7171f98e05a5d61fef85893de6fbe05af339158580c9552c14c",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ko"
+        },
+        {
+          "id": "f9d731773759462f9d79538b5162f346a56b386d93aa5b63ae577d9e8a0236b9",
+          "section": "버그 수정",
+          "category": "bugfix",
+          "evidenceText": "허드슨이 과도한 피해를 완화할 수 있던 문제를 수정했습니다.",
+          "evidenceHash": "4895efb2c37415bc27fffac46cab6c0388680ca137b452319ad22ab2f2dfbd0f",
+          "sourceLocale": "ko-kr",
+          "sourceUrl": "https://overwatch.blizzard.com/ko-kr/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "ko"
+        }
+      ],
+      "review": [],
+      "excluded": [],
+      "coverage": {
+        "facts": 0,
+        "review": 0,
+        "directionPending": 0,
+        "excluded": 0
+      }
+    },
+    {
+      "patchId": "patch-2026-12-17",
+      "publishedDate": "2026-12-17",
+      "officialTitle": "Overwatch Retail Patch Notes – December 17, 2026",
+      "policyVersion": "official-source-v3",
+      "localizationPolicy": "official-independent-v2",
+      "revision": "fe0540ad7cb58e18e451fa1c6789173b0e0c803542c66893648b42274bdb685e",
+      "collectedAt": "2026-12-17T19:05:14.382Z",
+      "sources": [
+        {
+          "locale": "ja-jp",
+          "sourceUrl": "https://overwatch.blizzard.com/ja-jp/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "sourceHash": "66afebab16ea4a08d62121f9f94891eef1699424149c6ed2d76b7907e8da8f5d"
+        }
+      ],
+      "localizations": {
+        "ja": {
+          "status": "untranslated",
+          "officialTitle": "Overwatch Retail Patch Notes – December 17, 2026",
+          "sourceLocale": "ja-jp",
+          "sourceUrl": "https://overwatch.blizzard.com/ja-jp/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "sourceHash": "66afebab16ea4a08d62121f9f94891eef1699424149c6ed2d76b7907e8da8f5d",
+          "collectedAt": "2026-12-17T19:05:14.382Z"
+        }
+      },
+      "facts": [],
+      "systems": [],
+      "review": [],
+      "excluded": [],
+      "coverage": {
+        "facts": 0,
+        "review": 0,
+        "directionPending": 0,
+        "excluded": 0
+      }
     }
   ],
   "officialHeroNames": [
