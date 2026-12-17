@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "contentVersion": 2,
-  "checkedAt": "2026-12-17T15:21:10.940Z",
-  "updatedAt": "2026-12-17T14:51:07.717Z",
+  "checkedAt": "2026-12-17T19:56:30.199Z",
+  "updatedAt": "2026-12-17T18:55:30.551Z",
   "stale": false,
   "imagesEnabled": true,
   "attribution": {
@@ -1009,29 +1009,26 @@
       "heroKeys": []
     },
     {
-      "id": "battle-pass-878183",
+      "id": "battle-pass-2115729",
       "itemKey": "ow:bundle:2115729",
       "name": "Classic Divinity Mega Bundle",
       "localizedNames": {},
-      "type": null,
-      "rarity": {
-        "name": "Legendary",
-        "color": "#f0a232"
-      },
+      "type": "Bundles",
+      "rarity": null,
       "price": {
-        "amount": 39.99,
+        "amount": 27.99,
         "regular": null,
         "currency": "USD"
       },
       "discount": null,
       "status": null,
       "images": {
-        "card": "https://catalog.blzstatic.com//18/c8339a87698a274eea2110f9ebf30eaf-Web_1920x1080_S24M_Goddess_Bundle.png",
+        "card": "https://blz-contentstack-images.akamaized.net/v3/assets/bltf408a0557f4e4998/blta85416057006b581/6b0f7f2758c18d55c29e2ef0/Web_1920x1080_S24M_Goddess_Bundle.jpg",
         "render": null,
         "icon": null
       },
       "imageCandidates": [
-        "https://catalog.blzstatic.com//18/c8339a87698a274eea2110f9ebf30eaf-Web_1920x1080_S24M_Goddess_Bundle.png",
+        "https://blz-contentstack-images.akamaized.net/v3/assets/bltf408a0557f4e4998/blta85416057006b581/6b0f7f2758c18d55c29e2ef0/Web_1920x1080_S24M_Goddess_Bundle.jpg",
         "https://catalog.blzstatic.com//ff2/0893c3f47f9eab79aa8825f25d3947b4-mediaItem",
         "https://catalog.blzstatic.com//1f/2a8003fbb71388a147fabfd64b2eebce-legendary2b.png",
         "https://catalog.blzstatic.com//fd4/7034dbf67b497f45e13c3d950ad6d24b-legendary001.png",
@@ -1043,7 +1040,7 @@
         "from": null,
         "until": null
       },
-      "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2115729/classic-divinity-mega-bundle",
+      "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2115729",
       "contents": [
         {
           "name": "Mercy - Winged Victory",
@@ -3311,29 +3308,26 @@
       "heroKeys": []
     },
     {
-      "id": "battle-pass-877500",
+      "id": "battle-pass-2115737",
       "itemKey": "ow:bundle:2115737",
       "name": "Spooky Winston Bundle",
       "localizedNames": {},
-      "type": null,
-      "rarity": {
-        "name": "Legendary",
-        "color": "#f0a232"
-      },
+      "type": "Bundles",
+      "rarity": null,
       "price": {
-        "amount": 19.99,
+        "amount": 13.99,
         "regular": null,
         "currency": "USD"
       },
       "discount": null,
       "status": null,
       "images": {
-        "card": "https://catalog.blzstatic.com//39/b7c3c3a4f366210e3b742c10e4441c18-Web_1920x1080_S24.1_Spooky_Winston.png",
+        "card": "https://blz-contentstack-images.akamaized.net/v3/assets/bltf408a0557f4e4998/blt06f022fd651a1ab8/6b0f80252d5d9e3d797286ed/Web_1920x1080_S24.1_Spooky_Winston.jpg",
         "render": null,
         "icon": null
       },
       "imageCandidates": [
-        "https://catalog.blzstatic.com//39/b7c3c3a4f366210e3b742c10e4441c18-Web_1920x1080_S24.1_Spooky_Winston.png",
+        "https://blz-contentstack-images.akamaized.net/v3/assets/bltf408a0557f4e4998/blt06f022fd651a1ab8/6b0f80252d5d9e3d797286ed/Web_1920x1080_S24.1_Spooky_Winston.jpg",
         "https://catalog.blzstatic.com//33/855e972214b8168fe1dc7b547d431fa7-mediaItem",
         "https://catalog.blzstatic.com//f80/27f27f4a33181fd5be8ee7de4882d8a1-mediaItem",
         "https://catalog.blzstatic.com//fbb/3941a0b73da660060ace3059e65ec7c3-001.png",
@@ -3344,7 +3338,7 @@
         "from": null,
         "until": null
       },
-      "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2115737/spooky-winston-bundle",
+      "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2115737",
       "contents": [
         {
           "name": "Winston - Werewolf",
@@ -3395,100 +3389,6 @@
           "type": "Emotes · Winston",
           "itemKey": "ow:item:878385",
           "image": "https://catalog.blzstatic.com//fe8/300c11fce91e495860282b197a24c071-mediaItem",
-          "images": {
-            "card": null,
-            "render": null,
-            "icon": null
-          }
-        }
-      ],
-      "heroKeys": []
-    },
-    {
-      "id": "battle-pass-1498580",
-      "itemKey": "ow:bundle:2115730",
-      "name": "Starter Pack Collection",
-      "localizedNames": {},
-      "type": null,
-      "rarity": {
-        "name": "Epic",
-        "color": "#b45cf0"
-      },
-      "price": {
-        "amount": 39.99,
-        "regular": null,
-        "currency": "USD"
-      },
-      "discount": null,
-      "status": null,
-      "images": {
-        "card": "https://catalog.blzstatic.com//fc4/d6af967fd699c9edd5b33276d6f25c96-Web_1920x1080_S24M_Starter_Bundle.png",
-        "render": null,
-        "icon": null
-      },
-      "imageCandidates": [
-        "https://catalog.blzstatic.com//fc4/d6af967fd699c9edd5b33276d6f25c96-Web_1920x1080_S24M_Starter_Bundle.png",
-        "https://catalog.blzstatic.com//25/b5c3cc8e8ae3cc85a7ef054c62442ab6-epic.png",
-        "https://catalog.blzstatic.com//f89/c518fcb9838e798f622257f441418328-S6W4_DVaAce_1920x1080_TR02.png",
-        "https://catalog.blzstatic.com//33/26976a6d998db8c58fb9e06854503388-mediaItem",
-        "https://catalog.blzstatic.com//5c/b5cdf833c1793658b679fa5a97efe7bb-epic.png",
-        "https://catalog.blzstatic.com//f99/60df2a13de18dc897258d42f69945556-epic.png"
-      ],
-      "availability": {
-        "from": null,
-        "until": null
-      },
-      "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2115730/starter-pack-collection",
-      "contents": [
-        {
-          "name": "Honey Bee",
-          "type": "Skins · Mercy",
-          "itemKey": "ow:item:1078313",
-          "image": "https://catalog.blzstatic.com//25/b5c3cc8e8ae3cc85a7ef054c62442ab6-epic.png",
-          "images": {
-            "card": null,
-            "render": null,
-            "icon": null
-          }
-        },
-        {
-          "name": "Infinite Ace",
-          "type": "Skins · D.Va",
-          "itemKey": "ow:item:1172352",
-          "image": "https://catalog.blzstatic.com//f89/c518fcb9838e798f622257f441418328-S6W4_DVaAce_1920x1080_TR02.png",
-          "images": {
-            "card": null,
-            "render": null,
-            "icon": null
-          }
-        },
-        {
-          "name": "Devil",
-          "type": "Skins · Pharah",
-          "itemKey": "ow:item:1092188",
-          "image": "https://catalog.blzstatic.com//33/26976a6d998db8c58fb9e06854503388-mediaItem",
-          "images": {
-            "card": null,
-            "render": null,
-            "icon": null
-          }
-        },
-        {
-          "name": "Magma",
-          "type": "Skins · Moira",
-          "itemKey": "ow:item:1551155",
-          "image": "https://catalog.blzstatic.com//5c/b5cdf833c1793658b679fa5a97efe7bb-epic.png",
-          "images": {
-            "card": null,
-            "render": null,
-            "icon": null
-          }
-        },
-        {
-          "name": "Pumpkin",
-          "type": "Skins · Bastion",
-          "itemKey": "ow:item:1498580",
-          "image": "https://catalog.blzstatic.com//f99/60df2a13de18dc897258d42f69945556-epic.png",
           "images": {
             "card": null,
             "render": null,
@@ -4695,29 +4595,26 @@
       "heroKeys": []
     },
     {
-      "id": "battle-pass-878074",
+      "id": "battle-pass-2115738",
       "itemKey": "ow:bundle:2115738",
       "name": "Sweet Brigitte Bundle",
       "localizedNames": {},
-      "type": null,
-      "rarity": {
-        "name": "Epic",
-        "color": "#b45cf0"
-      },
+      "type": "Bundles",
+      "rarity": null,
       "price": {
-        "amount": 9.99,
+        "amount": 6.99,
         "regular": null,
         "currency": "USD"
       },
       "discount": null,
       "status": null,
       "images": {
-        "card": "https://catalog.blzstatic.com//5d/6804fb55ac0b25d0336fc29d964a0446-Web_1920x1080_S24.1_Sweet_Brigitte.png",
+        "card": "https://blz-contentstack-images.akamaized.net/v3/assets/bltf408a0557f4e4998/blt3963741b812059f1/6b0f815de5750150fbb67bcd/Web_1920x1080_S24.1_Sweet_Brigitte.jpg",
         "render": null,
         "icon": null
       },
       "imageCandidates": [
-        "https://catalog.blzstatic.com//5d/6804fb55ac0b25d0336fc29d964a0446-Web_1920x1080_S24.1_Sweet_Brigitte.png",
+        "https://blz-contentstack-images.akamaized.net/v3/assets/bltf408a0557f4e4998/blt3963741b812059f1/6b0f815de5750150fbb67bcd/Web_1920x1080_S24.1_Sweet_Brigitte.jpg",
         "https://catalog.blzstatic.com//61/deeec12d65141d4bcde58290109833d1-epic.png",
         "https://catalog.blzstatic.com//5c/2bde205db5f92e8f9871424cfff88988-001.png",
         "https://catalog.blzstatic.com//fb7/d1fa3cc7d21c7fc8ec52428f16335561-cflail.png"
@@ -4726,7 +4623,7 @@
         "from": null,
         "until": null
       },
-      "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2115738/sweet-brigitte-bundle",
+      "sourceUrl": "https://us.shop.battle.net/en-us/family/overwatch/items/2115738",
       "contents": [
         {
           "name": "Peppermint Bark",
@@ -6446,7 +6343,7 @@
     },
     "ow:bundle:2115730": {
       "firstSeen": "2026-12-14T07:44:08.442Z",
-      "present": true,
+      "present": false,
       "returned": false
     },
     "ow:bundle:2115729": {
