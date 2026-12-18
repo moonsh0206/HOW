@@ -9,6 +9,7 @@ permissions:
 # Same lock as pages.yml: serialize all site publications.
 concurrency:
   group: pages
+  queue: max
   cancel-in-progress: false
 jobs:
   prepare:
@@ -19,11 +20,15 @@ jobs:
       changed: ${{ steps.patch.outputs.changed }}
       archive_changed: ${{ steps.patch.outputs.archive_changed }}
       candidate_digest: ${{ steps.patch.outputs.candidate_digest }}
+      source_sha: ${{ steps.source.outputs.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ github.sha }}
+          ref: main
           persist-credentials: false
+      - name: Pin the tested main revision after acquiring the publication lock
+        id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
           node-version: '24'
@@ -127,7 +132,7 @@ jobs:
       - name: Validate main or resume the exact previous JSON-only publication
         id: revision
         env:
-          EXPECTED_SHA: ${{ github.sha }}
+          EXPECTED_SHA: ${{ needs.prepare.outputs.source_sha }}
           EXPECTED_PATCH_DIGEST: ${{ needs.prepare.outputs.candidate_digest }}
         run: node scripts/check-patch-publication-revision.js
       - uses: actions/download-artifact@v4

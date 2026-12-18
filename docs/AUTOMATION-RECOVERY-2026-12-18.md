@@ -20,3 +20,17 @@
 Local evidence is under `.artifacts/automation-recovery/`: historical run logs/review artifact, `http-state.json` with actual official bodies, `live-source-report.json`, independent candidate JSON, tests/build/Pages logs. Latest real candidate detected `patch-2026-12-17` with 12 source requests and no source errors. Competitive schedule collection returned verified / unchanged / season 6; no end date or drive schedule was invented.
 
 Remote rollout outcomes and final test totals are appended after actual execution. Desktop/mobile graph and rank checks must distinguish browser emulation from physical-device validation. Subsequent unattended scheduled execution and long-term provider outages remain separate from manual dispatch verification.
+
+### Pending-run cancellation
+
+`cancel-in-progress: false` alone protects only the running workflow; the default queue retains only one pending workflow, so another publisher can replace an earlier pending daily collector. All six operating publishers now use `queue: max` with the existing common `pages` group and `cancel-in-progress: false`. This retains up to 100 waiting executions while still serializing deployments. The YAML regression requires this consistently. Source: [GitHub concurrency documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency). Queue capacity and GitHub's schedule delivery are external limits; no unbounded application retry loop was added.
+
+Queued jobs check out current `main` only after acquiring the shared lock. Official patch preparation exports that exact tested source SHA to its publish job, retaining the existing hash/revision checks. This prevents a delayed workflow from starting with an already-obsolete trigger SHA, failing its own freshness gate, or rolling back another publisher's data. A change to main *during* testing still blocks publication as intended.
+
+### Confirmed rollout receipts
+
+* Code commit `00bc229dc89fcabb2d5d94e68a82436b5639304a`: main Pages run **50194304860** succeeded.
+* Competitive dispatch **50194328342** succeeded on a clean Ubuntu runner with an HTTP-cache miss. Install preceded collection. Verified season 6, unchanged JSON, normal cache/report creation; deployment correctly skipped.
+* Official patch dispatch **50195092930** succeeded: actual latest candidate collected, full tests passed, original history restored, build/Pages checked, notes-only bot commit `ede6dbf`, then same-run Pages deployment. Public digest `cc4ade9c0d667990494c2fe803e0c7e841d36414e3a2302a5e1c343fd4068bf5` confirmed `patch-2026-12-17` at **2026-12-18 09:48:07 KST**.
+* Final local suite including queue/revision, midnight reporting boundary and repair exhaustion: **662 passed, 0 failed** (`complete-tests.log`). No source statistics, Meta Score, UI or recommendation profile was edited.
+* Pre-collection public Chrome checks: KO/EN/JA × 1440/390, no JS exceptions or horizontal overflow. An on-screen Dec18 real-time point is not evidence of durable Dec18 storage; that must be checked separately after the 10:00 reporting cutoff.

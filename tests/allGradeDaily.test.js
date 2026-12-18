@@ -35,3 +35,7 @@ test('repair budgets persist across restarts; failed repairs cannot erase origin
  for(let n=1;n<=2;n++){const p=provider({clock:()=>at+n*3600000,fail:'gold'}),r=await collectAllDailyV3({service:p.service,heroes,previous:archive,now:()=>at+n*3600000,attempts});assert.equal(r.complete,false);assert(r.missing.includes('bronze_plus'));assert(first.archive.daily.frames.every(f=>r.archive.daily.frames.some(x=>x.id===f.id)));archive=r.archive;}
  assert.equal(attempts.filter(a=>a.kind==='daily-wide-repair').length,2);const p=provider({clock:()=>at+3*3600000}),r=await collectAllDailyV3({service:p.service,heroes,previous:archive,now:()=>at+3*3600000,attempts});assert.equal(r.requests,0);assert.equal(r.complete,false);assert.equal(attempts.at(-1).status,'partial');
 });
+
+test('delayed midnight execution keeps actual collection timestamps and the 10 KST reporting day across reruns',async()=>{
+ const midnight=Date.parse('2026-12-17T15:01:00Z'),p=provider({clock:()=>midnight}),result=await collectAllDailyV3({service:p.service,heroes,previous:empty(),now:()=>midnight});assert(result.complete);assert(result.archive.cohorts.every(c=>c.date==='2026-12-17'&&c.collectedAt==='2026-12-17T15:01:00.000Z'));assert(result.archive.daily.frames.every(f=>f.date==='2026-12-18'&&f.collectedAt==='2026-12-17T15:01:00.000Z'));const same=await collectAllDailyV3({service:null,heroes,previous:result.archive,now:()=>midnight+3600000});assert.equal(same.requests,0);assert(same.complete);
+});
