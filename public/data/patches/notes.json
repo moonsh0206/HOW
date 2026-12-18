@@ -107205,6 +107205,175 @@
         "directionPending": 0,
         "excluded": 0
       }
+    },
+    {
+      "patchId": "patch-2026-12-17",
+      "publishedDate": "2026-12-17",
+      "officialTitle": "Overwatch Retail Patch Notes – December 17, 2026",
+      "policyVersion": "official-source-v3",
+      "localizationPolicy": "official-independent-v2",
+      "revision": "46c6e99ecee59b779aac4e9bf56b3c06faa0c6b346fe3a898a6b4e881507fe7b",
+      "collectedAt": "2026-12-18T00:45:26.586Z",
+      "sources": [
+        {
+          "locale": "en-us",
+          "sourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "sourceHash": "9284b186e989d3efb11c876c37f97ff0a29003098b35935371b6c66131e9a429"
+        }
+      ],
+      "localizations": {
+        "en": {
+          "status": "available",
+          "officialTitle": "Overwatch Retail Patch Notes – December 17, 2026",
+          "sourceLocale": "en-us",
+          "sourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "sourceHash": "9284b186e989d3efb11c876c37f97ff0a29003098b35935371b6c66131e9a429",
+          "collectedAt": "2026-12-18T00:45:26.586Z"
+        }
+      },
+      "facts": [],
+      "systems": [
+        {
+          "id": "12bd0ade70a53afcc067dee74ed0107724d29b56ef05b4b43ceb634a85083339",
+          "section": "Bug Fix Update",
+          "category": "bugfix",
+          "evidenceText": "This is a bug fix update. Replay codes have been wiped.",
+          "evidenceHash": "0ef8199d828630047aa9f20ffd2a6d17a353c6ade6b26e52786f4c6987bdb5d7",
+          "sourceLocale": "en-us",
+          "sourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "en"
+        },
+        {
+          "id": "a3441ddbb72a052a3080a8fd965c6ee5b82e3727ef04291f8bdd408ec3d55705",
+          "section": "Happy Holidays",
+          "category": "system",
+          "evidenceText": "Dates: 12/22 - 1/4/27",
+          "evidenceHash": "6db81a13dcf350ec53d160de5ad28392d568c0ab71d14455427ab2c8cdf0e77c",
+          "sourceLocale": "en-us",
+          "sourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "en"
+        },
+        {
+          "id": "21111c2f471f8a859fa30fb1fed75f6b26d4e442da119c2ef699a0454f82fa68",
+          "section": "Happy Holidays",
+          "category": "system",
+          "evidenceText": "Thank you for spending another year with us! Complete challenges each day to unwrap some delightful presents (1 Legendary Loot Box, 3 Epic Loot Boxes, and 8 standard Loot Boxes)!",
+          "evidenceHash": "f15e4e49dd50325a9a63e0b502d2bf8c14edc176f0fe18ce9167ce7b9f22c2b8",
+          "sourceLocale": "en-us",
+          "sourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "en"
+        },
+        {
+          "id": "0f9f26aa659a1a43025ff3a9abd20abcefe787a8f09585e76e3c37d4021ca31f",
+          "section": "Bug Fixes",
+          "category": "bugfix",
+          "evidenceText": "Fixed missing images for While You Wait activities.",
+          "evidenceHash": "995fc13d2b129b3031aef7a59f18ee2352f093d5b52aeea464727929b6d2bc6f",
+          "sourceLocale": "en-us",
+          "sourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "en"
+        },
+        {
+          "id": "aa698472bf364ede438199219317adbcc5f3866d6e179f58545084a94e1823b8",
+          "section": "Bug Fixes",
+          "category": "bugfix",
+          "evidenceText": "Corrected the Drive reward display so signature customization appears at the fourth checkpoint rather than the first.",
+          "evidenceHash": "4b59877e3023835e5e10d27a22cd8d49876289e1a5ccb246c82a54545ed7b952",
+          "sourceLocale": "en-us",
+          "sourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "en"
+        },
+        {
+          "id": "ee9b358d46ce68c1f337d248fb3842b9b3bb837c7dde06ff412d3f7cf7d1f728",
+          "section": "Bug Fixes",
+          "category": "bugfix",
+          "evidenceText": "Removed the persistent New indicator from the 2-2-2 Competitive information button.",
+          "evidenceHash": "89ebef14b19c33ddf04796f5184f4ad50d2c44e4f3918c6cbf69b8111fa96175",
+          "sourceLocale": "en-us",
+          "sourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "en"
+        },
+        {
+          "id": "753863f2b56e1dc6a0716f237912161b0fc4e1c103bd23f43167eaad3f7befaf",
+          "section": "Bug Fixes",
+          "category": "bugfix",
+          "evidenceText": "Corrected Hudson's portrait in the Endorsement menu.",
+          "evidenceHash": "b47030db29b74420c67a871d8ca74102b50e020410e33c9d3676ff99e25180b6",
+          "sourceLocale": "en-us",
+          "sourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "en"
+        },
+        {
+          "id": "a4be2c10d636b5c95aea1619e8ac93b57655f5f29f02505ae1e10e96b2235e79",
+          "section": "Bug Fixes",
+          "category": "bugfix",
+          "evidenceText": "Restored slipperiness on the rocks around the platform on Workshop Island, ensuring players can no longer stand on them.",
+          "evidenceHash": "4b19a0edde65fef840b76595e514eb6ee6491f2aebd84203226e2321b74cf1a9",
+          "sourceLocale": "en-us",
+          "sourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "en"
+        },
+        {
+          "id": "19089c96fa5097906c1abdcde29615c83cb03bb1cf96c44c491b9d666e53f72a",
+          "section": "Bug Fixes",
+          "category": "bugfix",
+          "evidenceText": "Fixed a bug where Sojourn's Railgun Charged Shot and Doctrine's Infused Eternal Scepter shots would clip the environment more often than intended.",
+          "evidenceHash": "311b5440a6d94ae943827c41b3395c9dc676ecdb968ac40a568621c83709d9da",
+          "sourceLocale": "en-us",
+          "sourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "en"
+        },
+        {
+          "id": "82cfa04c85e1995a2921023b84fdc43903035cf433650cf3d89bd4278a61d994",
+          "section": "Bug Fixes",
+          "category": "bugfix",
+          "evidenceText": "Fixed a bug where Hudson could earn absurd amounts of damage mitigated.",
+          "evidenceHash": "aec710d31aefb44665acbe02b1c3974f9142afcab3ff08d30f997ffe3f787d19",
+          "sourceLocale": "en-us",
+          "sourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "en"
+        },
+        {
+          "id": "327d287097843c1f7c1bfcd4fff533dc1acd027d28fa54791e8cb599c0a29d0e",
+          "section": "Bug Fixes",
+          "category": "bugfix",
+          "evidenceText": "Fixed a bug where Hudson could launch himself long distances with High Line.",
+          "evidenceHash": "a3223fced5db810016e964a217d6c40a921262d85e3456b622913e18440fe210",
+          "sourceLocale": "en-us",
+          "sourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "en"
+        },
+        {
+          "id": "57edb38fa4b4b983bfccf3c84b0a21fda588960f8ee8a3913c6e8d5f6d5779b2",
+          "section": "Bug Fixes",
+          "category": "bugfix",
+          "evidenceText": "Fixed a bug where Hudson could block Hazard's Downpour with Weatherproof without looking up.",
+          "evidenceHash": "ef2c917bc343665767e4535489d3a3eb9d1b647fdd5f31f81f88c82df9c79794",
+          "sourceLocale": "en-us",
+          "sourceUrl": "https://overwatch.blizzard.com/en-us/news/patch-notes/live/2026/12/#patch-2026-12-17",
+          "verificationStatus": "official-source",
+          "contentLanguage": "en"
+        }
+      ],
+      "review": [],
+      "excluded": [],
+      "coverage": {
+        "facts": 0,
+        "review": 0,
+        "directionPending": 0,
+        "excluded": 0
+      }
     }
   ],
   "officialHeroNames": [
