@@ -2,6 +2,11 @@
 name: Lightweight daily role ranks
 on:
   workflow_dispatch:
+    inputs:
+      audit_sources:
+        description: Verify original HTTP responses without replacing preserved daily observations
+        type: boolean
+        default: false
   schedule:
     - cron: '0 1 * * *' # 10:00 KST primary collection
     - cron: '0 7,13 * * *' # Two bounded catch-up opportunities; stored days make no statistics calls.
@@ -44,7 +49,11 @@ jobs:
         continue-on-error: true # Preserve successful grades and provider cooldown before failing below.
         env:
           RANKS_URL: ${{ vars.HOW_RANKS_URL }}
-        run: node scripts/collect-daily-ranks.js --apply --restore-url "$RANKS_URL"
+          AUDIT_SOURCES: ${{ inputs.audit_sources }}
+        run: |
+          args=()
+          if [ "$AUDIT_SOURCES" = 'true' ]; then args+=(--audit-sources); fi
+          node scripts/collect-daily-ranks.js --apply --restore-url "$RANKS_URL" "${args[@]}"
       - name: Preserve daily light archive and patch observations before deployment
         if: always() && !cancelled() && steps.restore.outcome == 'success' && (steps.collection.outcome == 'success' || steps.collection.outcome == 'failure')
         env:

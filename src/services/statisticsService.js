@@ -1,3 +1,4 @@
+import {statisticsHTTPAudit} from './statisticsAudit.js';
 import { normalizeStatistics, statisticsQuery, validateFilters,isCompositeDivision,divisionMembers } from '../models/statisticsModel.js';
 import {combineDivisionStatistics} from '../models/compositeStatisticsModel.js';
 import {originalProvenance,derivedProvenance} from '../models/statisticsProvenance.js';
@@ -59,8 +60,9 @@ export function createStatisticsService({ fetcher = globalThis.fetch, now = Date
           mapPerformanceEnd(trace,'normalized',{query:key,records:records.length,normalizationMs:(globalThis.performance?.now?.()??0)-normalizationStarted});
           const ageHeader = response.headers?.get('age');
           const age = ageHeader != null && /^\d+$/.test(ageHeader) ? Number(ageHeader) : 0;
+          const collection=await statisticsHTTPAudit(response,raw,records);
           const timestamp = now();
-          const result = { provenance:originalProvenance(filters),records, filters, fetchedAt: new Date(timestamp).toISOString(), expiresAt: timestamp + Math.max(60000, ttlMs - age * 1000), source: 'OverFast API', aggregateAt: null, patch: null, statisticsWindow: 'unverified-patch-window', cached: false, providerAgeSeconds: ageHeader != null && /^\d+$/.test(ageHeader) ? age : null, stale: false, error: '' };
+          const result = { provenance:originalProvenance(filters),collection,records, filters, fetchedAt: new Date(timestamp).toISOString(), expiresAt: timestamp + Math.max(60000, ttlMs - age * 1000), source: 'OverFast API', aggregateAt: null, patch: null, statisticsWindow: 'unverified-patch-window', cached: false, providerAgeSeconds: ageHeader != null && /^\d+$/.test(ageHeader) ? age : null, stale: false, error: '' };
           cache.set(key, result); failures.delete(key);
           return result;
         } catch (error) {

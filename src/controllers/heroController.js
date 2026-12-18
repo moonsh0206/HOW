@@ -11,7 +11,7 @@ export function createHeroController({ model, view, service, statisticsService, 
   function render() { view.render(model); onStateChange?.(); }
   async function loadDailyRanks(result, generation) {
     clearTimeout(rankTimer);
-    model.state.dailyRankArchive=null;model.state.dailyRankSnapshots=[];
+    model.state.dailyRankSnapshots=[];
     model.state.dailyRankStatus=result.stale?'stale-statistics':'loading';model.state.dailyRankError='';
     if(result.stale)return;
     try {
@@ -48,8 +48,8 @@ export function createHeroController({ model, view, service, statisticsService, 
     clearTimeout(statsTimer);
     const generation = ++statsGeneration;
     const filters = { ...model.state.statsFilters };
-    model.state.dailyRankArchive=null;model.state.dailyRankSnapshots=[];
-    model.state.statsStatus = 'loading'; model.state.statsError = ''; render();
+    model.state.dailyRankSnapshots=[];
+    model.state.statsStatus = 'loading'; model.state.statsError = ''; loadDailyRanks({stale:false},generation); render();
     try {
       const result = await statisticsService.getStatistics(filters);
       if (generation !== statsGeneration) return;

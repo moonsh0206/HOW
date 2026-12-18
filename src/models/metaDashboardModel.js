@@ -1,3 +1,4 @@
+import {retainedHotSelection} from './hotSelectionModel.js';
 import {recentTrendChanges} from '../domain/recentTrendChanges.js';
 import {DEFAULT_META_POLICY} from '../domain/metaPolicies.js';
 import {compareHowTier} from './heroModel.js';
@@ -23,7 +24,9 @@ export function dashboardSelection(model,role='all',metric='pickRate') {
   // Loading a different cohort never borrows these records.
   const current=state.statistics&&matches&&['ready','loading'].includes(state.statsStatus)&&!state.statistics.stale?state.statistics:null;
   const heroes=model.enrichedHeroes(),sorted=heroes.filter(h=>role==='all'||h.role===role).sort(compareHowTier);
-  const hot=hotTrend(heroes,current,state.previousSnapshot);
+  const currentHot=hotTrend(heroes,current,state.previousSnapshot);let hot=currentHot;
+  const retained=!hot.heroes.length?retainedHotSelection(state.dailyRankArchive,state.statsFilters,state.heroes):null;
+  if(retained?.heroes.length)hot={...hot,heroes:retained.heroes,retained:true,selectedAt:retained.selectedAt,currentAt:retained.selectedAt,previousAt:retained.previousAt,status:'retained'};
   let spotlight=hot.heroes[0]??null;
   let changes=new Map();
   if(current&&role!=='all'&&state.metaPolicy.version===DEFAULT_META_POLICY.version){
@@ -32,7 +35,7 @@ export function dashboardSelection(model,role='all',metric='pickRate') {
   }
   // HOT's full compatibility gate also governs the broader recent-change list.
   const deltas=[];
-  if(hot.available){
+  if(currentHot.available){
     const old=new Map(state.previousSnapshot.records.map(r=>[r.hero,r]));
     for(const hero of heroes){const previous=old.get(hero.key);if(statisticsNeedsReview(hero.statistics)||statisticsNeedsReview(previous))continue;
       for(const metric of ['winRate','pickRate','banRate'])if(rateStatus(previous,metric)==='available'&&rateStatus(hero.statistics,metric)==='available'){
@@ -42,10 +45,10 @@ export function dashboardSelection(model,role='all',metric='pickRate') {
     }
     deltas.sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)||a.hero.key.localeCompare(b.hero.key)||a.metric.localeCompare(b.metric));
   }
-  const trendChanges=recentTrendChanges(heroes,current,state.previousSnapshot);if(!spotlight&&trendChanges.length)spotlight=trendChanges[0].hero;
+  const trendChanges=recentTrendChanges(heroes,current,state.previousSnapshot);
   const rankDiagnostic=state.metaPolicy.version!==DEFAULT_META_POLICY.version?'policy-mismatch':state.dailyRankStatus&&state.dailyRankStatus!=='ready'?state.dailyRankStatus:rankChangeDiagnostic({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role,sorted});
-  const recentChangesStatus=deltas.length?'ready':state.statsStatus==='error'||state.snapshotStatus==='error'?'error':state.statsStatus==='loading'||state.snapshotStatus==='loading'?'loading':!hot.available||hot.usableHeroes===0?'insufficient':'unchanged';
-  return {heroes,sorted,current,rankDiagnostic,leaders:pickLeaders(current?heroes:[],metric),hot,spotlight,trendChanges,changes,deltas:deltas.slice(0,3),recentChangesStatus};
+  const recentChangesStatus=deltas.length?'ready':state.statsStatus==='error'||state.snapshotStatus==='error'?'error':state.statsStatus==='loading'||state.snapshotStatus==='loading'?'loading':!currentHot.available||currentHot.usableHeroes===0?'insufficient':'unchanged';
+  return {heroes,sorted,current,rankDiagnostic,leaders:pickLeaders(current?heroes:[],metric),hot,currentHot,spotlight,trendChanges,changes,deltas:deltas.slice(0,3),recentChangesStatus};
 }
 const dayKey=time=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(time));
 export function compatibleDashboardObservation(a,b,filters) {

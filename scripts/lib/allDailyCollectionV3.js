@@ -1,3 +1,4 @@
+import {metricIdentity,observationHash} from '../../src/services/statisticsAudit.js';
 import {DIVISIONS,RANK_ORDER,divisionMembers,statisticsQuery,DEFAULT_FILTERS} from '../../src/models/statisticsModel.js';
 import {appendDailyLight,emptyDailyLight,expandDailyLight,rosterId} from '../../src/models/dailyLightModel.js';
 import {combineDivisionStatistics} from '../../src/models/compositeStatisticsModel.js';
@@ -17,13 +18,15 @@ export async function collectAllDailyV3({service,heroes,previous,filters=DEFAULT
  const anchor=wideRows.length?Math.min(...wideRows.map(f=>Date.parse(f.collectedAt))):Infinity;
  const ready=row=>row?.date===reportDay&&row.policyId===RANK_POLICY_ID&&row.metaPolicyId===scorePolicyId()&&row.recommendationPolicyId===recommendationPolicyId()&&JSON.stringify(row.roster)===JSON.stringify(roster);
  async function preserve(current){
+  const previousFrame=light.frames.filter(f=>statisticsQuery(f.filters)===statisticsQuery(current.filters)&&Date.parse(f.collectedAt)<Date.parse(current.fetchedAt)).at(-1);
+  if(current.collection&&previousFrame){const old=previousFrame.components[0]?.collection;current={...current,collection:{...current.collection,sameRecordsAsPrevious:await observationHash(metricIdentity(expandDailyLight(previousFrame).records))===current.collection.recordsHash,sameResponseAsPrevious:old?.responseHash?old.responseHash===current.collection.responseHash:null,comparedObservationId:previousFrame.id}};}
   const existed=light.frames.some(f=>f.id===statisticsQuery(current.filters)+'|'+current.fetchedAt);light=appendDailyLight(light,current,heroes,{now:now()});observations+=Number(!existed);
   const key=statisticsQuery(current.filters),old=cohorts.get(key);
   // Daily positions retain the first valid classified observation of this reporting day.
   if(!ready(old)) {cohorts.set(key,buildRankFrame({heroes,current,previous:old}));updated++;}
   if(!existed||!ready(old))await saveArchive({schemaVersion:1,generatedAt:new Date(now()).toISOString(),cohorts:[...cohorts.values()],daily:light});
  }
- const cooldown=Math.max(-Infinity,...attempts.filter(a=>a.kind==='daily-wide'&&a.region===base.region).map(a=>Date.parse(a.retryAt)).filter(Number.isFinite));
+ const cooldown=Math.max(-Infinity,...attempts.filter(a=>a.kind?.startsWith('daily-wide')&&a.region===base.region).map(a=>Date.parse(a.retryAt)).filter(Number.isFinite));
  let blockedUntil=cooldown>at?cooldown:null;
  for(const division of DAILY_ORIGINAL_DIVISIONS){
   const scoped={...base,division},prior=rows.filter(f=>f.filters.division===division&&Date.parse(f.collectedAt)>=anchor-OBSERVATION_TOLERANCE_MS).sort((a,b)=>b.collectedAt.localeCompare(a.collectedAt))[0];

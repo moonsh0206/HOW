@@ -36,7 +36,7 @@ test('graph-only rank guards rapid replies without changing shared filters or re
 });
 test('chart shows one actual day as dots only, connects actual observations across incompatible windows, exposes keyboard collection timestamps',()=>{
  const dom=new JSDOM('<main></main>'),old=globalThis.document;globalThis.document=dom.window.document;
- try{const point={day:'2026-11-19',time:Date.parse('2026-11-19T01:00:00Z'),observedAt:'2026-11-19T01:00:00Z',value:52.1234,count:15,targetCount:15};const single=dashboardHistoryChart({available:false,series:[{role:'tank',points:[point]}]});assert.equal(single.querySelectorAll('circle[tabindex="0"]').length,1);assert(single.querySelector('circle').getAttribute('aria-label').includes('52.12%'));assert(!single.querySelector('path').getAttribute('d').includes('L'));
+ try{const point={day:'2026-11-19',time:Date.parse('2026-11-19T01:00:00Z'),observedAt:'2026-11-19T01:00:00Z',value:52.1234,count:15,targetCount:15};const single=dashboardHistoryChart({available:false,series:[{role:'tank',points:[point]}]});assert.equal(single.querySelectorAll('svg[tabindex="0"]').length,1);assert(single.querySelector('circle').getAttribute('aria-label').includes('52.12%'));assert(!single.querySelector('path').getAttribute('d').includes('L'));
  const multi=dashboardHistoryChart({available:true,series:[{role:'tank',points:[{...point,day:'2026-11-18'}, {...point,connectPrevious:false}]}]});assert.equal((multi.querySelector('path').getAttribute('d').match(/M/g)??[]).length,1);assert.match(multi.querySelector('path').getAttribute('d'),/L/);
  }finally{dom.window.close();globalThis.document=old;}
 });
@@ -88,38 +88,23 @@ test('role history omits missing attack observations and updates the selected se
  }finally{dom.window.close();globalThis.document=old;}
 });
 
-test('dashboard history endpoint values are outside the reveal clip and latest roles remain distinct',()=>{
+test('one shared cursor exposes all latest role values without permanent numeric clutter',()=>{
  const dom=new JSDOM(),old=globalThis.document;globalThis.document=dom.window.document;
- try{const series=['tank','damage','support'].map((role,i)=>({role,points:[{day:'2026-12-07',value:48.7+i*.1,time:1,count:10},{day:'2026-12-13',value:48.6+i*.1,time:2,count:10}]}));const chart=dashboardHistoryChart({series});const svg=chart.querySelector('svg');const labels=[...svg.querySelectorAll('.dashboard-point-value')];assert.equal(labels.length,6);assert(labels.every(el=>!el.closest('[clip-path]')));const latest=labels.filter(el=>Number(el.dataset.x)===480);assert.equal(latest.filter(el=>el.getAttribute('visibility')==='visible').length,3);assert.equal(new Set(latest.map(el=>el.getAttribute('y'))).size,3);}
- finally{globalThis.document=old;dom.window.close();}
+ try{const series=['tank','damage','support'].map((role,i)=>({role,points:[{day:'2026-12-07',value:48.7+i*.1,time:1,count:10},{day:'2026-12-13',value:48.6+i*.1,time:2,count:10}]}));const chart=dashboardHistoryChart({series}),svg=chart.querySelector('svg');assert.equal(chart.querySelectorAll('.dashboard-point-value').length,0);assert.equal(chart.querySelectorAll('.dashboard-history-area').length,0);svg.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'End'}));assert.equal(chart.querySelector('output').hidden,false);assert.equal(chart.querySelectorAll('.dashboard-tooltip-row').length,3);assert.equal(chart.querySelectorAll('.dashboard-dot.is-selected').length,3);assert(chart.querySelector('output').textContent.includes('48.60%'));assert.equal(chart.dataset.selectedDay,'2026-12-13');}finally{globalThis.document=old;dom.window.close();}
 });
 
 test('irregular observation dates have equal horizontal spacing and retain actual day labels',()=>{
  const dom=new JSDOM(),old=globalThis.document;globalThis.document=dom.window.document;
- try{const days=['2026-12-07','2026-12-08','2026-12-09','2026-12-13'];const chart=dashboardHistoryChart({series:[{role:'damage',points:days.map((day,i)=>({day,value:49+i*.1,time:i,count:10}))}]});const dots=[...chart.querySelectorAll('.dashboard-dot')];assert.deepEqual(dots.map(d=>d.dataset.day),days);const xs=dots.map(d=>Number(d.getAttribute('cx')));assert.equal(xs[0],dashboardPlotLayout(510,220).left);assert.equal(xs.at(-1),480);for(let i=2;i<xs.length;i++)assert(Math.abs((xs[i]-xs[i-1])-(xs[1]-xs[0]))<1e-8);}
+ try{const days=['2026-12-07','2026-12-08','2026-12-09','2026-12-13'];const chart=dashboardHistoryChart({series:[{role:'damage',points:days.map((day,i)=>({day,value:49+i*.1,time:i,count:10}))}]});const dots=[...chart.querySelectorAll('.dashboard-dot')];assert.deepEqual(dots.map(d=>d.dataset.day),days);const xs=dots.map(d=>Number(d.getAttribute('cx')));assert.equal(xs[0],dashboardPlotLayout(510,220).left);assert.equal(xs.at(-1),dashboardPlotLayout(510,220).right);for(let i=2;i<xs.length;i++)assert(Math.abs((xs[i]-xs[i-1])-(xs[1]-xs[0]))<1e-8);}
  finally{globalThis.document=old;dom.window.close();}
 });
 
-test('first observation labels stay beyond Y-axis values at desktop and mobile scales',()=>{
+test('axis gutter and all six actual date labels survive mobile and desktop resizing',()=>{
  const dom=new JSDOM(),old=globalThis.document;globalThis.document=dom.window.document;
- try{
- const series=['tank','damage','support'].map((role,i)=>({role,points:[{day:'2026-12-07',value:50+i*.1,time:1,count:10},{day:'2026-12-13',value:50+i*.1,time:2,count:10}]}));
- for(const width of [280,350,600,1200]){
- const svg=dashboardHistoryChart({series}).querySelector('svg'),height=width*220/510;
- syncDashboardTextScale(svg,width,height);
- const labelsOf=svg=>[...svg.querySelectorAll('.dashboard-point-value')];
- const first=labelsOf(svg).filter(el=>Number(el.dataset.x)===Math.min(...labelsOf(svg).map(l=>Number(l.dataset.x))));
- assert.equal(first.filter(el=>el.getAttribute('visibility')==='visible').length,3);
- for(const el of first)assert(Number(el.getAttribute('x'))*width/510-25>=58*width/510+9.99);
- }
- }finally{dom.window.close();globalThis.document=old;}
+ try{const series=['tank','damage','support'].map((role,i)=>({role,points:[13,14,15,16,17,18].map(d=>({day:'2026-12-'+d,value:50+i*.1,time:d,count:10}))}));for(const width of [280,350,600,1200]){const chart=dashboardHistoryChart({series}),svg=chart.querySelector('svg');syncDashboardTextScale(svg,width,width*220/510);assert.equal(svg.querySelectorAll('[data-observation-day]').length,6);assert(svg.querySelector('[data-observation-day="2026-12-17"]'));const axis=Number(svg.querySelector('.dashboard-axis-value').getAttribute('x')),first=Number(svg.querySelector('.dashboard-dot').getAttribute('cx'));assert((first-axis)*width/510>=15.9);svg.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Home'}));assert.equal(chart.querySelectorAll('.dashboard-dot.is-selected').length,3);assert(Number.parseFloat(chart.querySelector('output').style.left)>=0);}}finally{globalThis.document=old;dom.window.close();}
 });
-test('dense thirty-day plots reserve all first and latest role labels before interior values',()=>{
+
+test('thirty-day input keeps at most six real observation days without changing source points',()=>{
  const dom=new JSDOM(),old=globalThis.document;globalThis.document=dom.window.document;
- try{for(const width of [280,600]){
- const series=['tank','damage','support'].map((role,i)=>({role,points:Array.from({length:30},(_,d)=>({day:'2026-11-'+String(d+1).padStart(2,'0'),value:50+i*.1,time:d,count:10}))}));
- const svg=dashboardHistoryChart({series}).querySelector('svg');syncDashboardTextScale(svg,width,width*220/510);
- const labels=[...svg.querySelectorAll('.dashboard-point-value')],xs=labels.map(el=>Number(el.dataset.x));
- for(const x of [Math.min(...xs),Math.max(...xs)])assert.equal(labels.filter(el=>Number(el.dataset.x)===x&&el.getAttribute('visibility')==='visible').length,3);
- }}finally{dom.window.close();globalThis.document=old;}
+ try{const series=['tank','damage','support'].map(role=>({role,points:Array.from({length:30},(_,d)=>({day:'2026-11-'+String(d+1).padStart(2,'0'),value:50,time:d,count:10}))})),before=JSON.stringify(series),chart=dashboardHistoryChart({series});assert.equal(chart.querySelectorAll('[data-observation-day]').length,6);assert.equal(chart.querySelectorAll('.dashboard-dot').length,18);chart.querySelector('svg').dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Home'}));assert.equal(chart.dataset.selectedDay,'2026-11-25');assert.equal(JSON.stringify(series),before);}finally{globalThis.document=old;dom.window.close();}
 });

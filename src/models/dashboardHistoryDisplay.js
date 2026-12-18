@@ -22,7 +22,7 @@ export function dashboardHistoryDisplay(history,current,heroes,filters,{days=7,n
    }
   }
  }
- const times=[...new Set(series.flatMap(s=>s.points.filter(p=>Number.isFinite(p.value)).map(p=>p.time)))].sort((a,b)=>a-b).slice(-6),shown=new Set(times);
- for(const s of series){let previousIndex=-1;const original=s.points;s.points=original.flatMap((p,i)=>{if(!shown.has(p.time))return [];const connectPrevious=previousIndex>=0&&p.connectPrevious&&original.slice(previousIndex+1,i+1).every(v=>v.connectPrevious&&Number.isFinite(v.value));previousIndex=i;return [{...p,connectPrevious}];});}
+ const dates=[...new Set(series.flatMap(s=>s.points.filter(p=>Number.isFinite(p.value)).map(p=>p.day)))].sort().slice(-6),shown=new Set(dates),times=series.flatMap(s=>s.points.filter(p=>shown.has(p.day)&&Number.isFinite(p.value)).map(p=>p.time)).sort((a,b)=>a-b);
+ for(const s of series){let previousIndex=-1;const original=s.points;s.points=original.flatMap((p,i)=>{if(!shown.has(p.day))return [];const connectPrevious=previousIndex>=0&&p.connectPrevious&&original.slice(previousIndex+1,i+1).every(v=>v.connectPrevious&&Number.isFinite(v.value));previousIndex=i;return [{...p,connectPrevious}];});}
  return {...history,series,available:series.some(s=>s.points.filter(p=>Number.isFinite(p.value)).length>=2),latestAt:times.length?new Date(times.at(-1)).toISOString():null};
 }

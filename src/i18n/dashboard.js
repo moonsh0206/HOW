@@ -1,4 +1,5 @@
 const messages={
+ 'dashboard.graphKeyboard':['← → 키로 관측일 선택 · Home/End 처음/마지막 · Esc 닫기','Use ← → to select dates, Home/End for first/last, Esc to dismiss','← →で観測日を選択、Home/Endで最初/最後、Escで閉じる'],
  'rank.commonHeroes':['공통 영웅 순위 기준','Common-hero positions','共通ヒーローの順位基準'],
  'rank.crossPatch':['패치 전후 관측 비교 · 패치 효과를 의미하지 않음','Cross-patch observations, not a patch effect','パッチ前後の観測比較・パッチ効果ではありません'],
  'live.elapsed':['시즌 시작 {days}:{hours}:{minutes}:{seconds}','Season live {days}:{hours}:{minutes}:{seconds}','シーズン開始 {days}:{hours}:{minutes}:{seconds}'],

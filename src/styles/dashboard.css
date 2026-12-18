@@ -255,9 +255,21 @@ html.how-page-transition{overflow-x:clip;overflow-anchor:none}
 }
 
 /* Trend chart polish: restrained role-colored area and collision-aware values. */
-.dashboard-history-chart svg .dashboard-point-value{font-size:11px;font-weight:650;stroke:var(--surface-card);stroke-width:2.4px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
-.dashboard-history-chart svg .dashboard-value-tank{fill:#55A8F6}
-.dashboard-history-chart svg .dashboard-value-damage{fill:#F2A448}
-.dashboard-history-chart svg .dashboard-value-support{fill:#57C4A3}
 .dashboard-history-area{pointer-events:none}
 .dashboard-history-chart:not(.is-filtered) .dashboard-history-area{opacity:.55}
+/* Quiet analytical history: observed vertices stay available to one shared cursor. */
+.dashboard-history-chart .dashboard-line{stroke-width:1.35;stroke-dasharray:none;filter:none;opacity:.94;vector-effect:non-scaling-stroke}
+.dashboard-history-chart .dashboard-gridline{stroke:color-mix(in srgb,var(--text-secondary) 14%,transparent);stroke-width:.65;stroke-dasharray:none;vector-effect:non-scaling-stroke}
+.dashboard-history-chart .dashboard-dot{opacity:0;pointer-events:none;transition:opacity 120ms;stroke:var(--surface-card);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.dashboard-history-chart .dashboard-dot.is-selected{opacity:1}
+.dashboard-history-chart svg{touch-action:pan-y;outline-offset:3px}
+.dashboard-history-chart svg:focus-visible{outline:1px solid var(--orange);border-radius:4px}
+.dashboard-cursor{pointer-events:none;transition:transform 120ms ease-out}
+.dashboard-cursor line{stroke:var(--text-secondary);stroke-opacity:.4;stroke-width:1;vector-effect:non-scaling-stroke}
+.dashboard-history-chart .dashboard-history-tooltip{top:12px;right:auto;width:174px;max-width:calc(100% - 16px);padding:10px 12px;background:#101a28f5;border-color:var(--border-subtle);border-radius:7px;font-size:12px;line-height:1.6;box-shadow:0 6px 20px #0002;transition:left 120ms ease-out}
+.dashboard-history-tooltip[hidden]{display:none}
+.dashboard-history-tooltip>strong{display:block;margin-bottom:5px;color:var(--text);font-size:11px;font-weight:650;letter-spacing:.04em}
+.dashboard-tooltip-row{display:flex;align-items:center;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+.dashboard-tooltip-row>span:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:7px;background:currentColor}
+.dashboard-tooltip-row b{color:var(--text);font-weight:600}
+@media(prefers-reduced-motion:reduce){.dashboard-cursor,.dashboard-history-chart .dashboard-dot,.dashboard-history-chart .dashboard-history-tooltip{transition:none}}
