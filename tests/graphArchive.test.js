@@ -75,7 +75,7 @@ test('all publishers restore durable history and share lock; permanent write pre
   assert(JSON.stringify(workflow).includes('node scripts/graph-archive.js restore'));
  }
  const graph=YAML.parse(await readFile('.github/workflows/graph-snapshots.yml','utf8')),steps=graph.jobs.publish.steps;
- assert.equal(graph.jobs.publish.if,"github.ref == 'refs/heads/main'");assert.doesNotMatch(JSON.stringify(graph),/HOW_GRAPH_ARCHIVE_ENABLED|HOW_RANKS_ENABLED/);assert.equal(graph.on.schedule[0].cron,'17 * * * *');
+ assert.equal(graph.jobs.publish.if,"github.ref == 'refs/heads/main'");assert.doesNotMatch(JSON.stringify(graph),/HOW_GRAPH_ARCHIVE_ENABLED|HOW_RANKS_ENABLED/);assert.equal(graph.on.schedule[0].cron,'27 * * * *');
  const persist=steps.findIndex(s=>s.run?.includes('persist --apply')),deploy=steps.findIndex(s=>s.id==='deployment'),verify=steps.findIndex(s=>s.run?.includes('verify-public'));
  assert(persist<deploy&&verify>deploy);assert.deepEqual(steps.filter(s=>s['continue-on-error']).map(s=>s.id),['collection']);
  const failGate=steps.findIndex(s=>s.if==="steps.collection.outcome == 'failure'"&&s.run==='exit 1');assert(failGate>persist&&failGate<deploy);

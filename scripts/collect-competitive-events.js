@@ -3,7 +3,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {JSDOM} from 'jsdom';
-import {extractOfficialAnnouncements} from './lib/officialPatchParser.js';
+import {extractOfficialAnnouncements,livePatchBlocks} from './lib/officialPatchParser.js';
 const base='https://overwatch.blizzard.com',patchURL=base+'/en-us/news/patch-notes/live/',homeURL=base+'/en-us/';
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const clean=value=>value.replace(/\s+/g,' ').trim();
@@ -18,7 +18,7 @@ async function atomic(file,data){await fs.mkdir(path.dirname(file),{recursive:tr
 export function inspectCompetitiveSeason(html,previous){
  const announcements=extractOfficialAnnouncements(html,{locale:'en-us',sourceUrl:patchURL}),dom=new JSDOM(html);
  try{for(const entry of announcements.sort((a,b)=>b.publishedDate.localeCompare(a.publishedDate))){
-  const block=dom.window.document.getElementById(entry.patchId)?.parentElement;
+  const block=livePatchBlocks(dom.window.document).find(block=>block.querySelector(':scope > .anchor[id]')?.id===entry.patchId);
   const heading=[...(block?.querySelectorAll('.PatchNotes-sectionTitle')??[])].map(h=>clean(h.textContent)).find(t=>/^Season\s+\d+\s*[:–-]/i.test(t));
   if(heading)return {seasonNumber:Number(heading.match(/Season\s+(\d+)/i)[1]),startDate:entry.publishedDate,sourceUrl:entry.sourceUrl,sourceHash:hash(heading+'|'+entry.publishedDate)};
  }
@@ -90,4 +90,4 @@ export async function collectCompetitiveEvents({file='public/data/how-live-event
  }catch(error){return {changed:false,status:'preserved-on-error',error:error.message};}
  finally{if(apply)await atomic(stateFile,state);}
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const r=await collectCompetitiveEvents({apply:process.argv.includes('--apply')});console.log(JSON.stringify(r,null,2));if(process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'changed='+r.changed+'\n');}
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const r=await collectCompetitiveEvents({apply:process.argv.includes('--apply')});console.log(JSON.stringify(r,null,2));await atomic('.artifacts/competitive-event-collection-report.json',{checkedAt:new Date().toISOString(),...r});if(r.status==='preserved-on-error')process.exitCode=1;if(process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'changed='+r.changed+'\n');}

@@ -2,7 +2,7 @@
 name: Preserve and publish graph observations
 on:
   schedule:
-    - cron: '17 * * * *' # v3 patch D+1/7/14 only; daily lightweight collection belongs to daily-ranks.
+    - cron: '27 * * * *' # v3 patch D+1/7/14 only; daily lightweight collection belongs to daily-ranks.
   workflow_dispatch:
     inputs:
       bootstrap:

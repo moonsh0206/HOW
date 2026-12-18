@@ -37,4 +37,4 @@ export async function collectShop({file='public/data/shop/overwatch.json',stateF
  }catch(error){return {changed:false,status:'cached-on-error',error:error.message};}
  finally{if(apply)await atomic(stateFile,state);}
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const report=await collectShop({apply:process.argv.includes('--apply')});console.log(JSON.stringify(report,null,2));if(process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'changed='+report.changed+'\n');}
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const report=await collectShop({apply:process.argv.includes('--apply')});console.log(JSON.stringify(report,null,2));await atomic('.artifacts/shop-collection-report.json',{checkedAt:new Date().toISOString(),...report});if(report.status==='cached-on-error')process.exitCode=1;if(process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'changed='+report.changed+'\n');}

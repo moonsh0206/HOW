@@ -40,7 +40,7 @@ jobs:
           HOW_PUBLIC_PATCH_URL: ${{ vars.HOW_PUBLIC_PATCH_URL }}
         run: node scripts/prepare-official-patch-update.js
       - uses: actions/cache/save@v4
-        if: always()
+        if: always() && hashFiles('.artifacts/official-patch-http-state.json') != ''
         with:
           path: .artifacts/official-patch-http-state.json
           key: official-patch-http-${{ github.run_id }}-${{ github.run_attempt }}

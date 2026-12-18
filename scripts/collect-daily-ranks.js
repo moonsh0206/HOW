@@ -1,6 +1,6 @@
 import {normalizeOfficialPatches} from '../src/models/officialPatchModel.js';
 // No remote side effects. Rates are kept only in the bounded HOT store or patch milestones.
-import {readFile,mkdir,open,unlink,writeFile} from 'node:fs/promises';
+import {readFile,mkdir,open,unlink,writeFile,appendFile} from 'node:fs/promises';
 import {restorePublishedRanks,writeRankArchive} from './lib/rankFiles.js';
 import {createStatisticsService} from '../src/services/statisticsService.js';
 import {createOverfastService} from '../src/services/heroService.js';
@@ -23,14 +23,14 @@ else{
    else{
     const ledger='node_modules/.cache/how-adaptive-attempts.json';let attempts=[];try{attempts=JSON.parse(await readFile(ledger,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
     const saveAttempts=async rows=>{await mkdir('node_modules/.cache',{recursive:true});await writeFile(ledger,JSON.stringify(rows)+'\n');};
-    const result=await collectAllDailyV3({service,heroes,previous,attempts,saveAttempts});archive=result.archive;if(result.failedAll)process.exitCode=1;const report={mode:'v3-all-grades',daily:{reason:result.reason,updated:result.updated,observations:result.observations,plannedRequests:result.requests,failures:result.failures},patch:{updated:0,reason:'not-due'}};
+    const result=await collectAllDailyV3({service,heroes,previous,attempts,saveAttempts,saveArchive:checkpoint=>writeRankArchive(file,checkpoint)});archive=result.archive;if(result.failedAll)process.exitCode=1;const report={mode:'v3-all-grades',daily:{complete:result.complete,missing:result.missing,reason:result.reason,updated:result.updated,observations:result.observations,plannedRequests:result.requests,failures:result.failures},patch:{updated:0,reason:'not-due'}};
     {
      const notes=normalizeOfficialPatches(JSON.parse(await readFile('public/data/patches/notes.json','utf8')));
      let patchLock;try{patchLock=await open('public/data/snapshots/snapshot-collector.lock','wx');report.patch=await collectPatchV3({root:'public/data/snapshots',events:officialPatchEvents(notes,PATCH_CATALOG),service,heroes,dryRun:false,attempts,saveAttempts});if(report.patch.updated)await deriveRoleMeans({apply:true});}
      catch(error){report.patch={updated:0,reason:'failed',error:error.message};console.log('::warning title=Patch observation withheld::'+error.message);}
      finally{if(patchLock){await patchLock.close();await unlink('public/data/snapshots/snapshot-collector.lock');}}
     }
-    await mkdir('.artifacts',{recursive:true});await writeFile('.artifacts/data-collection-v3.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+    await mkdir('.artifacts',{recursive:true});await writeFile('.artifacts/data-collection-v3.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));if(process.env.GITHUB_OUTPUT)await appendFile(process.env.GITHUB_OUTPUT,`complete=${result.complete}\nmissing=${result.missing.join(',')}\n`);
    }
   }
   if(JSON.stringify(archive)!==JSON.stringify(JSON.parse(await readFile(file,'utf8'))))await writeRankArchive(file,archive);

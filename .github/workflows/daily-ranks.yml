@@ -109,3 +109,9 @@ jobs:
           path: .artifacts/data-collection-v3.json
           if-no-files-found: ignore
           retention-days: 14
+
+      - name: Report incomplete reporting day after preserving and publishing healthy grades
+        if: always() && steps.collection.outcome == 'success' && steps.collection.outputs.complete == 'false'
+        run: |
+          echo "::error::Incomplete reporting day; missing ${{ steps.collection.outputs.missing }}. Original successes preserved; bounded scheduled repair remains enabled."
+          exit 1

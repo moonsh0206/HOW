@@ -23,7 +23,7 @@ export async function prepareOfficialPatchUpdate({target=resolve('public/data/pa
   if(output)await fs.appendFile(output,`changed=${result.publicationRequired}\narchive_changed=${changed}\ncandidate_digest=${result.candidateDigest}\npending=${collection.pendingChanges+(collection.pendingSystemChanges??0)}\n`);
   return result;
  }catch(error){
-  await fs.writeFile(report,JSON.stringify({checkedAt:new Date().toISOString(),status:'failed',changed:false,error:error.message},null,2)+'\n');throw error;
+  await fs.writeFile(report,JSON.stringify({checkedAt:new Date().toISOString(),status:'failed',changed:false,error:error.message,sourceErrors:error.sourceErrors??[],sourceDiagnostics:error.sourceDiagnostics??[]},null,2)+'\n');throw error;
  }finally{if(owned)await fs.unlink(stage);if(lock){await lock.close();await fs.unlink(target+'.update.lock');}}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){

@@ -18,7 +18,7 @@ jobs:
       actions: read
       contents: write
     outputs:
-      changed: ${{ steps.collect.outputs.changed }}
+      changed: ${{ steps.publication.outputs.needed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -27,6 +27,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - run: npm ci
       - uses: actions/cache/restore@v4
         with:
           path: .artifacts/shop-http-state.json
@@ -35,31 +36,32 @@ jobs:
       - name: Collect independent shop feed
         id: collect
         run: node scripts/collect-shop.js --apply
+      - name: Recover missing publication without re-collecting data
+        id: publication
+        run: node scripts/feed-publication-needed.js shop/overwatch.json
       - uses: actions/cache/save@v4
-        if: always()
+        if: always() && hashFiles('.artifacts/shop-http-state.json') != ''
         with:
           path: .artifacts/shop-http-state.json
           key: shop-http-${{ github.run_id }}
-      - run: npm ci
-        if: steps.collect.outputs.changed == 'true'
       - run: npm test
-        if: steps.collect.outputs.changed == 'true'
+        if: steps.publication.outputs.needed == 'true'
       - name: Restore existing graph data
-        if: steps.collect.outputs.changed == 'true'
+        if: steps.publication.outputs.needed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/graph-archive.js restore
       - name: Restore existing ranks
-        if: steps.collect.outputs.changed == 'true'
+        if: steps.publication.outputs.needed == 'true'
         env:
           RANKS_URL: ${{ vars.HOW_RANKS_URL }}
         run: node scripts/collect-daily-ranks.js --apply --restore-only --restore-url "$RANKS_URL"
       - run: npm run build
-        if: steps.collect.outputs.changed == 'true'
+        if: steps.publication.outputs.needed == 'true'
         env:
           VITE_BASE_PATH: /HOW/
       - run: npm run verify:pages
-        if: steps.collect.outputs.changed == 'true'
+        if: steps.publication.outputs.needed == 'true'
         env:
           VITE_BASE_PATH: /HOW/
       - name: Publish only the tested shop JSON
@@ -73,14 +75,22 @@ jobs:
           git commit -m 'Update Battle.net shop observation'
           git push origin HEAD:main
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
-        if: steps.collect.outputs.changed == 'true'
+        if: steps.publication.outputs.needed == 'true'
         with:
           path: dist
       - name: Confirm Pages artifact visibility before deployment
-        if: steps.collect.outputs.changed == 'true'
+        if: steps.publication.outputs.needed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/wait-pages-artifact.js
+      - name: Retain source diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shop-collection-report
+          path: .artifacts/shop-collection-report.json
+          include-hidden-files: true
+          if-no-files-found: warn
   deploy:
     needs: update
     if: needs.update.outputs.changed == 'true'

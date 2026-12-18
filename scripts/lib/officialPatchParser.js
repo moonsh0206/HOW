@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {parsePatchFact} from './patchChangeRules.js';
 export const digest=text=>createHash('sha256').update(text).digest('hex');
 const clean=text=>text.replace(/\s+/g,' ').trim();
+export const livePatchBlocks=doc=>[...doc.querySelectorAll('.PatchNotes-patch.PatchNotes-live')].filter(block=>!/^(?:Technical Test Notes|테크니컬 테스트|기술 테스트|技術テスト)/i.test(clean(block.querySelector('.PatchNotes-patchTitle')?.textContent??'')));
 export function classifyPatchChange(text){
  if((text.match(/에서|\bfrom\b/gi)??[]).length>1)return {before:null,after:null,unit:null,changeType:'adjustment'};
  const pair=/([\d.]+)(초|%|발|도|미터)?에서\s*([\d.]+)(초|%|발|도|미터)?(?:으)?로/.exec(text)??/from\s+([\d.]+)(%|\sseconds?)?\s+to\s+([\d.]+)(%|\sseconds?)?/i.exec(text);
@@ -14,7 +15,7 @@ export function classifyPatchChange(text){
  return {before,after,unit,changeType};
 }
 export function extractOfficialPatches(html,{locale,sourceUrl,heroes}){
- const doc=new JSDOM(html).window.document,blocks=[...doc.querySelectorAll('.PatchNotes-patch.PatchNotes-live')];
+ const doc=new JSDOM(html).window.document,blocks=livePatchBlocks(doc);
  if(!blocks.length)throw new Error('공식 HTML 패치 구조를 찾지 못했습니다. 기존 자료를 보존합니다.');
  const names=new Map(heroes.map(h=>[locale==='ko-kr'?h.name:h.nameEn,h.key]).filter(([name])=>name));
  const patches=blocks.map(block=>{
@@ -83,7 +84,7 @@ export function extractOfficialPatches(html,{locale,sourceUrl,heroes}){
 
 // Announcement identity is independently readable even when detailed section parsing fails.
 export function extractOfficialAnnouncements(html,{locale,sourceUrl}){
- const doc=new JSDOM(html).window.document,blocks=[...doc.querySelectorAll('.PatchNotes-patch.PatchNotes-live')];
+ const doc=new JSDOM(html).window.document,blocks=livePatchBlocks(doc);
  if(!blocks.length)throw Error('Official announcement structure unavailable');
  const seen=new Set();return blocks.map(block=>{
   const patchId=block.querySelector(':scope > .anchor[id]')?.id,officialTitle=clean(block.querySelector('.PatchNotes-patchTitle')?.textContent??'');
