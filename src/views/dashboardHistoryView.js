@@ -120,9 +120,9 @@ export function dashboardHistoryChart(data,role='all'){
  return root;
 }
 export function animateDashboardHistory(root){
- const svg=root?.querySelector('svg');if(svg?.isConnected){const rect=svg.getBoundingClientRect();syncDashboardTextScale(svg,rect.width,rect.height);}
+ const svg=root?.querySelector('svg');if(svg?.isConnected){textObserver?.observe(svg);const rect=svg.getBoundingClientRect();syncDashboardTextScale(svg,rect.width,rect.height);}
  if(!root?.isConnected||root.closest('[hidden]')||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return ()=>{};
  const animations=[];
  try{const rise=root.querySelector('[data-dashboard-rise]');if(rise?.animate)animations.push(rise.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],{duration:580,easing:'cubic-bezier(0.22, 1, 0.36, 1)',fill:'backwards'}));}catch{}
- return ()=>{animations.forEach(a=>a.cancel());textObserver?.unobserve(svg);root.clearHistorySelection?.();};
+ return ()=>{animations.forEach(a=>a.cancel());if(svg)textObserver?.unobserve(svg);root.clearHistorySelection?.();};
 }

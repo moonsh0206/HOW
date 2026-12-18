@@ -16,6 +16,13 @@ import { createRoutingController } from '../src/controllers/routingController.js
 import { createHeroController } from '../src/controllers/heroController.js';
 import { createHeroView } from '../src/views/heroView.js';
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
+async function waitFor(condition){
+ for(let attempt=0;attempt<100;attempt++){
+  if(condition())return;
+  await new Promise(resolve=>setTimeout(resolve,10));
+ }
+ assert.fail('Timed out waiting for map statistics');
+}
 const rawMaps=[{key:'busan',name:'Busan',uses:['standard'],gamemodes:['control']},{key:'kings-row',name:"King's Row",uses:['standard','stadium'],gamemodes:['hybrid']}];
 
 test('maps: strict verified keys, standard competitive modes and exact query keys',()=>{
@@ -80,7 +87,7 @@ test('detail map integration: only overview, selection event, favorite and all-m
   router=createRoutingController({model,mapStatisticsController:maps,detailView:createHeroDetailView(),detailService:{async getHero(){return{detail:normalizeHeroDetail(fixture,'genji'),fetchedAt:'2026-11-04T00:00:00Z'};}}});
   controller=createHeroController({model,view:createHeroView(),service:{async getHeroes(){return{heroes:[{key:'genji',name:'겐지',role:'damage'}]};}},statisticsService,storage:{save(){return true;}},autoRefresh:false,onStateChange:()=>router.refresh()});
   router.start();controller.start();await flush();await flush();assert.equal(calls.length,1);
-  const select=document.querySelector('#stats-map');select.focus();select.value='busan';select.dispatchEvent(new window.Event('change',{bubbles:true}));await flush();await flush();
+  const select=document.querySelector('#stats-map');select.focus();select.value='busan';select.dispatchEvent(new window.Event('change',{bubbles:true}));await waitFor(()=>model.heroByKey('genji')?.statistics?.winRate===40);
   assert.equal(calls.length,2);assert.equal(document.activeElement.id,'stats-map');assert.equal(document.querySelectorAll('#pick-history.map-comparison').length,1);
   assert.equal(document.querySelectorAll('#stats-map').length,1);assert.equal(document.querySelector('#hero-map-select'),null);
   assert.deepEqual([...document.querySelectorAll('#statistics-filters select')].map(el=>el.id),['stats-region','stats-division','stats-mode','stats-map']);
