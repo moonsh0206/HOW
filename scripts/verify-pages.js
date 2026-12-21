@@ -13,6 +13,7 @@ import {normalizePerkArchive,PERK_ARCHIVE_FILE} from '../src/models/perkArchiveM
 import {normalizeOfficialPatches} from '../src/models/officialPatchModel.js';
 import {normalizeRoleMeanArchive} from '../src/models/roleMeanModel.js';
 import {deriveRoleMeans} from './derive-role-means.js';
+import {normalizeHeroHistoryIndex,normalizeHeroHistoryMonth} from '../src/models/heroHistoryArchiveModel.js';
 
 const base = pagesBase(process.env.VITE_BASE_PATH);
 const root = path.resolve('dist');
@@ -64,7 +65,14 @@ assert.deepEqual(await readdir(path.join(root,'data/ranks')),['current.json']);
 validateRankArchive(JSON.parse(await readFile(path.join(root,'data/ranks/current.json'),'utf8')));
 const manifest = JSON.parse(await readFile(path.join(root, 'data/snapshots/index.json'), 'utf8'));
 assert.equal(manifest.schemaVersion, 1);
-assert.deepEqual((await readdir(path.join(root, 'data'))).sort(), ['hero-map-recommendations','how-live-events.json','patches','perks','ranks','role-means','shop','snapshots']);
+const dataNames=(await readdir(path.join(root,'data'))).sort();
+assert.deepEqual(dataNames.filter(name=>name!=='hero-history'),['hero-map-recommendations','how-live-events.json','patches','perks','ranks','role-means','shop','snapshots']);
+if(dataNames.includes('hero-history')){
+ const directory=path.join(root,'data/hero-history'),index=normalizeHeroHistoryIndex(JSON.parse(await readFile(path.join(directory,'index.json'),'utf8')));
+ assert.deepEqual((await readdir(directory)).sort(),['index.json',...index.months.map(month=>`${month}.json`)].sort());
+ local.add(`${base}data/hero-history/index.json`);
+ for(const month of index.months){normalizeHeroHistoryMonth(JSON.parse(await readFile(path.join(directory,`${month}.json`),'utf8')),month);local.add(`${base}data/hero-history/${month}.json`);}
+}
 const events=JSON.parse(await readFile(path.join(root,'data/how-live-events.json'),'utf8'));assert.equal(events.schemaVersion,1);
 const shop=JSON.parse(await readFile(path.join(root,'data/shop/overwatch.json'),'utf8'));assert.equal(shop.schemaVersion,1);assert(Array.isArray(shop.items));assert.equal(new URL(shop.attribution.url).hostname,'itemshop.gg');
 local.add(`${base}data/how-live-events.json`);local.add(`${base}data/shop/overwatch.json`);
