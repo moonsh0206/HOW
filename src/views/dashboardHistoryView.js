@@ -116,10 +116,7 @@ export function dashboardHistoryChart(data,role='all'){
    const colors={tank:'#55A8F6',damage:'#F2A448',support:'#57C4A3'},gradientId=`${uid}-${series.role}-area`;
    const gradient=svgNode('linearGradient',{id:gradientId,x1:0,x2:0,y1:lowest,y2:175,gradientUnits:'userSpaceOnUse'});
    for(const [offset,opacity]of [['0%','.16'],['55%','.05'],['100%','0']])gradient.append(svgNode('stop',{offset,'stop-color':colors[series.role],'stop-opacity':opacity}));defs.append(gradient);
-   const edgeId=`${gradientId}-edge`,edge=svgNode('linearGradient',{id:edgeId,x1:x(first),x2:x(last),y1:0,y2:0,gradientUnits:'userSpaceOnUse'});
-   for(const [offset,opacity]of [['0%','0'],['6%','1'],['94%','1'],['100%','0']])edge.append(svgNode('stop',{offset,'stop-color':'white','stop-opacity':opacity}));defs.append(edge);
-   const maskId=`${gradientId}-mask`,mask=svgNode('mask',{id:maskId,maskUnits:'userSpaceOnUse',x:x(first),y:0,width:x(last)-x(first),height:175});mask.append(svgNode('rect',{x:x(first),y:0,width:x(last)-x(first),height:175,fill:`url(#${edgeId})`,stroke:'none'}));defs.append(mask);
-   const area=svgNode('path',{d:`${d}L${x(last).toFixed(2)},175 L${x(first).toFixed(2)},175 Z`,fill:`url(#${gradientId})`,stroke:'none',mask:`url(#${maskId})`,class:'dashboard-history-area dashboard-'+series.role});group.prepend(area);
+   const area=svgNode('path',{d:`${d}L${x(last).toFixed(2)},175 L${x(first).toFixed(2)},175 Z`,fill:`url(#${gradientId})`,stroke:'none',class:'dashboard-history-area dashboard-'+series.role});group.prepend(area);
   }
   const path=svgNode('path',{d,fill:'none',class:'dashboard-line dashboard-'+series.role});group.insertBefore(path,group.querySelector('.dashboard-dot'));const latest=[...group.querySelectorAll('.dashboard-dot')].at(-1);if(latest){latest.classList.add('dashboard-dot-latest');latest.setAttribute('r','3.5');}traces.append(group);
  }

@@ -1,4 +1,4 @@
-import {historyDateLabels} from './historyAxis.js';
+import {historyTrendLabels} from './historyAxis.js';
 import {valueTooltip} from './valueTooltip.js';
 import {formatLocale} from '../i18n/i18n.js';
 import {t,label as translateLabel} from '../i18n/i18n.js';
@@ -66,8 +66,8 @@ export function renderPickHistory(state = { status: 'idle', days: 7 }, filters) 
     for (const tick of scale.ticks) { const yy = y({value:tick}); plot.append(svg('line',{x1:0,y1:yy,x2:600,y2:yy,class:'history-grid-line'})); }
     const trace=svg('g',{class:'history-trace'});
     const gradientId='hero-history-area-'+(++historySequence),defs=svg('defs',{}),gradient=svg('linearGradient',{id:gradientId,x1:'0%',y1:'0%',x2:'0%',y2:'100%'});
-    gradient.append(svg('stop',{offset:'0%','stop-color':'#55a8f6','stop-opacity':'.26'}),svg('stop',{offset:'100%','stop-color':'#55a8f6','stop-opacity':'0'}));defs.append(gradient);plot.append(defs);
-    const areas=[...data.segments,...(data.comparisonSegments??[])].map(([a,b])=>{const area=svg('polygon',{class:'history-area',fill:`url(#${gradientId})`,'aria-hidden':'true'});trace.append(area);return {area,a,b};});
+    gradient.append(svg('stop',{offset:'0%','stop-color':'#55a8f6','stop-opacity':'.18'}),svg('stop',{offset:'100%','stop-color':'#55a8f6','stop-opacity':'0'}));defs.append(gradient);plot.append(defs);
+    const areas=[...data.segments,...(data.comparisonSegments??[])].map(([a,b])=>{const area=svg('polygon',{class:'history-area',fill:`url(#${gradientId})`,stroke:'none','aria-hidden':'true'});trace.append(area);return {area,a,b};});
     function updateAreas(){for(const {area,a,b} of areas)area.setAttribute('points',[[x(a),168],[x(a),y(a)],[x(b),y(b)],[x(b),168]].map(p=>p.join(',')).join(' '));}
     updateAreas();
     for (const [a,b] of data.segments) trace.append(svg('line',{x1:x(a),y1:y(a),x2:x(b),y2:y(b),class:'history-segment','data-connection':'observation-guide','data-patch-boundary':'false','vector-effect':'non-scaling-stroke'}));
@@ -81,34 +81,20 @@ export function renderPickHistory(state = { status: 'idle', days: 7 }, filters) 
     const valueTip=valueTooltip(graph);
     const guide=svg('line',{class:'history-guide',y1:0,y2:180,visibility:'hidden'});plot.append(guide);
     const pointLabel=p=>`${formatHistoryRate(rate(p))}%`;
-    const showPoint=index=>{choose(index);const mark=plot.querySelectorAll('.history-point')[index];valueTip.show(pointLabel(data.points[index]),mark.querySelector('.history-dot'));guide.setAttribute('x1',x(data.points[index]));guide.setAttribute('x2',x(data.points[index]));guide.setAttribute('visibility','visible');};
-    graph.addEventListener('pointerleave',()=>guide.setAttribute('visibility','hidden'));
+    const tooltipLabel=p=>`${new Date(p.collectedAt??p.time).toLocaleDateString(formatLocale(),{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'})} · ${label} ${pointLabel(p)}`;
+    const showPoint=index=>{choose(index);const mark=plot.querySelectorAll('.history-point')[index];valueTip.show(tooltipLabel(data.points[index]),mark.querySelector('.history-dot'));guide.setAttribute('x1',x(data.points[index]));guide.setAttribute('x2',x(data.points[index]));guide.setAttribute('visibility','visible');};
+    graph.addEventListener('pointerleave',()=>{guide.setAttribute('visibility','hidden');selectedIndex=-1;plot.querySelectorAll('.history-point[data-selected=true]').forEach(mark=>mark.setAttribute('data-selected','false'));});
     graph.addEventListener('keydown',event=>{if(event.key==='Escape')guide.setAttribute('visibility','hidden');});
     graph.addEventListener('focusout',event=>{if(!graph.contains(event.relatedTarget))guide.setAttribute('visibility','hidden');});
     data.points.forEach((p,index)=>{
-      const mark = svg('g',{class:'history-point',tabindex:0,role:'button','data-current':String(p.current===true),'data-storage':p.current?(p.stored?'both':'browser'):'stored','data-representative':String(p.representative===true),'aria-label':description(p)});
+      const mark = svg('g',{class:'history-point',tabindex:0,role:'button','data-current':String(p.current===true),'data-storage':p.current?(p.stored?'both':'browser'):'stored','data-representative':String(p.representative===true),'data-latest':String(index===data.points.length-1),'aria-label':description(p)});
       const tooltip = svg('title',{}); tooltip.textContent = pointLabel(p);
       mark.append(tooltip,svg('ellipse',{cx:x(p),cy:y(p),rx:6,ry:6,class:'history-hit','vector-effect':'non-scaling-stroke'}),svg('ellipse',{cx:x(p),cy:y(p),rx:6,ry:6,class:'history-dot','vector-effect':'non-scaling-stroke'}));
       mark.addEventListener('click',()=>showPoint(index)); mark.addEventListener('focus',()=>showPoint(index)); mark.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();showPoint(index);}}); mark.addEventListener('pointerenter',()=>showPoint(index)); plot.append(mark);
     });
-    const values=data.points.map(p=>{const el=svg('text',{class:'history-point-value','text-anchor':'middle','aria-hidden':'true'});el.textContent=pointLabel(p);plot.append(el);return el;});
-    function updateValues(width=600,height=180){
-      const sx=width/600,sy=height/180,placed=[];
-      values.forEach(el=>el.setAttribute('visibility','hidden'));
-      for(let i=values.length-1;i>=0;i--){
-        const p=data.points[i],el=values[i],px=x(p),py=y(p);
-        for(const dy of [-12,15]){
-          const yy=py+dy/sy;
-          if(yy<9/sy||yy>180-4/sy||placed.some(q=>Math.abs(q.x-px)*sx<47&&Math.abs(q.y-yy)*sy<14))continue;
-          if(data.points.some(other=>Math.abs(x(other)-px)*sx<23&&Math.abs(y(other)-yy)*sy<7))continue;
-          el.setAttribute('x',px);el.setAttribute('y',yy);el.setAttribute('transform',`translate(${px} ${yy}) scale(${1/sx} ${1/sy}) translate(${-px} ${-yy})`);el.setAttribute('visibility','visible');placed.push({x:px,y:yy});break;
-        }
-      }
-    }
-    updateValues();
     plotLayouts.set(plot,({width,height})=>{
       plotMargin=Math.min(220,Math.max(20,(yearBoundary?44:24)*600/width));
-      updateLabels(width);updateAreas();updateValues(width,height);valueTip.hide();guide.setAttribute('visibility','hidden');
+      updateLabels(width);updateAreas();valueTip.hide();guide.setAttribute('visibility','hidden');
       const segments=[...data.segments,...(data.comparisonSegments??[])];
       plot.querySelectorAll('.history-segment,.history-comparison').forEach((line,i)=>{line.setAttribute('x1',x(segments[i][0]));line.setAttribute('x2',x(segments[i][1]));});
       plot.querySelectorAll('.history-point').forEach((mark,i)=>{
@@ -117,7 +103,7 @@ export function renderPickHistory(state = { status: 'idle', days: 7 }, filters) 
     });plotObserver?.observe(plot);
     choose(data.points.length-1); graph.prepend(axis,plot);
     const labels=node('div',undefined,'history-x history-date-axis');labels.setAttribute('aria-hidden','true');
-    function updateLabels(width=600){labels.replaceChildren();for(const item of historyDateLabels(data.points,width,plotMargin)){const text=node('span',item.text);text.style.left=`${item.x/6}%`;labels.append(text);}}
+    function updateLabels(width=600){labels.replaceChildren();for(const item of historyTrendLabels(data.points,width,plotMargin,scale.max-scale.min)){const text=node('span',item.text);text.style.left=`${item.x/6}%`;labels.append(text);}}
     updateLabels();
     const nearestPoint=event=>{const rect=plot.getBoundingClientRect();if(!rect.width)return;const position=(event.clientX-rect.left)/rect.width*600;let nearest=0;data.points.forEach((p,i)=>{if(Math.abs(x(p)-position)<Math.abs(x(data.points[nearest])-position))nearest=i;});showPoint(nearest);};
     plot.addEventListener('pointermove',nearestPoint);plot.addEventListener('click',event=>{if(event.detail)nearestPoint(event);});

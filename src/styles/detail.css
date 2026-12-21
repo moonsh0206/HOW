@@ -401,8 +401,14 @@
  .detail-summary{padding:12px}.detail-summary-main>.pick-history{margin-block:8px}.detail-overview-grid{gap:8px}
 }
 
-/* History values stay readable at screen-pixel size, even in compact cards. */
-.history-area{pointer-events:none}
-.history-point-value{fill:#83c2ff;font-size:11px;font-weight:650;stroke:var(--surface-card,#121c29);stroke-width:2.5px;paint-order:stroke;stroke-linejoin:round;pointer-events:none;font-variant-numeric:tabular-nums}
-.history-segment,.history-comparison{stroke-width:2;stroke-dasharray:none;stroke-linecap:round}
-.pick-history[data-chart-motion=pending] .history-point-value{opacity:0}
+/* The detail history shares the dashboard chart's quiet line, fill and cursor. */
+.history-area{pointer-events:none;stroke:none;stroke-width:0}
+.history-segment,.history-comparison{stroke-width:1.35;stroke-dasharray:none;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.94}
+.history-grid-line{stroke:color-mix(in srgb,var(--text-secondary) 14%,transparent);stroke-width:.65}
+.history-dot,.history-point[data-current=true] .history-dot,.history-point[data-representative=true] .history-dot{opacity:0;fill:var(--blue);stroke:var(--surface-card);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.history-point[data-latest=true] .history-dot{opacity:1;stroke:var(--surface-card);stroke-width:1.5;filter:drop-shadow(0 0 3px var(--blue))}
+.history-point[data-selected=true] .history-dot,.history-point:focus-visible .history-dot,.history-point:hover .history-dot{opacity:1;fill:var(--blue);stroke:var(--surface-card);stroke-width:1.5}
+.history-guide{stroke:var(--text-secondary);stroke-width:1;stroke-dasharray:none;opacity:.4}
+.history-graph .chart-value-tooltip{background:#101a28f5;border-color:var(--border-subtle);border-radius:7px;padding:6px 9px;box-shadow:0 6px 20px #0002}
+.history-graph svg:focus-visible{outline:1px solid var(--orange);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.pick-history[data-chart-motion=pending] .history-point[data-latest=true] .history-dot{opacity:0}}
