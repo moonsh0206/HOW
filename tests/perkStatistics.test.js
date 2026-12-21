@@ -12,12 +12,12 @@ import {createRoutingController} from '../src/controllers/routingController.js';
 const load=async name=>JSON.parse(await readFile(new URL(`./fixtures/${name}.json`,import.meta.url),'utf8'));
 const raw=await load('overlooker-genji'),all=await load('overlooker-perks'),identities=await load('overfast-perk-identities'),detailRaw=await load('overfast-genji');
 const clone=x=>JSON.parse(JSON.stringify(x)),reply=data=>({ok:true,json:async()=>clone(data)}),tick=()=>new Promise(r=>setImmediate(r));
-test('captured OverLooker: 54 explicit hero mappings and 216 current tier/identity joins, rates are fractions',()=>{
- const normalized=normalizeAllPerkStatistics(all);assert.equal(normalized.length,54);let total=0;
+test('captured OverLooker: 55 explicit hero mappings and 220 current tier/identity joins, rates are fractions',()=>{
+ const normalized=normalizeAllPerkStatistics(all);assert.equal(normalized.length,55);let total=0;
  for(const h of identities){const frame=normalized.find(n=>n.heroKey===h.key),mapping=perkHeroMapping(h.key);assert.equal(h.role,mapping.role);assert.equal(mapping.perks.length,4);
   for(const tier of ['minor','major'])for(const item of h[tier]){const entry=perkSelectionForItem(h.key,tier,item,frame,{date:'2026-11-07'});assert.equal(entry.status,'ready',`${h.key} ${item.name}`);assert.equal(entry.sampleSize,null);assert.equal(entry.observedAt,null);total++;}
  }
- assert.equal(total,216);assert.equal(perkHeroMapping('jetpack-cat').providerHeroSlug,'jetpack_cat');assert.equal(perkHeroMapping('soldier-76').providerHeroSlug,'soldier_76');
+ assert.equal(total,220);assert.equal(perkHeroMapping('jetpack-cat').providerHeroSlug,'jetpack_cat');assert.equal(perkHeroMapping('soldier-76').providerHeroSlug,'soldier_76');
  const g=normalizePerkStatistics(raw,'genji');assert.equal(g.entries[0].selectionRate,35.79);assert.equal(g.entries[0].selectionCount,355);assert.equal(g.providerSampleSize,1753);assert.equal(g.sample.minor,null);assert.equal(g.sample.major,null);assert.equal(g.observedAt,undefined);assert.equal(g.patch,null);
  // sample_size cannot be used as the per-stage denominator or claimed as matches.
  const ana=normalized.find(n=>n.heroKey==='ana');assert.notEqual(ana.entries.reduce((n,p)=>n+p.selectionCount,0),ana.providerSampleSize);

@@ -91,7 +91,7 @@ export function createHeroView() {
   }}
   syncRoleFilters();
   for(const legend of document.querySelectorAll('.tier-legend'))legend.replaceChildren(...['S','A','B','C','D'].map(tier=>metaTierEmblem(tier,{decorative:false})));
-  let detailKey;
+  let detailKey,lastReadyRole=null;
   dialog.addEventListener('close', () => document.documentElement.classList.remove('detail-open'));
   const basicCombos=[];
   for (const [id, choices] of [['#stats-mode', MODES], ['#stats-region', REGIONS]]) {
@@ -137,6 +137,8 @@ export function createHeroView() {
       rankNote.textContent=rankDiagnosticText(selection.rankDiagnostic);
       for(const container of [rows,cards]){container.dataset.rankStatus=selection.rankDiagnostic??'unknown';container.dataset.rankError=state.dailyRankError??'';}
       const heroes = selection.heroes;
+      const animateRoleChange=state.status==='ready'&&lastReadyRole!==null&&state.role!==lastReadyRole;
+      if(state.status==='ready')lastReadyRole=state.role;
       document.querySelector('#ordinal-heading').title=selection.label;
       document.querySelector('#ordinal-heading').setAttribute('aria-label',t("message.e0a12a7fe593",{"0":(selection.label)}));
       document.querySelector('#sort').value = state.sort;
@@ -185,16 +187,19 @@ export function createHeroView() {
       document.querySelector('#updated-at').textContent = state.fetchedAt ? t("message.9708cc352b1d",{"0":(new Date(state.fetchedAt).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'}))}) : t("영웅 정보 조회 —");
       const fragment = document.createDocumentFragment();
       const cardFragment = document.createDocumentFragment();
-      for (const hero of heroes) {
+      for (const [index,hero] of heroes.entries()) {
         const row = element('tr');
         const identity = element('td');
         identity.append(heroIdentity(hero));
         const role = element('td'); role.className='role-cell';role.append(roleBadge(hero.role,{showLabel:true}));
         row.append(ordinalNode('td',selection.ordinals.get(hero.key),selection.label,selection.changes?.get(hero.key)),identity, role);
         for (const [field, label] of METRICS) { const cell = element('td');if(field==='tier')cell.className='tier-cell'; const value = metricValue(hero, field); cell.append(field === 'tier' ? tierButton(hero) : element('span', value, metricClass(hero, field))); cell.setAttribute('aria-label', `${label} ${value}`); row.append(cell); }
+        if(animateRoleChange&&index<11){row.classList.add('hero-role-enter');row.style.setProperty('--hero-enter-delay',`${index*30}ms`);}
         const favoriteCell = element('td');
         favoriteCell.append(favoriteButton(hero, state.favorites)); row.append(favoriteCell); fragment.append(row);
-        cardFragment.append(createHeroCard(hero, state.favorites,selection.ordinals.get(hero.key),selection.label,selection.changes?.get(hero.key)));
+        const card=createHeroCard(hero, state.favorites,selection.ordinals.get(hero.key),selection.label,selection.changes?.get(hero.key));
+        if(animateRoleChange&&index<11){card.classList.add('hero-role-enter');card.style.setProperty('--hero-enter-delay',`${index*30}ms`);}
+        cardFragment.append(card);
       }
       const focused = document.activeElement;
       const active = rows.contains(focused) || cards.contains(focused) ? focused?.dataset.favorite : undefined;

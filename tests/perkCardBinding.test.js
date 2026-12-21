@@ -28,7 +28,7 @@ test('mobile card description disclosure preserves original text and rate values
  toggle.click();assert.equal(toggle.getAttribute('aria-expanded'),'false');
  const video=document.querySelector('#detail-abilities .ability-video');assert(video);assert.equal(video.open,false);assert.equal(video.querySelector('video').preload,'none');assert(video.querySelector('source').src);
 }));
-test('stored JSON -> Model -> existing cards: all 54 heroes and 216 perks match exact rates/counts without standalone statistics cards',()=>domRun(()=>{
+test('stored JSON -> Model -> existing cards: all 55 heroes and 220 perks match exact rates/counts without standalone statistics cards',()=>domRun(()=>{
  const model=createHeroModel(),view=createHeroDetailView();let total=0;
  for(const identity of identities){const detail={...genji,...identity,name:identity.key,minor:identity.minor.map(p=>({...p,description:'기존 설명'})),major:identity.major.map(p=>({...p,description:'기존 설명'}))};
   const state={status:'ready',result:archive.frames.get(identity.key)},before=JSON.stringify(detail),cards=perkCardsForDetail(identity.key,detail,state);assert.equal(JSON.stringify(detail),before);
@@ -36,7 +36,7 @@ test('stored JSON -> Model -> existing cards: all 54 heroes and 216 perks match 
   for(const tier of ['minor','major'])for(const card of document.querySelectorAll(`#detail-${tier} .ability-card`)){const item=cards[tier].find(p=>p.name===card.querySelector('h3').textContent),entry=item.selection;assert.equal(entry.status,'ready');assert.equal(card.querySelector('.perk-selection-heading strong'),null);const panel=card.closest('.perk-comparison-panel');assert(panel);const slot=[...card.parentElement.children].indexOf(card);assert.equal(panel.querySelectorAll('.perk-bar-value')[slot].textContent,entry.selectionRate.toFixed(1)+'%');assert.match(card.querySelector('.perk-selection-heading span').textContent,new RegExp(entry.selectionCount.toLocaleString('ko-KR')));assert.equal(card.querySelector('[role=meter]'),null);const segment=document.querySelector(`#detail-${tier} .perk-pair-bar`).children[[...card.parentElement.children].indexOf(card)];assert(Math.abs(parseFloat(segment.style.width)-entry.selectionRate)<1e-10);total++;}
   const source=document.querySelector('#detail-perk-rates');assert.equal(source.tagName,'FOOTER');assert.equal(source.querySelector('.ability-card'),null);assert.equal(source.querySelector('h2'),null);assert(source.textContent.includes('HOW 수집'));assert(!document.querySelector('#hero-detail-page').textContent.includes('특전 탭에서'));
  }
- assert.equal(total,216);
+ assert.equal(total,220);
 }));
 test('overview auto-load: delayed actual JSON updates all four existing cards, preserving description nodes, focus and disclosure',()=>domRun(async()=>{
  let resolve,calls=0;const service=createPerkStatisticsService({base:'/HOW/',fetcher:async()=>{calls++;return new Promise(r=>resolve=()=>r({ok:true,json:async()=>raw}));}}),model=createHeroModel();model.state.heroes=[genji];

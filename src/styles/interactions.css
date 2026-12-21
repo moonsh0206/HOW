@@ -12,6 +12,11 @@ button:disabled,button[aria-disabled=true]{cursor:not-allowed;filter:none}
 #player-results .player-result-card,.hero-card{transition:transform var(--motion-card) var(--ease-enter)}
 #player-results .player-result-card>a,.hero-card{transition:transform var(--motion-card) var(--ease-enter),border-color 200ms,background-color 200ms}
 #hero-rows tr{transition:background-color 180ms}
+#heroes .role-filters button{transition:background-color 200ms ease-out,color 200ms ease-out,border-color 200ms ease-out,transform var(--motion-press)}
+@media(prefers-reduced-motion:no-preference){
+ #hero-rows .hero-role-enter>td,#hero-cards .hero-role-enter{animation:how-hero-role-enter 220ms cubic-bezier(.22,1,.36,1) var(--hero-enter-delay,0ms) backwards}
+}
+@keyframes how-hero-role-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 /* Stars stay transparent, including pressed/hover. Focus outlines stay visible. */
 #player-results .player-favorite,#player-profile .player-profile-favorite,.favorite-button,.hero-card .favorite-button{transition:color var(--motion-fast);background:transparent;border-color:transparent;box-shadow:none}
 #player-results .player-favorite:is(:hover,:focus,:active,[aria-pressed=true]),#player-profile .player-profile-favorite:is(:hover,:focus,:active,[aria-pressed=true]),.favorite-button:is(:hover,:focus,:active,[aria-pressed=true]),.hero-card .favorite-button:is(:hover,:focus,:active,[aria-pressed=true]){background:transparent;border-color:transparent;box-shadow:none;filter:none;transform:none}
@@ -24,5 +29,6 @@ button:disabled,button[aria-disabled=true]{cursor:not-allowed;filter:none}
 @media(prefers-reduced-motion:reduce){
  button,a,.site-header .desktop-header-link,.main-menu>a,.site-header .desktop-header-link::after,.main-menu>a::after,.filter-combobox-trigger,.filter-option,#player-results .player-result-card,#player-results .player-result-card>a,.hero-card,#hero-rows tr,#player-results .player-favorite,#player-profile .player-profile-favorite,.favorite-button{transition:none}
  .filter-combobox-popup:not([hidden]){animation:none}
+ #heroes .role-filters button{transition:none}
  #player-results .player-result-card:hover,.hero-card:hover,button:active{transform:none}
 }

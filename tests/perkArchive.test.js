@@ -3,19 +3,20 @@ import assert from 'node:assert/strict';
 import * as fs from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {buildPerkArchive,normalizePerkArchive,PERK_API_URL,PERK_ARCHIVE_FILE} from '../src/models/perkArchiveModel.js';
+import {buildPerkArchive,normalizePerkArchive,validatePreviousPerkArchive,PERK_API_URL,PERK_ARCHIVE_FILE} from '../src/models/perkArchiveModel.js';
 import {perkSelectionForItem} from '../src/models/perkSelectionModel.js';
 import {collectOverlookerPerks} from '../scripts/collect-overlooker-perks.js';
 import {createPerkStatisticsService} from '../src/services/perkStatisticsService.js';
 const fixture=JSON.parse(await fs.readFile(new URL('./fixtures/overlooker-perks.json',import.meta.url),'utf8'));
 const identities=JSON.parse(await fs.readFile(new URL('./fixtures/overfast-perk-identities.json',import.meta.url),'utf8'));
 const stored=JSON.parse(await fs.readFile(new URL('../public/data/perks/overlooker-perks.json',import.meta.url),'utf8'));
+const legacy=JSON.parse(await fs.readFile(new URL('./fixtures/overlooker-perks-legacy.json',import.meta.url),'utf8'));
 const clone=x=>JSON.parse(JSON.stringify(x)),time=Date.parse('2026-11-07T00:00:00Z');
 const response=raw=>({ok:true,json:async()=>clone(raw),headers:{get:()=>null}});
-test('live-collected same-origin archive: 54 heroes/216 current perks, original fractions/counts preserved and all localized cards join',()=>{
- const parsed=normalizePerkArchive(stored);assert.equal(parsed.frames.size,54);let total=0;
+test('live-collected same-origin archive: 55 heroes/220 current perks, original fractions/counts preserved and all localized cards join',()=>{
+ const parsed=normalizePerkArchive(stored);assert.equal(parsed.frames.size,55);let total=0;
  for(const hero of identities)for(const tier of ['minor','major'])for(const item of hero[tier]){const entry=perkSelectionForItem(hero.key,tier,item,parsed.frames.get(hero.key),{date:stored.collectedAt.slice(0,10)});assert.equal(entry.status,'ready',`${hero.key} ${item.name}`);const tuple=stored.heroes[hero.key][tier].find(p=>p[0]===entry.providerPerkId);assert.equal(entry.selectionRate,tuple[1]*100);assert.equal(entry.selectionCount,tuple[2]);assert.equal(entry.sampleSize,null);assert.equal(entry.observedAt,null);total++;}
- assert.equal(total,216);assert.equal(stored.filters.queue_type,null);assert.equal(stored.providerSampleUnit,null);assert.equal(stored.requestUrl,PERK_API_URL);assert.equal(stored.heroCount,54);assert.equal(stored.perkCount,216);assert.equal(parsed.frames.get('genji').storage,'same-origin-json');
+ assert.equal(total,220);assert.equal(stored.filters.queue_type,null);assert.equal(stored.providerSampleUnit,null);assert.equal(stored.requestUrl,PERK_API_URL);assert.equal(stored.heroCount,55);assert.equal(stored.perkCount,220);assert.equal(parsed.frames.get('genji').storage,'same-origin-json');
 });
 test('perk archive: compact common metadata, actual zero vs null and strict missing/malformed/new identity rejection',()=>{
  const data=clone(fixture);data.heroes[0].perks[0].pick_rate=0;data.heroes[0].perks[0].picks=0;data.heroes[0].perks[1].pick_rate=null;data.heroes[0].perks[1].picks=null;
@@ -25,11 +26,27 @@ test('perk archive: compact common metadata, actual zero vs null and strict miss
  const bad=clone(archive);bad.heroes.ana.minor[0][0]='speed_serum';assert.throws(()=>normalizePerkArchive(bad));assert.throws(()=>normalizePerkArchive({...archive,mappingVersion:'unknown'}));assert.throws(()=>normalizePerkArchive({...archive,heroCount:53}));
 });
 async function temporary(run){const root=await fs.mkdtemp(join(tmpdir(),'how-perk-archive-'));try{await run(root);}finally{await fs.rm(root,{recursive:true,force:true});}}
+test('legacy archive migration preserves verified old data and accepts Hudson without prior history',()=>temporary(async root=>{
+ assert.equal(validatePreviousPerkArchive(legacy).heroCount,54);
+ const bad=clone(legacy);bad.heroes.genji.minor[0][0]='invented';assert.throws(()=>validatePreviousPerkArchive(bad));
+ await fs.writeFile(join(root,PERK_ARCHIVE_FILE),JSON.stringify(legacy));
+ const result=await collectOverlookerPerks({root,fetcher:async()=>response(fixture),now:()=>Date.parse('2026-12-21T00:00:00Z')});
+ assert.equal(result.previous.heroes,54);assert.equal(result.heroes,55);assert.equal(result.perks,220);
+ assert(result.changes.some(change=>change.hero==='hudson'&&change.id==='storm_protection'&&change.before===null));
+ assert.equal(normalizePerkArchive(JSON.parse(await fs.readFile(join(root,PERK_ARCHIVE_FILE),'utf8'))).frames.get('hudson').entries.length,4);
+}));
+test('unknown future hero is diagnosed while existing verified heroes remain available',()=>{
+ const future=clone(fixture);future.heroes.push({...future.heroes[0],hero:'future_hero',hero_name:'Future Hero'});
+ const archive=buildPerkArchive(future,{collectedAt:new Date(time).toISOString()});
+ assert.deepEqual(archive.unmappedHeroes,['future_hero']);assert.equal(archive.heroCount,55);assert.equal(archive.perkCount,220);
+ const changed=clone(fixture);changed.heroes[0].perks[0].slug='unverified_perk';
+ assert.throws(()=>buildPerkArchive(changed,{collectedAt:new Date(time).toISOString()}));
+});
 test('perk collector: exact public request, first write, verified atomic replacement, change report and only one published file',()=>temporary(async root=>{
  let calls=0;const fetcher=async url=>{assert.equal(url,PERK_API_URL);calls++;return response(fixture)};
- const first=await collectOverlookerPerks({root,fetcher,now:()=>time});assert.equal(first.heroes,54);assert.equal(first.perks,216);assert.equal(first.firstCollection,true);
+ const first=await collectOverlookerPerks({root,fetcher,now:()=>time});assert.equal(first.heroes,55);assert.equal(first.perks,220);assert.equal(first.firstCollection,true);
  const update=clone(fixture);update.heroes[0].perks[0].picks+=1;update.heroes[0].perks[0].pick_rate=.6;
- const second=await collectOverlookerPerks({root,fetcher:async()=>response(update),now:()=>time+60000});assert.equal(second.previous.heroes,54);assert(second.changes.some(c=>c.id===update.heroes[0].perks[0].slug));assert.equal(calls,1);
+ const second=await collectOverlookerPerks({root,fetcher:async()=>response(update),now:()=>time+60000});assert.equal(second.previous.heroes,55);assert(second.changes.some(c=>c.id===update.heroes[0].perks[0].slug));assert.equal(calls,1);
  const restored=normalizePerkArchive(JSON.parse(await fs.readFile(join(root,PERK_ARCHIVE_FILE),'utf8')));assert.equal(restored.frames.get('ana').entries[0].selectionRate,60);assert.deepEqual(await fs.readdir(root),[PERK_ARCHIVE_FILE]);
 }));
 test('perk collector: HTTP/JSON/mapping/timeout/rename failures leave normal file bytes intact, release only owned temporary/lock files',()=>temporary(async root=>{

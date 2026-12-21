@@ -1,12 +1,13 @@
 {
-  "version": "overlooker-perks-2026-11-07",
-  "reviewedAt": "2026-11-07",
+  "version": "overlooker-perks-2026-12-21",
+  "reviewedAt": "2026-12-21",
   "referenceUrl": "https://github.com/overlooker-dev/ow-data/blob/main/heroes.json",
   "referenceBlob": "4cd36fc23952f2e37f34f59507a1a78e843fd29c",
   "sources": [
     "https://stats.overlooker.app/api/perks",
     "https://overfast-api.tekrop.fr/heroes/{key}?locale=en-us",
-    "https://overfast-api.tekrop.fr/heroes/{key}?locale=ko-kr"
+    "https://overfast-api.tekrop.fr/heroes/{key}?locale=ko-kr",
+    "https://overfast-api.tekrop.fr/heroes/{key}?locale=ja-jp"
   ],
   "heroes": {
     "ana": {
@@ -995,6 +996,61 @@
           "perkKey": "hazard:explosive_impalements",
           "nameKo": "폭발성 꿰뚫기",
           "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/d6c6cff5997b09cc6c02c03b0d2bfce48afc4bbf3f95717ea337f633af985b5f.png",
+          "addedOn": null,
+          "removedOn": null
+        }
+      ]
+    },
+    "hudson": {
+      "providerHeroSlug": "hudson",
+      "providerName": "Hudson",
+      "role": "damage",
+      "perks": [
+        {
+          "providerPerkId": "storm_protection",
+          "providerName": "Storm Protection",
+          "englishName": "Storm Protection",
+          "tier": "minor",
+          "slot": 1,
+          "perkKey": "hudson:storm_protection",
+          "nameKo": "폭풍 방호",
+          "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/65d68f9958be81bbcf7f9693d1ab1a6c569e1ff7661d62a16b171181fc099d47.png",
+          "addedOn": null,
+          "removedOn": null
+        },
+        {
+          "providerPerkId": "wiretap",
+          "providerName": "Wiretap",
+          "englishName": "Wiretap",
+          "tier": "minor",
+          "slot": 2,
+          "perkKey": "hudson:wiretap",
+          "nameKo": "도청",
+          "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/0101d3286c4d332e41a105e296d8054fc767b82989029eef4da3b5519e80777f.png",
+          "addedOn": null,
+          "removedOn": null
+        },
+        {
+          "providerPerkId": "static_recharge",
+          "providerName": "Static Recharge",
+          "englishName": "Static Recharge",
+          "tier": "major",
+          "slot": 3,
+          "perkKey": "hudson:static_recharge",
+          "nameKo": "정전기 충전",
+          "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/ef0eeb9617c5520dfbf173992812b42da4868cd1e1dbcb94af593a1f22e248ba.png",
+          "addedOn": null,
+          "removedOn": null
+        },
+        {
+          "providerPerkId": "knockout",
+          "providerName": "Knockout",
+          "englishName": "Knockout",
+          "tier": "major",
+          "slot": 4,
+          "perkKey": "hudson:knockout",
+          "nameKo": "녹아웃",
+          "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/d1e05d0d57d37796bdef25fce7329b3872e6bbe3bd9c2ca932b6d7674f808603.png",
           "addedOn": null,
           "removedOn": null
         }
@@ -2766,14 +2822,14 @@
       "role": "tank",
       "perks": [
         {
-          "providerPerkId": "steamroller",
-          "providerName": "Steamroller",
-          "englishName": "Steamroller",
+          "providerPerkId": "pack_rat",
+          "providerName": "Pack Rat",
+          "englishName": "Pack Rat",
           "tier": "minor",
           "slot": 1,
-          "perkKey": "wrecking-ball:steamroller",
-          "nameKo": "증기 롤러",
-          "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/61ba1ca38638f3d83c7feaf3370ae8040c72bc49e77bad42a311d36031363155.png",
+          "perkKey": "wrecking-ball:pack_rat",
+          "nameKo": "수집벽",
+          "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/7b290a4d50bdca77dddcfb44628fb3c26609f2a65873626c060ea21b555e6712.png",
           "addedOn": null,
           "removedOn": null
         },
@@ -2802,14 +2858,14 @@
           "removedOn": null
         },
         {
-          "providerPerkId": "adaptive_barrier",
-          "providerName": "Adaptive Barrier",
-          "englishName": "Adaptive Barrier",
+          "providerPerkId": "steamroller_major",
+          "providerName": "Steamroller",
+          "englishName": "Steamroller",
           "tier": "major",
           "slot": 4,
-          "perkKey": "wrecking-ball:adaptive_barrier",
-          "nameKo": "적응형 방벽",
-          "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/91c944d1e02f4bf1619b3b2f81d4af774a08c61d2974ee956e501dfc21a20f41.png",
+          "perkKey": "wrecking-ball:steamroller_major",
+          "nameKo": "증기 롤러",
+          "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/61ba1ca38638f3d83c7feaf3370ae8040c72bc49e77bad42a311d36031363155.png",
           "addedOn": null,
           "removedOn": null
         }

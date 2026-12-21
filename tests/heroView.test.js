@@ -47,6 +47,20 @@ test('card and table use the same controller filters and storage selection', asy
   assert.equal(requests, 1);
 }));
 
+test('role changes alone stage a bounded top-down row entrance',async()=>withDOM(async()=>{
+ const model=createHeroModel();Object.assign(model.state,{heroes,status:'ready',role:'all'});
+ const view=createHeroView();view.render(model);
+ assert.equal(document.querySelectorAll('.hero-role-enter').length,0);
+ model.state.role='tank';view.render(model);
+ assert.equal(document.querySelectorAll('#hero-rows .hero-role-enter').length,1);
+ assert.equal(document.querySelectorAll('#hero-cards .hero-role-enter').length,1);
+ assert.equal(document.querySelector('#hero-rows .hero-role-enter').style.getPropertyValue('--hero-enter-delay'),'0ms');
+ view.render(model);assert.equal(document.querySelectorAll('.hero-role-enter').length,0);
+ model.state.favorites.add('dva');view.render(model);assert.equal(document.querySelectorAll('.hero-role-enter').length,0);
+ model.state.role='all';view.render(model);
+ assert.deepEqual([...document.querySelectorAll('#hero-rows .hero-role-enter')].map(row=>row.style.getPropertyValue('--hero-enter-delay')),['0ms','30ms','60ms']);
+}));
+
 test('removing a favorite preserves useful keyboard focus and empty state', async () => withDOM(async () => {
   const model = createHeroModel(['ana', 'dva']);
   Object.assign(model.state, { heroes, status: 'ready', favoritesOnly: true });

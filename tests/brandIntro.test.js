@@ -8,6 +8,13 @@ import {prepareIntroLogo} from '../scripts/prepare-intro-logo.js';
 import {consumeIntroVisit,introGeometry,createBrandIntro,INTRO_SESSION_KEY,INTRO_TIMING} from '../src/controllers/brandIntro.js';
 
 const memory=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};};
+test('synchronous HTML bootstrap covers the first paint and releases on skip or initialization failure',()=>{
+ const html=fs.readFileSync('index.html','utf8').replaceAll('%BASE_URL%','/HOW/');
+ for(const [path,visited,reduced,expected,navigation='navigate']of [['/HOW/ko/dashboard/',false,false,true],['/HOW/ko/dashboard/',true,false,false],['/HOW/en/dashboard/',false,true,false],['/HOW/ko/tiers/',false,false,false],['/HOW/ko/dashboard/',false,false,false,'back_forward']]){
+  const dom=new JSDOM(html,{url:'https://example.test'+path,runScripts:'dangerously',beforeParse(win){win.matchMedia=()=>({matches:reduced});win.performance.getEntriesByType=()=>[{type:navigation}];if(visited)win.sessionStorage.setItem(INTRO_SESSION_KEY,'1');}});
+  try{assert.equal(dom.window.document.documentElement.classList.contains('how-brand-intro-prepaint'),expected);if(expected){assert.match(dom.window.document.querySelector('head style').textContent,/body::before/);const intro=createBrandIntro({document:dom.window.document,window:dom.window,base:'/HOW/',storage:dom.window.sessionStorage});assert(!dom.window.document.documentElement.classList.contains('how-brand-intro-prepaint'));assert(dom.window.document.documentElement.classList.contains('how-brand-intro-active'));intro.skip();assert(!dom.window.document.documentElement.classList.contains('how-brand-intro-active'));}}finally{dom.window.close();}
+ }
+});
 test('provided SVG paths/colors/aspect and source hash are preserved; background removed, CSS scoped, static final defaults and one-shot animation',()=>{
  const source=fs.readFileSync('public/assets/branding/HOW_logo_animation.svg','utf8');assert.equal(createHash('sha256').update(source).digest('hex'),LOGO_SOURCE_SHA256);assert.equal(prepareIntroLogo(source).markup,LOGO_MARKUP);
  const a=new JSDOM(source,{contentType:'image/svg+xml'}),b=new JSDOM(LOGO_MARKUP,{contentType:'image/svg+xml'});

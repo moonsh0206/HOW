@@ -20,6 +20,7 @@ export function createBrandIntro({document:doc=document,window:win=window,base='
  const media=win.matchMedia?.('(prefers-reduced-motion: reduce)');
  let store=storage;try{store??=win.sessionStorage;}catch{}
  const allowed=consumeIntroVisit({location:win.location,base,storage:store,reduced:!!media?.matches,navigationType:win.performance.getEntriesByType?.('navigation')[0]?.type??'navigate'});
+ if(!allowed)doc.documentElement.classList.remove('how-brand-intro-prepaint');
  let logo=null;if(allowed){const template=doc.createElement('template');template.innerHTML=LOGO_MARKUP;logo=template.content.firstElementChild;logo.setAttribute('aria-label','HOW · HUB OVERWATCH');}
  let host=null,overlay=null,backdrop=null,skip=null,frame=null,watchdog=null,started=null,flight=null,reveal=null,resizeObserver=null,done=!allowed,disposed=false,phase='idle',overflow='',inertBefore=[],returnFocus=null,geometry=null,art={x:0,y:0,width:439,height:217};
  const viewport=()=>({width:win.innerWidth,height:win.innerHeight});
@@ -39,7 +40,7 @@ export function createBrandIntro({document:doc=document,window:win=window,base='
   if(done||disposed)return;done=true;setPhase(reason);if(frame!==null)cancelFrame(frame);frame=null;if(watchdog!==null)clearTimer(watchdog);watchdog=null;
   logo.classList.remove('how-brand-deploy');if(reason==='complete'&&geometry){styleAt(geometry.to);}flight?.cancel();reveal?.cancel();backdrop?.getAnimations?.().forEach(a=>a.cancel());
   logo.removeAttribute('style');if(reason==='complete'&&host?.isConnected){const target=host.getBoundingClientRect(),landing=introGeometry(viewport(),target,art).to;host.style.setProperty('--brand-logo-width',landing.width/target.width*100+'%');host.style.setProperty('--brand-logo-left',(landing.left-target.left)/target.width*100+'%');host.style.setProperty('--brand-logo-center',-(art.y+art.height/2)/217*100+'%');host.classList.add('how-brand-settled');logo.setAttribute('aria-hidden','true');logo.setAttribute('focusable','false');host.append(logo);}else{logo.remove();clearHeader();}
-  doc.documentElement.classList.remove('how-brand-intro-active');doc.documentElement.style.overflow=overflow;
+  doc.documentElement.classList.remove('how-brand-intro-active','how-brand-intro-prepaint');doc.documentElement.style.overflow=overflow;
   for(const [element,inert,attribute]of inertBefore){element.inert=inert;if(!attribute)element.removeAttribute('inert');}inertBefore=[];
   skip?.removeEventListener('click',skipClick);overlay?.remove();overlay=null;skip=null;backdrop=null;flight=null;reveal=null;stopListeners();
   if(focus&&!doc.hidden&&route()){
@@ -78,7 +79,7 @@ export function createBrandIntro({document:doc=document,window:win=window,base='
   backdrop=doc.createElement('div');backdrop.className='how-brand-backdrop';backdrop.setAttribute('aria-hidden','true');
   skip=doc.createElement('button');skip.type='button';skip.className='how-brand-skip';skip.textContent=t('intro.skip');skip.addEventListener('click',skipClick);
   overlay.append(backdrop,logo,skip);logo.classList.add('how-brand-deploy');doc.body.append(overlay);center();setPhase('deploy');
-  overflow=doc.documentElement.style.overflow;doc.documentElement.style.overflow='hidden';doc.documentElement.classList.add('how-brand-intro-active');
+  overflow=doc.documentElement.style.overflow;doc.documentElement.style.overflow='hidden';doc.documentElement.classList.add('how-brand-intro-active');doc.documentElement.classList.remove('how-brand-intro-prepaint');
   returnFocus=doc.activeElement;for(const element of doc.querySelectorAll('body>header,body>nav,body>main,body>footer,body>.skip-link')){inertBefore.push([element,!!element.inert,element.hasAttribute('inert')]);element.inert=true;element.setAttribute('inert','');}
   win.addEventListener('resize',resize);win.visualViewport?.addEventListener('resize',resize);win.addEventListener('hashchange',navigation);win.addEventListener('popstate',navigation);doc.addEventListener('how:languagechange',navigation);doc.addEventListener('visibilitychange',visibility);doc.addEventListener('keydown',key,true);media?.addEventListener?.('change',motion);
   watchdog=setTimer(()=>finish('watchdog'),INTRO_TIMING.watchdog);

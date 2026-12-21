@@ -7,6 +7,10 @@ import {verifiedPatch} from '../models/patchHistoryModel.js';
 const ns='http://www.w3.org/2000/svg';
 const svgNode=(tag,attrs={})=>{const e=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,String(v));return e;};
 let chartSequence=0;
+function areaGradientGeometry(ax,ay,bx,by){
+ const slope=(by-ay)/(bx-ax),depth=Math.max(1,175-(ay+by)/2)/(1+slope*slope);
+ return {x1:ax,y1:ay,x2:ax-slope*depth,y2:ay+depth};
+}
 export function dashboardPlotLayout(width,height){
  const scale=Math.min(width/510,height/220);
  const axis=44/scale;
@@ -24,9 +28,14 @@ function layoutPlot(svg,width,height){
    el.setAttribute('data-'+key,original);el.setAttribute(attr,map(original));
   }
  }
- for(const path of svg.querySelectorAll('.dashboard-line')){
+ for(const path of svg.querySelectorAll('.dashboard-line,.dashboard-history-area')){
   const d=path.dataset.baseD??path.getAttribute('d');path.dataset.baseD=d;
   path.setAttribute('d',d.replace(/([ML])([\d.]+),/g,(_,command,x)=>command+map(Number(x)).toFixed(2)+','));
+ }
+ for(const gradient of svg.querySelectorAll('linearGradient[data-area-ax]')){
+  const {areaAx,areaAy,areaBx,areaBy}=gradient.dataset;
+  const geometry=areaGradientGeometry(map(Number(areaAx)),Number(areaAy),map(Number(areaBx)),Number(areaBy));
+  for(const [key,value]of Object.entries(geometry))gradient.setAttribute(key,value);
  }
 }
 const dayIndex=day=>Date.parse(day+'T00:00:00Z')/86400000;
@@ -108,15 +117,21 @@ export function dashboardHistoryChart(data,role='all'){
  const uid='dashboard-history-'+(++chartSequence),defs=svgNode('defs'),clip=svgNode('clipPath',{id:uid}),rect=svgNode('rect',{x:0,y:0,width:510,height:195});rect.dataset.dashboardReveal='';clip.append(rect);defs.append(clip);svg.append(defs);
  const traces=svgNode('g',{'clip-path':`url(#${uid})`});
  const table=node('table'),accessible=node('div',undefined,'sr-only');accessible.append(table);table.append(node('caption',t('dashboard.graphLabel')));
- for(const series of data.series){const group=svgNode('g',{'data-trace-role':series.role});let last=null,first=null,d='',lowest=175;for(const p of series.points){if(!Number.isFinite(p.value))continue;if(!first)first=p;const contiguous=last!==null;d+=`${contiguous?'L':'M'}${x(p).toFixed(2)},${y(p).toFixed(2)} `;last=p;lowest=Math.min(lowest,y(p));
+ for(const series of data.series){const group=svgNode('g',{'data-trace-role':series.role});let last=null,first=null,d='';const validPoints=[];for(const p of series.points){if(!Number.isFinite(p.value))continue;if(!first)first=p;const contiguous=last!==null;d+=`${contiguous?'L':'M'}${x(p).toFixed(2)},${y(p).toFixed(2)} `;last=p;validPoints.push(p);
    const dot=svgNode('circle',{cx:x(p),cy:y(p),r:3.2,tabindex:-1,role:'img',class:'dashboard-dot dashboard-'+series.role+(p.partial?' dashboard-dot-partial':'')});const hint=svgNode('title');hint.textContent=`${roleName(series.role)} · ${p.day} · ${p.value.toFixed(2)}% · ${t('dashboard.meanCoverage',{count:p.count,total:p.targetCount??p.count})} · ${p.observedAt??p.day}`;if(p.partial)hint.textContent+=' · '+(p.excludedHeroes??[]).join(', ')+' — '+t('미제공');hint.textContent+=verifiedPatch(p)?` · ${p.patch}`:t(' · 패치 미확인');if(p.partial){dot.setAttribute('fill-opacity','0.45');dot.setAttribute('stroke-width','2');dot.setAttribute('stroke-dasharray','2 1');}dot.setAttribute('aria-label',hint.textContent);dot.append(hint);dot.dataset.day=p.day;dot.dataset.time=p.time;group.append(dot);
    const row=node('tr');row.dataset.rowRole=series.role;row.append(node('th',roleName(series.role)+' · '+p.day),node('td',p.value.toFixed(2)+'% · '+t('dashboard.meanCoverage',{count:p.count,total:p.targetCount??p.count})));table.append(row);
   }
   if(first&&last&&first!==last){
-   const colors={tank:'#55A8F6',damage:'#F2A448',support:'#57C4A3'},gradientId=`${uid}-${series.role}-area`;
-   const gradient=svgNode('linearGradient',{id:gradientId,x1:0,x2:0,y1:lowest,y2:175,gradientUnits:'userSpaceOnUse'});
-   for(const [offset,opacity]of [['0%','.16'],['55%','.05'],['100%','0']])gradient.append(svgNode('stop',{offset,'stop-color':colors[series.role],'stop-opacity':opacity}));defs.append(gradient);
-   const area=svgNode('path',{d:`${d}L${x(last).toFixed(2)},175 L${x(first).toFixed(2)},175 Z`,fill:`url(#${gradientId})`,stroke:'none',class:'dashboard-history-area dashboard-'+series.role});group.prepend(area);
+   const colors={tank:'#55A8F6',damage:'#F2A448',support:'#57C4A3'};
+   for(let i=1;i<validPoints.length;i++){
+    const a=validPoints[i-1],b=validPoints[i],ax=x(a),bx=x(b),ay=y(a),by=y(b);
+    // A gradient normal to this line is equally strong directly below both
+    // vertices; a single chart-wide vertical gradient faded the low ends.
+    const gradientId=`${uid}-${series.role}-area-${i}`;
+    const gradient=svgNode('linearGradient',{id:gradientId,...areaGradientGeometry(ax,ay,bx,by),gradientUnits:'userSpaceOnUse','data-area-ax':ax,'data-area-ay':ay,'data-area-bx':bx,'data-area-by':by});
+    for(const [offset,opacity]of [['0%','.18'],['25%','.10'],['60%','.03'],['100%','0']])gradient.append(svgNode('stop',{offset,'stop-color':colors[series.role],'stop-opacity':opacity}));defs.append(gradient);
+    const area=svgNode('path',{d:`M${ax.toFixed(2)},${ay.toFixed(2)} L${bx.toFixed(2)},${by.toFixed(2)} L${bx.toFixed(2)},175 L${ax.toFixed(2)},175 Z`,fill:`url(#${gradientId})`,stroke:'none',class:'dashboard-history-area dashboard-'+series.role});group.prepend(area);
+   }
   }
   const path=svgNode('path',{d,fill:'none',class:'dashboard-line dashboard-'+series.role});group.insertBefore(path,group.querySelector('.dashboard-dot'));const latest=[...group.querySelectorAll('.dashboard-dot')].at(-1);if(latest){latest.classList.add('dashboard-dot-latest');latest.setAttribute('r','3.5');}traces.append(group);
  }

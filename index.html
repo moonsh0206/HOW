@@ -1,4 +1,17 @@
 <!DOCTYPE html><html lang="ko"><head>
+  <script>
+    try {
+      const base='%BASE_URL%',relative=location.pathname.startsWith(base)?location.pathname.slice(base.length).replace(/(?:\/)?index\.html$/,'').replace(/\/$/,''):null;
+      const hash=location.hash&&location.hash!=='#'?location.hash:(relative?.match(/^(?:ko|en|ja)\/(.+)$/)?.[1]?'#/'+relative.match(/^(?:ko|en|ja)\/(.+)$/)[1]:'#/dashboard');
+      const firstDashboard=relative!==null&&/^(?:(?:ko|en|ja)(?:\/dashboard)?)?$/.test(relative)&&hash==='#/dashboard'&&!sessionStorage.getItem('how:brand-intro:v1');
+      const heroEntry=relative!==null&&/^(?:(?:ko|en|ja)\/find-your-hero)?$/.test(relative)&&/^#\/find-your-hero(?:\/result\/(?:v11-)?[0-3]{16})?$/.test(hash);
+      if((firstDashboard||heroEntry)&&(performance.getEntriesByType('navigation')[0]?.type??'navigate')==='navigate'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        document.documentElement.classList.add('how-brand-intro-prepaint');
+        setTimeout(()=>document.documentElement.classList.remove('how-brand-intro-prepaint'),6000);
+      }
+    } catch {}
+  </script>
+  <style>html.how-brand-intro-prepaint{background:#0e1827}html.how-brand-intro-prepaint body::before{content:"";position:fixed;inset:0;z-index:1999;background:radial-gradient(ellipse at 50% 10%,#152234,#0e1827 43%,#09101d)}</style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10151e">

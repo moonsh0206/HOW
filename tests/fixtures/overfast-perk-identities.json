@@ -432,6 +432,30 @@
     ]
   },
   {
+    "key": "hudson",
+    "role": "damage",
+    "minor": [
+      {
+        "name": "폭풍 방호",
+        "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/65d68f9958be81bbcf7f9693d1ab1a6c569e1ff7661d62a16b171181fc099d47.png"
+      },
+      {
+        "name": "도청",
+        "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/0101d3286c4d332e41a105e296d8054fc767b82989029eef4da3b5519e80777f.png"
+      }
+    ],
+    "major": [
+      {
+        "name": "정전기 충전",
+        "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/ef0eeb9617c5520dfbf173992812b42da4868cd1e1dbcb94af593a1f22e248ba.png"
+      },
+      {
+        "name": "녹아웃",
+        "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/d1e05d0d57d37796bdef25fce7329b3872e6bbe3bd9c2ca932b6d7674f808603.png"
+      }
+    ]
+  },
+  {
     "key": "illari",
     "role": "support",
     "minor": [
@@ -1204,8 +1228,8 @@
     "role": "tank",
     "minor": [
       {
-        "name": "증기 롤러",
-        "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/61ba1ca38638f3d83c7feaf3370ae8040c72bc49e77bad42a311d36031363155.png"
+        "name": "수집벽",
+        "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/7b290a4d50bdca77dddcfb44628fb3c26609f2a65873626c060ea21b555e6712.png"
       },
       {
         "name": "멀티볼",
@@ -1218,8 +1242,8 @@
         "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/3647153c08c0af7933fa49fff4669ff44db4fb20aa893a047307c08da5288115.png"
       },
       {
-        "name": "적응형 방벽",
-        "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/91c944d1e02f4bf1619b3b2f81d4af774a08c61d2974ee956e501dfc21a20f41.png"
+        "name": "증기 롤러",
+        "icon": "https://d15f34w2p8l1cc.cloudfront.net/overwatch/61ba1ca38638f3d83c7feaf3370ae8040c72bc49e77bad42a311d36031363155.png"
       }
     ]
   },
