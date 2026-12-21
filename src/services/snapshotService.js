@@ -5,11 +5,29 @@ import {combineDivisionHistory} from '../models/compositeHistoryModel.js';
 import { normalizeSnapshot, isObservationTime } from '../models/snapshotModel.js';
 import {expandSnapshotFile} from '../models/snapshotV2Model.js';
 import { INSIGHT_POLICY,hotHeroes } from '../domain/insights.js';
+import {normalizeHeroHistoryIndex,normalizeHeroHistoryMonth,heroHistoryFrames} from '../models/heroHistoryArchiveModel.js';
 
 export function createSnapshotService({ base = '/', fetcher = globalThis.fetch, now = Date.now,dailyService } = {}) {
   let manifest, expires = 0, pending;
   const cache = new Map();
   const filePending = new Map();
+  let heroManifest,heroManifestExpires=0,heroManifestPending;const heroMonths=new Map();
+  async function dailyHistory(filters,start,end){
+    if(!dailyService)return {snapshots:[],warnings:[]};
+    const warnings=[],snapshots=[];
+    try{const archive=await dailyService.get();for(const frame of archive.daily?.frames??[])if(statisticsQuery(frame.filters)===statisticsQuery(filters)&&Date.parse(frame.collectedAt)>=start&&Date.parse(frame.collectedAt)<=end)snapshots.push(expandDailyLight(frame));}catch(error){warnings.push(`Daily hero history: ${error.message}`);}
+    try{
+      if(now()>=heroManifestExpires){if(!heroManifestPending)heroManifestPending=(async()=>{const response=await fetcher(`${base}data/hero-history/index.json`,{cache:'no-cache',signal:AbortSignal.timeout(12000)});if(response.status===404)return {version:'hero-history-v1',months:[]};if(!response.ok)throw Error(`HTTP ${response.status}`);return normalizeHeroHistoryIndex(await response.json());})();try{heroManifest=await heroManifestPending;heroMonths.clear();heroManifestExpires=now()+300000;}finally{heroManifestPending=null;}}
+      const relevant=heroManifest.months.filter(month=>{const first=Date.parse(`${month}-01T00:00:00Z`),last=new Date(first);last.setUTCMonth(last.getUTCMonth()+1);return last.getTime()>=start&&first<=end;});
+      for(const month of relevant){if(!heroMonths.has(month)){const response=await fetcher(`${base}data/hero-history/${month}.json`,{cache:'no-cache',signal:AbortSignal.timeout(12000)});if(!response.ok)throw Error(`${month}: HTTP ${response.status}`);heroMonths.set(month,normalizeHeroHistoryMonth(await response.json(),month));}for(const frame of heroHistoryFrames({months:[month],files:heroMonths},filters,start,end))snapshots.push(expandDailyLight(frame));}
+    }catch(error){warnings.push(`Long-term hero history: ${error.message}`);}
+    return {snapshots,warnings};
+  }
+  function mergeHistory(stored,daily){
+    const byTime=new Map(),metrics=snapshot=>JSON.stringify(snapshot.records.map(record=>[record.hero,record.winRate??null,record.pickRate??null,record.banRate??null]).sort(([a],[b])=>a.localeCompare(b)));
+    for(const snapshot of [...daily,...stored]){const rows=byTime.get(snapshot.collectedAt)??[],match=rows.findIndex(row=>metrics(row)===metrics(snapshot));if(match>=0)rows[match]=snapshot;else rows.push(snapshot);byTime.set(snapshot.collectedAt,rows);}
+    return [...byTime.values()].flat().sort((a,b)=>Date.parse(a.collectedAt)-Date.parse(b.collectedAt));
+  }
   async function json(path) {
     const response = await fetcher(`${base}data/snapshots/${path}`, { signal: AbortSignal.timeout(12000),cache:'no-cache' });
     if (!response.ok) throw new Error(`이전 통계 파일 연결 실패 (${response.status})`);
@@ -41,7 +59,7 @@ export function createSnapshotService({ base = '/', fetcher = globalThis.fetch, 
   }
   const service = {
     async getHistory(filters, { days = 7, scope = 'range',refresh=false } = {}) {
-      if(refresh)expires=0;
+      if(refresh){expires=0;heroManifestExpires=0;heroMonths.clear();}
       if(isCompositeDivision(filters.division)){
         const parts=await Promise.all(divisionMembers(filters.division).map(division=>service.getHistory({...filters,division},{days,scope})));
         const originals=parts.flatMap(p=>p.snapshots),snapshots=combineDivisionHistory(originals,filters);
@@ -50,7 +68,8 @@ export function createSnapshotService({ base = '/', fetcher = globalThis.fetch, 
         const gaps=parts.flatMap(p=>p.gaps??[]).map(entry=>({...entry,filters:{...filters},reason:'unavailable-component'}));
         const batches=new Map();for(const row of originals)if(row.batchId){if(!batches.has(row.batchId))batches.set(row.batchId,[]);batches.get(row.batchId).push(row);}
         for(const [batchId,rows] of batches)if(!snapshots.some(s=>s.batchId===batchId))gaps.push({batchId,collectedAt:rows.map(s=>s.collectedAt).sort().at(-1),filters:{...filters},reason:'incomplete-or-incompatible-batch'});
-        return {snapshots,warnings:parts.flatMap(p=>p.warnings),gaps,observedUntil:new Date(now()).toISOString()};
+        const direct=scope==='patch'?{snapshots:[],warnings:[]}:await dailyHistory(filters,scope==='range'?now()-days*86400000:-Infinity,now());
+        return {snapshots:mergeHistory(snapshots,direct.snapshots),warnings:[...parts.flatMap(p=>p.warnings),...direct.warnings],gaps,observedUntil:new Date(now()).toISOString()};
       }
       if (![7,30,90].includes(days)) throw new Error('지원하지 않는 이력 기간입니다.');
       if (!['range','patch','compare'].includes(scope)) throw new Error('지원하지 않는 이력 보기입니다.');
@@ -62,7 +81,8 @@ export function createSnapshotService({ base = '/', fetcher = globalThis.fetch, 
         const results = await Promise.allSettled(group.map(entry => read(entry, filters)));
         results.forEach((result, j) => { if (result.status === 'fulfilled') snapshots.push(result.value); else { warnings.push(`${group[j].collectedAt}: ${result.reason.message}`); gaps.push(group[j]); } });
       }
-      return { snapshots, warnings, gaps, observedUntil: new Date(end).toISOString() };
+      const direct=scope==='patch'?{snapshots:[],warnings:[]}:await dailyHistory(filters,start,end);
+      return { snapshots:mergeHistory(snapshots,direct.snapshots), warnings:[...warnings,...direct.warnings], gaps, observedUntil: new Date(end).toISOString() };
     },
     async getPatchHistory(filters,events){const history=await service.getHistory(filters,{days:30,scope:'patch'});return {...history,groups:buildPatchObservationGroups({snapshots:history.snapshots,events,filters})};},
     async getPreviousResult(filters,currentAt,current) {

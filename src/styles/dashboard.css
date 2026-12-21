@@ -255,13 +255,15 @@ html.how-page-transition{overflow-x:clip;overflow-anchor:none}
 }
 
 /* Trend chart polish: restrained role-colored area and collision-aware values. */
-.dashboard-history-area{pointer-events:none}
+.dashboard-history-chart .dashboard-history-area{pointer-events:none;stroke:none;stroke-width:0}
 .dashboard-history-chart:not(.is-filtered) .dashboard-history-area{opacity:.55}
 /* Quiet analytical history: observed vertices stay available to one shared cursor. */
 .dashboard-history-chart .dashboard-line{stroke-width:1.35;stroke-dasharray:none;filter:none;opacity:.94;vector-effect:non-scaling-stroke}
 .dashboard-history-chart .dashboard-gridline{stroke:color-mix(in srgb,var(--text-secondary) 14%,transparent);stroke-width:.65;stroke-dasharray:none;vector-effect:non-scaling-stroke}
 .dashboard-history-chart .dashboard-dot{opacity:0;pointer-events:none;transition:opacity 120ms;stroke:var(--surface-card);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .dashboard-history-chart .dashboard-dot.is-selected{opacity:1}
+.dashboard-history-chart:not(.is-filtered) .dashboard-history-area,.dashboard-history-chart.is-filtered .dashboard-history-area{opacity:1;filter:none}
+.dashboard-history-chart .dashboard-dot.dashboard-dot-latest{opacity:1;filter:drop-shadow(0 0 3px currentColor)}
 .dashboard-history-chart svg{touch-action:pan-y;outline-offset:3px}
 .dashboard-history-chart svg:focus-visible{outline:1px solid var(--orange);border-radius:4px}
 .dashboard-cursor{pointer-events:none;transition:transform 120ms ease-out}

@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      actions: read
+      actions: write # Bounded latest-main Pages handoff when a tested artifact becomes stale.
       contents: write # Dedicated archive branch only; no main commits.
       pages: write
       id-token: write
@@ -80,35 +80,45 @@ jobs:
         if: steps.publication.outputs.needed == 'true'
         env:
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-      - name: Refuse publication if main changed during collection
-        run: |
-          git fetch origin main
-          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+      - name: Hand off a stale build to latest main
         if: steps.publication.outputs.needed == 'true'
+        id: revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOW_GRAPH_PUBLIC_URL: ${{ vars.HOW_GRAPH_PUBLIC_URL }}
+        run: node scripts/handoff-pages-revision.js
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        if: steps.publication.outputs.needed == 'true' && steps.revision.outputs.superseded != 'true'
         with:
           path: dist
       - name: Confirm Pages artifact visibility before deployment
-        if: steps.publication.outputs.needed == 'true'
+        if: steps.publication.outputs.needed == 'true' && steps.revision.outputs.superseded != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/wait-pages-artifact.js
+      - name: Recheck main immediately before deployment
+        if: steps.publication.outputs.needed == 'true' && steps.revision.outputs.superseded != 'true'
+        id: predeploy_revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOW_GRAPH_PUBLIC_URL: ${{ vars.HOW_GRAPH_PUBLIC_URL }}
+        run: node scripts/handoff-pages-revision.js
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
-        if: steps.publication.outputs.needed == 'true'
+        if: steps.publication.outputs.needed == 'true' && steps.revision.outputs.superseded != 'true' && steps.predeploy_revision.outputs.superseded != 'true'
         id: deployment
       - name: Record confirmed publication time only after successful deployment
-        if: steps.publication.outputs.needed == 'true'
+        if: steps.deployment.outcome == 'success'
         env:
           DEPLOYED_URL: ${{ steps.deployment.outputs.page_url }}
           RANKS_URL: ${{ vars.HOW_RANKS_URL }}
         run: node scripts/verify-rank-publication.js
       - name: Confirm graph source bytes and role means after successful deployment
-        if: steps.publication.outputs.needed == 'true'
+        if: steps.deployment.outcome == 'success'
         env:
           HOW_GRAPH_PUBLIC_URL: ${{ vars.HOW_GRAPH_PUBLIC_URL }}
         run: node scripts/graph-archive.js verify-public
       - uses: actions/upload-artifact@v4
-        if: steps.publication.outputs.needed == 'true'
+        if: steps.deployment.outcome == 'success'
         with:
           name: confirmed-rank-publication
           path: rank-publication.json

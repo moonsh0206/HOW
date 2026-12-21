@@ -4,7 +4,8 @@ import {mkdtemp,cp,readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import YAML from 'yaml';
-import {GRAPH_BRANCH,readGraphBundle,validateGraphBundle,mergeGraphBundles,installGraphBundle,createGraphRepository,verifyGraphPublication} from '../scripts/lib/graphArchive.js';
+import {GRAPH_BRANCH,readGraphBundle,validateGraphBundle,mergeGraphBundles,installGraphBundle,createGraphRepository,verifyGraphPublication,verifyHeroHistoryPublication} from '../scripts/lib/graphArchive.js';
+import {emptyHeroHistory,mergeHeroHistory} from '../src/models/heroHistoryArchiveModel.js';
 import {assertGraphRoster,collectDivisionBatch} from '../scripts/lib/divisionBatch.js';
 import {expandSnapshotFile} from '../src/models/snapshotV2Model.js';
 import {normalizeStatistics} from '../src/models/statisticsModel.js';
@@ -32,6 +33,12 @@ test('graph public verification retries a stale index and rejects missing or cha
  assert.equal((await verifyGraphPublication({base:'https://example.org/data/snapshots/',expected,fetcher,delay:async()=>{waits++;}})).files,expected.files.size);assert.equal(waits,1);
  await assert.rejects(verifyGraphPublication({base:'https://example.org/data/snapshots/',expected,attempts:1,fetcher:async()=>({ok:false,status:503})}),/503/);
  await assert.rejects(verifyGraphPublication({base:'https://example.org/data/snapshots/',expected,attempts:1,fetcher:async url=>new URL(url).pathname.endsWith('index.json')?{ok:true,json:async()=>expected.index}:{ok:true,text:async()=> 'changed'}}),/differs/);
+});
+test('monthly hero archive publication verifies exact saved frames after a delayed CDN response',async()=>{
+ const daily=JSON.parse(await readFile('public/data/ranks/current.json','utf8')),expected=mergeHeroHistory(emptyHeroHistory(),daily.daily);let calls=0;const waits=[];
+ const verified=await verifyHeroHistoryPublication({base:'https://example.org/HOW/data/snapshots/',expected,attempts:2,delay:async ms=>waits.push(ms),fetcher:async url=>{calls++;if(calls===1)return {ok:false,status:503,headers:{get:()=> '2'}};return {ok:true,json:async()=>url.pathname.endsWith('index.json')?{version:expected.version,months:expected.months}:expected.files.get('2026-12')};}});
+ assert.equal(verified.months,1);assert.equal(verified.attempts,2);assert.deepEqual(waits,[2000]);
+ await assert.rejects(verifyHeroHistoryPublication({base:'https://example.org/HOW/data/snapshots/',expected,attempts:1,fetcher:async url=>({ok:true,json:async()=>url.pathname.endsWith('index.json')?{version:expected.version,months:expected.months}:{...expected.files.get('2026-12'),frames:[]}})}),/differs/);
 });
 
 test('actual existing archive validates; immutable union never deletes or rewrites protected source bytes',async()=>{
@@ -79,7 +86,7 @@ test('all publishers restore durable history and share lock; permanent write pre
  const persist=steps.findIndex(s=>s.run?.includes('persist --apply')),deploy=steps.findIndex(s=>s.id==='deployment'),verify=steps.findIndex(s=>s.run?.includes('verify-public'));
  assert(persist<deploy&&verify>deploy);assert.deepEqual(steps.filter(s=>s['continue-on-error']).map(s=>s.id),['collection']);
  const failGate=steps.findIndex(s=>s.if==="steps.collection.outcome == 'failure'"&&s.run==='exit 1');assert(failGate>persist&&failGate<deploy);
- assert.equal(steps.find(s=>s.id==='deployment').if,"steps.publication.outputs.needed == 'true'");
+ assert(steps.find(s=>s.id==='deployment').if.includes("steps.publication.outputs.needed == 'true'"));
  assert(steps.find(s=>s.id==='publication').run.includes('publication-needed'));
 });
 test('v3 durable daily companion survives a failed Pages publication, is idempotent and cannot be lost by an older restore',async()=>{

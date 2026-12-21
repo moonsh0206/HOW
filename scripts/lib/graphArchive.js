@@ -5,6 +5,7 @@ import {expandSnapshotFile,stableJSON} from '../../src/models/snapshotV2Model.js
 import {statisticsQuery} from '../../src/models/statisticsModel.js';
 import {normalizeRoleMeanArchive} from '../../src/models/roleMeanModel.js';
 import {isObservationTime} from '../../src/models/snapshotModel.js';
+import {emptyHeroHistory,mergeHeroHistory,normalizeHeroHistoryIndex,normalizeHeroHistoryMonth} from '../../src/models/heroHistoryArchiveModel.js';
 export const GRAPH_BRANCH='how-graph-archive';
 const safe=name=>/^\d{4}-\d{2}-\d{2}T[\dZ.-]+\.json$/.test(name);
 const identity=e=>`${e.file}:${statisticsQuery(e.filters)}:${e.collectedAt}`;
@@ -29,19 +30,28 @@ export function validateGraphBundle(bundle){
  if(bundle.files.size!==rows.size)throw Error('Unexpected graph file');
  return bundle;
 }
-export async function verifyGraphPublication({base,expected,fetcher=fetch,attempts=12,delay=()=>new Promise(resolve=>setTimeout(resolve,5000))}){
- const url=new URL(base);if(url.protocol!=='https:'||!url.pathname.endsWith('/'))throw Error('HTTPS graph directory URL ending in / required');validateGraphBundle(expected);
- let failure;
- for(let attempt=0;attempt<attempts;attempt++){
-  try{
-   const response=await fetcher(new URL(`index.json?verify=${Date.now()}-${attempt}`,url),{cache:'no-cache',signal:AbortSignal.timeout(20000)});
-   if(!response.ok)throw Error(`Public graph index HTTP ${response.status}`);
-   if(stableJSON(await response.json())!==stableJSON(expected.index))throw Error('Public graph index differs from built candidate');
-   for(const [file,bytes] of expected.files){const response=await fetcher(new URL(file,url),{cache:'no-cache',signal:AbortSignal.timeout(20000)});if(!response.ok||await response.text()!==bytes)throw Error(`Public graph file differs: ${file}`);}
-   return {files:expected.files.size};
-  }catch(error){failure=error;if(attempt<attempts-1)await delay();}
+function retryAfterMs(response){
+ const value=response.headers?.get?.('retry-after');if(!value)return 0;
+ const seconds=Number(value);return Math.min(120000,Math.max(0,Number.isFinite(seconds)?seconds*1000:Date.parse(value)-Date.now()||0));
+}
+function httpFailure(response,url){const error=Error(`${url}: HTTP ${response.status??'unknown'}`);error.retryAfterMs=retryAfterMs(response);return error;}
+async function verifyWithRetry({url,attempts,delay,check}){
+ if(!Number.isInteger(attempts)||attempts<1||attempts>20)throw Error('Invalid publication verification attempts');
+ let failure;for(let attempt=1;attempt<=attempts;attempt++){
+  try{return {...await check(attempt),attempts:attempt};}
+  catch(error){failure=error;console.warn(`Publication verification ${attempt}/${attempts} ${url}: ${error.message}`);if(attempt<attempts)await delay(Math.max(error.retryAfterMs??0,Math.min(12000,1000*2**(attempt-1))));}
  }
- throw failure;
+ throw Error(`Publication verification failed after ${attempts} attempts for ${url}: ${failure.message}`,{cause:failure});
+}
+export async function verifyGraphPublication({base,expected,fetcher=fetch,attempts=12,delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))}){
+ const url=new URL(base);if(url.protocol!=='https:'||!url.pathname.endsWith('/'))throw Error('HTTPS graph directory URL ending in / required');validateGraphBundle(expected);
+ return verifyWithRetry({url:url.href,attempts,delay,check:async attempt=>{
+   const indexUrl=new URL(`index.json?verify=${Date.now()}-${attempt}`,url),response=await fetcher(indexUrl,{cache:'no-cache',signal:AbortSignal.timeout(20000)});
+   if(!response.ok)throw httpFailure(response,indexUrl.href);
+   if(stableJSON(await response.json())!==stableJSON(expected.index))throw Error('Public graph index differs from built candidate');
+   for(const [file,bytes] of expected.files){const fileUrl=new URL(file,url),response=await fetcher(fileUrl,{cache:'no-cache',signal:AbortSignal.timeout(20000)});if(!response.ok)throw httpFailure(response,fileUrl.href);if(await response.text()!==bytes)throw Error(`Public graph file differs: ${file}`);}
+   return {files:expected.files.size};
+ }});
 }
 export async function readGraphBundle(root){
  const index=JSON.parse(await readFile(join(root,'index.json'),'utf8')),files=new Map();
@@ -72,25 +82,29 @@ export function createGraphRepository({repo,token,fetcher=fetch}){
  async function raw(sha,file,{optional=false}={}){const response=await fetcher(`https://raw.githubusercontent.com/${repo}/${sha}/${file}`,{headers,cache:'no-cache',signal:AbortSignal.timeout(20000)});if(optional&&response.status===404)return null;if(!response.ok)throw Error(`Graph archive file HTTP ${response.status}`);return response.text();}
  return {
   async read({bootstrap=false}={}){
-   let ref;try{ref=await api(`git/ref/heads/${GRAPH_BRANCH}`);}catch(error){if(error.status===404&&bootstrap)return {sha:null,bundle:{index:{schemaVersion:1,snapshots:[]},files:new Map()},attempts:[]};throw error;}
+   let ref;try{ref=await api(`git/ref/heads/${GRAPH_BRANCH}`);}catch(error){if(error.status===404&&bootstrap)return {sha:null,bundle:{index:{schemaVersion:1,snapshots:[]},files:new Map()},attempts:[],heroArchive:emptyHeroHistory()};throw error;}
    const sha=ref.object.sha,index=JSON.parse(await raw(sha,'index.json')),files=new Map();
    for(const entry of index.snapshots){if(!safe(entry.file))throw Error('Unsafe remote graph filename');if(!files.has(entry.file))files.set(entry.file,await raw(sha,entry.file));}
    const attempts=JSON.parse(await raw(sha,'attempts.json'));if(!Array.isArray(attempts))throw Error('Invalid graph attempts');
    const dailyBytes=await raw(sha,'daily.json',{optional:true}),daily=dailyBytes?validateRankArchive(JSON.parse(dailyBytes)):null;
+   const heroIndexBytes=await raw(sha,'hero-history/index.json',{optional:true}),heroIndex=heroIndexBytes?normalizeHeroHistoryIndex(JSON.parse(heroIndexBytes)):{version:'hero-history-v1',months:[]},heroFiles=new Map();
+   for(const month of heroIndex.months)heroFiles.set(month,normalizeHeroHistoryMonth(JSON.parse(await raw(sha,`hero-history/${month}.json`)),month));
    const commit=await api(`git/commits/${sha}`);
-   return {sha,treeSha:commit.tree.sha,daily,bundle:validateGraphBundle({index,files}),attempts:mergeGraphAttempts(attempts)};
+   return {sha,treeSha:commit.tree.sha,daily,heroArchive:{...heroIndex,files:heroFiles},bundle:validateGraphBundle({index,files}),attempts:mergeGraphAttempts(attempts)};
   },
   async persist(previous,bundle,attempts,daily){
    if(!token)throw Error('Graph archive write token required');
    const merged=mergeGraphBundles(previous.bundle,bundle),tree=[];
    const ledger=mergeGraphAttempts(previous.attempts??[],attempts);
    const combinedDaily=daily?mergeRankArchives(previous.daily??{schemaVersion:1,generatedAt:null,cohorts:[]},daily):previous.daily,dailyChanged=!!combinedDaily&&stableJSON(combinedDaily)!==stableJSON(previous.daily??null);
-   if(previous.sha&&!dailyChanged&&stableJSON(merged.index)===stableJSON(previous.bundle.index)&&merged.files.size===previous.bundle.files.size&&stableJSON(ledger)===stableJSON(previous.attempts))return previous.sha;
+   const priorHero=previous.heroArchive??emptyHeroHistory(),heroArchive=mergeHeroHistory(mergeHeroHistory(priorHero,previous.daily?.daily),daily?.daily),heroChanged=heroArchive.months.some(month=>JSON.stringify(heroArchive.files.get(month))!==JSON.stringify(priorHero.files.get(month)));
+   if(previous.sha&&!dailyChanged&&!heroChanged&&stableJSON(merged.index)===stableJSON(previous.bundle.index)&&merged.files.size===previous.bundle.files.size&&stableJSON(ledger)===stableJSON(previous.attempts))return previous.sha;
    // Reuse the preceding Git tree: long-lived archives upload only new blobs.
    const files=new Map([...merged.files].filter(([name])=>!previous.bundle.files.has(name)));
    if(!previous.sha||stableJSON(merged.index)!==stableJSON(previous.bundle.index))files.set('index.json',JSON.stringify(merged.index,null,2)+'\n');
    if(!previous.sha||stableJSON(ledger)!==stableJSON(previous.attempts))files.set('attempts.json',JSON.stringify(ledger)+'\n');
    if(dailyChanged)files.set('daily.json',JSON.stringify(combinedDaily)+'\n');
+   if(heroChanged){files.set('hero-history/index.json',JSON.stringify({version:heroArchive.version,months:heroArchive.months})+'\n');for(const month of heroArchive.months)if(JSON.stringify(heroArchive.files.get(month))!==JSON.stringify(priorHero.files.get(month)))files.set(`hero-history/${month}.json`,JSON.stringify(heroArchive.files.get(month))+'\n');}
    for(const [path,content] of files){const blob=await api('git/blobs',{content,encoding:'utf-8'});tree.push({path,mode:'100644',type:'blob',sha:blob.sha});}
    const result=await api('git/trees',{...(previous.sha?{base_tree:previous.treeSha}:{}),tree});
    const commit=await api('git/commits',{message:'Preserve validated graph observations',tree:result.sha,parents:previous.sha?[previous.sha]:[]});
@@ -103,12 +117,25 @@ export function createGraphRepository({repo,token,fetcher=fetch}){
 }
 
 // A successful source deployment is insufficient if the derived graph JSON is stale.
-export async function verifyRoleMeanPublication({base,expected,fetcher=fetch}){
+export async function verifyRoleMeanPublication({base,expected,fetcher=fetch,attempts=6,delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))}){
  normalizeRoleMeanArchive(expected);const url=new URL('../role-means/observations.json',base);
  if(url.protocol!=='https:')throw Error('HTTPS role archive URL required');
- const response=await fetcher(url,{cache:'no-cache',signal:AbortSignal.timeout(20000)});
- if(!response.ok)throw Error('Public role archive unavailable');
- const actual=normalizeRoleMeanArchive(await response.json());
- if(stableJSON(actual)!==stableJSON(expected))throw Error('Public role means differ from built candidate');
- return {observations:actual.observations.length};
+ return verifyWithRetry({url:url.href,attempts,delay,check:async attempt=>{
+  const requestUrl=new URL(url);requestUrl.searchParams.set('verify',`${Date.now()}-${attempt}`);
+  const response=await fetcher(requestUrl,{cache:'no-cache',signal:AbortSignal.timeout(20000)});
+  if(!response.ok)throw httpFailure(response,requestUrl.href);
+  const actual=normalizeRoleMeanArchive(await response.json());
+  if(stableJSON(actual)!==stableJSON(expected))throw Error('Public role means differ from built candidate');
+  return {observations:actual.observations.length};
+ }});
+}
+export async function verifyHeroHistoryPublication({base,expected,fetcher=fetch,attempts=6,delay=ms=>new Promise(resolve=>setTimeout(resolve,ms))}){
+ normalizeHeroHistoryIndex(expected);for(const month of expected.months)normalizeHeroHistoryMonth(expected.files.get(month),month);
+ const url=new URL('../hero-history/',base);if(url.protocol!=='https:')throw Error('HTTPS hero history URL required');
+ return verifyWithRetry({url:url.href,attempts,delay,check:async attempt=>{
+  const request=async name=>{const target=new URL(name,url);target.searchParams.set('verify',`${Date.now()}-${attempt}`);const response=await fetcher(target,{cache:'no-cache',signal:AbortSignal.timeout(20000)});if(!response.ok)throw httpFailure(response,target.href);return response.json();};
+  const index=normalizeHeroHistoryIndex(await request('index.json'));if(stableJSON(index)!==stableJSON({version:expected.version,months:expected.months}))throw Error('Public hero history index differs from built candidate');
+  for(const month of expected.months)if(stableJSON(normalizeHeroHistoryMonth(await request(`${month}.json`),month))!==stableJSON(expected.files.get(month)))throw Error(`Public hero history differs: ${month}`);
+  return {months:expected.months.length};
+ }});
 }

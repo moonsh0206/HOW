@@ -108,10 +108,20 @@ export function dashboardHistoryChart(data,role='all'){
  const uid='dashboard-history-'+(++chartSequence),defs=svgNode('defs'),clip=svgNode('clipPath',{id:uid}),rect=svgNode('rect',{x:0,y:0,width:510,height:195});rect.dataset.dashboardReveal='';clip.append(rect);defs.append(clip);svg.append(defs);
  const traces=svgNode('g',{'clip-path':`url(#${uid})`});
  const table=node('table'),accessible=node('div',undefined,'sr-only');accessible.append(table);table.append(node('caption',t('dashboard.graphLabel')));
- for(const series of data.series){const group=svgNode('g',{'data-trace-role':series.role});let last=null,d='';for(const p of series.points){if(!Number.isFinite(p.value))continue;const contiguous=last!==null;d+=`${contiguous?'L':'M'}${x(p).toFixed(2)},${y(p).toFixed(2)} `;last=p;
+ for(const series of data.series){const group=svgNode('g',{'data-trace-role':series.role});let last=null,first=null,d='',lowest=175;for(const p of series.points){if(!Number.isFinite(p.value))continue;if(!first)first=p;const contiguous=last!==null;d+=`${contiguous?'L':'M'}${x(p).toFixed(2)},${y(p).toFixed(2)} `;last=p;lowest=Math.min(lowest,y(p));
    const dot=svgNode('circle',{cx:x(p),cy:y(p),r:3.2,tabindex:-1,role:'img',class:'dashboard-dot dashboard-'+series.role+(p.partial?' dashboard-dot-partial':'')});const hint=svgNode('title');hint.textContent=`${roleName(series.role)} · ${p.day} · ${p.value.toFixed(2)}% · ${t('dashboard.meanCoverage',{count:p.count,total:p.targetCount??p.count})} · ${p.observedAt??p.day}`;if(p.partial)hint.textContent+=' · '+(p.excludedHeroes??[]).join(', ')+' — '+t('미제공');hint.textContent+=verifiedPatch(p)?` · ${p.patch}`:t(' · 패치 미확인');if(p.partial){dot.setAttribute('fill-opacity','0.45');dot.setAttribute('stroke-width','2');dot.setAttribute('stroke-dasharray','2 1');}dot.setAttribute('aria-label',hint.textContent);dot.append(hint);dot.dataset.day=p.day;dot.dataset.time=p.time;group.append(dot);
    const row=node('tr');row.dataset.rowRole=series.role;row.append(node('th',roleName(series.role)+' · '+p.day),node('td',p.value.toFixed(2)+'% · '+t('dashboard.meanCoverage',{count:p.count,total:p.targetCount??p.count})));table.append(row);
-  }const path=svgNode('path',{d,fill:'none',class:'dashboard-line dashboard-'+series.role});group.prepend(path);traces.append(group);
+  }
+  if(first&&last&&first!==last){
+   const colors={tank:'#55A8F6',damage:'#F2A448',support:'#57C4A3'},gradientId=`${uid}-${series.role}-area`;
+   const gradient=svgNode('linearGradient',{id:gradientId,x1:0,x2:0,y1:lowest,y2:175,gradientUnits:'userSpaceOnUse'});
+   for(const [offset,opacity]of [['0%','.16'],['55%','.05'],['100%','0']])gradient.append(svgNode('stop',{offset,'stop-color':colors[series.role],'stop-opacity':opacity}));defs.append(gradient);
+   const edgeId=`${gradientId}-edge`,edge=svgNode('linearGradient',{id:edgeId,x1:x(first),x2:x(last),y1:0,y2:0,gradientUnits:'userSpaceOnUse'});
+   for(const [offset,opacity]of [['0%','0'],['6%','1'],['94%','1'],['100%','0']])edge.append(svgNode('stop',{offset,'stop-color':'white','stop-opacity':opacity}));defs.append(edge);
+   const maskId=`${gradientId}-mask`,mask=svgNode('mask',{id:maskId,maskUnits:'userSpaceOnUse',x:x(first),y:0,width:x(last)-x(first),height:175});mask.append(svgNode('rect',{x:x(first),y:0,width:x(last)-x(first),height:175,fill:`url(#${edgeId})`,stroke:'none'}));defs.append(mask);
+   const area=svgNode('path',{d:`${d}L${x(last).toFixed(2)},175 L${x(first).toFixed(2)},175 Z`,fill:`url(#${gradientId})`,stroke:'none',mask:`url(#${maskId})`,class:'dashboard-history-area dashboard-'+series.role});group.prepend(area);
+  }
+  const path=svgNode('path',{d,fill:'none',class:'dashboard-line dashboard-'+series.role});group.insertBefore(path,group.querySelector('.dashboard-dot'));const latest=[...group.querySelectorAll('.dashboard-dot')].at(-1);if(latest){latest.classList.add('dashboard-dot-latest');latest.setAttribute('r','3.5');}traces.append(group);
  }
  const rise=svgNode('g',{'data-dashboard-rise':''});rise.append(traces);svg.append(rise);root.append(svg,accessible);textObserver?.observe(svg);
  attachDashboardInteraction(root,svg,data,svgNode);

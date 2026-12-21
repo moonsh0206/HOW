@@ -56,6 +56,12 @@ test('daily graph integration preserves full batch and appends three-rank day on
 });
 test('derived role publication verification rejects stale and missing public JSON',async()=>{
  const expected=await read('public/data/role-means/observations.json');assert.equal((await verifyRoleMeanPublication({base:'https://example.com/HOW/data/snapshots/',expected,fetcher:async url=>{assert.equal(url.pathname,'/HOW/data/role-means/observations.json');return {ok:true,json:async()=>expected};}})).observations,expected.observations.length);
- await assert.rejects(verifyRoleMeanPublication({base:'https://example.com/HOW/data/snapshots/',expected,fetcher:async()=>({ok:true,json:async()=>({...expected,generatedAt:'2026-11-01T00:00:00Z'})})}),/differ/);
- await assert.rejects(verifyRoleMeanPublication({base:'https://example.com/HOW/data/snapshots/',expected,fetcher:async()=>({ok:false})}));
+ await assert.rejects(verifyRoleMeanPublication({base:'https://example.com/HOW/data/snapshots/',expected,attempts:1,fetcher:async()=>({ok:true,json:async()=>({...expected,generatedAt:'2026-11-01T00:00:00Z'})})}),/differ/);
+ await assert.rejects(verifyRoleMeanPublication({base:'https://example.com/HOW/data/snapshots/',expected,attempts:1,fetcher:async()=>({ok:false,status:503})}),/503/);
+});
+test('role publication waits for transient CDN failure and Retry-After, then verifies exact JSON',async()=>{
+ const expected=await read('public/data/role-means/observations.json');let calls=0;const waits=[];
+ const result=await verifyRoleMeanPublication({base:'https://example.com/HOW/data/snapshots/',expected,attempts:3,delay:async ms=>waits.push(ms),fetcher:async()=>++calls===1?{ok:false,status:503,headers:{get:key=>key==='retry-after'?'3':null}}:{ok:true,json:async()=>expected}});
+ assert.equal(result.attempts,2);assert.equal(calls,2);assert.deepEqual(waits,[3000]);
+ let mismatches=0;await assert.rejects(verifyRoleMeanPublication({base:'https://example.com/HOW/data/snapshots/',expected,attempts:2,delay:async()=>{},fetcher:async()=>{mismatches++;return {ok:true,json:async()=>({...expected,generatedAt:'2026-11-01T00:00:00Z'})};}}),/2 attempts.*differ/);assert.equal(mismatches,2);
 });
