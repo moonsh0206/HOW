@@ -5,7 +5,8 @@ import {emptyHeroHistory,mergeHeroHistory,normalizeHeroHistoryMonth} from '../sr
 import {createSnapshotService} from '../src/services/snapshotService.js';
 import {buildMetricHistory} from '../src/models/pickHistoryModel.js';
 
-const source=JSON.parse(await readFile('public/data/ranks/current.json','utf8'));
+// Frozen real observations: the operational 14-day HOT file is intentionally mutable.
+const source={daily:JSON.parse(await readFile('tests/fixtures/hero-history-daily.json','utf8'))};
 const filters=source.daily.frames.find(frame=>frame.date==='2026-12-09'&&frame.filters.division==='diamond_plus').filters;
 const now=Date.parse('2026-12-17T00:00:00Z');
 
