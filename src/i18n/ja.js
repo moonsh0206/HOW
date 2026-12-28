@@ -3,7 +3,11 @@ import {ja as officialPatchMessages} from './officialPatchMessages.js';
 // HOW interface translations; hero names and descriptions use OverFast ja-jp.
 import {ja as extras} from './extras.js';
 import {ja as dashboard} from './dashboard.js';
+import {ja as counterDb} from './counterDb.js';
+import {ja as synergyDb} from './synergyDb.js';
 export default {
+  ...counterDb,
+  ...synergyDb,
   ...trendMessages,
  ...officialPatchMessages,
  'dashboard.changesInsufficient':"比較できる観測データが不足しています。",
@@ -774,6 +778,7 @@ export default {
  'heroMaps.lowPick':"低ピック率",
  'heroMaps.infoLabel':'おすすめの基準',
  'history.singleObservation':'観測記録は1件です',
+ 'history.gapMissingRate':'{from}～{to}の間には{metric}の元データがない観測があります。線は両端の実際の観測点だけを結んでいます。',
  'patch.additionalChanges':'他の変更を表示（{count}件）',
  'heroMaps.info':'取得可能なマップ統計に基づきます。一部のマップや現在のシーズン対象マップは未確認の場合があります。',
  'heroMaps.observed':"取得: {time}",

@@ -6,7 +6,7 @@ test('historical role means survive roster expansion and audited partial point i
  const before=JSON.stringify(daily);
  const roster=daily.rosters[daily.means.at(-1).rosterId];
  const heroes=Object.entries(roster).flatMap(([role,keys])=>keys.map(key=>({role,key})));
- const service=createRoleMeanService({now:()=>Date.parse('2026-12-14T04:00:00Z'),fetcher:async()=>({ok:false}),dailyService:{get:async()=>({daily})}});
+  const service=createRoleMeanService({now:()=>Date.parse('2026-12-13T14:30:00Z'),fetcher:async()=>({ok:false}),dailyService:{get:async()=>({daily})}});
  const result=await service.getHistory(daily.means[0].filters,{days:7,heroes});
  const damage=result.series.find(s=>s.role==='damage').points;
  assert(damage.some(p=>p.day==='2026-12-07'));
@@ -15,6 +15,6 @@ test('historical role means survive roster expansion and audited partial point i
  assert.equal(partial.count,23);assert.equal(partial.targetCount,24);assert.equal(partial.partial,true);assert.deepEqual(partial.excludedHeroes,['hudson']);
  assert.equal(partial.connectPrevious,true);
  assert.equal(damage.find(p=>p.day==='2026-12-13').connectPrevious,false);
- assert.equal(result.series.find(s=>s.role==='tank').points.at(-1).connectPrevious,true);
+ assert.equal(result.series.find(s=>s.role==='tank').points.at(-1).connectPrevious,false);
  assert.equal(JSON.stringify(daily),before);
 });

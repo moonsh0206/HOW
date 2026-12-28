@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {parsePatchFact} from './patchChangeRules.js';
 export const digest=text=>createHash('sha256').update(text).digest('hex');
 const clean=text=>text.replace(/\s+/g,' ').trim();
-export const livePatchBlocks=doc=>[...doc.querySelectorAll('.PatchNotes-patch.PatchNotes-live')].filter(block=>!/^(?:Technical Test Notes|테크니컬 테스트|기술 테스트|技術テスト)/i.test(clean(block.querySelector('.PatchNotes-patchTitle')?.textContent??'')));
+export const livePatchBlocks=doc=>[...doc.querySelectorAll('.PatchNotes-patch.PatchNotes-live')].filter(block=>!/^(?:Technical Test Notes|테크니컬 테스트|기술 테스트|技術テスト|テクニカル[・·\s-]*テスト)/i.test(clean(block.querySelector('.PatchNotes-patchTitle')?.textContent??'')));
 export function classifyPatchChange(text){
  if((text.match(/에서|\bfrom\b/gi)??[]).length>1)return {before:null,after:null,unit:null,changeType:'adjustment'};
  const pair=/([\d.]+)(초|%|발|도|미터)?에서\s*([\d.]+)(초|%|발|도|미터)?(?:으)?로/.exec(text)??/from\s+([\d.]+)(%|\sseconds?)?\s+to\s+([\d.]+)(%|\sseconds?)?/i.exec(text);

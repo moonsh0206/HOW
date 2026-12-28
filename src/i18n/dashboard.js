@@ -1,4 +1,10 @@
 const messages={
+ 'synergy.team':['팀 시너지','Team synergy','チームシナジー'],
+ 'synergy.damagePair':['상황별 공격 페어 후보','Situational damage pair candidates','状況別ダメージ・ペア候補'],
+ 'synergy.supportPair':['지원 페어','Support pairs','サポート・ペア'],
+ 'dashboard.rankSpotlight':['HOT · 현재 HOW 1위','HOT · Current HOW #1','HOT · 現在のHOW 1位'],
+ 'counter.more':['추가 카운터 보기','More counters','他のカウンターを見る'],
+ 'synergy.damageCandidate':['상황별 페어 후보','Situational pair candidate','状況別ペア候補'],
  'dashboard.graphKeyboard':['← → 키로 관측일 선택 · Home/End 처음/마지막 · Esc 닫기','Use ← → to select dates, Home/End for first/last, Esc to dismiss','← →で観測日を選択、Home/Endで最初/最後、Escで閉じる'],
  'rank.commonHeroes':['공통 영웅 순위 기준','Common-hero positions','共通ヒーローの順位基準'],
  'rank.crossPatch':['패치 전후 관측 비교 · 패치 효과를 의미하지 않음','Cross-patch observations, not a patch effect','パッチ前後の観測比較・パッチ効果ではありません'],
@@ -33,7 +39,8 @@ const messages={
  'shop.stale':['이전 관측 자료 · 최신 판매 정보는 공식 상점에서 확인하세요.','Previous observation · Check the official store for current offers.','過去の観測情報 · 最新情報は公式ストアでご確認ください。'],
  'shop.observed':['HOW 확인 {time} KST','HOW checked {time} KST','HOW確認 {time} KST'],
 
- 'dashboard.observationSpacing':['관측일 기준 균등 간격','Even spacing by observation date','観測日ごとの等間隔表示'],
+ 'dashboard.observationSpacing':['달력 날짜 간격','Calendar date spacing','暦の日付間隔'],
+ 'detail.metricRoleTop':['같은 역할·동일 조회 조건의 유효 영웅 중 상위 25%입니다. 경계 동률은 함께 포함하고 미제공·검토 중 수치는 제외합니다.','Top 25% among valid heroes in the same role and exact cohort. Ties at the cutoff are included; missing or under-review values are excluded.','同じロール・同じ集計条件の有効なヒーローの上位25%です。境界の同順位は含み、未提供・確認中の値は除外します。'],
  'dashboard.roleHistory':['{role} 영웅 평균 승률 추이','{role} hero mean win rate trend','{role}ヒーロー平均勝率の推移'],
  'dashboard.oneRolePoint':['유효 관측 1건','1 valid observation','有効な観測は1件です'],
  'dashboard.previousMap':['{map} · 새 전장 통계 확인 중','{map} · Loading the next map','{map} · 次のマップの統計を確認中'],

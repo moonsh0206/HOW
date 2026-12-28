@@ -17,9 +17,9 @@ test('a later announced patch with unknown deployment cannot be saved as the pre
  const patch={id:'season',publishedDate:'2026-12-01',effectiveAt:new Date(base).toISOString(),effectiveVerified:true},later={id:'hotfix',publishedDate:'2026-12-03',effectiveVerified:false};
  assert.equal(patchObservationDecision({patch,events:[patch,later],now:base+7*DAY}).reason,'newer-patch-effective-time-unverified');
 });
-test('graph retains six real dates, adds exact-cohort unsaved current without mutating archive, and respects period/cohort',()=>{
+test('graph retains all calendar days, adds exact-cohort unsaved current without mutating archive, and respects period/cohort',()=>{
  const now=base+19*DAY+3600000,snapshots=Array.from({length:20},(_,i)=>frame(base+i*DAY)),history=roleWinHistory({snapshots},heroes,filters,{days:30,now}),before=JSON.stringify(history),current=frame(now);
- for(const days of [7,30]){const shown=dashboardHistoryDisplay(history,current,heroes,filters,{days,now});assert(shown.series.every(s=>s.points.length===6&&s.points.at(-1).time===now&&s.points.at(-1).stored===false));assert(shown.series.every(s=>s.points[0].connectPrevious===false));}
+  for(const days of [7,30]){const shown=dashboardHistoryDisplay(history,current,heroes,filters,{days,now});assert(shown.series.every(s=>s.points.length===Math.min(days,20)&&s.points.at(-1).time===now&&s.points.at(-1).stored===false));assert(shown.series.every(s=>s.points[0].connectPrevious===false));}
  assert.equal(JSON.stringify(history),before);
  assert(dashboardHistoryDisplay(history,{...current,filters:{...filters,region:'europe'}},heroes,filters,{days:30,now}).series.every(s=>s.points.at(-1).stored===true));
  assert(dashboardHistoryDisplay(history,current,heroes,{...filters,map:'busan'},{days:30,now}).series.every(s=>s.points.at(-1).stored===true));

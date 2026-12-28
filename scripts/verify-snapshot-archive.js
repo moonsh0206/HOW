@@ -36,7 +36,9 @@ const report={auditedAt:new Date().toISOString(),defaultDivision:DEFAULT_FILTERS
 assert.equal(DEFAULT_FILTERS.division,'diamond_plus');
 for(const [file,{raw,frames}]of files){
  if(raw.schemaVersion!==2)continue;
- assert.equal(raw.heroes.length,54);assert.equal(new Set(raw.heroes).size,54);assert.equal(Object.keys(raw.divisions).length,9);assert.equal(Object.keys(raw.derived).length,7);
+ const heroIds=new Set(raw.heroes);assert(heroIds.size>0);assert.equal(heroIds.size,raw.heroes.length);
+ for(const frame of frames){const ids=frame.records.map(row=>row.hero);assert.equal(new Set(ids).size,ids.length);assert(ids.every(id=>heroIds.has(id)));}
+ assert.equal(Object.keys(raw.divisions).length,9);assert.equal(Object.keys(raw.derived).length,7);
  const originals=frames.filter(f=>!f.composite),derived=frames.filter(f=>f.composite);
  let compared=0;
  for(const frame of derived)for(const row of frame.records)for(const field of RATE_FIELDS){

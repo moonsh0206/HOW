@@ -8,7 +8,7 @@ test('tight chart uses real two-decimal values and moves line, points, gradient 
   const svg=chart.querySelector('svg');assert.equal(Number(svg.dataset.axisStep),.05);assert(Number(svg.dataset.axisMax)-Number(svg.dataset.axisMin)<.2);
   assert([...chart.querySelectorAll('.dashboard-point-value,.dashboard-axis-value')].every(t=>/^\d+\.\d{2}%$/.test(t.textContent)));
   const rise=chart.querySelector('[data-dashboard-rise]');for(const selector of ['.dashboard-line','.dashboard-dot'])assert(rise.querySelector(selector));assert.equal(rise.querySelector('.dashboard-axis-value'),null);
-  let calls=0,cancelled=0;rise.animate=(frames,options)=>{calls++;assert.equal(frames[0].transform,'translateY(18px)');assert.equal(frames.at(-1).transform,'translateY(0)');assert.equal(options.fill,'backwards');return {cancel(){cancelled++;}};};
+  let calls=0,cancelled=0;rise.animate=(frames,options)=>{calls++;assert.equal(frames[0].transform,'scaleY(0)');assert.equal(frames.at(-1).transform,'scaleY(1)');assert.equal(options.duration,420);assert.equal(options.fill,'backwards');return {cancel(){cancelled++;}};};
   const cancel=animateDashboardHistory(chart);assert.equal(calls,1);cancel();assert.equal(cancelled,1);globalThis.matchMedia=()=>({matches:true});animateDashboardHistory(chart);assert.equal(calls,1);
  }finally{globalThis.document=old;globalThis.matchMedia=media;dom.window.close();}
 });

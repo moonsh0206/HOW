@@ -51,7 +51,7 @@ jobs:
           key: official-patch-http-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Test changed candidate
         if: steps.patch.outputs.changed == 'true'
-        run: npm test
+        run: node scripts/automation-test-plan.js patch
       - name: Resolve Pages base
         id: pages
         if: steps.patch.outputs.changed == 'true'

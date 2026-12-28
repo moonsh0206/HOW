@@ -8,31 +8,31 @@ const external=(label,url,className)=>{const link=node('a',label,className);link
 const heroName=c=>localizedSourceFact(c,getLanguage())?.heroName??c.officialHeroNames?.[getLanguage()]??(()=>{const h=heroNames.find(h=>h.key===c.heroKey);return h?.[getLanguage()==='ko'?'name':getLanguage()==='ja'?'nameJa':'nameEn']??c.heroKey;})();
 export function factLanguageLabel(c){return {ko:t('patch.source.ee9a0ed062'),en:t('patch.source.c7ee925082'),ja:t('patch.source.d519749289')}[getLanguage()];}
 export function sourceFactItem(c){
- const lang=getLanguage(),local=localizedSourceFact(c,lang),row=node('div',undefined,'hero-patch-change');
+ const lang=getLanguage(),native=localizedSourceFact(c,lang),local=native??localizedSourceFact(c,'en'),row=node('div',undefined,'hero-patch-change');
  row.dataset.changeId=c.id;row.dataset.verification='official-source';row.dataset.changeType=c.changeType;
- row.dataset.localization=local?'available':c.localeStatus?.[lang]==='review'?'review':'awaiting';
+ row.dataset.localization=native?'available':local?'official-english':c.localeStatus?.[lang]==='review'?'review':'awaiting';
  row.append(node('h3',local?.abilityName==='General'?t('기본 능력'):local?.abilityName??t('patch.source.ability')));
  const label=c.directionStatus==='pending'?t('patch.source.e33bdc1009'):{buff:t('버프'),nerf:t('너프'),bugfix:t('버그 수정')}[c.changeType]??t('patch.source.53ad628da0');
  row.append(node('span',label,'patch-change-tag patch-'+c.changeType));
  if(['new','rework','functional'].includes(c.category))row.append(node('small',({new:t('patch.source.6961ac31f4'),rework:t('patch.source.ed87c35025'),functional:t('patch.source.5ca0cc51c4')})[c.category]));
  if(Number.isFinite(c.before)&&Number.isFinite(c.after)){const unit=c.unit==='s'?t('초'):c.unit??'';row.append(node('strong',`${c.before}${unit} → ${c.after}${unit}`,'patch-values'));}
  const meta=node('div',undefined,'patch-fact-meta');
- if(local){const text=node('p',excerpt(local.text),'patch-summary');text.lang=lang;row.append(text);meta.append(node('small',factLanguageLabel(c),'patch-source-language'),external(t('patch.source.localLink'),local.sourceUrl));}
+ if(local){const text=node('p',excerpt(local.text),'patch-summary');text.lang=local.language;row.append(text);meta.append(node('small',native?factLanguageLabel(c):t('patch.source.c7ee925082'),'patch-source-language'),external(native?t('patch.source.localLink'):t('patch.source.englishLink'),local.sourceUrl));}
  else {row.append(node('p',c.localeStatus?.[lang]==='review'?t('patch.source.localeReview'):t('patch.source.awaiting'),'patch-summary'));meta.append(external(t('patch.source.englishLink'),c.texts?.en?.sourceUrl??c.sourceUrl));}
- const native=Object.values(c.texts??{}).filter(x=>x.language===x.sourceUrl?.split('/')[3]?.slice(0,2));
- meta.append(node('small',native.length>1?t('patch.source.cross'):t('patch.source.single')));row.append(meta);
+ const verifiedLocales=Object.values(c.texts??{}).filter(x=>x.language===x.sourceUrl?.split('/')[3]?.slice(0,2));
+ meta.append(node('small',verifiedLocales.length>1?t('patch.source.cross'):t('patch.source.single')));row.append(meta);
  return row;
 }
 export function sourcePatchNote(note){
  const lang=getLanguage(),latest=projectOfficialLocale(note.sourceRecord,lang);
  const latestStatus=latest.localizations?.[lang]?.status;
  const waiting=!['available','partial'].includes(latestStatus);
- const r=waiting?(note.previousLocaleRecords?.[lang]??latest):latest;
+ const r=latest;
  const local=r.localizations?.[lang],available=['available','partial'].includes(local?.status),card=node('section',undefined,'patch-note-card');
  card.id='current-patch-note';card.dataset.patchId=latest.patchId;card.dataset.displayedPatchId=r.patchId;card.dataset.revision=r.revision;card.dataset.localization=waiting?'awaiting':'available';card.setAttribute('aria-labelledby','patch-note-title');
  const title=node('h2',t('이번 패치 노트'));title.id='patch-note-title';
  card.append(title);
- if(waiting&&r!==latest)card.append(node('p',latest.publishedDate+' · '+t('patch.source.awaiting'),'patch-note-official-title'),external(t('공식 패치노트 ↗'),officialRecordLink(latest,lang),'patch-latest-source'));
+ if(waiting)card.append(external(t('공식 패치노트 ↗'),officialRecordLink(latest,lang),'patch-latest-source'));
  card.append(node('p',r.publishedDate.replaceAll('-','.')+(available?' · '+local.officialTitle:''),'patch-note-date'),node('p',t('patch.source.49bef30f3a',{0:r.facts.length,1:r.coverage.directionPending,2:r.review.length}),'patch-note-summary'));
  if(!available)card.append(node('p',t('patch.source.awaiting'),'patch-note-official-title'));else if(local.status==='partial')card.append(node('p',t('patch.source.awaiting'),'patch-note-official-title'));
  const season=r.systems.find(s=>s.category==='season'),seasonLocal=season&&localizedSourceFact(season,lang);

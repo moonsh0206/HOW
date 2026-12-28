@@ -8,13 +8,14 @@ import { normalizeCounters } from '../src/models/counterModel.js';
 import { createCounterService } from '../src/services/counterService.js';
 import { unavailablePerkSelection } from '../src/models/perkSelectionModel.js';
 import { renderCounters } from '../src/views/counterView.js';
+import { renderSynergies } from '../src/views/synergyView.js';
 import { createHeroDetailView } from '../src/views/heroDetailView.js';
 import { createHeroModel } from '../src/models/heroModel.js';
 import { normalizeHeroDetail } from '../src/models/heroDetailModel.js';
 import { createRoutingController } from '../src/controllers/routingController.js';
 const heroes = JSON.parse(fs.readFileSync(new URL('../docs/research/phase3/hero-roster.json', import.meta.url), 'utf8')).heroes.map(hero=>({...hero,portrait:'https://example.com/'+hero.key+'.png'}));
 test('counter directions: targets are counteredBy attackers, inverse index is counters, never vice versa',()=>{
-  const service=createCounterService();
+  const service=createCounterService(COUNTER_RELATIONS);
   const genji=service.getHeroCounters('genji',heroes);
   assert.deepEqual(genji.counteredBy.map(h=>h.heroKey),['winston','moira','symmetra','torbjorn']);assert.deepEqual(genji.counters,[]);
   assert.equal(genji.pendingCount,1);assert(!('synergies' in genji));
@@ -65,16 +66,27 @@ test('required cases: contradictory evidence retained; current kit caveats repla
 test('perk selection is unavailable with null denominators, no manufactured rates or enabled API',()=>{
   const state=unavailablePerkSelection('genji');assert.equal(state.status,'unavailable');assert.equal(state.permission,'user-confirmed-provider-approval');assert.equal(state.sample.minor,null);assert.equal(state.sample.major,null);assert.deepEqual(state.entries,[]);assert.equal(state.window,null);
 });
-test('counter DOM: safe text, three-item maximum, fallbacks and hash links',()=>{
+test('counter DOM: safe text, grouped links and fallbacks',()=>{
   const dom=new JSDOM('<body></body>'),old=globalThis.document;globalThis.document=dom.window.document;
   try{
     const service=createCounterService(COUNTER_RELATIONS.map(r=>({...r,reason:'<img src=x onerror=bad>'})));
     const data=service.getHeroCounters('genji',heroes);data.counteredBy=[...data.counteredBy,...data.counteredBy];
-    const panel=renderCounters(data);assert.equal(panel.querySelectorAll('.counter-hero').length,3);assert.equal(panel.querySelector('.counter-hero').hash,'#/heroes/winston');assert(panel.textContent.includes('<img'));assert.equal(panel.querySelectorAll('img').length,3);
-    const conflictPanel=renderCounters(createCounterService().getHeroCounters('zarya',heroes));assert(conflictPanel.textContent.includes('상황에 따라 유리'));assert(conflictPanel.textContent.includes('근거 상충'));
-    assert(renderCounters({status:'empty',counteredBy:[]}).textContent.includes('확인된 카운터 정보가 없습니다'));
+    const panel=renderCounters(data);assert.equal(panel.querySelectorAll('.counter-hero').length,8);assert.equal(panel.querySelector('.counter-hero').hash,'#/heroes/winston');assert(!panel.textContent.includes('<img'));assert.equal(panel.querySelectorAll('img').length,8);
+    assert(data.counteredBy.every(row=>row.reason==='<img src=x onerror=bad>'));
+    assert.equal(panel.querySelectorAll('.counter-explanation').length,0);
+    assert(renderCounters({status:'empty',counteredBy:[]}).textContent.includes('등록된 카운터가 없습니다'));
     const portrait=panel.querySelector('.counter-portrait');portrait.querySelector('img').dispatchEvent(new dom.window.Event('error'));assert.equal(portrait.querySelector('img'),null);assert(portrait.textContent);
   }finally{globalThis.document=old;dom.window.close();}
+});
+test('counter and synergy portraits keep source reasons in data without per-hero disclosures',()=>{
+ const dom=new JSDOM('<body></body>'),prior=globalThis.document;globalThis.document=dom.window.document;
+ try{
+  const counterData=createCounterService(COUNTER_RELATIONS).getHeroCounters('genji',heroes),ally={allyHeroKey:'ana',name:'아나',portrait:'',reason:'기술 연계',sourceUrls:['https://example.com'],reviewedAt:'2026-12-01',synergyType:'tactical'};
+  const counter=renderCounters(counterData),synergy=renderSynergies({status:'ready',allies:[ally]});
+  assert(counterData.counteredBy.some(row=>row.reason));assert.equal(ally.reason,'기술 연계');
+  assert.equal(counter.querySelectorAll('.counter-explanation').length,0);assert.equal(synergy.querySelectorAll('.counter-explanation').length,0);
+  assert.equal(synergy.querySelector('.counter-hero').getAttribute('href'),'#/heroes/ana');
+ }finally{globalThis.document=prior;dom.window.close();}
 });
 test('detail integration: counter link navigation, absent hero data and favorite controls preserved',async()=>{
   const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
@@ -85,17 +97,17 @@ test('detail integration: counter link navigation, absent hero data and favorite
     const model=createHeroModel();model.state.heroes=heroes;
     router=createRoutingController({model,detailView:createHeroDetailView(),detailService:{async getHero(key){return{detail:normalizeHeroDetail({...raw,name:key},key),fetchedAt:'2026-11-03T00:00:00Z'};}}});
     router.start();await new Promise(r=>setImmediate(r));
-    assert(document.querySelector('.detail-summary [data-favorite="genji"]'));assert.equal(document.querySelectorAll('.counter-panel .counter-hero').length,3);
-    const top=document.querySelector('.detail-summary > .detail-summary-top');assert(top);assert(top.firstElementChild.matches('.detail-metrics'));assert(top.querySelector(':scope > .counter-panel'));
+    assert(document.querySelector('.detail-summary [data-favorite="genji"]'));assert.equal(document.querySelectorAll('.counter-panel .counter-hero').length,6);
+    const top=document.querySelector('.detail-summary > .detail-summary-top');assert(top);assert(top.firstElementChild.matches('.detail-metrics'));assert(top.querySelector(':scope > .detail-relations > .counter-panel'));assert(top.querySelector(':scope > .detail-relations > .synergy-panel'));
     assert(document.querySelector('.detail-summary-main > #pick-history'));assert.equal(document.querySelectorAll('#pick-history').length,1);
     assert(document.querySelector('.detail-tabs').compareDocumentPosition(document.querySelector('#pick-history'))&4);
     assert(document.querySelector('#detail-overview'));assert.equal(top.querySelectorAll('.detail-metrics > div').length,4);
-    assert([...top.querySelectorAll('.counter-explanation')].every(el=>!el.open));
+    assert.equal(top.querySelectorAll('.counter-explanation').length,0);
     assert(!/65:25:10|S 자격/.test(document.querySelector('#hero-detail-page').textContent));
     location.hash=document.querySelector('.counter-hero').getAttribute('href');window.dispatchEvent(new window.HashChangeEvent('hashchange'));await new Promise(r=>setImmediate(r));
-    assert.equal(document.querySelector('#hero-detail-page h1').textContent,'winston');
+    assert.equal(document.querySelector('#hero-detail-page h1').textContent,'zarya');
     location.hash='#/heroes/dmon';window.dispatchEvent(new window.HashChangeEvent('hashchange'));await new Promise(r=>setImmediate(r));
-    assert(document.querySelector('.counter-panel').textContent.includes('확인된 카운터 정보가 없습니다'));
+    assert(document.querySelectorAll('.counter-panel .counter-hero').length>0);
     assert(document.querySelector('#detail-perk-rates').textContent.includes('미제공'));
   }finally{router?.stop();dom.window.close();Object.assign(globalThis,prior);}
 });

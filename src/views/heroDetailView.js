@@ -12,7 +12,7 @@ import {recommendationDescription} from '../domain/recommendationPolicy.js';
 import { renderCounters } from './counterView.js';
 import { renderPickHistory } from './pickHistoryView.js';
 import { renderMapStatistics } from './mapStatisticsView.js';
-import { renderSynergies } from './synergyView.js';
+import { renderSynergies,featuredSynergyRows } from './synergyView.js';
 import { withCurrentPickHistory } from '../models/pickHistoryModel.js';
 import {renderPerkSelection,renderPerkStatisticsInfo,renderPerkComparison} from './perkStatisticsView.js';
 import {perkCardsForDetail,perkStageComparison} from '../models/perkSelectionModel.js';
@@ -168,7 +168,7 @@ export function createHeroDetailView() {
         for(const button of root.querySelectorAll('.detail-metric-button')){
           const field=button.dataset.historyMetric;
           button.setAttribute('aria-pressed',String(field===(history.metric??'pickRate')));
-          const value=button.lastElementChild;value.textContent=metricValue(hero,field);value.className=metricClass(hero,field);
+          const value=button.lastElementChild;value.textContent=metricValue(hero,field);value.className=metricClass(hero,field);button.classList.remove('is-role-leading');button.removeAttribute('title');button.removeAttribute('aria-description');
         }
         const tier=root.querySelector('.detail-metrics dd');if(tier)tier.replaceChildren(tierButton(hero));
         const basis=root.querySelector('.detail-stat-basis');if(basis)basis.textContent=statBasis();
@@ -246,9 +246,12 @@ export function createHeroDetailView() {
         const oldDetails=new Map([...(previousPatch?.querySelectorAll('details')??[])].map(el=>[el.dataset.patchDetail,el.open]));
         patchPanel.querySelectorAll('details').forEach(el=>{el.open=oldDetails.get(el.dataset.patchDetail)??false;});patchPanel.classList.add('detail-secondary');summaryTop.append(patchPanel);
       }
-      const countersPanel=renderCounters(counters),synergyPanel=renderSynergies(synergies);
-      for(const panel of [countersPanel,synergyPanel,passive])panel.classList.add('detail-secondary');
-      summaryTop.append(main,countersPanel,synergyPanel);
+      const alliedKeys=new Set([...featuredSynergyRows(synergies),...(synergies.supportPairs??[]),...(synergies.damagePairCandidates??[])].map(row=>row.allyHeroKey));
+      const visibleCounters={...counters,counteredBy:(counters.counteredBy??[]).filter(row=>!alliedKeys.has(row.heroKey))};
+      const countersPanel=renderCounters(visibleCounters),synergyPanel=renderSynergies(synergies);
+      const relations=node('div',undefined,'detail-relations');relations.append(countersPanel,synergyPanel);
+      passive.classList.add('detail-secondary');
+      summaryTop.append(main,relations);
       if(route.tab!=='abilities')summaryTop.append(passive);
       else root.querySelector('#detail-abilities').append(passive);
       stats.replaceChildren(summary); if (focused) button.focus({ preventScroll: true });

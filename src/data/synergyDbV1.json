@@ -1,0 +1,3914 @@
+{
+  "version": "how-synergy-2026-12-23",
+  "sourceSha256": "d8860a9a059ae5ba114039f1bf538f24b81b6df3bee1e9bec902e34e48a707f7",
+  "sourceSheet": "55명 추천",
+  "sourceDate": "2026-12-23",
+  "counts": {
+    "heroes": 55,
+    "teamSynergy": 125,
+    "sameRolePair": 80
+  },
+  "relations": [
+    {
+      "subjectHeroId": "dva",
+      "partnerHeroId": "tracer",
+      "relationType": "team_synergy",
+      "mechanism": "동시 후방 진입과 원거리 회복",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/dva-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "dva",
+      "partnerHeroId": "genji",
+      "relationType": "team_synergy",
+      "mechanism": "동시 후방 진입과 원거리 회복",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/dva-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "dva",
+      "partnerHeroId": "ana",
+      "relationType": "team_synergy",
+      "mechanism": "동시 후방 진입과 원거리 회복",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/dva-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "dmon",
+      "partnerHeroId": "shion",
+      "relationType": "team_synergy",
+      "mechanism": "근접 진입 뒤 기동 공격 후속",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/dmon-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "dmon",
+      "partnerHeroId": "genji",
+      "relationType": "team_synergy",
+      "mechanism": "근접 진입 뒤 기동 공격 후속",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/dmon-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "dmon",
+      "partnerHeroId": "juno",
+      "relationType": "team_synergy",
+      "mechanism": "근접 진입 뒤 기동 공격 후속",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/dmon-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "domina",
+      "partnerHeroId": "ashe",
+      "relationType": "team_synergy",
+      "mechanism": "방벽 뒤 원거리 압박",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/domina-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "domina",
+      "partnerHeroId": "sojourn",
+      "relationType": "team_synergy",
+      "mechanism": "방벽 뒤 원거리 압박",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/domina-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "domina",
+      "partnerHeroId": "baptiste",
+      "relationType": "team_synergy",
+      "mechanism": "방벽 뒤 원거리 압박",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/domina-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "doomfist",
+      "partnerHeroId": "genji",
+      "relationType": "team_synergy",
+      "mechanism": "진입 대상 집중과 후퇴 지원",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "doomfist",
+      "partnerHeroId": "tracer",
+      "relationType": "team_synergy",
+      "mechanism": "진입 대상 집중과 후퇴 지원",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "doomfist",
+      "partnerHeroId": "kiriko",
+      "relationType": "team_synergy",
+      "mechanism": "진입 대상 집중과 후퇴 지원",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "ramattra",
+      "partnerHeroId": "juno",
+      "relationType": "team_synergy",
+      "mechanism": "전선 압박과 접근 속도",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "ramattra",
+      "partnerHeroId": "reaper",
+      "relationType": "team_synergy",
+      "mechanism": "전선 압박과 접근 속도",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "ramattra",
+      "partnerHeroId": "lucio",
+      "relationType": "team_synergy",
+      "mechanism": "전선 압박과 접근 속도",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "reinhardt",
+      "partnerHeroId": "juno",
+      "relationType": "team_synergy",
+      "mechanism": "러시 진입과 근거리 압박",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/lucio-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "reinhardt",
+      "partnerHeroId": "shion",
+      "relationType": "team_synergy",
+      "mechanism": "러시 진입과 근거리 압박",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/lucio-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "reinhardt",
+      "partnerHeroId": "lucio",
+      "relationType": "team_synergy",
+      "mechanism": "러시 진입과 근거리 압박",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/lucio-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "wrecking-ball",
+      "partnerHeroId": "tracer",
+      "relationType": "team_synergy",
+      "mechanism": "교란 뒤 집중 화력",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "wrecking-ball",
+      "partnerHeroId": "venture",
+      "relationType": "team_synergy",
+      "mechanism": "교란 뒤 집중 화력",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "wrecking-ball",
+      "partnerHeroId": "wuyang",
+      "relationType": "team_synergy",
+      "mechanism": "교란 뒤 집중 화력",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "roadhog",
+      "partnerHeroId": "cassidy",
+      "relationType": "team_synergy",
+      "mechanism": "끌어온 대상 집중과 생존 보조",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "roadhog",
+      "partnerHeroId": "zenyatta",
+      "relationType": "team_synergy",
+      "mechanism": "끌어온 대상 집중과 생존 보조",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "roadhog",
+      "partnerHeroId": "kiriko",
+      "relationType": "team_synergy",
+      "mechanism": "끌어온 대상 집중과 생존 보조",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mauga",
+      "partnerHeroId": "ashe",
+      "relationType": "team_synergy",
+      "mechanism": "화상·근접 지속전과 정화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/mauga-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mauga",
+      "partnerHeroId": "anran",
+      "relationType": "team_synergy",
+      "mechanism": "화상·근접 지속전과 정화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/mauga-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mauga",
+      "partnerHeroId": "brigitte",
+      "relationType": "team_synergy",
+      "mechanism": "화상·근접 지속전과 정화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/mauga-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sigma",
+      "partnerHeroId": "ashe",
+      "relationType": "team_synergy",
+      "mechanism": "방벽을 이용한 원거리 압박",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sigma",
+      "partnerHeroId": "zenyatta",
+      "relationType": "team_synergy",
+      "mechanism": "방벽을 이용한 원거리 압박",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sigma",
+      "partnerHeroId": "baptiste",
+      "relationType": "team_synergy",
+      "mechanism": "방벽을 이용한 원거리 압박",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "orisa",
+      "partnerHeroId": "symmetra",
+      "relationType": "team_synergy",
+      "mechanism": "중거리 전선 유지와 집중 화력",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/baptiste-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "orisa",
+      "partnerHeroId": "venture",
+      "relationType": "team_synergy",
+      "mechanism": "중거리 전선 유지와 집중 화력",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/baptiste-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "orisa",
+      "partnerHeroId": "baptiste",
+      "relationType": "team_synergy",
+      "mechanism": "중거리 전선 유지와 집중 화력",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/baptiste-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "winston",
+      "partnerHeroId": "genji",
+      "relationType": "team_synergy",
+      "mechanism": "점프 진입 시 같은 목표 공격",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/winston-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "winston",
+      "partnerHeroId": "tracer",
+      "relationType": "team_synergy",
+      "mechanism": "점프 진입 시 같은 목표 공격",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/winston-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "winston",
+      "partnerHeroId": "ana",
+      "relationType": "team_synergy",
+      "mechanism": "점프 진입 시 같은 목표 공격",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/winston-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "zarya",
+      "partnerHeroId": "vendetta",
+      "relationType": "team_synergy",
+      "mechanism": "근접 진입 보호와 광역 궁 후속",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/shion-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "zarya",
+      "partnerHeroId": "hudson",
+      "relationType": "team_synergy",
+      "mechanism": "근접 진입 보호와 광역 궁 후속",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/shion-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "zarya",
+      "partnerHeroId": "kiriko",
+      "relationType": "team_synergy",
+      "mechanism": "근접 진입 보호와 광역 궁 후속",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/shion-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "junker-queen",
+      "partnerHeroId": "reaper",
+      "relationType": "team_synergy",
+      "mechanism": "함성 러시와 정화 보조",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/junker-queen-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "junker-queen",
+      "partnerHeroId": "juno",
+      "relationType": "team_synergy",
+      "mechanism": "함성 러시와 정화 보조",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/junker-queen-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "junker-queen",
+      "partnerHeroId": "lucio",
+      "relationType": "team_synergy",
+      "mechanism": "함성 러시와 정화 보조",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/junker-queen-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "hazard",
+      "partnerHeroId": "venture",
+      "relationType": "team_synergy",
+      "mechanism": "벽 고립 뒤 기동 공격",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/hazard-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "hazard",
+      "partnerHeroId": "genji",
+      "relationType": "team_synergy",
+      "mechanism": "벽 고립 뒤 기동 공격",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/hazard-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "hazard",
+      "partnerHeroId": "wuyang",
+      "relationType": "team_synergy",
+      "mechanism": "벽 고립 뒤 기동 공격",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/hazard-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "genji",
+      "partnerHeroId": "winston",
+      "relationType": "team_synergy",
+      "mechanism": "동시 진입과 나노 강화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "genji",
+      "partnerHeroId": "ana",
+      "relationType": "team_synergy",
+      "mechanism": "동시 진입과 나노 강화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "genji",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "동시 진입과 나노 강화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "genji",
+      "partnerHeroId": "echo",
+      "relationType": "same_role_pair",
+      "mechanism": "동시 진입과 나노 강화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "reaper",
+      "partnerHeroId": "junker-queen",
+      "relationType": "team_synergy",
+      "mechanism": "근거리 교전 및 이동 속도",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/junker-queen-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "reaper",
+      "partnerHeroId": "kiriko",
+      "relationType": "team_synergy",
+      "mechanism": "근거리 교전 및 이동 속도",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/junker-queen-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "reaper",
+      "partnerHeroId": "mei",
+      "relationType": "same_role_pair",
+      "mechanism": "근거리 교전 및 이동 속도",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/junker-queen-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "reaper",
+      "partnerHeroId": "shion",
+      "relationType": "same_role_pair",
+      "mechanism": "근거리 교전 및 이동 속도",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/junker-queen-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mei",
+      "partnerHeroId": "reinhardt",
+      "relationType": "team_synergy",
+      "mechanism": "벽 분리와 근거리 마무리",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/mei-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mei",
+      "partnerHeroId": "lucio",
+      "relationType": "team_synergy",
+      "mechanism": "벽 분리와 근거리 마무리",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/mei-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mei",
+      "partnerHeroId": "reaper",
+      "relationType": "same_role_pair",
+      "mechanism": "벽 분리와 근거리 마무리",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/mei-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mei",
+      "partnerHeroId": "cassidy",
+      "relationType": "same_role_pair",
+      "mechanism": "벽 분리와 근거리 마무리",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/mei-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "bastion",
+      "partnerHeroId": "sigma",
+      "relationType": "team_synergy",
+      "mechanism": "전선 유지 중 화력 집중",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/doctrine-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "bastion",
+      "partnerHeroId": "baptiste",
+      "relationType": "team_synergy",
+      "mechanism": "전선 유지 중 화력 집중",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/doctrine-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "bastion",
+      "partnerHeroId": "mei",
+      "relationType": "same_role_pair",
+      "mechanism": "전선 유지 중 화력 집중",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/doctrine-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "bastion",
+      "partnerHeroId": "cassidy",
+      "relationType": "same_role_pair",
+      "mechanism": "전선 유지 중 화력 집중",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/doctrine-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "vendetta",
+      "partnerHeroId": "winston",
+      "relationType": "team_synergy",
+      "mechanism": "고립된 목표 근접 연계",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "vendetta",
+      "partnerHeroId": "kiriko",
+      "relationType": "team_synergy",
+      "mechanism": "고립된 목표 근접 연계",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "vendetta",
+      "partnerHeroId": "genji",
+      "relationType": "same_role_pair",
+      "mechanism": "고립된 목표 근접 연계",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "vendetta",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "고립된 목표 근접 연계",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "venture",
+      "partnerHeroId": "wrecking-ball",
+      "relationType": "team_synergy",
+      "mechanism": "근접 진입과 위험 시 구조",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/venture-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "venture",
+      "partnerHeroId": "kiriko",
+      "relationType": "team_synergy",
+      "mechanism": "근접 진입과 위험 시 구조",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/venture-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "venture",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "근접 진입과 위험 시 구조",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/venture-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "venture",
+      "partnerHeroId": "genji",
+      "relationType": "same_role_pair",
+      "mechanism": "근접 진입과 위험 시 구조",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/venture-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sojourn",
+      "partnerHeroId": "domina",
+      "relationType": "team_synergy",
+      "mechanism": "중장거리 사격각과 방벽 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/domina-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sojourn",
+      "partnerHeroId": "baptiste",
+      "relationType": "team_synergy",
+      "mechanism": "중장거리 사격각과 방벽 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/domina-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sojourn",
+      "partnerHeroId": "ashe",
+      "relationType": "same_role_pair",
+      "mechanism": "중장거리 사격각과 방벽 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/domina-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sojourn",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "중장거리 사격각과 방벽 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/domina-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "soldier-76",
+      "partnerHeroId": "dva",
+      "relationType": "team_synergy",
+      "mechanism": "측면 압박과 공격 강화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/soldier-76-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "soldier-76",
+      "partnerHeroId": "juno",
+      "relationType": "team_synergy",
+      "mechanism": "측면 압박과 공격 강화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/soldier-76-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "soldier-76",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "측면 압박과 공격 강화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/soldier-76-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "soldier-76",
+      "partnerHeroId": "genji",
+      "relationType": "same_role_pair",
+      "mechanism": "측면 압박과 공격 강화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/soldier-76-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "symmetra",
+      "partnerHeroId": "reinhardt",
+      "relationType": "team_synergy",
+      "mechanism": "순간이동 진입과 근거리 전투",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/symmetra-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "symmetra",
+      "partnerHeroId": "lucio",
+      "relationType": "team_synergy",
+      "mechanism": "순간이동 진입과 근거리 전투",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/symmetra-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "symmetra",
+      "partnerHeroId": "mei",
+      "relationType": "same_role_pair",
+      "mechanism": "순간이동 진입과 근거리 전투",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/symmetra-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "symmetra",
+      "partnerHeroId": "reaper",
+      "relationType": "same_role_pair",
+      "mechanism": "순간이동 진입과 근거리 전투",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/symmetra-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "shion",
+      "partnerHeroId": "zarya",
+      "relationType": "team_synergy",
+      "mechanism": "궁극기 공간 고정과 중거리 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/shion-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "shion",
+      "partnerHeroId": "ana",
+      "relationType": "team_synergy",
+      "mechanism": "궁극기 공간 고정과 중거리 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/shion-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "shion",
+      "partnerHeroId": "reaper",
+      "relationType": "same_role_pair",
+      "mechanism": "궁극기 공간 고정과 중거리 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/shion-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "shion",
+      "partnerHeroId": "ashe",
+      "relationType": "same_role_pair",
+      "mechanism": "궁극기 공간 고정과 중거리 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/shion-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sierra",
+      "partnerHeroId": "dmon",
+      "relationType": "team_synergy",
+      "mechanism": "재배치와 사격각 교차",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/sierra-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sierra",
+      "partnerHeroId": "juno",
+      "relationType": "team_synergy",
+      "mechanism": "재배치와 사격각 교차",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/sierra-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sierra",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "재배치와 사격각 교차",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/sierra-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sierra",
+      "partnerHeroId": "ashe",
+      "relationType": "same_role_pair",
+      "mechanism": "재배치와 사격각 교차",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/sierra-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "ashe",
+      "partnerHeroId": "sigma",
+      "relationType": "team_synergy",
+      "mechanism": "원거리 사격각과 측면 견제",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/ashe-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "ashe",
+      "partnerHeroId": "mercy",
+      "relationType": "team_synergy",
+      "mechanism": "원거리 사격각과 측면 견제",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/ashe-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "ashe",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "원거리 사격각과 측면 견제",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/ashe-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "ashe",
+      "partnerHeroId": "echo",
+      "relationType": "same_role_pair",
+      "mechanism": "원거리 사격각과 측면 견제",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/ashe-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "anran",
+      "partnerHeroId": "dmon",
+      "relationType": "team_synergy",
+      "mechanism": "짧은 진입에 원거리 후속",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/anran-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "anran",
+      "partnerHeroId": "kiriko",
+      "relationType": "team_synergy",
+      "mechanism": "짧은 진입에 원거리 후속",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/anran-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "anran",
+      "partnerHeroId": "ashe",
+      "relationType": "same_role_pair",
+      "mechanism": "짧은 진입에 원거리 후속",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/anran-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "anran",
+      "partnerHeroId": "pharah",
+      "relationType": "same_role_pair",
+      "mechanism": "짧은 진입에 원거리 후속",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/anran-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "echo",
+      "partnerHeroId": "sigma",
+      "relationType": "team_synergy",
+      "mechanism": "공중 각도와 대상 마무리",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/echo-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "echo",
+      "partnerHeroId": "mercy",
+      "relationType": "team_synergy",
+      "mechanism": "공중 각도와 대상 마무리",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/echo-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "echo",
+      "partnerHeroId": "pharah",
+      "relationType": "same_role_pair",
+      "mechanism": "공중 각도와 대상 마무리",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/echo-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "echo",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "공중 각도와 대상 마무리",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/echo-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "emre",
+      "partnerHeroId": "sigma",
+      "relationType": "team_synergy",
+      "mechanism": "원거리 추격 화력과 공속 지원",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/emre-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "emre",
+      "partnerHeroId": "doctrine",
+      "relationType": "team_synergy",
+      "mechanism": "원거리 추격 화력과 공속 지원",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/emre-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "emre",
+      "partnerHeroId": "ashe",
+      "relationType": "same_role_pair",
+      "mechanism": "원거리 추격 화력과 공속 지원",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/emre-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "emre",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "원거리 추격 화력과 공속 지원",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/emre-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "widowmaker",
+      "partnerHeroId": "sigma",
+      "relationType": "team_synergy",
+      "mechanism": "시야 확보와 후방 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "widowmaker",
+      "partnerHeroId": "mercy",
+      "relationType": "team_synergy",
+      "mechanism": "시야 확보와 후방 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "widowmaker",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "시야 확보와 후방 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "widowmaker",
+      "partnerHeroId": "genji",
+      "relationType": "same_role_pair",
+      "mechanism": "시야 확보와 후방 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "junkrat",
+      "partnerHeroId": "domina",
+      "relationType": "team_synergy",
+      "mechanism": "통로 압박과 고립 적 폭딜",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/junkrat-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "junkrat",
+      "partnerHeroId": "ana",
+      "relationType": "team_synergy",
+      "mechanism": "통로 압박과 고립 적 폭딜",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/junkrat-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "junkrat",
+      "partnerHeroId": "mei",
+      "relationType": "same_role_pair",
+      "mechanism": "통로 압박과 고립 적 폭딜",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/junkrat-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "junkrat",
+      "partnerHeroId": "cassidy",
+      "relationType": "same_role_pair",
+      "mechanism": "통로 압박과 고립 적 폭딜",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/junkrat-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "cassidy",
+      "partnerHeroId": "junker-queen",
+      "relationType": "team_synergy",
+      "mechanism": "중거리 유지와 근접 위협 차단",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/cassidy-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "cassidy",
+      "partnerHeroId": "lucio",
+      "relationType": "team_synergy",
+      "mechanism": "중거리 유지와 근접 위협 차단",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/cassidy-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "cassidy",
+      "partnerHeroId": "mei",
+      "relationType": "same_role_pair",
+      "mechanism": "중거리 유지와 근접 위협 차단",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/cassidy-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "cassidy",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "중거리 유지와 근접 위협 차단",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/cassidy-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "torbjorn",
+      "partnerHeroId": "sigma",
+      "relationType": "team_synergy",
+      "mechanism": "포크 전선 및 후방 진입 견제",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "torbjorn",
+      "partnerHeroId": "baptiste",
+      "relationType": "team_synergy",
+      "mechanism": "포크 전선 및 후방 진입 견제",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "torbjorn",
+      "partnerHeroId": "ashe",
+      "relationType": "same_role_pair",
+      "mechanism": "포크 전선 및 후방 진입 견제",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "torbjorn",
+      "partnerHeroId": "cassidy",
+      "relationType": "same_role_pair",
+      "mechanism": "포크 전선 및 후방 진입 견제",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "tracer",
+      "partnerHeroId": "winston",
+      "relationType": "team_synergy",
+      "mechanism": "동시 목표 집중 및 반대각 형성",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "tracer",
+      "partnerHeroId": "ana",
+      "relationType": "team_synergy",
+      "mechanism": "동시 목표 집중 및 반대각 형성",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "tracer",
+      "partnerHeroId": "genji",
+      "relationType": "same_role_pair",
+      "mechanism": "동시 목표 집중 및 반대각 형성",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "tracer",
+      "partnerHeroId": "ashe",
+      "relationType": "same_role_pair",
+      "mechanism": "동시 목표 집중 및 반대각 형성",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "pharah",
+      "partnerHeroId": "dva",
+      "relationType": "team_synergy",
+      "mechanism": "공중 압박과 원거리 치유",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/flyers-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "pharah",
+      "partnerHeroId": "mercy",
+      "relationType": "team_synergy",
+      "mechanism": "공중 압박과 원거리 치유",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/flyers-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "pharah",
+      "partnerHeroId": "echo",
+      "relationType": "same_role_pair",
+      "mechanism": "공중 압박과 원거리 치유",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/flyers-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "pharah",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "공중 압박과 원거리 치유",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/flyers-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "freja",
+      "partnerHeroId": "hazard",
+      "relationType": "team_synergy",
+      "mechanism": "진입 시 공중 후속 및 사격각",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/freja-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "freja",
+      "partnerHeroId": "kiriko",
+      "relationType": "team_synergy",
+      "mechanism": "진입 시 공중 후속 및 사격각",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/freja-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "freja",
+      "partnerHeroId": "echo",
+      "relationType": "same_role_pair",
+      "mechanism": "진입 시 공중 후속 및 사격각",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/freja-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "freja",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "진입 시 공중 후속 및 사격각",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/freja-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "hanzo",
+      "partnerHeroId": "sigma",
+      "relationType": "team_synergy",
+      "mechanism": "교차 사격각과 방벽 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "hanzo",
+      "partnerHeroId": "mercy",
+      "relationType": "team_synergy",
+      "mechanism": "교차 사격각과 방벽 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "hanzo",
+      "partnerHeroId": "ashe",
+      "relationType": "same_role_pair",
+      "mechanism": "교차 사격각과 방벽 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "hanzo",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "교차 사격각과 방벽 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/poke-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "hudson",
+      "partnerHeroId": "winston",
+      "relationType": "team_synergy",
+      "mechanism": "기동 진입과 시야 차단 후 집중",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/hudson-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "hudson",
+      "partnerHeroId": "kiriko",
+      "relationType": "team_synergy",
+      "mechanism": "기동 진입과 시야 차단 후 집중",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/hudson-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "hudson",
+      "partnerHeroId": "tracer",
+      "relationType": "same_role_pair",
+      "mechanism": "기동 진입과 시야 차단 후 집중",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/hudson-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "hudson",
+      "partnerHeroId": "genji",
+      "relationType": "same_role_pair",
+      "mechanism": "기동 진입과 시야 차단 후 집중",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/hudson-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "doctrine",
+      "partnerHeroId": "reinhardt",
+      "relationType": "team_synergy",
+      "mechanism": "공격 속도 지원과 동료 유지력",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/doctrine-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "doctrine",
+      "partnerHeroId": "bastion",
+      "relationType": "team_synergy",
+      "mechanism": "공격 속도 지원과 동료 유지력",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/doctrine-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "doctrine",
+      "partnerHeroId": "kiriko",
+      "relationType": "same_role_pair",
+      "mechanism": "공격 속도 지원과 동료 유지력",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/doctrine-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "doctrine",
+      "partnerHeroId": "zenyatta",
+      "relationType": "same_role_pair",
+      "mechanism": "공격 속도 지원과 동료 유지력",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/doctrine-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "lifeweaver",
+      "partnerHeroId": "mauga",
+      "relationType": "team_synergy",
+      "mechanism": "위험 진입 후 구조 및 원거리 치유",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://boostpirate.com/guides/overwatch-support-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "lifeweaver",
+      "partnerHeroId": "venture",
+      "relationType": "team_synergy",
+      "mechanism": "위험 진입 후 구조 및 원거리 치유",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://boostpirate.com/guides/overwatch-support-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "lifeweaver",
+      "partnerHeroId": "ana",
+      "relationType": "same_role_pair",
+      "mechanism": "위험 진입 후 구조 및 원거리 치유",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://boostpirate.com/guides/overwatch-support-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "lifeweaver",
+      "partnerHeroId": "baptiste",
+      "relationType": "same_role_pair",
+      "mechanism": "위험 진입 후 구조 및 원거리 치유",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://boostpirate.com/guides/overwatch-support-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "lucio",
+      "partnerHeroId": "reinhardt",
+      "relationType": "team_synergy",
+      "mechanism": "러시 속도와 전선 유지력",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/lucio-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "lucio",
+      "partnerHeroId": "mei",
+      "relationType": "team_synergy",
+      "mechanism": "러시 속도와 전선 유지력",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/lucio-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "lucio",
+      "partnerHeroId": "kiriko",
+      "relationType": "same_role_pair",
+      "mechanism": "러시 속도와 전선 유지력",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/lucio-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "lucio",
+      "partnerHeroId": "moira",
+      "relationType": "same_role_pair",
+      "mechanism": "러시 속도와 전선 유지력",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/lucio-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mercy",
+      "partnerHeroId": "ashe",
+      "relationType": "team_synergy",
+      "mechanism": "지속 강화와 원거리 회복 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/flyers-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mercy",
+      "partnerHeroId": "pharah",
+      "relationType": "team_synergy",
+      "mechanism": "지속 강화와 원거리 회복 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/flyers-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mercy",
+      "partnerHeroId": "ana",
+      "relationType": "same_role_pair",
+      "mechanism": "지속 강화와 원거리 회복 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/flyers-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mercy",
+      "partnerHeroId": "baptiste",
+      "relationType": "same_role_pair",
+      "mechanism": "지속 강화와 원거리 회복 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/flyers-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "moira",
+      "partnerHeroId": "junker-queen",
+      "relationType": "team_synergy",
+      "mechanism": "근거리 광역 치유와 돌진",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://boostpirate.com/guides/overwatch-support-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "moira",
+      "partnerHeroId": "reaper",
+      "relationType": "team_synergy",
+      "mechanism": "근거리 광역 치유와 돌진",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://boostpirate.com/guides/overwatch-support-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "moira",
+      "partnerHeroId": "lucio",
+      "relationType": "same_role_pair",
+      "mechanism": "근거리 광역 치유와 돌진",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://boostpirate.com/guides/overwatch-support-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "moira",
+      "partnerHeroId": "kiriko",
+      "relationType": "same_role_pair",
+      "mechanism": "근거리 광역 치유와 돌진",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://boostpirate.com/guides/overwatch-support-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mizuki",
+      "partnerHeroId": "domina",
+      "relationType": "team_synergy",
+      "mechanism": "러시 교전과 광역 치유",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/mizuki-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mizuki",
+      "partnerHeroId": "shion",
+      "relationType": "team_synergy",
+      "mechanism": "러시 교전과 광역 치유",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/mizuki-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mizuki",
+      "partnerHeroId": "wuyang",
+      "relationType": "same_role_pair",
+      "mechanism": "러시 교전과 광역 치유",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/mizuki-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "mizuki",
+      "partnerHeroId": "doctrine",
+      "relationType": "same_role_pair",
+      "mechanism": "러시 교전과 광역 치유",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/mizuki-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "baptiste",
+      "partnerHeroId": "sigma",
+      "relationType": "team_synergy",
+      "mechanism": "원거리 화력과 안전장치",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/baptiste-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "baptiste",
+      "partnerHeroId": "ashe",
+      "relationType": "team_synergy",
+      "mechanism": "원거리 화력과 안전장치",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/baptiste-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "baptiste",
+      "partnerHeroId": "zenyatta",
+      "relationType": "same_role_pair",
+      "mechanism": "원거리 화력과 안전장치",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/baptiste-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "baptiste",
+      "partnerHeroId": "illari",
+      "relationType": "same_role_pair",
+      "mechanism": "원거리 화력과 안전장치",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/baptiste-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "brigitte",
+      "partnerHeroId": "winston",
+      "relationType": "team_synergy",
+      "mechanism": "후방 치유 보호와 진입 견제",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "brigitte",
+      "partnerHeroId": "tracer",
+      "relationType": "team_synergy",
+      "mechanism": "후방 치유 보호와 진입 견제",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "brigitte",
+      "partnerHeroId": "ana",
+      "relationType": "same_role_pair",
+      "mechanism": "후방 치유 보호와 진입 견제",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "brigitte",
+      "partnerHeroId": "juno",
+      "relationType": "same_role_pair",
+      "mechanism": "후방 치유 보호와 진입 견제",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sombra",
+      "partnerHeroId": "winston",
+      "relationType": "team_synergy",
+      "mechanism": "기동 아군 회복과 진입 약화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/sombra-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sombra",
+      "partnerHeroId": "genji",
+      "relationType": "team_synergy",
+      "mechanism": "기동 아군 회복과 진입 약화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/sombra-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sombra",
+      "partnerHeroId": "doctrine",
+      "relationType": "same_role_pair",
+      "mechanism": "기동 아군 회복과 진입 약화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/sombra-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "sombra",
+      "partnerHeroId": "kiriko",
+      "relationType": "same_role_pair",
+      "mechanism": "기동 아군 회복과 진입 약화",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/sombra-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "candidate",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "ana",
+      "partnerHeroId": "winston",
+      "relationType": "team_synergy",
+      "mechanism": "원거리 치유·강화와 후방 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "ana",
+      "partnerHeroId": "genji",
+      "relationType": "team_synergy",
+      "mechanism": "원거리 치유·강화와 후방 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "ana",
+      "partnerHeroId": "zenyatta",
+      "relationType": "same_role_pair",
+      "mechanism": "원거리 치유·강화와 후방 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "ana",
+      "partnerHeroId": "kiriko",
+      "relationType": "same_role_pair",
+      "mechanism": "원거리 치유·강화와 후방 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/guides/dive-team-comp",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "wuyang",
+      "partnerHeroId": "junker-queen",
+      "relationType": "team_synergy",
+      "mechanism": "단일 대상 회복과 광역 치유 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/wuyang-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "wuyang",
+      "partnerHeroId": "venture",
+      "relationType": "team_synergy",
+      "mechanism": "단일 대상 회복과 광역 치유 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/wuyang-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "wuyang",
+      "partnerHeroId": "mizuki",
+      "relationType": "same_role_pair",
+      "mechanism": "단일 대상 회복과 광역 치유 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/wuyang-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "wuyang",
+      "partnerHeroId": "lucio",
+      "relationType": "same_role_pair",
+      "mechanism": "단일 대상 회복과 광역 치유 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/wuyang-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "illari",
+      "partnerHeroId": "sigma",
+      "relationType": "team_synergy",
+      "mechanism": "포크 사격각과 거점 회복",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/illari-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "illari",
+      "partnerHeroId": "ashe",
+      "relationType": "team_synergy",
+      "mechanism": "포크 사격각과 거점 회복",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/illari-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "illari",
+      "partnerHeroId": "baptiste",
+      "relationType": "same_role_pair",
+      "mechanism": "포크 사격각과 거점 회복",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/illari-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "illari",
+      "partnerHeroId": "mercy",
+      "relationType": "same_role_pair",
+      "mechanism": "포크 사격각과 거점 회복",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/illari-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "zenyatta",
+      "partnerHeroId": "dva",
+      "relationType": "team_synergy",
+      "mechanism": "집중 화력 대상 증폭과 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/baptiste-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "zenyatta",
+      "partnerHeroId": "tracer",
+      "relationType": "team_synergy",
+      "mechanism": "집중 화력 대상 증폭과 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/baptiste-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "zenyatta",
+      "partnerHeroId": "doctrine",
+      "relationType": "same_role_pair",
+      "mechanism": "집중 화력 대상 증폭과 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/baptiste-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "zenyatta",
+      "partnerHeroId": "ana",
+      "relationType": "same_role_pair",
+      "mechanism": "집중 화력 대상 증폭과 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/baptiste-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "jetpack-cat",
+      "partnerHeroId": "dva",
+      "relationType": "team_synergy",
+      "mechanism": "기동 아군 따라가기와 치유량 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/jetpack-cat-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "jetpack-cat",
+      "partnerHeroId": "echo",
+      "relationType": "team_synergy",
+      "mechanism": "기동 아군 따라가기와 치유량 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/jetpack-cat-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "jetpack-cat",
+      "partnerHeroId": "ana",
+      "relationType": "same_role_pair",
+      "mechanism": "기동 아군 따라가기와 치유량 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/jetpack-cat-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "jetpack-cat",
+      "partnerHeroId": "doctrine",
+      "relationType": "same_role_pair",
+      "mechanism": "기동 아군 따라가기와 치유량 보완",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/jetpack-cat-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "juno",
+      "partnerHeroId": "junker-queen",
+      "relationType": "team_synergy",
+      "mechanism": "속도 진입과 후방 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/juno-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "juno",
+      "partnerHeroId": "reaper",
+      "relationType": "team_synergy",
+      "mechanism": "속도 진입과 후방 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/juno-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "juno",
+      "partnerHeroId": "brigitte",
+      "relationType": "same_role_pair",
+      "mechanism": "속도 진입과 후방 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/juno-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "juno",
+      "partnerHeroId": "kiriko",
+      "relationType": "same_role_pair",
+      "mechanism": "속도 진입과 후방 보호",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/juno-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "kiriko",
+      "partnerHeroId": "mauga",
+      "relationType": "team_synergy",
+      "mechanism": "정화와 근거리 돌파 지원",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/kiriko-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "kiriko",
+      "partnerHeroId": "junker-queen",
+      "relationType": "team_synergy",
+      "mechanism": "정화와 근거리 돌파 지원",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/kiriko-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "kiriko",
+      "partnerHeroId": "lucio",
+      "relationType": "same_role_pair",
+      "mechanism": "정화와 근거리 돌파 지원",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/kiriko-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    },
+    {
+      "subjectHeroId": "kiriko",
+      "partnerHeroId": "ana",
+      "relationType": "same_role_pair",
+      "mechanism": "정화와 근거리 돌파 지원",
+      "mechanismScope": "subject-summary-review-needed",
+      "evidenceUrl": "https://mobalytics.gg/overwatch/heroes/kiriko-guide",
+      "evidencePurpose": "illustrative-reference-not-statistical-proof",
+      "reviewStatus": "illustrative",
+      "rosterVersion": "how-active-55-2026-12-23"
+    }
+  ],
+  "exportRows": {
+    "team_synergy": [
+      [
+        "디바",
+        "돌격",
+        "트레이서",
+        "동시 후방 진입과 원거리 회복",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/dva-guide"
+      ],
+      [
+        "디바",
+        "돌격",
+        "겐지",
+        "동시 후방 진입과 원거리 회복",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/dva-guide"
+      ],
+      [
+        "디바",
+        "돌격",
+        "아나",
+        "동시 후방 진입과 원거리 회복",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/dva-guide"
+      ],
+      [
+        "디몬",
+        "돌격",
+        "시온",
+        "근접 진입 뒤 기동 공격 후속",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/dmon-guide"
+      ],
+      [
+        "디몬",
+        "돌격",
+        "겐지",
+        "근접 진입 뒤 기동 공격 후속",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/dmon-guide"
+      ],
+      [
+        "디몬",
+        "돌격",
+        "주노",
+        "근접 진입 뒤 기동 공격 후속",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/dmon-guide"
+      ],
+      [
+        "도미나",
+        "돌격",
+        "애쉬",
+        "방벽 뒤 원거리 압박",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/domina-guide"
+      ],
+      [
+        "도미나",
+        "돌격",
+        "소전",
+        "방벽 뒤 원거리 압박",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/domina-guide"
+      ],
+      [
+        "도미나",
+        "돌격",
+        "바티스트",
+        "방벽 뒤 원거리 압박",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/domina-guide"
+      ],
+      [
+        "둠피스트",
+        "돌격",
+        "겐지",
+        "진입 대상 집중과 후퇴 지원",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "둠피스트",
+        "돌격",
+        "트레이서",
+        "진입 대상 집중과 후퇴 지원",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "둠피스트",
+        "돌격",
+        "키리코",
+        "진입 대상 집중과 후퇴 지원",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "라마트라",
+        "돌격",
+        "주노",
+        "전선 압박과 접근 속도",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "라마트라",
+        "돌격",
+        "리퍼",
+        "전선 압박과 접근 속도",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "라마트라",
+        "돌격",
+        "루시우",
+        "전선 압박과 접근 속도",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "라인하르트",
+        "돌격",
+        "주노",
+        "러시 진입과 근거리 압박",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/lucio-guide"
+      ],
+      [
+        "라인하르트",
+        "돌격",
+        "시온",
+        "러시 진입과 근거리 압박",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/lucio-guide"
+      ],
+      [
+        "라인하르트",
+        "돌격",
+        "루시우",
+        "러시 진입과 근거리 압박",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/lucio-guide"
+      ],
+      [
+        "레킹볼",
+        "돌격",
+        "트레이서",
+        "교란 뒤 집중 화력",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "레킹볼",
+        "돌격",
+        "벤처",
+        "교란 뒤 집중 화력",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "레킹볼",
+        "돌격",
+        "우양",
+        "교란 뒤 집중 화력",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "로드호그",
+        "돌격",
+        "캐서디",
+        "끌어온 대상 집중과 생존 보조",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "로드호그",
+        "돌격",
+        "젠야타",
+        "끌어온 대상 집중과 생존 보조",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "로드호그",
+        "돌격",
+        "키리코",
+        "끌어온 대상 집중과 생존 보조",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "마우가",
+        "돌격",
+        "애쉬",
+        "화상·근접 지속전과 정화",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/mauga-guide"
+      ],
+      [
+        "마우가",
+        "돌격",
+        "안란",
+        "화상·근접 지속전과 정화",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/mauga-guide"
+      ],
+      [
+        "마우가",
+        "돌격",
+        "브리기테",
+        "화상·근접 지속전과 정화",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/mauga-guide"
+      ],
+      [
+        "시그마",
+        "돌격",
+        "애쉬",
+        "방벽을 이용한 원거리 압박",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "시그마",
+        "돌격",
+        "젠야타",
+        "방벽을 이용한 원거리 압박",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "시그마",
+        "돌격",
+        "바티스트",
+        "방벽을 이용한 원거리 압박",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "오리사",
+        "돌격",
+        "시메트라",
+        "중거리 전선 유지와 집중 화력",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/baptiste-guide"
+      ],
+      [
+        "오리사",
+        "돌격",
+        "벤처",
+        "중거리 전선 유지와 집중 화력",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/baptiste-guide"
+      ],
+      [
+        "오리사",
+        "돌격",
+        "바티스트",
+        "중거리 전선 유지와 집중 화력",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/baptiste-guide"
+      ],
+      [
+        "윈스턴",
+        "돌격",
+        "겐지",
+        "점프 진입 시 같은 목표 공격",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/winston-guide"
+      ],
+      [
+        "윈스턴",
+        "돌격",
+        "트레이서",
+        "점프 진입 시 같은 목표 공격",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/winston-guide"
+      ],
+      [
+        "윈스턴",
+        "돌격",
+        "아나",
+        "점프 진입 시 같은 목표 공격",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/winston-guide"
+      ],
+      [
+        "자리야",
+        "돌격",
+        "벤데타",
+        "근접 진입 보호와 광역 궁 후속",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/shion-guide"
+      ],
+      [
+        "자리야",
+        "돌격",
+        "허드슨",
+        "근접 진입 보호와 광역 궁 후속",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/shion-guide"
+      ],
+      [
+        "자리야",
+        "돌격",
+        "키리코",
+        "근접 진입 보호와 광역 궁 후속",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/shion-guide"
+      ],
+      [
+        "정커퀸",
+        "돌격",
+        "리퍼",
+        "함성 러시와 정화 보조",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/junker-queen-guide"
+      ],
+      [
+        "정커퀸",
+        "돌격",
+        "주노",
+        "함성 러시와 정화 보조",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/junker-queen-guide"
+      ],
+      [
+        "정커퀸",
+        "돌격",
+        "루시우",
+        "함성 러시와 정화 보조",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/junker-queen-guide"
+      ],
+      [
+        "해저드",
+        "돌격",
+        "벤처",
+        "벽 고립 뒤 기동 공격",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/hazard-guide"
+      ],
+      [
+        "해저드",
+        "돌격",
+        "겐지",
+        "벽 고립 뒤 기동 공격",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/hazard-guide"
+      ],
+      [
+        "해저드",
+        "돌격",
+        "우양",
+        "벽 고립 뒤 기동 공격",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/hazard-guide"
+      ],
+      [
+        "겐지",
+        "공격",
+        "윈스턴",
+        "동시 진입과 나노 강화",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "겐지",
+        "공격",
+        "아나",
+        "동시 진입과 나노 강화",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "리퍼",
+        "공격",
+        "정커퀸",
+        "근거리 교전 및 이동 속도",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/junker-queen-guide"
+      ],
+      [
+        "리퍼",
+        "공격",
+        "키리코",
+        "근거리 교전 및 이동 속도",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/junker-queen-guide"
+      ],
+      [
+        "메이",
+        "공격",
+        "라인하르트",
+        "벽 분리와 근거리 마무리",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/mei-guide"
+      ],
+      [
+        "메이",
+        "공격",
+        "루시우",
+        "벽 분리와 근거리 마무리",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/mei-guide"
+      ],
+      [
+        "바스티온",
+        "공격",
+        "시그마",
+        "전선 유지 중 화력 집중",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/doctrine-guide"
+      ],
+      [
+        "바스티온",
+        "공격",
+        "바티스트",
+        "전선 유지 중 화력 집중",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/doctrine-guide"
+      ],
+      [
+        "벤데타",
+        "공격",
+        "윈스턴",
+        "고립된 목표 근접 연계",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "벤데타",
+        "공격",
+        "키리코",
+        "고립된 목표 근접 연계",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "벤처",
+        "공격",
+        "레킹볼",
+        "근접 진입과 위험 시 구조",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/venture-guide"
+      ],
+      [
+        "벤처",
+        "공격",
+        "키리코",
+        "근접 진입과 위험 시 구조",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/venture-guide"
+      ],
+      [
+        "소전",
+        "공격",
+        "도미나",
+        "중장거리 사격각과 방벽 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/domina-guide"
+      ],
+      [
+        "소전",
+        "공격",
+        "바티스트",
+        "중장거리 사격각과 방벽 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/domina-guide"
+      ],
+      [
+        "솔저: 76",
+        "공격",
+        "디바",
+        "측면 압박과 공격 강화",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/soldier-76-guide"
+      ],
+      [
+        "솔저: 76",
+        "공격",
+        "주노",
+        "측면 압박과 공격 강화",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/soldier-76-guide"
+      ],
+      [
+        "시메트라",
+        "공격",
+        "라인하르트",
+        "순간이동 진입과 근거리 전투",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/symmetra-guide"
+      ],
+      [
+        "시메트라",
+        "공격",
+        "루시우",
+        "순간이동 진입과 근거리 전투",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/symmetra-guide"
+      ],
+      [
+        "시온",
+        "공격",
+        "자리야",
+        "궁극기 공간 고정과 중거리 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/shion-guide"
+      ],
+      [
+        "시온",
+        "공격",
+        "아나",
+        "궁극기 공간 고정과 중거리 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/shion-guide"
+      ],
+      [
+        "시에라",
+        "공격",
+        "디몬",
+        "재배치와 사격각 교차",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/sierra-guide"
+      ],
+      [
+        "시에라",
+        "공격",
+        "주노",
+        "재배치와 사격각 교차",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/sierra-guide"
+      ],
+      [
+        "애쉬",
+        "공격",
+        "시그마",
+        "원거리 사격각과 측면 견제",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/ashe-guide"
+      ],
+      [
+        "애쉬",
+        "공격",
+        "메르시",
+        "원거리 사격각과 측면 견제",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/ashe-guide"
+      ],
+      [
+        "안란",
+        "공격",
+        "디몬",
+        "짧은 진입에 원거리 후속",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/anran-guide"
+      ],
+      [
+        "안란",
+        "공격",
+        "키리코",
+        "짧은 진입에 원거리 후속",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/anran-guide"
+      ],
+      [
+        "에코",
+        "공격",
+        "시그마",
+        "공중 각도와 대상 마무리",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/echo-guide"
+      ],
+      [
+        "에코",
+        "공격",
+        "메르시",
+        "공중 각도와 대상 마무리",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/echo-guide"
+      ],
+      [
+        "엠레",
+        "공격",
+        "시그마",
+        "원거리 추격 화력과 공속 지원",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/emre-guide"
+      ],
+      [
+        "엠레",
+        "공격",
+        "독트린",
+        "원거리 추격 화력과 공속 지원",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/emre-guide"
+      ],
+      [
+        "위도우메이커",
+        "공격",
+        "시그마",
+        "시야 확보와 후방 보호",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "위도우메이커",
+        "공격",
+        "메르시",
+        "시야 확보와 후방 보호",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "정크랫",
+        "공격",
+        "도미나",
+        "통로 압박과 고립 적 폭딜",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/junkrat-guide"
+      ],
+      [
+        "정크랫",
+        "공격",
+        "아나",
+        "통로 압박과 고립 적 폭딜",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/junkrat-guide"
+      ],
+      [
+        "캐서디",
+        "공격",
+        "정커퀸",
+        "중거리 유지와 근접 위협 차단",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/cassidy-guide"
+      ],
+      [
+        "캐서디",
+        "공격",
+        "루시우",
+        "중거리 유지와 근접 위협 차단",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/cassidy-guide"
+      ],
+      [
+        "토르비욘",
+        "공격",
+        "시그마",
+        "포크 전선 및 후방 진입 견제",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "토르비욘",
+        "공격",
+        "바티스트",
+        "포크 전선 및 후방 진입 견제",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "트레이서",
+        "공격",
+        "윈스턴",
+        "동시 목표 집중 및 반대각 형성",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "트레이서",
+        "공격",
+        "아나",
+        "동시 목표 집중 및 반대각 형성",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "파라",
+        "공격",
+        "디바",
+        "공중 압박과 원거리 치유",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/flyers-team-comp"
+      ],
+      [
+        "파라",
+        "공격",
+        "메르시",
+        "공중 압박과 원거리 치유",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/flyers-team-comp"
+      ],
+      [
+        "프레야",
+        "공격",
+        "해저드",
+        "진입 시 공중 후속 및 사격각",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/freja-guide"
+      ],
+      [
+        "프레야",
+        "공격",
+        "키리코",
+        "진입 시 공중 후속 및 사격각",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/freja-guide"
+      ],
+      [
+        "한조",
+        "공격",
+        "시그마",
+        "교차 사격각과 방벽 보호",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "한조",
+        "공격",
+        "메르시",
+        "교차 사격각과 방벽 보호",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "허드슨",
+        "공격",
+        "윈스턴",
+        "기동 진입과 시야 차단 후 집중",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/hudson-guide"
+      ],
+      [
+        "허드슨",
+        "공격",
+        "키리코",
+        "기동 진입과 시야 차단 후 집중",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/hudson-guide"
+      ],
+      [
+        "독트린",
+        "지원",
+        "라인하르트",
+        "공격 속도 지원과 동료 유지력",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/doctrine-guide"
+      ],
+      [
+        "독트린",
+        "지원",
+        "바스티온",
+        "공격 속도 지원과 동료 유지력",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/doctrine-guide"
+      ],
+      [
+        "라이프위버",
+        "지원",
+        "마우가",
+        "위험 진입 후 구조 및 원거리 치유",
+        "검토 후보",
+        "https://boostpirate.com/guides/overwatch-support-guide"
+      ],
+      [
+        "라이프위버",
+        "지원",
+        "벤처",
+        "위험 진입 후 구조 및 원거리 치유",
+        "검토 후보",
+        "https://boostpirate.com/guides/overwatch-support-guide"
+      ],
+      [
+        "루시우",
+        "지원",
+        "라인하르트",
+        "러시 속도와 전선 유지력",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/lucio-guide"
+      ],
+      [
+        "루시우",
+        "지원",
+        "메이",
+        "러시 속도와 전선 유지력",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/lucio-guide"
+      ],
+      [
+        "메르시",
+        "지원",
+        "애쉬",
+        "지속 강화와 원거리 회복 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/flyers-team-comp"
+      ],
+      [
+        "메르시",
+        "지원",
+        "파라",
+        "지속 강화와 원거리 회복 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/flyers-team-comp"
+      ],
+      [
+        "모이라",
+        "지원",
+        "정커퀸",
+        "근거리 광역 치유와 돌진",
+        "검토 후보",
+        "https://boostpirate.com/guides/overwatch-support-guide"
+      ],
+      [
+        "모이라",
+        "지원",
+        "리퍼",
+        "근거리 광역 치유와 돌진",
+        "검토 후보",
+        "https://boostpirate.com/guides/overwatch-support-guide"
+      ],
+      [
+        "미즈키",
+        "지원",
+        "도미나",
+        "러시 교전과 광역 치유",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/mizuki-guide"
+      ],
+      [
+        "미즈키",
+        "지원",
+        "시온",
+        "러시 교전과 광역 치유",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/mizuki-guide"
+      ],
+      [
+        "바티스트",
+        "지원",
+        "시그마",
+        "원거리 화력과 안전장치",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/baptiste-guide"
+      ],
+      [
+        "바티스트",
+        "지원",
+        "애쉬",
+        "원거리 화력과 안전장치",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/baptiste-guide"
+      ],
+      [
+        "브리기테",
+        "지원",
+        "윈스턴",
+        "후방 치유 보호와 진입 견제",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "브리기테",
+        "지원",
+        "트레이서",
+        "후방 치유 보호와 진입 견제",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "솜브라",
+        "지원",
+        "윈스턴",
+        "기동 아군 회복과 진입 약화",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/sombra-guide"
+      ],
+      [
+        "솜브라",
+        "지원",
+        "겐지",
+        "기동 아군 회복과 진입 약화",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/sombra-guide"
+      ],
+      [
+        "아나",
+        "지원",
+        "윈스턴",
+        "원거리 치유·강화와 후방 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "아나",
+        "지원",
+        "겐지",
+        "원거리 치유·강화와 후방 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "우양",
+        "지원",
+        "정커퀸",
+        "단일 대상 회복과 광역 치유 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/wuyang-guide"
+      ],
+      [
+        "우양",
+        "지원",
+        "벤처",
+        "단일 대상 회복과 광역 치유 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/wuyang-guide"
+      ],
+      [
+        "일리아리",
+        "지원",
+        "시그마",
+        "포크 사격각과 거점 회복",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/illari-guide"
+      ],
+      [
+        "일리아리",
+        "지원",
+        "애쉬",
+        "포크 사격각과 거점 회복",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/illari-guide"
+      ],
+      [
+        "젠야타",
+        "지원",
+        "디바",
+        "집중 화력 대상 증폭과 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/baptiste-guide"
+      ],
+      [
+        "젠야타",
+        "지원",
+        "트레이서",
+        "집중 화력 대상 증폭과 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/baptiste-guide"
+      ],
+      [
+        "제트팩 캣",
+        "지원",
+        "디바",
+        "기동 아군 따라가기와 치유량 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/jetpack-cat-guide"
+      ],
+      [
+        "제트팩 캣",
+        "지원",
+        "에코",
+        "기동 아군 따라가기와 치유량 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/jetpack-cat-guide"
+      ],
+      [
+        "주노",
+        "지원",
+        "정커퀸",
+        "속도 진입과 후방 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/juno-guide"
+      ],
+      [
+        "주노",
+        "지원",
+        "리퍼",
+        "속도 진입과 후방 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/juno-guide"
+      ],
+      [
+        "키리코",
+        "지원",
+        "마우가",
+        "정화와 근거리 돌파 지원",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/kiriko-guide"
+      ],
+      [
+        "키리코",
+        "지원",
+        "정커퀸",
+        "정화와 근거리 돌파 지원",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/kiriko-guide"
+      ]
+    ],
+    "same_role_pair": [
+      [
+        "겐지",
+        "공격",
+        "트레이서",
+        "동시 진입과 나노 강화",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "겐지",
+        "공격",
+        "에코",
+        "동시 진입과 나노 강화",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "리퍼",
+        "공격",
+        "메이",
+        "근거리 교전 및 이동 속도",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/junker-queen-guide"
+      ],
+      [
+        "리퍼",
+        "공격",
+        "시온",
+        "근거리 교전 및 이동 속도",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/junker-queen-guide"
+      ],
+      [
+        "메이",
+        "공격",
+        "리퍼",
+        "벽 분리와 근거리 마무리",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/mei-guide"
+      ],
+      [
+        "메이",
+        "공격",
+        "캐서디",
+        "벽 분리와 근거리 마무리",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/mei-guide"
+      ],
+      [
+        "바스티온",
+        "공격",
+        "메이",
+        "전선 유지 중 화력 집중",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/doctrine-guide"
+      ],
+      [
+        "바스티온",
+        "공격",
+        "캐서디",
+        "전선 유지 중 화력 집중",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/doctrine-guide"
+      ],
+      [
+        "벤데타",
+        "공격",
+        "겐지",
+        "고립된 목표 근접 연계",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "벤데타",
+        "공격",
+        "트레이서",
+        "고립된 목표 근접 연계",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "벤처",
+        "공격",
+        "트레이서",
+        "근접 진입과 위험 시 구조",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/venture-guide"
+      ],
+      [
+        "벤처",
+        "공격",
+        "겐지",
+        "근접 진입과 위험 시 구조",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/venture-guide"
+      ],
+      [
+        "소전",
+        "공격",
+        "애쉬",
+        "중장거리 사격각과 방벽 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/domina-guide"
+      ],
+      [
+        "소전",
+        "공격",
+        "트레이서",
+        "중장거리 사격각과 방벽 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/domina-guide"
+      ],
+      [
+        "솔저: 76",
+        "공격",
+        "트레이서",
+        "측면 압박과 공격 강화",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/soldier-76-guide"
+      ],
+      [
+        "솔저: 76",
+        "공격",
+        "겐지",
+        "측면 압박과 공격 강화",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/soldier-76-guide"
+      ],
+      [
+        "시메트라",
+        "공격",
+        "메이",
+        "순간이동 진입과 근거리 전투",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/symmetra-guide"
+      ],
+      [
+        "시메트라",
+        "공격",
+        "리퍼",
+        "순간이동 진입과 근거리 전투",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/symmetra-guide"
+      ],
+      [
+        "시온",
+        "공격",
+        "리퍼",
+        "궁극기 공간 고정과 중거리 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/shion-guide"
+      ],
+      [
+        "시온",
+        "공격",
+        "애쉬",
+        "궁극기 공간 고정과 중거리 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/shion-guide"
+      ],
+      [
+        "시에라",
+        "공격",
+        "트레이서",
+        "재배치와 사격각 교차",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/sierra-guide"
+      ],
+      [
+        "시에라",
+        "공격",
+        "애쉬",
+        "재배치와 사격각 교차",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/sierra-guide"
+      ],
+      [
+        "애쉬",
+        "공격",
+        "트레이서",
+        "원거리 사격각과 측면 견제",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/ashe-guide"
+      ],
+      [
+        "애쉬",
+        "공격",
+        "에코",
+        "원거리 사격각과 측면 견제",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/ashe-guide"
+      ],
+      [
+        "안란",
+        "공격",
+        "애쉬",
+        "짧은 진입에 원거리 후속",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/anran-guide"
+      ],
+      [
+        "안란",
+        "공격",
+        "파라",
+        "짧은 진입에 원거리 후속",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/anran-guide"
+      ],
+      [
+        "에코",
+        "공격",
+        "파라",
+        "공중 각도와 대상 마무리",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/echo-guide"
+      ],
+      [
+        "에코",
+        "공격",
+        "트레이서",
+        "공중 각도와 대상 마무리",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/echo-guide"
+      ],
+      [
+        "엠레",
+        "공격",
+        "애쉬",
+        "원거리 추격 화력과 공속 지원",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/emre-guide"
+      ],
+      [
+        "엠레",
+        "공격",
+        "트레이서",
+        "원거리 추격 화력과 공속 지원",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/emre-guide"
+      ],
+      [
+        "위도우메이커",
+        "공격",
+        "트레이서",
+        "시야 확보와 후방 보호",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "위도우메이커",
+        "공격",
+        "겐지",
+        "시야 확보와 후방 보호",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "정크랫",
+        "공격",
+        "메이",
+        "통로 압박과 고립 적 폭딜",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/junkrat-guide"
+      ],
+      [
+        "정크랫",
+        "공격",
+        "캐서디",
+        "통로 압박과 고립 적 폭딜",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/junkrat-guide"
+      ],
+      [
+        "캐서디",
+        "공격",
+        "메이",
+        "중거리 유지와 근접 위협 차단",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/cassidy-guide"
+      ],
+      [
+        "캐서디",
+        "공격",
+        "트레이서",
+        "중거리 유지와 근접 위협 차단",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/cassidy-guide"
+      ],
+      [
+        "토르비욘",
+        "공격",
+        "애쉬",
+        "포크 전선 및 후방 진입 견제",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "토르비욘",
+        "공격",
+        "캐서디",
+        "포크 전선 및 후방 진입 견제",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "트레이서",
+        "공격",
+        "겐지",
+        "동시 목표 집중 및 반대각 형성",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "트레이서",
+        "공격",
+        "애쉬",
+        "동시 목표 집중 및 반대각 형성",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "파라",
+        "공격",
+        "에코",
+        "공중 압박과 원거리 치유",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/flyers-team-comp"
+      ],
+      [
+        "파라",
+        "공격",
+        "트레이서",
+        "공중 압박과 원거리 치유",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/flyers-team-comp"
+      ],
+      [
+        "프레야",
+        "공격",
+        "에코",
+        "진입 시 공중 후속 및 사격각",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/freja-guide"
+      ],
+      [
+        "프레야",
+        "공격",
+        "트레이서",
+        "진입 시 공중 후속 및 사격각",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/freja-guide"
+      ],
+      [
+        "한조",
+        "공격",
+        "애쉬",
+        "교차 사격각과 방벽 보호",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "한조",
+        "공격",
+        "트레이서",
+        "교차 사격각과 방벽 보호",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/guides/poke-team-comp"
+      ],
+      [
+        "허드슨",
+        "공격",
+        "트레이서",
+        "기동 진입과 시야 차단 후 집중",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/hudson-guide"
+      ],
+      [
+        "허드슨",
+        "공격",
+        "겐지",
+        "기동 진입과 시야 차단 후 집중",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/hudson-guide"
+      ],
+      [
+        "독트린",
+        "지원",
+        "키리코",
+        "공격 속도 지원과 동료 유지력",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/doctrine-guide"
+      ],
+      [
+        "독트린",
+        "지원",
+        "젠야타",
+        "공격 속도 지원과 동료 유지력",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/doctrine-guide"
+      ],
+      [
+        "라이프위버",
+        "지원",
+        "아나",
+        "위험 진입 후 구조 및 원거리 치유",
+        "검토 후보",
+        "https://boostpirate.com/guides/overwatch-support-guide"
+      ],
+      [
+        "라이프위버",
+        "지원",
+        "바티스트",
+        "위험 진입 후 구조 및 원거리 치유",
+        "검토 후보",
+        "https://boostpirate.com/guides/overwatch-support-guide"
+      ],
+      [
+        "루시우",
+        "지원",
+        "키리코",
+        "러시 속도와 전선 유지력",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/lucio-guide"
+      ],
+      [
+        "루시우",
+        "지원",
+        "모이라",
+        "러시 속도와 전선 유지력",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/lucio-guide"
+      ],
+      [
+        "메르시",
+        "지원",
+        "아나",
+        "지속 강화와 원거리 회복 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/flyers-team-comp"
+      ],
+      [
+        "메르시",
+        "지원",
+        "바티스트",
+        "지속 강화와 원거리 회복 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/flyers-team-comp"
+      ],
+      [
+        "모이라",
+        "지원",
+        "루시우",
+        "근거리 광역 치유와 돌진",
+        "검토 후보",
+        "https://boostpirate.com/guides/overwatch-support-guide"
+      ],
+      [
+        "모이라",
+        "지원",
+        "키리코",
+        "근거리 광역 치유와 돌진",
+        "검토 후보",
+        "https://boostpirate.com/guides/overwatch-support-guide"
+      ],
+      [
+        "미즈키",
+        "지원",
+        "우양",
+        "러시 교전과 광역 치유",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/mizuki-guide"
+      ],
+      [
+        "미즈키",
+        "지원",
+        "독트린",
+        "러시 교전과 광역 치유",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/mizuki-guide"
+      ],
+      [
+        "바티스트",
+        "지원",
+        "젠야타",
+        "원거리 화력과 안전장치",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/baptiste-guide"
+      ],
+      [
+        "바티스트",
+        "지원",
+        "일리아리",
+        "원거리 화력과 안전장치",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/baptiste-guide"
+      ],
+      [
+        "브리기테",
+        "지원",
+        "아나",
+        "후방 치유 보호와 진입 견제",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "브리기테",
+        "지원",
+        "주노",
+        "후방 치유 보호와 진입 견제",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "솜브라",
+        "지원",
+        "독트린",
+        "기동 아군 회복과 진입 약화",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/sombra-guide"
+      ],
+      [
+        "솜브라",
+        "지원",
+        "키리코",
+        "기동 아군 회복과 진입 약화",
+        "검토 후보",
+        "https://mobalytics.gg/overwatch/heroes/sombra-guide"
+      ],
+      [
+        "아나",
+        "지원",
+        "젠야타",
+        "원거리 치유·강화와 후방 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "아나",
+        "지원",
+        "키리코",
+        "원거리 치유·강화와 후방 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/guides/dive-team-comp"
+      ],
+      [
+        "우양",
+        "지원",
+        "미즈키",
+        "단일 대상 회복과 광역 치유 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/wuyang-guide"
+      ],
+      [
+        "우양",
+        "지원",
+        "루시우",
+        "단일 대상 회복과 광역 치유 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/wuyang-guide"
+      ],
+      [
+        "일리아리",
+        "지원",
+        "바티스트",
+        "포크 사격각과 거점 회복",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/illari-guide"
+      ],
+      [
+        "일리아리",
+        "지원",
+        "메르시",
+        "포크 사격각과 거점 회복",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/illari-guide"
+      ],
+      [
+        "젠야타",
+        "지원",
+        "독트린",
+        "집중 화력 대상 증폭과 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/baptiste-guide"
+      ],
+      [
+        "젠야타",
+        "지원",
+        "아나",
+        "집중 화력 대상 증폭과 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/baptiste-guide"
+      ],
+      [
+        "제트팩 캣",
+        "지원",
+        "아나",
+        "기동 아군 따라가기와 치유량 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/jetpack-cat-guide"
+      ],
+      [
+        "제트팩 캣",
+        "지원",
+        "독트린",
+        "기동 아군 따라가기와 치유량 보완",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/jetpack-cat-guide"
+      ],
+      [
+        "주노",
+        "지원",
+        "브리기테",
+        "속도 진입과 후방 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/juno-guide"
+      ],
+      [
+        "주노",
+        "지원",
+        "키리코",
+        "속도 진입과 후방 보호",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/juno-guide"
+      ],
+      [
+        "키리코",
+        "지원",
+        "루시우",
+        "정화와 근거리 돌파 지원",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/kiriko-guide"
+      ],
+      [
+        "키리코",
+        "지원",
+        "아나",
+        "정화와 근거리 돌파 지원",
+        "자료 예시",
+        "https://mobalytics.gg/overwatch/heroes/kiriko-guide"
+      ]
+    ]
+  }
+}

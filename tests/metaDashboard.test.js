@@ -6,6 +6,7 @@ import {createHeroModel,normalizeHeroes} from '../src/models/heroModel.js';
 import {DEFAULT_FILTERS,statisticsQuery} from '../src/models/statisticsModel.js';
 import {originalProvenance} from '../src/models/statisticsProvenance.js';
 import {dashboardSelection,pickLeaders,roleWinHistory} from '../src/models/metaDashboardModel.js';
+import {HOT_V3_POLICY} from '../src/domain/hotTrend.js';
 import {createMetaDashboardController} from '../src/controllers/metaDashboardController.js';
 import {createCounterService} from '../src/services/counterService.js';
 import {createSnapshotService} from '../src/services/snapshotService.js';
@@ -26,6 +27,19 @@ test('dashboard ranking exactly shares HOW order without touching list search/fa
  assert.deepEqual(dashboardSelection(m).sorted.map(h=>h.key),expected);assert.equal(m.state.role,before.role);assert.equal(m.state.sort,before.sort);assert.equal(m.state.query,before.query);assert(m.state.favoritesOnly);
  assert(dashboardSelection(m,'tank').sorted.every(h=>h.role==='tank'));m.state.statistics.filters={...filters,region:'europe'};assert.equal(dashboardSelection(m).current,null);assert(dashboardSelection(m).leaders.every(x=>x.hero===null));
 });
+test('main HOT follows current first rank while archived rising HOT stays separate',()=>{
+ const m=model(),first=dashboardSelection(m).sorted[0],older=roster.find(hero=>hero.key!==first.key);
+ m.state.dailyRankArchive={cohorts:[],daily:{hotSelections:[{version:HOT_V3_POLICY.version,filters,selectedAt:'2026-11-17T01:00:00Z',previousAt:'2026-11-16T01:00:00Z',heroes:[{key:older.key,role:older.role,statistics:{winRate:50,pickRate:2},hotScore:50}]}]}};
+ const selected=dashboardSelection(m);
+ assert.equal(selected.hot.retained,true);
+ assert.equal(selected.hot.heroes[0].key,older.key);
+ assert.equal(selected.spotlight.key,first.key);
+ const role=first.role,roleSelected=dashboardSelection(m,role);
+ assert.equal(roleSelected.spotlight.key,roleSelected.sorted[0].key);
+ m.state.statistics.records=records.map(row=>row.hero===first.key?{...row,winRate:1,pickRate:0}:row);
+ const changed=dashboardSelection(m);
+ assert.equal(changed.spotlight.key,changed.sorted[0].key);
+});
 test('recent changes reuse HOT compatibility gate and retain raw before/after precision',()=>{
  const m=model(),key=roster[0].key;const changed=records.map(r=>r.hero===key?{...r,winRate:r.winRate+.75,pickRate:r.pickRate+1.25,banRate:r.banRate+.3333}:r);
  m.state.statistics=snapshot('2026-11-18T01:00:00Z',changed);m.state.previousSnapshot=snapshot('2026-11-17T01:00:00Z');const d=dashboardSelection(m);assert(d.hot.available);assert.equal(d.hot.heroes[0].key,key);assert(d.deltas.some(r=>r.metric==='banRate'&&Math.abs(r.delta-.3333)<1e-9));
@@ -34,10 +48,10 @@ test('recent changes reuse HOT compatibility gate and retain raw before/after pr
 });
 test('role history selects latest KST observation/day; no means for missing/review heroes, no mixed cohorts/patches/future dates',()=>{
  const history={observedUntil:'2026-11-18T02:00:00Z',snapshots:[snapshot('2026-11-16T01:00:00Z'),snapshot('2026-11-17T01:00:00Z'),snapshot('2026-11-17T02:00:00Z',records.map(r=>({...r,winRate:r.winRate+1}))),snapshot('2026-11-19T01:00:00Z')]};
- const d=roleWinHistory(history,roster,filters);assert(d.available);assert.equal(d.series[0].points.length,2);assert.equal(d.series[0].points.at(-1).observedAt,'2026-11-17T02:00:00Z');
- const tank=roster.find(h=>h.role==='tank').key;history.snapshots[2].records=records.filter(r=>r.hero!==tank);assert.equal(roleWinHistory(history,roster,filters).series[0].points.at(-1).value,null);
- history.snapshots[2].filters={...filters,region:'europe'};assert.equal(roleWinHistory(history,roster,filters).series[0].points.length,2); // valid earlier same-cohort rows survive; Europe is excluded
- const different={...snapshot('2026-11-17T01:00:00Z'),patch:'unknown-new'};const boundary=roleWinHistory({observedUntil:history.observedUntil,snapshots:[history.snapshots[0],different]},roster,filters);assert.equal(boundary.series[0].points.length,2);assert.equal(boundary.series[0].points[1].connectPrevious,false); // retain observations without connecting incompatible windows
+  const now=Date.parse(history.observedUntil);const d=roleWinHistory(history,roster,filters,{now});assert(d.available);assert.equal(d.series[0].points.length,2);assert.equal(d.series[0].points.at(-1).observedAt,'2026-11-17T02:00:00Z');
+  const tank=roster.find(h=>h.role==='tank').key;history.snapshots[2].records=records.filter(r=>r.hero!==tank);assert.equal(roleWinHistory(history,roster,filters,{now}).series[0].points.at(-1).value,null);
+  history.snapshots[2].filters={...filters,region:'europe'};assert.equal(roleWinHistory(history,roster,filters,{now}).series[0].points.length,2); // valid earlier same-cohort rows survive; Europe is excluded
+  const different={...snapshot('2026-11-17T01:00:00Z'),patch:'unknown-new'};const boundary=roleWinHistory({observedUntil:history.observedUntil,snapshots:[history.snapshots[0],different]},roster,filters,{now});assert.equal(boundary.series[0].points.length,2);assert.equal(boundary.series[0].points[1].connectPrevious,false); // retain observations without connecting incompatible windows
  assert.equal(roleWinHistory({snapshots:[]},roster,filters).available,false);
 });
 test('saved production snapshots are read with existing service; no last-week trend is invented',async()=>{
@@ -58,13 +72,19 @@ test('mobile rank expansion retains six real rows and cycle dots track the share
  const local={role:'all',days:7,mapKey:'busan',metric:'pickRate',cycle:{metric:'pickRate',automatic:false},history:{status:'ready',snapshots:[]},map:{status:'idle'},maps:[]};
  try{
   m.state.previousSnapshot=snapshot('2026-11-17T01:00:00Z',records.map(r=>({...r,pickRate:r.pickRate-1,winRate:r.winRate-.5})));
-  const data=dashboardSelection(m);view.render(m,local,data);
+  const data=dashboardSelection(m);data.currentHot={...data.currentHot,heroes:[{key:data.sorted[0].key}]};data.hot={...data.hot,heroes:[{key:data.sorted[1].key}]};view.render(m,local,data);
+  assert.deepEqual([...root.querySelectorAll('#dashboard-rank-rows .dashboard-row-flame')].map(icon=>icon.closest('[data-dashboard-hero]').dataset.dashboardHero),[data.sorted[0].key]);
   assert.equal(root.querySelectorAll('#dashboard-rank-rows tr').length,6);
   const button=root.querySelector('.dashboard-rank-more');assert.equal(button.getAttribute('aria-expanded'),'false');button.click();assert.equal(button.getAttribute('aria-expanded'),'true');
   const rows=[...root.querySelectorAll('#dashboard-rank-rows tr')].map(e=>e.dataset.dashboardHero);
   for(const lang of ['en','ja','ko']){setLanguage(lang);view.render(m,local,data);assert.equal(button.getAttribute('aria-expanded'),'true');assert.deepEqual([...root.querySelectorAll('#dashboard-rank-rows tr')].map(e=>e.dataset.dashboardHero),rows);}
+  assert.equal(root.querySelectorAll('#dashboard-rank-rows .hero-role-enter').length,0);
+  view.render(m,{...local,role:'tank'},data);
+  assert.deepEqual([...root.querySelectorAll('#dashboard-rank-rows .hero-role-enter')].map(row=>row.style.getPropertyValue('--hero-enter-delay')),['0ms','25ms','50ms','75ms','100ms','125ms']);
+  setLanguage('en');view.render(m,{...local,role:'tank'},data);
+  assert.equal(root.querySelectorAll('#dashboard-rank-rows .hero-role-enter').length,0);setLanguage('ko');
   for(const metric of ['winRate','banRate','pickRate']){view.updateCycle({metric,automatic:true});assert.equal(root.querySelector('.dashboard-cycle-dots .is-active').dataset.cycleDot,metric);assert.equal(root.querySelectorAll('.dashboard-cycle-dots .is-active').length,1);}
-  assert.equal(root.querySelectorAll('.dashboard-card-slot').length,3);assert.equal(root.querySelectorAll('.dashboard-spotlight').length,1);assert.equal(root.querySelector('.dashboard-spotlight .dashboard-meta-flame').textContent,data.spotlight.hotScore.toFixed(1));
+  assert.equal(root.querySelectorAll('.dashboard-card-slot').length,3);assert.equal(root.querySelectorAll('.dashboard-spotlight').length,1);assert.equal(root.querySelector('.dashboard-spotlight').dataset.heroKey,data.sorted[0].key);assert.equal(root.querySelector('.dashboard-spotlight .dashboard-meta-number').textContent,data.sorted[0].metaScore.toFixed(1));assert(!root.querySelector('.dashboard-spotlight .dashboard-feature-value').textContent.includes('#1'));
  }finally{view.destroy();dom.window.close();globalThis.document=prior;setLanguage('ko');}
 });
 test('dashboard shares cached services, guards old replies, keeps local role/period and translates live controls',async()=>{
@@ -87,14 +107,14 @@ test('dashboard URL defaults and localized static route coexist with all legacy 
   assert.equal(routeHash({pathname:base+lang+'/tiers',hash:''},base),'#/tiers');assert.equal(localizedURL('#heroes',lang,base),base+lang+'/tiers#heroes');
  }
 });
-test('history SVG connects actual points across gaps, preserves exact points, fixed labels and a textual alternative',()=>{
+test('history SVG separates missing observations, preserves exact points and a textual alternative',()=>{
  const dom=new JSDOM('<main></main>'),prior=globalThis.document;globalThis.document=dom.window.document;
- try{const points=[{day:'2026-11-15',time:Date.parse('2026-11-15T01:00:00Z'),value:50,count:2},{day:'2026-11-16',value:null,count:2},{day:'2026-11-17',time:Date.parse('2026-11-17T01:00:00Z'),value:52,count:2}];const before=JSON.stringify(points);const chart=dashboardHistoryChart({available:true,series:[{role:'tank',points}]});assert.equal(chart.querySelectorAll('circle').length,2);assert.equal(chart.querySelector('path').getAttribute('d').match(/M/g).length,1);assert.equal(chart.querySelector('path').getAttribute('d').includes('L'),true);assert.equal(chart.querySelectorAll('table tr').length,2);assert(chart.querySelector('svg[role=group][tabindex="0"]'));assert.equal(JSON.stringify(points),before);}finally{globalThis.document=prior;dom.window.close();}
+  try{const points=[{day:'2026-11-15',time:Date.parse('2026-11-15T01:00:00Z'),value:50,count:2},{day:'2026-11-16',value:null,count:2},{day:'2026-11-17',time:Date.parse('2026-11-17T01:00:00Z'),value:52,count:2}];const before=JSON.stringify(points);const chart=dashboardHistoryChart({available:true,series:[{role:'tank',points}]});assert.equal(chart.querySelectorAll('circle').length,2);assert.equal(chart.querySelector('path').getAttribute('d').match(/M/g).length,2);assert.equal(chart.querySelector('path').getAttribute('d').includes('L'),false);assert.equal(chart.querySelectorAll('table tr').length,2);assert(chart.querySelector('svg[role=group][tabindex="0"]'));assert.equal(JSON.stringify(points),before);}finally{globalThis.document=prior;dom.window.close();}
 });
 test('history/map failures are independent, retryable and never erase current cards or request while inactive',async()=>{
  const dom=new JSDOM('<section id="dashboard-page"></section>'),prior=globalThis.document;globalThis.document=dom.window.document;let c,hits=0,mapHits=0;
  try{const m=model();c=createMetaDashboardController({model:m,counterService:createCounterService(),snapshotService:{async getHistory(){hits++;if(hits===1)throw Error('history fixture failure');return {snapshots:[]};}},statisticsService:{async getStatistics(f){mapHits++;if(mapHits===1)throw Error('map fixture failure');return {...snapshot('2026-11-18T01:00:00Z'),filters:f};}}});
- assert.equal(hits,0);c.setActive(true);assert.equal(document.querySelectorAll('.dashboard-feature').length,4);await flush();assert(document.querySelector('[data-dashboard-retry=history]'));assert(document.querySelector('[data-dashboard-retry=map]'));assert.equal(document.querySelectorAll('.dashboard-feature[data-hero-key]').length,3);
+ assert.equal(hits,0);c.setActive(true);assert.equal(document.querySelectorAll('.dashboard-feature').length,4);await flush();assert(document.querySelector('[data-dashboard-retry=history]'));assert(document.querySelector('[data-dashboard-retry=map]'));assert.equal(document.querySelectorAll('.dashboard-feature[data-hero-key]').length,4);
  document.querySelector('[data-dashboard-retry=history]').click();document.querySelector('[data-dashboard-retry=map]').click();await flush();assert.equal(hits,2);assert.equal(mapHits,2);assert.equal(document.querySelectorAll('.dashboard-map-row .dashboard-hero').length,3);c.setActive(false);c.refresh();await flush();assert.equal(hits,2);
  }finally{c?.stop();globalThis.document=prior;dom.window.close();}
 });

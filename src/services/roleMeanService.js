@@ -4,6 +4,7 @@ import {statisticsQuery} from '../models/statisticsModel.js';
 import {compatibleDashboardObservation} from '../models/metaDashboardModel.js';
 import {expandDailyLight} from '../models/dailyLightModel.js';
 import {coveredRoleMeans} from '../models/dashboardHistoryDisplay.js';
+import {kstCalendarStart} from '../models/kstCalendarWindow.js';
 export function createRoleMeanService({base='/',fetcher=globalThis.fetch,now=Date.now,dailyService}={}){
  let cached,pending,expires=0;
  async function read(){if(cached&&now()<expires)return cached;if(pending)return pending;
@@ -16,9 +17,9 @@ export function createRoleMeanService({base='/',fetcher=globalThis.fetch,now=Dat
   // Historical observations retain their observation-time roster, not today's roster.
   const archive=primary.archive??{roster,observations:[],aggregateVersion:ROLE_MEAN_VERSION,method:'equal-hero-weight-complete-roster'};
   const light=(dailyArchive?.means??[]).filter(m=>m.aggregateVersion===ROLE_MEAN_VERSION&&dailyArchive.rosters[m.rosterId]).map(m=>({...m,sources:[{kind:'daily-light',observationId:m.id}],observationRoster:dailyArchive.rosters[m.rosterId]}));
-  const merged=new Map(archive.observations.map(m=>[statisticsQuery(m.filters)+':'+m.collectedAt,{...m,observationRoster:archive.roster}]));
+  const merged=new Map(archive.observations.map(m=>[statisticsQuery(m.filters)+':'+m.collectedAt,{...m,observationRoster:m.observationRoster??archive.roster}]));
   for(const m of light)merged.set(statisticsQuery(m.filters)+':'+m.collectedAt,m);
-  const end=now(),start=end-days*86400000,query=statisticsQuery(filters),matching=[...merged.values()].filter(r=>statisticsQuery(r.filters)===query&&Date.parse(r.collectedAt)<=end),rows=matching.filter(r=>Date.parse(r.collectedAt)>=start).sort((a,b)=>Date.parse(a.collectedAt)-Date.parse(b.collectedAt));
+  const end=now(),start=kstCalendarStart(end,days),query=statisticsQuery(filters),matching=[...merged.values()].filter(r=>statisticsQuery(r.filters)===query&&Date.parse(r.collectedAt)<=end),rows=matching.filter(r=>Date.parse(r.collectedAt)>=start).sort((a,b)=>Date.parse(a.collectedAt)-Date.parse(b.collectedAt));
   const daily=new Map();for(const row of rows)if(compatibleDashboardObservation(row,row,filters))daily.set(row.date,row);
   const dailyRows=[...daily.values()];
   const coverage=(row,role)=>{
@@ -34,7 +35,7 @@ export function createRoleMeanService({base='/',fetcher=globalThis.fetch,now=Dat
   };
   const series=MEAN_ROLES.map(role=>({role,points:dailyRows.map((row,i)=>{
    const current=coverage(row,role),prev=i>0?coverage(dailyRows[i-1],role):null;
-   return {day:row.date,time:Date.parse(row.collectedAt),observedAt:row.collectedAt,...current,sources:row.sources,patch:row.patch,patchVerification:row.patchVerification,statisticsWindow:row.statisticsWindow,connectPrevious:!!prev&&Number.isFinite(prev.value)&&Number.isFinite(current.value)&&JSON.stringify([...prev.members].sort())===JSON.stringify([...current.members].sort())&&compatibleDashboardObservation(dailyRows[i-1],row,filters)&&!rows.some(g=>Date.parse(g.collectedAt)>Date.parse(dailyRows[i-1].collectedAt)&&Date.parse(g.collectedAt)<Date.parse(row.collectedAt)&&!compatibleDashboardObservation(g,g,filters))};
+   return {day:row.date,time:Date.parse(row.collectedAt),observedAt:row.collectedAt,...current,sources:row.sources,patch:row.patch,patchVerification:row.patchVerification,statisticsWindow:row.statisticsWindow,connectPrevious:!!prev&&Date.parse(row.date)-Date.parse(dailyRows[i-1].date)===86400000&&Number.isFinite(prev.value)&&Number.isFinite(current.value)&&JSON.stringify([...prev.members].sort())===JSON.stringify([...current.members].sort())&&compatibleDashboardObservation(dailyRows[i-1],row,filters)&&!rows.some(g=>Date.parse(g.collectedAt)>Date.parse(dailyRows[i-1].collectedAt)&&Date.parse(g.collectedAt)<Date.parse(row.collectedAt)&&!compatibleDashboardObservation(g,g,filters))};
   })}));
   return {series,days,hasOlderObservations:matching.some(r=>Date.parse(r.collectedAt)<start&&Date.parse(r.collectedAt)>=end-90*86400000),latestAt:matching.map(r=>r.collectedAt).sort().at(-1)??null,aggregateVersion:archive.aggregateVersion,method:archive.method,available:series.some(s=>s.points.filter(p=>p.value!==null).length>=2),observedUntil:new Date(end).toISOString(),warningCount:Number(!!primary.error)+Number(!!dailyService&&!dailyArchive)};
  }};

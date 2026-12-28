@@ -7,6 +7,7 @@ import { parseSnapshotRequest } from './snapshot-request.js';
 import {dailyCollectionDecision} from '../src/models/snapshotCollectionModel.js';
 import { normalizeSnapshot } from '../src/models/snapshotModel.js';
 import roster from '../src/data/subroles.json' with {type:'json'};
+import officialNotes from '../public/data/patches/notes.json' with {type:'json'};
 
 const request=parseSnapshotRequest(process.argv.slice(2)),DEFAULT_FILTERS=request.filters;
 const root = new URL('../public/data/snapshots/', import.meta.url);
@@ -36,7 +37,8 @@ if (!decision.collect) {
   const snapshot = { schemaVersion: 1, source: 'OverFast API', endpoint, filters: { ...DEFAULT_FILTERS }, collectedAt, aggregateAt: null, patch: null, patchVerification: null, retentionClass: 'detail', statisticsWindow: 'unverified-patch-window', cacheAgeSeconds: response.headers.get('age'), records: await response.json() };
   if(request.eventId)snapshot.observationEvent=request.eventId;
   const normalized=normalizeSnapshot(snapshot);
-  if(normalized.records.length!==54||Object.keys(roster.heroes).some(key=>!normalized.records.some(row=>row.hero===key)))throw new Error('Incomplete roster: no snapshot written.');
+  const heroKeys=new Set([...Object.keys(roster.heroes),...(officialNotes.heroRegistry??[]).map(hero=>hero.key)]),observed=new Set(normalized.records.map(row=>row.hero));
+  if(observed.size!==normalized.records.length||observed.size!==heroKeys.size||[...heroKeys].some(key=>!observed.has(key)))throw new Error('Incomplete roster: no snapshot written.');
   const file = collectedAt.replaceAll(':', '-') + '.json';
   await writeFile(new URL(file, root), JSON.stringify(snapshot, null, 2) + '\n', { flag: 'wx' });
   writtenFile=new URL(file,root);

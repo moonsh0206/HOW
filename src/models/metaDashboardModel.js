@@ -6,6 +6,7 @@ import {hotHeroes} from '../domain/insights.js';
 import {hotTrend} from '../domain/hotTrend.js';
 import {rateStatus,statisticsNeedsReview} from './statisticsQuality.js';
 import {statisticsQuery} from './statisticsModel.js';
+import {kstCalendarStart} from './kstCalendarWindow.js';
 import {validatedProvenance,OBSERVATION_TOLERANCE_MS} from './statisticsProvenance.js';
 import {verifiedPatch} from './patchHistoryModel.js';
 import {storedRankChanges,rankChangeDiagnostic} from './rankArchiveModel.js';
@@ -27,7 +28,9 @@ export function dashboardSelection(model,role='all',metric='pickRate') {
   const currentHot=hotTrend(heroes,current,state.previousSnapshot);let hot=currentHot;
   const retained=!hot.heroes.length?retainedHotSelection(state.dailyRankArchive,state.statsFilters,state.heroes):null;
   if(retained?.heroes.length)hot={...hot,heroes:retained.heroes,retained:true,selectedAt:retained.selectedAt,currentAt:retained.selectedAt,previousAt:retained.previousAt,status:'retained'};
-  let spotlight=hot.heroes[0]??null;
+  // The dashboard spotlight describes the current HOW rank, independently of
+  // the historical rising-hero selection used by the hero list.
+  const spotlight=current?sorted.find(hero=>hero.tier&&Number.isFinite(hero.metaScore))??null:null;
   let changes=new Map();
   if(current&&role!=='all'&&state.metaPolicy.version===DEFAULT_META_POLICY.version){
     changes=state.dailyRankArchive?storedRankChanges({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role,sorted}):dailyRankChanges({snapshots:state.dailyRankSnapshots??[],heroes:state.heroes,filters:state.statsFilters,role});
@@ -64,14 +67,14 @@ export function compatibleDashboardObservation(a,b,filters) {
 // Equal hero means are descriptive observations, never a role's match win rate.
 // Latest valid observation per KST day; a roster/quality gap breaks the line.
 export function roleWinHistory(history,heroes,filters,{days=7,now=Date.now()}={}) {
-  const end=Date.parse(history?.observedUntil)||now,start=end-days*86400000;
+  const end=now,start=kstCalendarStart(end,days);
   const rows=(history?.snapshots??[]).filter(s=>Number.isFinite(Date.parse(s.collectedAt))&&Date.parse(s.collectedAt)>=start&&Date.parse(s.collectedAt)<=end).sort((a,b)=>Date.parse(a.collectedAt)-Date.parse(b.collectedAt));
   const daily=new Map();
   for(const row of rows)if(compatibleDashboardObservation(row,row,filters))daily.set(dayKey(Date.parse(row.collectedAt)),row);
   const series=DASHBOARD_ROLES.map(role=>{
     const points=[];
     let previous=null;for(const [day,snapshot]of daily){const mean=meanRoleRecords(snapshot.records,heroes)[role];
-      points.push({day,time:Date.parse(snapshot.collectedAt),observedAt:snapshot.collectedAt,...mean,patch:snapshot.patch,patchVerification:snapshot.patchVerification,statisticsWindow:snapshot.statisticsWindow,connectPrevious:!!previous&&compatibleDashboardObservation(previous,snapshot,filters)});previous=snapshot;
+      points.push({day,time:Date.parse(snapshot.collectedAt),observedAt:snapshot.collectedAt,...mean,patch:snapshot.patch,patchVerification:snapshot.patchVerification,statisticsWindow:snapshot.statisticsWindow,connectPrevious:!!previous&&Date.parse(day)-Date.parse(dayKey(Date.parse(previous.collectedAt)))===86400000&&compatibleDashboardObservation(previous,snapshot,filters)});previous=snapshot;
     }
     return {role,points};
   });

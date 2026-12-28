@@ -74,7 +74,8 @@ jobs:
       - name: Skip unchanged publication or recover an earlier failed deployment
         id: publication
         run: node scripts/graph-archive.js publication-needed
-      - run: npm test
+      - name: Verify shared roster and graph publication contracts
+        run: node scripts/automation-test-plan.js graph
         if: steps.publication.outputs.needed == 'true'
       - name: Hand off a stale graph build to latest main
         if: steps.publication.outputs.needed == 'true'

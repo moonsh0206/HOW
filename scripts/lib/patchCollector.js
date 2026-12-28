@@ -6,8 +6,10 @@ import {DEFAULT_FILTERS as UI_DEFAULT_FILTERS,statisticsQuery} from '../../src/m
 import {normalizeSnapshot} from '../../src/models/snapshotModel.js';
 import {verifiedPatch} from '../../src/models/patchHistoryModel.js';
 import roster from '../../src/data/subroles.json' with {type:'json'};
+import officialNotes from '../../public/data/patches/notes.json' with {type:'json'};
+const activeHeroKeys=[...new Set([...Object.keys(roster.heroes),...(officialNotes.heroRegistry??[]).map(hero=>hero.key)])];
 
-export async function collectPatch({patch,root,proof=null,fetcher=globalThis.fetch,now=Date.now,dryRun=false}){
+export async function collectPatch({patch,root,proof=null,fetcher=globalThis.fetch,now=Date.now,dryRun=false,heroKeys=activeHeroKeys}){
  if(!patch)throw new Error('Unknown patch');
  await mkdir(root,{recursive:true});
  const indexPath=join(root,'index.json'),lockPath=join(root,'snapshot-collector.lock');
@@ -30,7 +32,8 @@ export async function collectPatch({patch,root,proof=null,fetcher=globalThis.fet
   const collectedAt=new Date(now()).toISOString();
   const candidate={schemaVersion:1,source:'OverFast API',endpoint,filters:{...DEFAULT_FILTERS},collectedAt,aggregateAt:null,patch:patch.id,patchVerification:proof,records:await response.json()};
   const records=normalizeSnapshot(candidate).records;
-  if(records.length!==54||Object.keys(roster.heroes).some(key=>!records.some(r=>r.hero===key)))throw new Error('Expected all 54 current heroes');
+  const expected=new Set(heroKeys),actual=new Set(records.map(record=>record.hero));
+  if(!expected.size||expected.size!==heroKeys.length||actual.size!==records.length||actual.size!==expected.size||[...expected].some(key=>!actual.has(key)))throw new Error('Patch snapshot hero IDs do not match active roster');
   const confirmed=proof?.upstreamPatchId===patch.officialId&&typeof proof?.evidenceUrl==='string'&&proof.evidenceUrl.startsWith('https://')&&verifiedPatch(candidate,[patch]);
   const snapshot={...candidate,patch:confirmed?patch.id:null,targetPatch:patch.id,patchVerification:confirmed?proof:{status:'unverified',reason:'upstream-patch-window-unconfirmed'},representativeKind:confirmed?'first-confirmed-after-day-one':null,statisticsWindow:confirmed?'since-patch-start':'unverified-patch-window',cacheAgeSeconds:response.headers?.get('age')??null};
   const file=collectedAt.replaceAll(':','-')+'.json';

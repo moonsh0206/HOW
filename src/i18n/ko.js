@@ -2,11 +2,15 @@ import {ko as trendMessages} from './trendMessages.js';
 import {ko as officialPatchMessages} from './officialPatchMessages.js';
 import patches from './patches.js';
 import {ko as dashboard} from './dashboard.js';
+import {ko as counterDb} from './counterDb.js';
+import {ko as synergyDb} from './synergyDb.js';
 import matchups from './matchups.js';
 import {ko as templates} from './templates.js';
 import common from './common.js';
 import {ko as extras} from './extras.js';
 export default {
+  ...counterDb,
+  ...synergyDb,
   ...trendMessages,
  ...officialPatchMessages,
  'dashboard.changesInsufficient':"비교 가능한 관측 데이터가 부족합니다.",
@@ -113,6 +117,7 @@ export default {
  'heroMaps.lowPick':"낮은 픽률",
  'heroMaps.infoLabel':'추천 기준',
  'history.singleObservation':'관측 기록이 1개입니다',
+ 'history.gapMissingRate':'{from}–{to} 사이 일부 {metric} 원본이 없습니다. 선은 양 끝의 실제 관측점만 연결합니다.',
  'patch.additionalChanges':'추가 변경사항 {count}건 보기',
  'heroMaps.info':'조회 가능한 전장 통계 기준이며, 일부 전장이나 현재 시즌 로테이션은 확인되지 않을 수 있습니다.',
  'heroMaps.observed':"조회: {time}",

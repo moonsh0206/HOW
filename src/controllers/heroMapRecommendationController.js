@@ -14,9 +14,10 @@ export function createHeroMapRecommendationController({service,onChange=()=>{},n
    if(token!==generation||current!==entry||abort.signal.aborted)return;
    const calculationStarted=globalThis.performance?.now?.()??0,recommendation=recommendHeroMaps(batch,entry.heroKey,entry.filters,{now:now()});
    mapPerformanceEnd(batch.traceId,'top3-calculated',{hero:entry.heroKey,calculationMs:(globalThis.performance?.now?.()??0)-calculationStarted});
-   if(!entry.recommendation?.rows.length||!recommendation.partial){entry.batch=batch;entry.recommendation=recommendation;entry.stale=false;}
-   else{entry.stale=true;entry.refreshError=true;}
-   entry.status=entry.recommendation?.rows.length?'ready':recommendation.status;
+   // A rate-limited scan can contain only its first map (Route 66 in the
+   // provider order). That subset is not a ranked TOP 3 for any hero.
+   if(batch.partial){entry.stale=!!entry.recommendation?.rows.length;entry.refreshError=true;entry.status=entry.stale?'ready':'error';}
+   else{entry.batch=batch;entry.recommendation=recommendation;entry.stale=false;entry.status=recommendation.status;}
    const expires=Math.min(batch.expiresAt??Infinity,...(batch.frames??[]).map(frame=>frame.expiresAt));
    entry.expiresAt=Number.isFinite(expires)&&expires>now()&&!entry.refreshError?expires:now()+60000;
   }).catch(error=>{

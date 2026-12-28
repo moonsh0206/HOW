@@ -45,7 +45,8 @@ jobs:
         with:
           path: .artifacts/competitive-event-http.json
           key: competitive-event-http-${{ github.run_id }}
-      - run: npm test
+      - name: Verify shared roster and event publication contracts
+        run: node scripts/automation-test-plan.js events
         if: steps.publication.outputs.needed == 'true'
       - name: Restore existing graph data
         if: steps.publication.outputs.needed == 'true'

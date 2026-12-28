@@ -27,11 +27,11 @@ test('daily batch uses exactly three original ranks and derives diamond+ without
  const calls=[],at='2026-12-04T01:00:00Z';const raw=await collectDivisionBatch({heroKeys:['ana'],requestedDivisions:['diamond','master','grandmaster'],now:()=>Date.parse(at),service:{async getStatistics(filters){calls.push(filters.division);return {filters,fetchedAt:at,records:normalizeStatistics([{hero:'ana',winrate:51,pickrate:8,banrate:0}])};}}});
  assert.deepEqual(calls,['diamond','master','grandmaster']);assert.equal(raw.divisions.bronze.status,'uncollected');const frames=expandSnapshotFile(raw,{includeDerived:true});assert(frames.some(f=>f.filters.division==='diamond_plus'));assert(!frames.some(f=>f.filters.division==='bronze'));
 });
-test('real archive range: seven-day singleton and 30-day spaced observations connected without fabricated dates',async()=>{
+test('real archive range: seven-day singleton and 30-day spaced observations remain separate without fabricated dates',async()=>{
  const archive=await read('public/data/role-means/observations.json'),heroes=normalizeHeroes(await read('tests/fixtures/overfast-heroes.json'));
  const service=createRoleMeanService({now:()=>Date.parse('2026-12-04T05:00:00Z'),fetcher:async()=>({ok:true,json:async()=>archive})});const short=await service.getHistory(DEFAULT_FILTERS,{days:7,heroes}),long=await service.getHistory(DEFAULT_FILTERS,{days:30,heroes});
  assert(short.series.every(s=>s.points.length===1));assert(long.series.every(s=>s.points.length>=3));assert(long.series[0].points.some(p=>p.day==='2026-11-06'));
- const dom=new JSDOM(''),previous=globalThis.document;globalThis.document=dom.window.document;try{const chart=dashboardHistoryChart(long);assert(chart.querySelector('path').getAttribute('d').includes('L'));assert.equal(chart.querySelectorAll('circle').length,long.series.reduce((n,s)=>n+s.points.length,0));}finally{globalThis.document=previous;dom.window.close();}
+  const dom=new JSDOM(''),previous=globalThis.document;globalThis.document=dom.window.document;try{const chart=dashboardHistoryChart(long);assert(!chart.querySelector('path').getAttribute('d').includes('L'));assert.equal(chart.querySelectorAll('circle').length,long.series.reduce((n,s)=>n+s.points.length,0));}finally{globalThis.document=previous;dom.window.close();}
 });
 test('empty 7-day history offers 30-day control, distinct from corrupt/load failure',async()=>{
  const archive=await read('public/data/role-means/observations.json');archive.observations=archive.observations.filter(r=>r.date<'2026-12-01');const heroes=normalizeHeroes(await read('tests/fixtures/overfast-heroes.json'));

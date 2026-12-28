@@ -1,0 +1,882 @@
+{
+  "version": "how-counter-v0.2",
+  "sourceDate": "2026-12-15",
+  "sourceSha256": "1f179bb1dd2ceda14cd937d412da66f2aca1fe400712774d993124e22a66dfdc",
+  "counts": {
+    "heroes": 55,
+    "priority": 159,
+    "conditional": 107
+  },
+  "heroes": [
+    {
+      "heroKey": "dva",
+      "role": "tank",
+      "priority": [
+        "zarya",
+        "symmetra",
+        "brigitte"
+      ],
+      "conditional": [
+        "mei",
+        "ramattra"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "dmon",
+      "role": "tank",
+      "priority": [
+        "ramattra",
+        "bastion",
+        "mauga"
+      ],
+      "conditional": [
+        "reaper"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "domina",
+      "role": "tank",
+      "priority": [
+        "ramattra",
+        "symmetra",
+        "sojourn"
+      ],
+      "conditional": [
+        "winston",
+        "bastion"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "doomfist",
+      "role": "tank",
+      "priority": [
+        "orisa",
+        "cassidy",
+        "ana",
+        "mizuki"
+      ],
+      "conditional": [
+        "mei",
+        "roadhog"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "ramattra",
+      "role": "tank",
+      "priority": [
+        "mei",
+        "mauga",
+        "orisa"
+      ],
+      "conditional": [
+        "reaper",
+        "bastion"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "reinhardt",
+      "role": "tank",
+      "priority": [
+        "ramattra",
+        "mei",
+        "orisa"
+      ],
+      "conditional": [
+        "symmetra",
+        "pharah"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "wrecking-ball",
+      "role": "tank",
+      "priority": [
+        "cassidy",
+        "roadhog",
+        "mizuki"
+      ],
+      "conditional": [
+        "ana",
+        "orisa",
+        "mei"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "roadhog",
+      "role": "tank",
+      "priority": [
+        "ana",
+        "mauga",
+        "reaper"
+      ],
+      "conditional": [
+        "zarya",
+        "orisa"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "mauga",
+      "role": "tank",
+      "priority": [
+        "ana",
+        "dva",
+        "sigma"
+      ],
+      "conditional": [
+        "zarya",
+        "zenyatta"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "sigma",
+      "role": "tank",
+      "priority": [
+        "dmon",
+        "reinhardt",
+        "symmetra"
+      ],
+      "conditional": [
+        "winston",
+        "lucio"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "orisa",
+      "role": "tank",
+      "priority": [
+        "zarya",
+        "symmetra",
+        "zenyatta"
+      ],
+      "conditional": [
+        "pharah"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "winston",
+      "role": "tank",
+      "priority": [
+        "reaper",
+        "junker-queen",
+        "mauga"
+      ],
+      "conditional": [
+        "sombra",
+        "torbjorn",
+        "roadhog"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": "솜브라 사이버 스페이스 사용 시 조건부 상성 (사용자 경험)."
+    },
+    {
+      "heroKey": "zarya",
+      "role": "tank",
+      "priority": [
+        "reinhardt",
+        "winston",
+        "mei"
+      ],
+      "conditional": [
+        "pharah",
+        "ashe"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "junker-queen",
+      "role": "tank",
+      "priority": [
+        "kiriko",
+        "ana",
+        "mei"
+      ],
+      "conditional": [
+        "orisa",
+        "mauga"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "hazard",
+      "role": "tank",
+      "priority": [
+        "ana",
+        "cassidy",
+        "orisa",
+        "roadhog",
+        "mizuki"
+      ],
+      "conditional": [
+        "mei"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "genji",
+      "role": "damage",
+      "priority": [
+        "zarya",
+        "symmetra",
+        "cassidy",
+        "winston"
+      ],
+      "conditional": [
+        "moira",
+        "mei",
+        "brigitte"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "reaper",
+      "role": "damage",
+      "priority": [
+        "shion",
+        "echo",
+        "ashe"
+      ],
+      "conditional": [
+        "dva",
+        "cassidy"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "mei",
+      "role": "damage",
+      "priority": [
+        "pharah",
+        "echo"
+      ],
+      "conditional": [
+        "widowmaker",
+        "hanzo"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "bastion",
+      "role": "damage",
+      "priority": [
+        "dva",
+        "genji",
+        "shion"
+      ],
+      "conditional": [
+        "hanzo",
+        "junkrat"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "vendetta",
+      "role": "damage",
+      "priority": [
+        "cassidy",
+        "pharah",
+        "echo"
+      ],
+      "conditional": [
+        "ana",
+        "orisa",
+        "mizuki"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "venture",
+      "role": "damage",
+      "priority": [
+        "cassidy",
+        "pharah",
+        "echo"
+      ],
+      "conditional": [
+        "orisa",
+        "mizuki"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "sojourn",
+      "role": "damage",
+      "priority": [
+        "dva",
+        "winston"
+      ],
+      "conditional": [
+        "widowmaker",
+        "genji"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "soldier-76",
+      "role": "damage",
+      "priority": [
+        "dva",
+        "winston",
+        "venture"
+      ],
+      "conditional": [
+        "widowmaker",
+        "sigma"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "symmetra",
+      "role": "damage",
+      "priority": [
+        "winston",
+        "venture",
+        "pharah"
+      ],
+      "conditional": [
+        "echo",
+        "hanzo"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "shion",
+      "role": "damage",
+      "priority": [
+        "cassidy",
+        "mizuki",
+        "torbjorn"
+      ],
+      "conditional": [
+        "ana"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": "캐서디 누락 지적 반영."
+    },
+    {
+      "heroKey": "sierra",
+      "role": "damage",
+      "priority": [
+        "dva",
+        "winston"
+      ],
+      "conditional": [
+        "genji",
+        "widowmaker"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "ashe",
+      "role": "damage",
+      "priority": [
+        "dva",
+        "winston",
+        "widowmaker"
+      ],
+      "conditional": [
+        "genji",
+        "tracer"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "anran",
+      "role": "damage",
+      "priority": [
+        "cassidy",
+        "ana",
+        "kiriko"
+      ],
+      "conditional": [
+        "pharah",
+        "echo",
+        "mizuki"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "echo",
+      "role": "damage",
+      "priority": [
+        "cassidy",
+        "ashe",
+        "dva"
+      ],
+      "conditional": [
+        "widowmaker"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "emre",
+      "role": "damage",
+      "priority": [
+        "dva",
+        "winston"
+      ],
+      "conditional": [
+        "genji",
+        "widowmaker"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "widowmaker",
+      "role": "damage",
+      "priority": [
+        "winston",
+        "dva",
+        "wrecking-ball"
+      ],
+      "conditional": [
+        "genji",
+        "tracer"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "junkrat",
+      "role": "damage",
+      "priority": [
+        "pharah",
+        "echo"
+      ],
+      "conditional": [
+        "ashe",
+        "widowmaker"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "cassidy",
+      "role": "damage",
+      "priority": [
+        "dva",
+        "sigma"
+      ],
+      "conditional": [
+        "widowmaker",
+        "ashe"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "torbjorn",
+      "role": "damage",
+      "priority": [
+        "hanzo",
+        "pharah",
+        "echo"
+      ],
+      "conditional": [
+        "junkrat",
+        "genji"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "tracer",
+      "role": "damage",
+      "priority": [
+        "cassidy",
+        "torbjorn",
+        "brigitte"
+      ],
+      "conditional": [
+        "symmetra",
+        "mizuki"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "pharah",
+      "role": "damage",
+      "priority": [
+        "cassidy",
+        "ashe",
+        "soldier-76"
+      ],
+      "conditional": [
+        "widowmaker",
+        "dva"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "freja",
+      "role": "damage",
+      "priority": [
+        "dva",
+        "cassidy",
+        "ashe"
+      ],
+      "conditional": [
+        "widowmaker",
+        "winston"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "hanzo",
+      "role": "damage",
+      "priority": [
+        "winston",
+        "dva",
+        "genji"
+      ],
+      "conditional": [
+        "tracer",
+        "widowmaker"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "hudson",
+      "role": "damage",
+      "priority": [
+        "cassidy",
+        "mizuki",
+        "brigitte"
+      ],
+      "conditional": [
+        "ana",
+        "mei",
+        "orisa"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "doctrine",
+      "role": "support",
+      "priority": [
+        "tracer",
+        "genji"
+      ],
+      "conditional": [
+        "cassidy",
+        "mizuki",
+        "doomfist"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "lifeweaver",
+      "role": "support",
+      "priority": [
+        "winston",
+        "dva",
+        "echo"
+      ],
+      "conditional": [
+        "tracer",
+        "genji"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "lucio",
+      "role": "support",
+      "priority": [
+        "cassidy",
+        "mizuki"
+      ],
+      "conditional": [
+        "mei"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "mercy",
+      "role": "support",
+      "priority": [
+        "cassidy",
+        "ashe",
+        "soldier-76"
+      ],
+      "conditional": [
+        "dva",
+        "echo"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "moira",
+      "role": "support",
+      "priority": [
+        "ana",
+        "cassidy"
+      ],
+      "conditional": [
+        "pharah",
+        "echo"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "mizuki",
+      "role": "support",
+      "priority": [
+        "pharah",
+        "ashe",
+        "winston"
+      ],
+      "conditional": [
+        "hanzo",
+        "widowmaker"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "baptiste",
+      "role": "support",
+      "priority": [
+        "winston",
+        "dva"
+      ],
+      "conditional": [
+        "tracer",
+        "genji"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "brigitte",
+      "role": "support",
+      "priority": [
+        "pharah",
+        "echo",
+        "junkrat"
+      ],
+      "conditional": [
+        "ramattra",
+        "symmetra"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "sombra",
+      "role": "support",
+      "priority": [
+        "ashe",
+        "ana",
+        "cassidy"
+      ],
+      "conditional": [],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": "지원 역할 반영. 카운터 후보는 잠정 평가."
+    },
+    {
+      "heroKey": "ana",
+      "role": "support",
+      "priority": [
+        "dva",
+        "kiriko",
+        "tracer"
+      ],
+      "conditional": [
+        "genji",
+        "shion"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "wuyang",
+      "role": "support",
+      "priority": [
+        "dva",
+        "pharah",
+        "ana"
+      ],
+      "conditional": [
+        "tracer",
+        "genji"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "illari",
+      "role": "support",
+      "priority": [
+        "winston",
+        "dva",
+        "widowmaker"
+      ],
+      "conditional": [
+        "hanzo",
+        "genji"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "zenyatta",
+      "role": "support",
+      "priority": [
+        "tracer",
+        "genji",
+        "venture"
+      ],
+      "conditional": [
+        "winston",
+        "doomfist"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "jetpack-cat",
+      "role": "support",
+      "priority": [
+        "cassidy",
+        "dva",
+        "ana"
+      ],
+      "conditional": [
+        "widowmaker"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "juno",
+      "role": "support",
+      "priority": [
+        "cassidy",
+        "winston",
+        "ana"
+      ],
+      "conditional": [
+        "dva",
+        "tracer"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    },
+    {
+      "heroKey": "kiriko",
+      "role": "support",
+      "priority": [
+        "dva",
+        "tracer",
+        "pharah"
+      ],
+      "conditional": [
+        "genji"
+      ],
+      "sourceReview": "미검수",
+      "sourceOpinion": null,
+      "sourceNote": null
+    }
+  ]
+}

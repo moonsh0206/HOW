@@ -318,6 +318,8 @@
 .history-guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4;opacity:.4;pointer-events:none;vector-effect:non-scaling-stroke}
 .history-date-axis{position:relative;display:block;height:17px;overflow:visible;white-space:nowrap}
 .history-date-axis span{position:absolute;transform:translateX(-50%);max-width:none!important;text-align:center!important;font-variant-numeric:tabular-nums}
+.history-trace{color:var(--blue)}
+.history-area{stroke:none;pointer-events:none}
 .history-point:focus-visible{outline:none}.history-point:focus-visible .history-dot,.history-point:hover .history-dot{stroke:var(--text);stroke-width:2}
 .map-column:focus-visible{outline:1px solid var(--orange);outline-offset:3px;border-radius:4px}
 .chart-exit-layer{position:absolute!important;inset:0;z-index:1;pointer-events:none;margin:0}
@@ -401,14 +403,71 @@
  .detail-summary{padding:12px}.detail-summary-main>.pick-history{margin-block:8px}.detail-overview-grid{gap:8px}
 }
 
-/* The detail history shares the dashboard chart's quiet line, fill and cursor. */
-.history-area{pointer-events:none;stroke:none;stroke-width:0}
+/* Both history charts use a narrow fill below observed lines. */
+.history-trace .chart-line-band,.history-trace .chart-line-band path{pointer-events:none;stroke:none;color:var(--blue)}
+.history-data-layer{transform-box:view-box;transform-origin:0 168px}
+
+/* HOW counter DB: compact, grouped portrait links in the existing detail rail. */
+.detail-summary .counter-group+.counter-group{margin-top:10px}
+.detail-summary .counter-group-title{margin:6px 0 4px;color:var(--text-secondary);font-size:11px;font-weight:700;letter-spacing:.02em}
+.detail-summary .counter-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 3px}
+.detail-summary .counter-list li{padding:3px 1px}
+.detail-summary .counter-hero{gap:3px;min-height:58px;padding:3px 1px}
+.detail-summary .counter-hero strong{font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+.detail-summary .counter-portrait{width:36px;height:36px}
+.detail-summary .counter-explanation summary{min-height:28px;padding:3px 0}
+@media(max-width:600px){.detail-summary .counter-list{grid-template-columns:repeat(3,minmax(0,1fr))}.detail-summary .counter-hero{min-height:64px}}
 .history-segment,.history-comparison{stroke-width:1.35;stroke-dasharray:none;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.94}
 .history-grid-line{stroke:color-mix(in srgb,var(--text-secondary) 14%,transparent);stroke-width:.65}
 .history-dot,.history-point[data-current=true] .history-dot,.history-point[data-representative=true] .history-dot{opacity:0;fill:var(--blue);stroke:var(--surface-card);stroke-width:1.5;vector-effect:non-scaling-stroke}
-.history-point[data-latest=true] .history-dot{opacity:1;stroke:var(--surface-card);stroke-width:1.5;filter:drop-shadow(0 0 3px var(--blue))}
+.history-point[data-latest=true] .history-dot{opacity:1;stroke:var(--surface-card);stroke-width:1.5;filter:none}
+.history-point[data-resume=true] .history-dot{opacity:1;stroke:var(--surface-card);stroke-width:1.5;filter:none}
+.detail-overview-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.detail-overview-grid>.detail-summary-main{grid-column:1;grid-row:2 / span 3}
+.detail-overview-grid>.hero-patch-panel,.detail-overview-grid>#detail-passives{grid-column:2}
+.detail-overview-grid>.hero-patch-panel{grid-row:3}
+.detail-overview-grid>#detail-passives{grid-row:4}
+.detail-overview-grid>.detail-relations{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start;min-width:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.detail-relations>.counter-panel,.detail-relations>.synergy-panel{min-width:0;min-height:100%;margin:0;padding:0;border:0;background:none}
+.detail-relations>.synergy-panel{padding-left:8px;border-left:1px solid var(--line)}
+.detail-relations :is(.counter-panel,.synergy-panel)>h2{font-size:16px;font-weight:750;color:var(--text);margin:0 0 10px;line-height:1.35}
+.detail-relations .counter-group-title{font-size:12px;font-weight:750;color:#dbe6f5}
+.detail-relations .counter-hero strong{font-size:12px;font-weight:700;color:#e8f0fa;line-height:1.4}
+.detail-relations .synergy-panel .empty-note{margin:6px 0 0;padding:6px 0;border:0;background:none}
+.detail-relations .synergy-pair-title{font-size:12px;font-weight:750;color:#dbe6f5;margin:10px 0 6px}
+.detail-relations :is(.counter-panel,.synergy-panel) .counter-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.detail-relations .counter-hero{min-height:64px;gap:3px;padding:2px 0}
+.detail-relations .counter-portrait{width:34px;height:34px}
+.detail-relations .counter-hero strong{font-size:11px;line-height:1.25}
+.detail-relations :is(.counter-more,.synergy-more){margin-top:6px;color:var(--text-secondary);font-size:11px}
+.detail-relations :is(.counter-more,.synergy-more)>summary{cursor:pointer;min-height:32px;padding:5px 0}
+.detail-relations .synergy-candidate-label{display:block;font-size:9px;line-height:1.2;color:var(--text-secondary);text-align:center}
+.counter-panel-heading{display:flex;align-items:center;gap:4px;position:relative}
+.counter-panel-heading h2{margin:0 0 10px;font-size:16px;font-weight:750;color:var(--text);line-height:1.35}
+.counter-help{position:relative;margin:0 0 10px;color:var(--text-secondary)}
+.counter-help summary{display:grid;place-items:center;width:28px;height:28px;cursor:pointer;list-style:none;font-size:14px}
+.counter-help summary::-webkit-details-marker{display:none}
+.counter-help summary:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.counter-help p{position:absolute;z-index:5;top:100%;left:0;width:min(280px,70vw);margin:0;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text-secondary);font-size:11px;line-height:1.6;box-shadow:0 6px 16px #0004}
+@media(min-width:701px) and (max-width:1100px){.detail-relations :is(.counter-panel,.synergy-panel) .counter-list{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-relations .counter-portrait{width:32px;height:32px}}
+@media(max-width:700px){.detail-overview-grid{grid-template-columns:minmax(0,1fr)}.detail-overview-grid>.detail-summary-main,.detail-overview-grid>.hero-patch-panel,.detail-overview-grid>#detail-passives,.detail-overview-grid>.detail-relations{grid-column:1;grid-row:auto}.detail-overview-grid>.detail-relations{grid-template-columns:minmax(0,1fr);gap:8px}.detail-relations>.synergy-panel{padding:8px 0 0;border-left:0;border-top:1px solid var(--line)}}
 .history-point[data-selected=true] .history-dot,.history-point:focus-visible .history-dot,.history-point:hover .history-dot{opacity:1;fill:var(--blue);stroke:var(--surface-card);stroke-width:1.5}
 .history-guide{stroke:var(--text-secondary);stroke-width:1;stroke-dasharray:none;opacity:.4}
 .history-graph .chart-value-tooltip{background:#101a28f5;border-color:var(--border-subtle);border-radius:7px;padding:6px 9px;box-shadow:0 6px 20px #0002}
 .history-graph svg:focus-visible{outline:1px solid var(--orange);outline-offset:3px}
+/* Keep both relation columns on the same compact row rhythm. */
+.detail-relations .counter-panel-heading,.detail-relations>.synergy-panel>h2{min-height:28px;margin:0 0 5px;align-items:center}
+.detail-relations .counter-panel-heading h2,.detail-relations .counter-help{margin:0}
+.detail-relations :is(.counter-group-title,.synergy-pair-title){min-height:17px;margin:0 0 5px;font-size:12px;line-height:17px}
+.detail-relations .counter-group+.counter-group,.detail-relations .counter-list+.synergy-pair-title{margin-top:8px}
+.detail-relations :is(.counter-panel,.synergy-panel) .counter-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.detail-relations :is(.counter-panel,.synergy-panel) .counter-hero{min-height:59px;padding:2px 0;gap:3px}
+.detail-relations :is(.counter-panel,.synergy-panel) .counter-portrait{width:34px;height:34px}
+@media(min-width:701px) and (max-width:1100px){.detail-relations :is(.counter-panel,.synergy-panel) .counter-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){.pick-history[data-chart-motion=pending] .history-point[data-latest=true] .history-dot{opacity:0}}
+.detail-hero{padding-top:34px}
+@media(min-width:769px){.detail-hero{min-height:300px}}
+.detail-description{margin-top:16px}
+.detail-summary{margin:14px 0;padding:20px}
+.detail-tabs{margin:18px 0 16px}
+.detail-section{margin:18px 0 26px}

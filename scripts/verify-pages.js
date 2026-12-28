@@ -10,6 +10,11 @@ import { pagesBase } from './pages-base.js';
 import { expandSnapshotFile } from '../src/models/snapshotV2Model.js';
 import { statisticsQuery } from '../src/models/statisticsModel.js';
 import {normalizePerkArchive,PERK_ARCHIVE_FILE} from '../src/models/perkArchiveModel.js';
+import {validatePerkCoverage} from '../src/models/perkCoverageModel.js';
+import perkMappings from '../src/data/perkMappings.json' with {type:'json'};
+import perkNamesJa from '../src/data/perkNamesJa.json' with {type:'json'};
+import subroles from '../src/data/subroles.json' with {type:'json'};
+import officialNotes from '../public/data/patches/notes.json' with {type:'json'};
 import {normalizeOfficialPatches} from '../src/models/officialPatchModel.js';
 import {normalizeRoleMeanArchive} from '../src/models/roleMeanModel.js';
 import {deriveRoleMeans} from './derive-role-means.js';
@@ -89,7 +94,10 @@ local.add(`${base}data/patches/notes.json`);
 const perkFiles=await readdir(path.join(root,'data/perks'));
 assert.deepEqual(perkFiles,[PERK_ARCHIVE_FILE],'Unexpected perk data file');
 const perkArchive=normalizePerkArchive(JSON.parse(await readFile(path.join(root,'data/perks',PERK_ARCHIVE_FILE),'utf8')));
-assert.equal(perkArchive.frames.size,54,'Perk archive missing heroes');
+// Perk mapping and roster are versioned source assets. An isolated historical
+// patch candidate in dist must not redefine the currently reviewed perk roster.
+const activeHeroKeys=[...new Set([...Object.keys(subroles.heroes),...(officialNotes.heroRegistry??[]).map(hero=>hero.key)])];
+validatePerkCoverage(perkMappings,perkNamesJa,perkArchive.frames,activeHeroKeys);
 local.add(`${base}data/perks/${PERK_ARCHIVE_FILE}`);
 const snapshotFiles = new Set(['index.json']);
 local.add(`${base}data/snapshots/index.json`);

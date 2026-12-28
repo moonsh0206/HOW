@@ -7,14 +7,22 @@ const root='https://itemshop.gg/api/v1';
 const digest=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const read=async file=>{try{return JSON.parse(await fs.readFile(file,'utf8'));}catch{return null;}};
 async function atomic(file,data){await fs.mkdir(path.dirname(file),{recursive:true});const tmp=file+'.'+process.pid+'.tmp';try{await fs.writeFile(tmp,JSON.stringify(data,null,2)+'\n');await fs.rename(tmp,file);}finally{await fs.rm(tmp,{force:true});}}
-export async function collectShop({file='public/data/shop/overwatch.json',stateFile='.artifacts/shop-http-state.json',fetcher=fetch,now=Date.now(),apply=false}={}){
+export async function collectShop({file='public/data/shop/overwatch.json',stateFile='.artifacts/shop-http-state.json',fetcher=fetch,now=Date.now(),apply=false,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}){
  const previous=await read(file),state=await read(stateFile)??{};
  if(state.retryAt>now)return {changed:false,status:'retry-after'};
  async function get(url,etag){
-  const response=await fetcher(root+url,{headers:{'User-Agent':'HOW/1.0 (https://moonsh0206.github.io/HOW/)',...(etag?{'If-None-Match':etag}:{})},signal:AbortSignal.timeout(20000)});
-  if(response.status===429||response.status===503){const raw=response.headers.get('retry-after'),seconds=Number(raw);state.retryAt=Number.isFinite(seconds)&&raw!==null?now+Math.max(0,seconds)*1000:Math.max(now+3600000,Date.parse(raw)||0);throw Error('Provider unavailable');}
-  if(response.status!==304&&!response.ok)throw Error('HTTP '+response.status);
-  return response;
+  for(let attempt=1;attempt<=2;attempt++){
+   let response;try{response=await fetcher(root+url,{headers:{'User-Agent':'HOW/1.0 (https://moonsh0206.github.io/HOW/)',...(etag?{'If-None-Match':etag}:{})},signal:AbortSignal.timeout(20000)});}
+   catch(error){if(attempt===1){await wait(350);continue;}throw error;}
+   const raw=response.headers.get('retry-after'),seconds=Number(raw),retryAt=Number.isFinite(seconds)&&raw!==null?now+Math.max(0,seconds)*1000:Date.parse(raw??'');
+   if(response.status===429||response.status===503){
+    if(Number.isFinite(retryAt)&&retryAt>now){state.retryAt=retryAt;if(attempt===1&&retryAt-now<=2000){await response.body?.cancel();await wait(retryAt-now);continue;}throw Error('Provider HTTP '+response.status+'; retry after '+new Date(retryAt).toISOString());}
+    if(response.status===429){state.retryAt=now+3600000;throw Error('Provider HTTP 429');}
+   }
+   if([408,500,502,503,504].includes(response.status)&&attempt===1){await response.body?.cancel();await wait(350);continue;}
+   if(response.status!==304&&!response.ok)throw Error('HTTP '+response.status);
+   return response;
+  }
  }
  try{
   const rotation=await get('/rotations',state.rotationETag);
@@ -37,4 +45,4 @@ export async function collectShop({file='public/data/shop/overwatch.json',stateF
  }catch(error){return {changed:false,status:'cached-on-error',error:error.message};}
  finally{if(apply)await atomic(stateFile,state);}
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const report=await collectShop({apply:process.argv.includes('--apply')});console.log(JSON.stringify(report,null,2));await atomic('.artifacts/shop-collection-report.json',{checkedAt:new Date().toISOString(),...report});if(report.status==='cached-on-error')process.exitCode=1;if(process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'changed='+report.changed+'\n');}
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const report=await collectShop({apply:process.argv.includes('--apply')});console.log(JSON.stringify(report,null,2));await atomic('.artifacts/shop-collection-report.json',{checkedAt:new Date().toISOString(),...report});if(['cached-on-error','retry-after','provider-stale'].includes(report.status))process.exitCode=1;if(process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'changed='+report.changed+'\n');}

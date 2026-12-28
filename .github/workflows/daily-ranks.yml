@@ -67,7 +67,8 @@ jobs:
         env:
           HOW_GRAPH_PUBLIC_URL: ${{ vars.HOW_GRAPH_PUBLIC_URL }}
         run: node scripts/graph-archive.js publication-needed
-      - run: npm test
+      - name: Verify shared roster and ranks publication contracts
+        run: node scripts/automation-test-plan.js ranks
         if: steps.publication.outputs.needed == 'true'
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
         if: steps.publication.outputs.needed == 'true'

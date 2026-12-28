@@ -10,13 +10,19 @@ export function historyConnection(a,b){
   return a.sourcePatch!==b.sourcePatch?'comparison':'observation';
 }
 export function connectHistoryObservations(points,observations=points){
-  const byTime=new Map(points.map(point=>[point.time,point])),segments=[],comparisonSegments=[],connections=[];let previous=null;
+  const byTime=new Map(points.map(point=>[point.time,point])),segments=[],comparisonSegments=[],connections=[];let previous=null,missing=[];
   for(const observation of [...observations].sort((a,b)=>a.time-b.time)){
     const point=byTime.get(observation.time);
-    if(!point||observation.value==null||observation.conflict){previous=null;continue;}
+    if(observation.conflict){previous=null;missing=[];continue;}
+    if(!point||observation.value==null){
+      if(observation.missingRateReason==='missing-rate')missing.push(observation);
+      else {previous=null;missing=[];}
+      continue;
+    }
     const kind=previous&&historyConnection(previous,point);
-    if(kind){const pair=[previous,point];(kind==='comparison'?comparisonSegments:segments).push(pair);connections.push({from:previous.time,to:point.time,kind:'observation-guide',patchBoundary:previous.sourcePatch!==point.sourcePatch,aggregationWindowComparable:previous.statisticsWindow!=='unverified-patch-window'&&kind!=='comparison'});}
-    previous=point;
+    const compatible=kind&&missing.every(row=>historyConnection(previous,row)==='observation'&&historyConnection(row,point)==='observation');
+    if(compatible){const pair=[previous,point];(kind==='comparison'?comparisonSegments:segments).push(pair);connections.push({from:previous.time,to:point.time,kind:'observation-guide',missingRateObservations:missing.length,patchBoundary:previous.sourcePatch!==point.sourcePatch,aggregationWindowComparable:previous.statisticsWindow!=='unverified-patch-window'&&kind!=='comparison'});}
+    previous=point;missing=[];
   }
   return {segments,comparisonSegments,connections};
 }
@@ -58,9 +64,11 @@ export function buildPickHistory(snapshots, heroKey, filters, { days = 7, now = 
       if (!['platform','gamemode','region','division','map'].every(key => typeof snapshot.filters?.[key] === 'string') || statisticsQuery(snapshot.filters) !== query) continue;
       const time = Date.parse(snapshot.collectedAt); if (time < start || time > now) continue;
       const rows = snapshot.records?.filter(row => row.hero === heroKey) ?? [];
-      const value = rows.length === 1 && rateStatus(rows[0],metric)==='available' ? rows[0][metric] : null;
+      const status=rows.length===1?rateStatus(rows[0],metric):'hero-record-missing';
+      const value = status==='available' ? rows[0][metric] : null;
       const valid = Number.isFinite(value) && value >= 0 && value <= 100;
-      const point = { ...context(snapshot,heroKey,metric),collectedAt: snapshot.collectedAt, time, [metric]: valid ? value : null, value: valid ? value : null, patch: snapshot.patch ?? null,...(snapshot.composite?{composite:true,observationStart:snapshot.observationStart}: {}) };
+      const unprovided=rows.length===1&&(!Object.hasOwn(rows[0],metric)||rows[0][metric]===null);
+      const point = { ...context(snapshot,heroKey,metric),collectedAt: snapshot.collectedAt, time, [metric]: valid ? value : null, value: valid ? value : null, missingRateReason:!valid&&unprovided&&['missing','confirmed-missing'].includes(status)?'missing-rate':null, patch: snapshot.patch ?? null,...(snapshot.composite?{composite:true,observationStart:snapshot.observationStart}: {}) };
       const prior = byTime.get(time);
       if (prior && (prior[metric] !== point[metric] || prior.patch !== point.patch||JSON.stringify(prior.provenance)!==JSON.stringify(point.provenance)||prior.statisticsWindow!==point.statisticsWindow)) {
         byTime.set(time, { ...point, [metric]: null, value: null, conflict: true }); warnings.push('같은 시각의 상충 관측을 제외했습니다.');

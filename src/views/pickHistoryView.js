@@ -64,15 +64,25 @@ export function renderPickHistory(state = { status: 'idle', days: 7 }, filters) 
     const y = p => 12 + (scale.max-rate(p))/(scale.max-scale.min)*156;
     prepareChartMotion(panel,['history',filters,state.metric,state.days,data.points.map(p=>[p.time,rate(p),p.stored,p.current]),data.segments,data.comparisonSegments]);
     for (const tick of scale.ticks) { const yy = y({value:tick}); plot.append(svg('line',{x1:0,y1:yy,x2:600,y2:yy,class:'history-grid-line'})); }
-    const trace=svg('g',{class:'history-trace'});
-    const gradientId='hero-history-area-'+(++historySequence),defs=svg('defs',{}),gradient=svg('linearGradient',{id:gradientId,x1:'0%',y1:'0%',x2:'0%',y2:'100%'});
-    gradient.append(svg('stop',{offset:'0%','stop-color':'#55a8f6','stop-opacity':'.18'}),svg('stop',{offset:'100%','stop-color':'#55a8f6','stop-opacity':'0'}));defs.append(gradient);plot.append(defs);
-    const areas=[...data.segments,...(data.comparisonSegments??[])].map(([a,b])=>{const area=svg('polygon',{class:'history-area',fill:`url(#${gradientId})`,stroke:'none','aria-hidden':'true'});trace.append(area);return {area,a,b};});
-    function updateAreas(){for(const {area,a,b} of areas)area.setAttribute('points',[[x(a),168],[x(a),y(a)],[x(b),y(b)],[x(b),168]].map(p=>p.join(',')).join(' '));}
-    updateAreas();
-    for (const [a,b] of data.segments) trace.append(svg('line',{x1:x(a),y1:y(a),x2:x(b),y2:y(b),class:'history-segment','data-connection':'observation-guide','data-patch-boundary':'false','vector-effect':'non-scaling-stroke'}));
-    for (const [a,b] of data.comparisonSegments??[]) trace.append(svg('line',{x1:x(a),y1:y(a),x2:x(b),y2:y(b),class:'history-comparison','data-connection':'patch-window-comparison','data-patch-boundary':String(a.sourcePatch!==b.sourcePatch),'vector-effect':'non-scaling-stroke'}));
-    plot.append(trace);
+    const layer=svg('g',{class:'history-data-layer'}),trace=svg('g',{class:'history-trace'});
+    const connections=[...data.segments,...(data.comparisonSegments??[])];
+    const resumeTimes=new Set(data.points.slice(1).map(point=>point.time));
+    for(const [,next] of connections)resumeTimes.delete(next.time);
+    const areaId='hero-history-area-'+(++historySequence),defs=svg('defs',{}),gradient=svg('linearGradient',{id:areaId,x1:'0',x2:'0',y1:'0',y2:'1'});
+    for(const [offset,opacity] of [['0%','.17'],['25%','.11'],['65%','.035'],['100%','0']])gradient.append(svg('stop',{offset,'stop-color':'currentColor','stop-opacity':opacity}));
+    gradient.setAttribute('gradientUnits','objectBoundingBox');defs.append(gradient);trace.append(defs);
+    const areas=svg('g',{class:'history-areas','aria-hidden':'true'});
+    const areaShape=(a,b)=>`M${x(a)},${y(a)} L${x(b)},${y(b)} L${x(b)},168 L${x(a)},168 Z`;
+    for(const [a,b] of connections)areas.append(svg('path',{d:areaShape(a,b),class:'history-area',fill:`url(#${areaId})`,stroke:'none'}));
+    trace.append(areas);
+    const drawLine=(a,b,comparison)=>{const line=svg('line',{x1:x(a),y1:y(a),x2:x(b),y2:y(b),class:comparison?'history-comparison':'history-segment','data-connection':comparison?'patch-window-comparison':'observation-guide','data-patch-boundary':String(comparison&&a.sourcePatch!==b.sourcePatch),'vector-effect':'non-scaling-stroke'});
+      const gap=data.connections?.find(row=>row.from===a.time&&row.to===b.time&&row.missingRateObservations>0);
+      if(gap){line.dataset.missingRateCount=String(gap.missingRateObservations);const title=svg('title',{});title.textContent=t('history.gapMissingRate',{from:new Date(a.time).toLocaleDateString(formatLocale(),{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit'}),to:new Date(b.time).toLocaleDateString(formatLocale(),{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit'}),metric:label});line.append(title);}
+      trace.append(line);
+    };
+    for(const [a,b] of data.segments)drawLine(a,b,false);
+    for(const [a,b] of data.comparisonSegments??[])drawLine(a,b,true);
+    layer.append(trace);plot.append(layer);
     const selected = node('p', '', 'history-observation sr-only'); selected.setAttribute('role','status'); selected.setAttribute('aria-live','polite');
     const provenance=p=>(p.current?(p.stored?t("저장 이력 + 현재 조회"):t("현재 조회 · 저장 안 됨")):t("저장 이력"))+(p.composite?t(" · HOW 등급 균등 평균"):'');
     const description=p=>`${stamp(p.collectedAt)} (KST) · ${label} ${formatHistoryRate(rate(p))}% · ${provenance(p)}${p.patch&&p.verificationStatus==='verified' ? t("message.37981ca724d6",{"0":(translateLabel(p.patchLabel??p.patch)),"1":(p.representative?t(" · 패치 대표값"):'')}) : t(" · 패치 미확인")}`;
@@ -87,23 +97,28 @@ export function renderPickHistory(state = { status: 'idle', days: 7 }, filters) 
     graph.addEventListener('keydown',event=>{if(event.key==='Escape')guide.setAttribute('visibility','hidden');});
     graph.addEventListener('focusout',event=>{if(!graph.contains(event.relatedTarget))guide.setAttribute('visibility','hidden');});
     data.points.forEach((p,index)=>{
-      const mark = svg('g',{class:'history-point',tabindex:0,role:'button','data-current':String(p.current===true),'data-storage':p.current?(p.stored?'both':'browser'):'stored','data-representative':String(p.representative===true),'data-latest':String(index===data.points.length-1),'aria-label':description(p)});
+      const mark = svg('g',{class:'history-point',tabindex:0,role:'button','data-current':String(p.current===true),'data-storage':p.current?(p.stored?'both':'browser'):'stored','data-representative':String(p.representative===true),'data-resume':String(resumeTimes.has(p.time)),'data-latest':String(index===data.points.length-1),'aria-label':description(p)});
       const tooltip = svg('title',{}); tooltip.textContent = pointLabel(p);
       mark.append(tooltip,svg('ellipse',{cx:x(p),cy:y(p),rx:6,ry:6,class:'history-hit','vector-effect':'non-scaling-stroke'}),svg('ellipse',{cx:x(p),cy:y(p),rx:6,ry:6,class:'history-dot','vector-effect':'non-scaling-stroke'}));
-      mark.addEventListener('click',()=>showPoint(index)); mark.addEventListener('focus',()=>showPoint(index)); mark.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();showPoint(index);}}); mark.addEventListener('pointerenter',()=>showPoint(index)); plot.append(mark);
+      mark.addEventListener('click',()=>showPoint(index)); mark.addEventListener('focus',()=>showPoint(index)); mark.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)){event.preventDefault();showPoint(index);}}); mark.addEventListener('pointerenter',()=>showPoint(index)); layer.append(mark);
     });
     plotLayouts.set(plot,({width,height})=>{
       plotMargin=Math.min(220,Math.max(20,(yearBoundary?44:24)*600/width));
-      updateLabels(width);updateAreas();valueTip.hide();guide.setAttribute('visibility','hidden');
+      updateLabels(width);valueTip.hide();guide.setAttribute('visibility','hidden');
       const segments=[...data.segments,...(data.comparisonSegments??[])];
       plot.querySelectorAll('.history-segment,.history-comparison').forEach((line,i)=>{line.setAttribute('x1',x(segments[i][0]));line.setAttribute('x2',x(segments[i][1]));});
+      areas.querySelectorAll('.history-area').forEach((area,i)=>area.setAttribute('d',areaShape(segments[i][0],segments[i][1])));
       plot.querySelectorAll('.history-point').forEach((mark,i)=>{
         for(const ellipse of mark.querySelectorAll('ellipse')){const radius=ellipse.classList.contains('history-hit')?22:4;ellipse.setAttribute('cx',x(data.points[i]));ellipse.setAttribute('rx',radius*600/width);ellipse.setAttribute('ry',radius*180/height);}
       });
     });plotObserver?.observe(plot);
     choose(data.points.length-1); graph.prepend(axis,plot);
     const labels=node('div',undefined,'history-x history-date-axis');labels.setAttribute('aria-hidden','true');
-    function updateLabels(width=600){labels.replaceChildren();for(const item of historyTrendLabels(data.points,width,plotMargin,scale.max-scale.min)){const text=node('span',item.text);text.style.left=`${item.x/6}%`;labels.append(text);}}
+    function updateLabels(width=600){
+      labels.replaceChildren();const items=historyTrendLabels(data.points,width,plotMargin,scale.max-scale.min);
+      for(const point of data.points.filter(p=>resumeTimes.has(p.time))){const px=x(point),distance=Math.min(Infinity,...items.map(item=>Math.abs(item.x-px)*width/600));if(distance>=54){const date=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit'}).formatToParts(new Date(point.time)).map(part=>[part.type,part.value]));items.push({x:px,text:`${date.month}/${date.day}`});}}
+      for(const item of items.sort((a,b)=>a.x-b.x)){const text=node('span',item.text);text.style.left=`${item.x/6}%`;labels.append(text);}
+    }
     updateLabels();
     const nearestPoint=event=>{const rect=plot.getBoundingClientRect();if(!rect.width)return;const position=(event.clientX-rect.left)/rect.width*600;let nearest=0;data.points.forEach((p,i)=>{if(Math.abs(x(p)-position)<Math.abs(x(data.points[nearest])-position))nearest=i;});showPoint(nearest);};
     plot.addEventListener('pointermove',nearestPoint);plot.addEventListener('click',event=>{if(event.detail)nearestPoint(event);});

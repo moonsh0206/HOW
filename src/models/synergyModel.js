@@ -1,12 +1,18 @@
-import roles from '../data/subroles.json' with {type:'json'};
-export function normalizeSynergies(rows) {
+import counter from '../data/counterDbV02.json' with {type:'json'};
+
+const roles=new Map(counter.heroes.map(row=>[row.heroKey,row.role]));
+export function normalizeSynergies(rows){
  if(!Array.isArray(rows))throw new Error('Invalid synergy data');
- const seen=new Set(),counts=new Map();
+ const seen=new Set();
  return rows.map(row=>{
-  const a=roles.heroes[row.heroKey],b=roles.heroes[row.allyHeroKey],key=`${row.heroKey}:${row.allyHeroKey}`;
-  if(!a||!b||row.heroKey===row.allyHeroKey||a.parentRole==='tank'&&b.parentRole==='tank'||seen.has(key)||typeof row.reason!=='string'||!row.reason.trim()||row.mode!=='5v5-role-queue'||row.sourceType!=='manual-kit-review'||!/^\d{4}-\d{2}-\d{2}$/.test(row.reviewedAt)||!Array.isArray(row.sourceUrls)||row.sourceUrls.length<2||row.sourceUrls.some(value=>{try{const u=new URL(value);return u.protocol!=='https:'||u.hostname!=='overwatch.blizzard.com';}catch{return true;}}))throw new Error('Invalid synergy relation');
-  seen.add(key);counts.set(row.heroKey,(counts.get(row.heroKey)??0)+1);if(counts.get(row.heroKey)>3)throw new Error('Too many allies');
-  if(!['ability','tactical'].includes(row.synergyType))throw new Error('Invalid synergy type');
-  return {...row};
+  const subject=roles.get(row.subjectHeroId),partner=roles.get(row.partnerHeroId);
+  const id=`${row.relationType}|${row.subjectHeroId}|${row.partnerHeroId}`;
+  if(!subject||!partner||row.subjectHeroId===row.partnerHeroId||seen.has(id))throw new Error(`Invalid synergy relation: ${id}`);
+  if(!['team_synergy','same_role_pair'].includes(row.relationType))throw new Error(`Invalid synergy type: ${id}`);
+  if(row.relationType==='same_role_pair'&&(subject==='tank'||subject!==partner))throw new Error(`Wrong-role pair: ${id}`);
+  if(row.evidenceUrl){let url;try{url=new URL(row.evidenceUrl);}catch{throw new Error(`Invalid evidence URL: ${id}`);}
+   if(url.protocol!=='https:'||!url.hostname||url.username||url.password)throw new Error(`Invalid evidence URL: ${id}`);}
+  if(!['candidate','illustrative'].includes(row.reviewStatus)||row.evidencePurpose!=='illustrative-reference-not-statistical-proof'||typeof row.rosterVersion!=='string')throw new Error(`Invalid review data: ${id}`);
+  seen.add(id);return {...row};
  });
 }

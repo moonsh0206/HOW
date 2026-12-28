@@ -24,18 +24,18 @@ test('patch timing: publication is not application; 24h and KST next day both re
 test('patch collector: skip unknown timing without API, save unverified 54 diamond rows, daily retry and atomic index',async t=>{
  const root=await temp(t);let calls=0;const fetcher=async()=>{calls++;return{ok:true,headers:new Headers(),json:async()=>raw};};
  assert.equal((await collectPatch({patch:{...patch,effectiveAt:null},root,fetcher})).collect,false);assert.equal(calls,0);
- const result=await collectPatch({patch,root,fetcher,now:()=>due});assert.equal(result.verified,false);
+ const result=await collectPatch({heroKeys:Object.keys(roles.heroes),patch,root,fetcher,now:()=>due});assert.equal(result.verified,false);
  const index=JSON.parse(await readFile(join(root,'index.json'),'utf8')),snapshot=JSON.parse(await readFile(join(root,result.file),'utf8'));
  assert.equal(snapshot.filters.division,'diamond');assert.equal(snapshot.patch,null);assert.equal(snapshot.patchVerification.status,'unverified');assert.equal(snapshot.records.length,54);assert.equal(index.snapshots.length,1);
- assert.equal((await collectPatch({patch,root,fetcher,now:()=>due+1000})).reason,'daily-retry-limit');assert.equal(calls,1);
- const before=await readFile(join(root,'index.json'),'utf8');await assert.rejects(collectPatch({patch,root,now:()=>due+86400000,fetcher:async()=>({ok:false,status:503})}));assert.equal(await readFile(join(root,'index.json'),'utf8'),before);
+ assert.equal((await collectPatch({heroKeys:Object.keys(roles.heroes),patch,root,fetcher,now:()=>due+1000})).reason,'daily-retry-limit');assert.equal(calls,1);
+ const before=await readFile(join(root,'index.json'),'utf8');await assert.rejects(collectPatch({heroKeys:Object.keys(roles.heroes),patch,root,now:()=>due+86400000,fetcher:async()=>({ok:false,status:503})}));assert.equal(await readFile(join(root,'index.json'),'utf8'),before);
 });
 test('patch collector: explicit upstream proof locks first representative; all ranks never satisfy diamond dedup',async t=>{
  const root=await temp(t),proof={status:'verified',catalogId:patch.id,sourceUrl:patch.sourceUrl,verifiedAt:new Date(due).toISOString(),statisticsWindow:'since-patch-start',upstreamPatchId:patch.officialId,evidenceUrl:'https://overwatch.blizzard.com/en-us/rates/'};
  const allAt=new Date(due-1000).toISOString(),allFile=allAt.replaceAll(':','-')+'.json';
  await writeFile(join(root,allFile),JSON.stringify({schemaVersion:1,source:'OverFast API',patch:null,aggregateAt:null,filters:ALL_RANK_FILTERS,collectedAt:allAt,records:raw}));
  await writeFile(join(root,'index.json'),JSON.stringify({schemaVersion:1,snapshots:[{file:allFile,targetPatch:patch.id,representativeKind:'first-confirmed-after-day-one',filters:ALL_RANK_FILTERS,collectedAt:allAt}]}));
- const result=await collectPatch({patch,root,proof,now:()=>due,fetcher:async()=>({ok:true,headers:new Headers(),json:async()=>raw})});assert.equal(result.verified,true);
- assert.equal((await collectPatch({patch,root,proof,now:()=>due+86400000,fetcher:()=>{throw new Error('must not fetch');}})).reason,'representative-already-preserved');
+ const result=await collectPatch({heroKeys:Object.keys(roles.heroes),patch,root,proof,now:()=>due,fetcher:async()=>({ok:true,headers:new Headers(),json:async()=>raw})});assert.equal(result.verified,true);
+ assert.equal((await collectPatch({heroKeys:Object.keys(roles.heroes),patch,root,proof,now:()=>due+86400000,fetcher:()=>{throw new Error('must not fetch');}})).reason,'representative-already-preserved');
  const snapshot=JSON.parse(await readFile(join(root,result.file),'utf8'));assert.equal(snapshot.patch,patch.id);assert.equal(snapshot.representativeKind,'first-confirmed-after-day-one');
 });

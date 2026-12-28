@@ -45,7 +45,8 @@ jobs:
         with:
           path: .artifacts/shop-http-state.json
           key: shop-http-${{ github.run_id }}
-      - run: npm test
+      - name: Verify shared roster and shop publication contracts
+        run: node scripts/automation-test-plan.js shop
         if: steps.publication.outputs.needed == 'true'
       - name: Restore existing graph data
         if: steps.publication.outputs.needed == 'true'

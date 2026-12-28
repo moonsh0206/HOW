@@ -14,7 +14,8 @@ test('detail tabs own content: banner -> tabs -> overview metrics, ordered mobil
   const render=tab=>view.render(state,model,{key:'genji',tab},undefined,undefined,undefined,undefined,undefined,archive);
   render('overview');const root=document.querySelector('#hero-detail-page'),tabs=root.querySelector('.detail-tabs'),overview=root.querySelector('#detail-overview');
   assert(tabs.previousElementSibling.matches('.detail-hero'));assert.equal(tabs.nextElementSibling,overview);
-  const grid=overview.querySelector('.detail-overview-grid');assert.deepEqual([...grid.children].map(e=>e.classList.contains('detail-metrics')?'metrics':e.classList.contains('hero-patch-panel')?'patch':e.classList.contains('detail-summary-main')?'main':e.classList.contains('counter-panel')?'counter':e.classList.contains('synergy-panel')?'synergy':e.id),['metrics','patch','main','counter','synergy','detail-passives']);
+  const grid=overview.querySelector('.detail-overview-grid');assert.deepEqual([...grid.children].map(e=>e.classList.contains('detail-metrics')?'metrics':e.classList.contains('hero-patch-panel')?'patch':e.classList.contains('detail-summary-main')?'main':e.classList.contains('detail-relations')?'relations':e.id),['metrics','patch','main','relations','detail-passives']);
+  assert(grid.querySelector('.detail-relations>.counter-panel'));assert(grid.querySelector('.detail-relations>.synergy-panel'));
   assert.equal(grid.querySelectorAll('.detail-metrics>div').length,4);assert(root.querySelector('#detail-abilities').hidden);assert(root.querySelector('#detail-minor').hidden);
   const perkCard=root.querySelector('#detail-minor .ability-card');
   render('abilities');assert(overview.hidden);assert(!root.querySelector('#detail-abilities').hidden);assert(root.querySelector('#detail-abilities #detail-passives'));assert.equal(root.querySelectorAll('#detail-passives').length,1);

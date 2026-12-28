@@ -2,11 +2,15 @@ import {en as trendMessages} from './trendMessages.js';
 import {en as officialPatchMessages} from './officialPatchMessages.js';
 import patches from './patches.js';
 import {en as dashboard} from './dashboard.js';
+import {en as counterDb} from './counterDb.js';
+import {en as synergyDb} from './synergyDb.js';
 import matchups from './matchups.js';
 import {en as templates} from './templates.js';
 import common from './common.js';
 import {en as extras} from './extras.js';
 export default {
+  ...counterDb,
+  ...synergyDb,
   ...trendMessages,
  ...officialPatchMessages,
  'dashboard.changesInsufficient':"Not enough comparable observations.",
@@ -113,6 +117,7 @@ export default {
  'heroMaps.lowPick':"Low pick rate",
  'heroMaps.infoLabel':'Recommendation criteria',
  'history.singleObservation':'One observation is available',
+ 'history.gapMissingRate':'Some source {metric} observations between {from} and {to} are unavailable. The line connects only the two observed endpoints.',
  'patch.additionalChanges':'More changes ({count})',
  'heroMaps.info':'Based on available map statistics. Some maps and the current seasonal rotation may be unverified.',
  'heroMaps.observed':"Fetched: {time}",

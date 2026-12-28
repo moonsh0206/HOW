@@ -1,5 +1,9 @@
 {
   "version": "overlooker-perks-2026-12-21",
+  "retiredPerkKeys": [
+    "wrecking-ball:adaptive_barrier",
+    "wrecking-ball:steamroller"
+  ],
   "reviewedAt": "2026-12-21",
   "referenceUrl": "https://github.com/overlooker-dev/ow-data/blob/main/heroes.json",
   "referenceBlob": "4cd36fc23952f2e37f34f59507a1a78e843fd29c",

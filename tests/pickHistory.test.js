@@ -111,7 +111,7 @@ test('history: duplicate instant collapse; conflicts and invalid/missing hero ob
   const a=snap('2026-11-02T00:00:00Z',10),b=snap('2026-11-02T06:00:00Z',20),c=snap('2026-11-02T12:00:00Z',30);
   assert.equal(build([a,{...a,collectedAt:'2026-11-02T00:00:00.000Z'}]).points.length,1);
   const conflict=build([a,b,{...b,records:[{hero:'ana',pickRate:21}]},c]);assert.equal(conflict.points.length,2);assert.equal(conflict.segments.length,0);assert(conflict.warnings.length);
-  for(const missing of [[],[{hero:'ana',pickRate:null}],[{hero:'ana',pickRate:101}],[{hero:'ana',pickRate:'20'}]]) assert.equal(build([a,{...b,records:missing},c]).segments.length,0);
+  for(const [missing,expected] of [[[],0],[[{hero:'ana',pickRate:null}],1],[[{hero:'ana',pickRate:101}],0],[[{hero:'ana',pickRate:'20'}],0]]) assert.equal(build([a,{...b,records:missing},c]).segments.length,expected);
 });
 test('history: matching provenance connects unknown patches and long gaps; patch boundaries are comparison guides',()=>{
   const a=snap('2026-11-01T00:00:00Z',10),b=snap('2026-11-01T06:00:00Z',11);

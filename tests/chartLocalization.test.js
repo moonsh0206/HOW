@@ -32,5 +32,10 @@ test('chart entry signature ignores unrelated renders and changes with actual da
  const p=(time,value)=>({time,value,collectedAt:new Date(time).toISOString(),stored:true});const points=[p(100000,50),p(200000,51)];
  const chart=renderPickHistory({status:'ready',metric:'winRate',result:{points,segments:[[...points]],comparisonSegments:[[...points]],warnings:[]}},{});
  assert.equal(chart.querySelectorAll('.history-trace .history-segment').length,1);assert.equal(chart.querySelectorAll('.history-trace .history-comparison').length,1);assert.equal(chart.querySelectorAll('.history-dot').length,2);
+ const line=[...chart.querySelectorAll('.history-trace .history-segment,.history-trace .history-comparison')];
+ assert.equal(chart.querySelectorAll('.history-line-halo,feGaussianBlur').length,0);
+ const area=[...chart.querySelectorAll('.history-trace .history-area')];
+ assert.equal(area.length,line.length);
+ assert(area.every(path=>path.getAttribute('stroke')==='none'&&path.getAttribute('fill')?.startsWith('url(#')));
  assert.equal(renderPickHistory({status:'ready',result:{points:[],segments:[],warnings:[]}},{}).dataset.chartEnter,undefined);
 });

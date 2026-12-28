@@ -1,4 +1,4 @@
-import {MOTION_EASING,motionTiming} from '../ui/motion.js';
+import {MOTION_EASING} from '../ui/motion.js';
 // Views describe data; the host starts motion only after connection and visibility.
 const hosts=new WeakMap();
 const easing=MOTION_EASING.enter;
@@ -55,8 +55,7 @@ export function syncChartMotion(host,context='') {
     const dataElements=selector=>[...panel.querySelectorAll(selector)].filter(el=>!el.closest('.chart-exit-layer'));
     for(const bar of dataElements('.map-bar'))add(bar,[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],450,bar.closest('[data-series=selected]')?50:0);
     for(const value of dataElements('.map-value'))add(value,[{opacity:.25},{opacity:1}],220);
-    for(const trace of dataElements('.history-trace'))add(trace,[{clipPath:'inset(-10% 100% -10% 0)',transform:'translateY(3px)',opacity:.35},{clipPath:'inset(-10% 0 -10% 0)',transform:'translateY(0)',opacity:1}],motionTiming(panel,'chart').duration);
-    for(const dot of dataElements('.history-point[data-latest=true] .history-dot'))add(dot,[{opacity:0},{opacity:1}],300,250);
+    for(const trace of dataElements('.history-data-layer'))add(trace,[{transform:'scaleY(0)',opacity:.4},{transform:'scaleY(1)',opacity:1}],420);
     Promise.allSettled(state.animations.map(a=>a.finished)).then(()=>{if(token===state.token&&panel.isConnected){finish();for(const a of state.animations)a.cancel();state.animations=[];}});
   }
   const schedule=()=>{if(state.raf)win.cancelAnimationFrame(state.raf);state.raf=win.requestAnimationFrame(()=>{state.raf=win.requestAnimationFrame(()=>{state.raf=null;start();});});};

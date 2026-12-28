@@ -13,13 +13,14 @@ export async function collectOfficialPatchFacts({apply=false,target=resolve('pub
  for(const locale of ['en-us','ko-kr','ja-jp']){const url=`https://overwatch.blizzard.com/${locale}/news/patch-notes/live/`;try{const parsed=parse(await get(url),{locale,sourceUrl:url,heroes});pages.push({locale,url,patches:parsed});}catch(e){errors.push({locale,url,error:e.message});}}
  if(!pages.length)await fail('All official sources unavailable');
  const records=[...(existing.officialRecords??[])];const latest=pages.flatMap(p=>p.patches);if(!latest.length)await fail("Official patch identity missing; parser review required");const previousFor=p=>records.findLast(r=>r.patchId===p.patchId&&r.localizationPolicy==='official-independent-v2'&&r.sources[0].locale===p.locale);
- const unchanged=latest.every(p=>previousFor(p)?.sources[0].sourceHash===p.sourceHash);
+ const sameRevision=p=>{const prior=previousFor(p),lang=p.locale.slice(0,2);return prior?.sources[0].sourceHash===p.sourceHash&&prior.facts.length===p.facts.filter(f=>f.contentLanguage===lang).length&&prior.systems.length===p.systems.filter(f=>f.contentLanguage===lang).length;};
+ const unchanged=latest.every(sameRevision);
  const grouped=new Map();if(!unchanged){try{registry=await syncOfficialHeroRegistry({get,known:heroes,previous:registry,onRoster:rows=>{officialNames=rows;}});}catch(e){errors.push({scope:'hero-registry',error:e.message});}heroes=[...heroes,...officialNames.map(h=>({key:h.key,name:h.names.ko,nameEn:h.names.en,nameJa:h.names.ja})),...registry.map(h=>({key:h.key,name:h.names.ko,nameEn:h.names.en,nameJa:h.names.ja}))];for(const page of pages){const months=[...new Set([...page.patches.map(p=>p.publishedDate.slice(0,7)),...existing.patches.map(p=>p.publishedDate.slice(0,7)).sort().reverse().slice(0,2)])].slice(0,3);for(const month of months){const url=page.url+month.replace('-','/')+'/';try{const parsed=parse(await get(url),{locale:page.locale,sourceUrl:url,heroes});for(const p of parsed){if(!grouped.has(p.patchId))grouped.set(p.patchId,[]);grouped.get(p.patchId).push(p);}}catch(e){errors.push({locale:page.locale,url,error:e.message});}}}}
  const added=[];
  for(const [patchId,pages] of grouped){
   for(const page of pages){
    const prior=previousFor(page);
-   if(prior?.sources[0].sourceHash===page.sourceHash)continue;
+   if(sameRevision(page))continue;
    const lang=page.locale.slice(0,2);
    const facts=page.facts.filter(f=>f.contentLanguage===lang);
    const systems=page.systems.filter(f=>f.contentLanguage===lang);
