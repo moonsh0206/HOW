@@ -1,5 +1,5 @@
 import {getLanguage} from '../i18n/i18n.js';
-import {storedRankChanges,rankChangeDiagnostic} from './rankArchiveModel.js';
+import {storedSelectionRankChanges,rankSelectionDiagnostic} from './rankArchiveModel.js';
 import {dailyRankChanges} from './dailyRankModel.js';
 import {label} from '../i18n/i18n.js';
 import {ROLE_NAMES as ROLES} from '../i18n/roles.js';
@@ -62,9 +62,9 @@ export function createHeroModel(favorites = [],{metaPolicy=DEFAULT_META_POLICY}=
     visibleHeroes() { return this.listSelection().heroes; },
     listSelection() {
       const selection=buildListSelection(this.sortedHeroes(),state);
-      const eligible=metaPolicy.version===DEFAULT_META_POLICY.version&&state.sort==='tier-desc'&&state.role!=='all';
-      selection.rankDiagnostic=state.role==='all'?'role-all':state.sort!=='tier-desc'?'sort-ineligible':metaPolicy.version!==DEFAULT_META_POLICY.version?'policy-mismatch':state.statsStatus==='loading'?'statistics-loading':['stale','error'].includes(state.statsStatus)?'statistics-unavailable':state.dailyRankStatus&&state.dailyRankStatus!=='ready'?state.dailyRankStatus:rankChangeDiagnostic({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role:state.role,sorted:this.sortedHeroes()});
-      const changes=eligible&&state.dailyRankArchive?storedRankChanges({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role:state.role,sorted:this.sortedHeroes()}):eligible?dailyRankChanges({snapshots:state.dailyRankSnapshots??[],heroes:state.heroes,filters:state.statsFilters,role:state.role}):new Map();
+      const eligible=metaPolicy.version===DEFAULT_META_POLICY.version&&state.sort==='tier-desc';
+      selection.rankDiagnostic=state.sort!=='tier-desc'?'sort-ineligible':metaPolicy.version!==DEFAULT_META_POLICY.version?'policy-mismatch':state.statsStatus==='loading'?'statistics-loading':['stale','error'].includes(state.statsStatus)?'statistics-unavailable':state.dailyRankStatus&&state.dailyRankStatus!=='ready'?state.dailyRankStatus:rankSelectionDiagnostic({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role:state.role,sorted:this.sortedHeroes()});
+      const changes=eligible&&state.dailyRankArchive?storedSelectionRankChanges({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role:state.role,sorted:this.sortedHeroes()}):eligible&&state.role!=='all'?dailyRankChanges({snapshots:state.dailyRankSnapshots??[],heroes:state.heroes,filters:state.statsFilters,role:state.role}):new Map();
       // Daily deltas compare the two stored observations, never today's live ordinal.
       // Legacy snapshot markers retain their original ordinal guard.
       selection.changes=[...changes].every(([key,value])=>value.basis==='daily-observation'||selection.ordinals.get(key)===value.currentRank)?changes:new Map();

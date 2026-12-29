@@ -78,6 +78,19 @@ export function storedRankChanges(input){
  return new Map(sorted.flatMap((h,i)=>{const delta=row.comparison.deltas[role][h.key];if(!Number.isInteger(delta))return [];const common=row.comparison.commonRanks?.[role]??row.ranks[role],currentRank=common.indexOf(h.key)+1;return [[h.key,{delta,currentRank,previousRank:currentRank+delta,actualCurrentRank:row.ranks[role].indexOf(h.key)+1,liveRank:i+1,basis:'daily-observation',commonHeroes:common.length!==row.roster[role].length,patchChanged:row.comparison.patchChanged===true,currentAt:row.collectedAt,previousAt:row.comparison.collectedAt}]];}));
 }
 
+// The mixed list keeps its overall HOW order; each movement is still measured
+// against the hero's own role on the two stored reporting days.
+export function rankSelectionDiagnostic(input){
+ if(input.role!=='all')return rankChangeDiagnostic(input);
+ const statuses=RANK_ROLES.map(role=>rankChangeDiagnostic({...input,role,sorted:input.sorted.filter(h=>h.role===role)}));
+ return statuses.every(status=>['ready','ready-stored-order'].includes(status))?(statuses.includes('ready-stored-order')?'ready-stored-order':'ready'):statuses.find(status=>!['ready','ready-stored-order'].includes(status));
+}
+export function storedSelectionRankChanges(input){
+ if(input.role!=='all')return storedRankChanges(input);
+ if(!['ready','ready-stored-order'].includes(rankSelectionDiagnostic(input)))return new Map();
+ return new Map(RANK_ROLES.flatMap(role=>[...storedRankChanges({...input,role,sorted:input.sorted.filter(h=>h.role===role)})]));
+}
+
 // Restore latest per cohort without losing an unpublished durable daily baseline.
 export function mergeRankArchives(a,b){
  validateRankArchive(a);validateRankArchive(b);const cohorts=new Map(a.cohorts.map(r=>[statisticsQuery(r.filters),r]));

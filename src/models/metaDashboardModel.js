@@ -9,7 +9,7 @@ import {statisticsQuery} from './statisticsModel.js';
 import {kstCalendarStart} from './kstCalendarWindow.js';
 import {validatedProvenance,OBSERVATION_TOLERANCE_MS} from './statisticsProvenance.js';
 import {verifiedPatch} from './patchHistoryModel.js';
-import {storedRankChanges,rankChangeDiagnostic} from './rankArchiveModel.js';
+import {storedSelectionRankChanges,rankSelectionDiagnostic} from './rankArchiveModel.js';
 import {dailyRankChanges} from './dailyRankModel.js';
 import {meanRoleRecords,ROLE_MEAN_VERSION,ROLE_MEAN_METHOD} from './roleMeanModel.js';
 
@@ -32,8 +32,8 @@ export function dashboardSelection(model,role='all',metric='pickRate') {
   // the historical rising-hero selection used by the hero list.
   const spotlight=current?sorted.find(hero=>hero.tier&&Number.isFinite(hero.metaScore))??null:null;
   let changes=new Map();
-  if(current&&role!=='all'&&state.metaPolicy.version===DEFAULT_META_POLICY.version){
-    changes=state.dailyRankArchive?storedRankChanges({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role,sorted}):dailyRankChanges({snapshots:state.dailyRankSnapshots??[],heroes:state.heroes,filters:state.statsFilters,role});
+  if(current&&state.metaPolicy.version===DEFAULT_META_POLICY.version){
+    changes=state.dailyRankArchive?storedSelectionRankChanges({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role,sorted}):role!=='all'?dailyRankChanges({snapshots:state.dailyRankSnapshots??[],heroes:state.heroes,filters:state.statsFilters,role}):new Map();
     changes=new Map([...changes].filter(([key,c])=>c.basis==='daily-observation'||sorted.findIndex(h=>h.key===key)+1===c.currentRank));
   }
   // HOT's full compatibility gate also governs the broader recent-change list.
@@ -49,7 +49,7 @@ export function dashboardSelection(model,role='all',metric='pickRate') {
     deltas.sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)||a.hero.key.localeCompare(b.hero.key)||a.metric.localeCompare(b.metric));
   }
   const trendChanges=recentTrendChanges(heroes,current,state.previousSnapshot);
-  const rankDiagnostic=state.metaPolicy.version!==DEFAULT_META_POLICY.version?'policy-mismatch':state.dailyRankStatus&&state.dailyRankStatus!=='ready'?state.dailyRankStatus:rankChangeDiagnostic({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role,sorted});
+  const rankDiagnostic=state.metaPolicy.version!==DEFAULT_META_POLICY.version?'policy-mismatch':state.dailyRankStatus&&state.dailyRankStatus!=='ready'?state.dailyRankStatus:rankSelectionDiagnostic({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role,sorted});
   const recentChangesStatus=deltas.length?'ready':state.statsStatus==='error'||state.snapshotStatus==='error'?'error':state.statsStatus==='loading'||state.snapshotStatus==='loading'?'loading':!currentHot.available||currentHot.usableHeroes===0?'insufficient':'unchanged';
   return {heroes,sorted,current,rankDiagnostic,leaders:pickLeaders(current?heroes:[],metric),hot,currentHot,spotlight,trendChanges,changes,deltas:deltas.slice(0,3),recentChangesStatus};
 }

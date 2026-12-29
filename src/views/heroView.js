@@ -133,7 +133,7 @@ export function createHeroView() {
       const selection=model.listSelection();
       let rankNote=document.querySelector('#rank-comparison-note');
       if(!rankNote){rankNote=element('p',undefined,'rank-comparison-note');rankNote.id='rank-comparison-note';rankNote.setAttribute('role','status');document.querySelector('#heroes .list-meta').after(rankNote);}
-      rankNote.hidden=state.role==='all'||state.sort!=='tier-desc';
+      rankNote.hidden=state.sort!=='tier-desc';
       rankNote.textContent=rankDiagnosticText(selection.rankDiagnostic);
       for(const container of [rows,cards]){container.dataset.rankStatus=selection.rankDiagnostic??'unknown';container.dataset.rankError=state.dailyRankError??'';}
       const heroes = selection.heroes;

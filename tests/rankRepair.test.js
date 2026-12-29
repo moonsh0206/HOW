@@ -5,6 +5,7 @@ import {JSDOM} from 'jsdom';
 import {buildRankFrame,validateRankArchive,rankChangeDiagnostic,storedRankChanges,RANK_ROLES} from '../src/models/rankArchiveModel.js';
 import {rankDay} from '../src/models/dailyRankModel.js';
 import {createHeroModel} from '../src/models/heroModel.js';
+import {dashboardSelection} from '../src/models/metaDashboardModel.js';
 import {createHeroView} from '../src/views/heroView.js';
 import {setLanguage,t} from '../src/i18n/i18n.js';
 const heroes=RANK_ROLES.flatMap(role=>[0,1,2].map(i=>({key:`${role}-${i}`,name:`${role}-${i}`,role})));
@@ -21,7 +22,8 @@ test('confirmed full-role mismatch no longer discards valid stored deltas or rep
  m.state.query='tank-0';assert.equal(m.listSelection().ordinals.get('tank-0'),3);assert.equal(m.listSelection().changes.get('tank-0').delta,2);
  m.state.favorites=new Set(['tank-0']);m.state.favoritesOnly=true;assert.equal(m.listSelection().changes.get('tank-0').delta,2);
  for(const sort of ['meta-desc','winrate-desc','pickrate-desc','banrate-desc','name-asc']){m.state.sort=sort;assert.equal(m.listSelection().changes.size,0);}
- m.state.sort='tier-desc';m.state.role='all';assert.equal(m.listSelection().changes.size,0);
+ m.state.sort='tier-desc';m.state.role='all';assert.equal(m.listSelection().changes.size,9);assert.equal(m.listSelection().changes.get('tank-0').delta,2);
+ assert.equal(dashboardSelection(m,'all').changes.size,9);
 });
 test('first day, policy/roster changes, missing heroes and unclassified live roles still withhold markers',()=>{
  const corrupt=structuredClone(archive);corrupt.cohorts[0].comparison.deltas.tank['tank-0']=1;assert.throws(()=>validateRankArchive(corrupt),/previous rank positions/);
@@ -40,7 +42,7 @@ test('KO/EN/JA desktop/mobile: live rank and daily delta remain distinct with vi
    for(const selector of ['#hero-rows','#hero-cards']){const marker=document.querySelector(`${selector} [data-ordinal="3"] .rank-change`);assert.equal(marker.textContent,'2');assert(marker.matches('.rank-position > .rank-up'));assert(marker.querySelector('svg.rank-chevron'));assert.match(marker.title,/3.*1/);assert.match(marker.title,/KST/);assert.match(marker.getAttribute('aria-label'),/\+2/);}
    m.state.statistics=frame(today);view.render(m);assert.equal(document.querySelector('#hero-rows [data-ordinal="1"] .rank-change').dataset.delta,'2');
    m.state.dailyRankArchive={schemaVersion:1,cohorts:[]};view.render(m);assert.equal(document.querySelectorAll('.rank-change:not(.rank-empty)').length,0);assert.equal(note.textContent,t('rank.archiveEmpty'));
-   m.state.role='all';view.render(m);assert(note.hidden);
+   m.state.dailyRankArchive=archive;m.state.role='all';view.render(m);assert.equal(note.hidden,false);assert.equal(note.textContent,t('rank.dailyBasis'));assert.equal(document.querySelectorAll('#hero-rows .rank-change:not(.rank-empty)').length,9);
   }finally{dom.window.close();Object.assign(globalThis,saved);setLanguage('ko');}
  }
 });

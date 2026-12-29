@@ -6,7 +6,7 @@ export function rankChangeMarker(change){
  if(!change){marker.classList.add('rank-empty');marker.setAttribute('aria-hidden','true');return marker;}
  const delta=change.delta;marker.classList.add(delta>0?'rank-up':delta<0?'rank-down':'rank-equal');
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 12 12');svg.setAttribute('aria-hidden','true');svg.classList.add('rank-chevron');
- const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',delta>0?'M2.5 7.5 6 4 9.5 7.5':delta<0?'M2.5 4.5 6 8 9.5 4.5':'M3 6h6');svg.append(path);
+ const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',delta>0?'M2.5 7.5 6 4 9.5 7.5':delta<0?'M2.5 4.5 6 8 9.5 4.5':'M3 4.5h6 M3 7.5h6');svg.append(path);
  marker.append(svg,node('span',delta===0?'':String(Math.abs(delta)),'rank-delta-value'));
  const date=value=>new Date(value).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'});
  let text=change.basis==='daily-observation'?t('rank.dailyPositions',{previousRank:change.previousRank,currentRank:change.currentRank,previous:date(change.previousAt),current:date(change.currentAt)}):t('rank.daily',{previous:change.previousAt,current:change.currentAt});
