@@ -1,6 +1,15 @@
 import {apiLocale} from '../i18n/i18n.js';
 import { normalizeHeroDetail } from '../models/heroDetailModel.js';
 
+export function withOfficialPassives(raw,official,language){
+ const detail=official?.details?.[language];
+ if(detail?.passiveClassification!=='verified')return raw;
+ const passives=detail.abilities.filter(ability=>ability.kind==='passive');
+ if(passives.length!==1)throw Error('Verified official passive is missing');
+ const names=new Set(passives.map(ability=>ability.name));
+ return {...raw,abilities:[...(raw.abilities??[]).filter(ability=>!names.has(ability.name)),...passives],passiveClassification:'verified'};
+}
+
 export function createHeroDetailService({ fetcher = globalThis.fetch, now = Date.now, timeoutMs = 12000, locale = apiLocale, officialHeroes=()=>[] } = {}) {
   const cache = new Map(), pending = new Map(), retry = new Map();
   return {
@@ -26,7 +35,11 @@ export function createHeroDetailService({ fetcher = globalThis.fetch, now = Date
             }
             throw new Error(response.status === 404 ? '영웅을 찾을 수 없습니다. (404)' : `영웅 상세 연결 실패 (${response.status}). 잠시 후 다시 시도해 주세요.`);
           }
-          const detail = normalizeHeroDetail(await response.json(), key);
+          const raw=await response.json();
+          let official;try{official=(await officialHeroes()).find(hero=>hero.key===key);}catch{}
+          const source=official?.details?.[lang.slice(0,2)];
+          const detail = normalizeHeroDetail(withOfficialPassives(raw,official,lang.slice(0,2)), key);
+          if(source?.passiveClassification==='verified')detail.officialSource=source.sourceUrl;
           const result = { detail, fetchedAt: new Date(now()).toISOString(), expiresAt: now() + 86400000 };
           cache.set(cacheKey, result); retry.delete(cacheKey); return result;
         } catch (error) {

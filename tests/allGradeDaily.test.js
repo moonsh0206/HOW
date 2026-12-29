@@ -15,6 +15,23 @@ test('nine originals create all sixteen rank/rate/mean conditions; composites ne
  for(const division of DAILY_ALL_DIVISIONS){const mean=result.archive.daily.means.find(m=>m.filters.division===division);const expected=division.endsWith('_plus')?divisionMembers(division).reduce((sum,d)=>sum+50+DAILY_ORIGINAL_DIVISIONS.indexOf(d)*.1,0)/divisionMembers(division).length:50+DAILY_ORIGINAL_DIVISIONS.indexOf(division)*.1;assert(Math.abs(mean.roles.tank.value-expected)<1e-9);}
  const again=await collectAllDailyV3({service:{getStatistics(){throw Error('Must reuse persisted originals');}},heroes,previous:result.archive,now:()=>at+1000});assert.equal(again.requests,0);assert.equal(again.observations,0);assert.deepEqual(again.archive,result.archive);
 });
+test('all supported regions persist independent sixteen-grade histories and retry only a missing region',async()=>{
+ const regions=['asia','europe','americas'],calls=[];
+ let archive=empty(),failed=true;
+ const service={async getStatistics(filters){calls.push(`${filters.region}:${filters.division}`);if(failed&&filters.region==='europe'&&filters.division==='silver')throw Error('Regional source unavailable');const offset={asia:0,europe:1,americas:2}[filters.region];const p=provider();const result=await p.service.getStatistics(filters);return {...result,filters,records:result.records.map(record=>({...record,winRate:record.winRate+offset}))};}};
+ for(const region of regions){const result=await collectAllDailyV3({service,heroes,previous:archive,filters:{...DEFAULT_FILTERS,region},now:()=>at});archive=result.archive;}
+ assert.equal(archive.daily.frames.filter(f=>f.filters.region==='asia').length,16);
+ assert.equal(archive.daily.frames.filter(f=>f.filters.region==='americas').length,16);
+ assert.equal(archive.daily.frames.filter(f=>f.filters.region==='europe').length,13);
+ assert.equal(archive.daily.means.filter(f=>f.filters.region==='europe').length,13);
+ failed=false;calls.length=0;
+ for(const region of regions){const result=await collectAllDailyV3({service,heroes,previous:archive,filters:{...DEFAULT_FILTERS,region},now:()=>at+60000});archive=result.archive;}
+ assert.deepEqual(calls,['europe:silver']);
+ assert.equal(archive.daily.frames.length,48);
+ assert.equal(archive.daily.means.length,48);
+ assert.equal(new Set(archive.daily.frames.map(f=>f.id)).size,48);
+ assert.deepEqual(regions.map(region=>archive.daily.means.find(mean=>mean.filters.region===region&&mean.filters.division==='all').roles.tank.value),[50,51,52]);
+});
 test('one grade failure preserves eight originals and valid derived conditions; bounded same-batch retry requests only missing grade',async()=>{
  const p=provider({fail:'silver'}),first=await collectAllDailyV3({service:p.service,heroes,previous:empty(),now:()=>at});assert.equal(first.archive.daily.frames.length,13);assert(first.failures.some(f=>f.division==='silver'));assert(!first.archive.daily.frames.some(f=>f.filters.division==='bronze_plus'));
  const next=provider({clock:()=>at+60000}),second=await collectAllDailyV3({service:next.service,heroes,previous:first.archive,now:()=>at+60000});assert.deepEqual(next.calls,['silver']);assert.equal(second.archive.cohorts.length,16);assert.equal(second.archive.daily.frames.length,16);

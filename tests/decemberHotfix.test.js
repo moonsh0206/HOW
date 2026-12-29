@@ -11,7 +11,7 @@ import {officialPatchEvents,patchObservationDecision,PATCH_OBSERVATION_V3} from 
 
 const archive=JSON.parse(await readFile(new URL('../public/data/patches/notes.json',import.meta.url),'utf8'));
 
-test('December 18 source facts stay current and mode-specific in all languages',()=>{
+test('December 18 source facts remain mode-specific after a newer patch is published',()=>{
  const record=latestOfficialRecords(archive).find(row=>row.patchId==='patch-2026-12-18');
  assert(record);assert.equal(record.locales.en.facts.length,28);
   assert.equal(record.locales.ko.facts.length,0);assert.equal(record.locales.ja.facts.length,27);
@@ -26,10 +26,10 @@ test('December 18 source facts stay current and mode-specific in all languages',
     assert.deepEqual(six.changes.map(change=>[change.abilityName,change.before,change.after]),[[language==='ja'?'スキャッターガン':'Scattergun',8,7.5],[language==='ja'?'カーネイジ':'Carnage',7,9]]);
     assert(five.patch.sourceLinks[language].includes(`/${language==='ja'?'ja-jp':'en-us'}/`));}
   const hero=renderHeroPatch(archive,'junker-queen');assert.equal(hero.dataset.heroKey,'junker-queen');
-  const main=renderPatchNote(selectCurrentPatchNote(archive));assert.equal(main.dataset.patchId,'patch-2026-12-18');
-  assert.equal(main.dataset.displayedPatchId,'patch-2026-12-18');
-   if(language==='ko'){assert.equal(main.dataset.localization,'awaiting');assert.equal(main.querySelector('[data-localization=official-english]'),null);assert(main.querySelector('.patch-latest-source'));}
-   else assert.equal(main.dataset.localization,'available');
+  const selected=selectCurrentPatchNote(archive),main=renderPatchNote(selected);
+  assert.equal(main.dataset.patchId,selected.sourceRecord.patchId);
+  assert.equal(main.dataset.displayedPatchId,selected.sourceRecord.patchId);
+  assert.equal(main.dataset.localization,'available');
  }}finally{globalThis.document=old;setLanguage('ko');dom.window.close();}
 });
 

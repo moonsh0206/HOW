@@ -1,5 +1,5 @@
 import {metricIdentity,observationHash} from '../../src/services/statisticsAudit.js';
-import {DIVISIONS,RANK_ORDER,divisionMembers,statisticsQuery,DEFAULT_FILTERS} from '../../src/models/statisticsModel.js';
+import {DIVISIONS,REGIONS,RANK_ORDER,divisionMembers,statisticsQuery,DEFAULT_FILTERS} from '../../src/models/statisticsModel.js';
 import {appendDailyLight,emptyDailyLight,expandDailyLight,rosterId} from '../../src/models/dailyLightModel.js';
 import {combineDivisionStatistics} from '../../src/models/compositeStatisticsModel.js';
 import {derivedProvenance,OBSERVATION_TOLERANCE_MS} from '../../src/models/statisticsProvenance.js';
@@ -9,7 +9,7 @@ export const DAILY_ORIGINAL_DIVISIONS=Object.freeze(Object.keys(DIVISIONS));
 export const DAILY_ALL_DIVISIONS=Object.freeze([...DAILY_ORIGINAL_DIVISIONS,...RANK_ORDER.slice(0,-1).map(d=>d+'_plus')]);
 export async function collectAllDailyV3({service,heroes,previous,filters=DEFAULT_FILTERS,now=Date.now,attempts=[],saveAttempts=async()=>{},saveArchive=async()=>{}}){
  validateRankArchive(previous);const at=now(),reportDay=rankDay(new Date(at).toISOString()),roster=rankRoster(heroes),rid=rosterId(roster);
- const base={...filters,division:'all'};if(base.region!=='asia'||base.platform!=='pc'||base.gamemode!=='competitive'||base.map!=='all')throw Error('Daily wide collection is Asia PC competitive all maps only');
+ const base={...filters,division:'all'};if(!Object.hasOwn(REGIONS,base.region)||base.platform!=='pc'||base.gamemode!=='competitive'||base.map!=='all')throw Error('Daily wide collection requires a supported region, PC competitive and all maps');
  let light=previous.daily??emptyDailyLight();const cohorts=new Map(previous.cohorts.map(r=>[statisticsQuery(r.filters),r])),originals=new Map(),failures=[];let requests=0,updated=0,observations=0;
  const rows=light.frames.filter(f=>f.rosterId===rid&&rankDay(f.collectedAt)===reportDay&&statisticsQuery({...f.filters,division:'all'})===statisticsQuery(base)&&DAILY_ORIGINAL_DIVISIONS.includes(f.filters.division)&&f.rates.every(r=>r.length===3));
  const wideRows=rows.filter(f=>['all','bronze','silver','gold','platinum','emerald'].includes(f.filters.division));
@@ -48,8 +48,8 @@ export async function collectAllDailyV3({service,heroes,previous,filters=DEFAULT
  const stored=d=>light.frames.some(f=>f.rosterId===rid&&rankDay(f.collectedAt)===reportDay&&statisticsQuery(f.filters)===statisticsQuery({...base,division:d})&&f.rates.every(r=>r.length===3));
  const repairMembers=new Set(composites.filter(d=>!stored(d)).flatMap(divisionMembers));
  const incompatible=[...repairMembers].some(d=>{const c=originals.get(d);return c&&now()-Date.parse(c.fetchedAt)>OBSERVATION_TOLERANCE_MS;});
- const repairKey='daily-wide-repair:'+reportDay;
- if(incompatible&&!blockedUntil&&attempts.filter(a=>a.kind==='daily-wide-repair'&&a.targetPatch===repairKey).length<2){
+ const repairKey=`daily-wide-repair:${base.region}:${reportDay}`;
+ if(incompatible&&!blockedUntil&&attempts.filter(a=>a.kind==='daily-wide-repair'&&a.region===base.region&&a.targetPatch===repairKey).length<2){
   const entry={kind:'daily-wide-repair',region:base.region,targetPatch:repairKey,at:new Date(now()).toISOString(),divisions:[],status:'started'};attempts.push(entry);await saveAttempts(attempts);
   for(const division of repairMembers){
    const prior=originals.get(division);if(prior&&now()-Date.parse(prior.fetchedAt)<=OBSERVATION_TOLERANCE_MS)continue;

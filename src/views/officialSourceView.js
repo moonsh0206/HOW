@@ -1,6 +1,8 @@
 import {node} from './dom.js';
 import {getLanguage,t} from '../i18n/i18n.js';
 import {localizedSourceFact,officialRecordLink,projectOfficialLocale} from '../models/officialFactModel.js';
+import {officialFactUnit} from '../models/officialFactUnits.js';
+export {officialFactUnit} from '../models/officialFactUnits.js';
 import heroNames from '../data/patchHeroNames.json' with {type:'json'};
 
 const excerpt=text=>text.length>220?text.slice(0,217)+'…':text;
@@ -8,17 +10,17 @@ const external=(label,url,className)=>{const link=node('a',label,className);link
 const heroName=c=>localizedSourceFact(c,getLanguage())?.heroName??c.officialHeroNames?.[getLanguage()]??(()=>{const h=heroNames.find(h=>h.key===c.heroKey);return h?.[getLanguage()==='ko'?'name':getLanguage()==='ja'?'nameJa':'nameEn']??c.heroKey;})();
 export function factLanguageLabel(c){return {ko:t('patch.source.ee9a0ed062'),en:t('patch.source.c7ee925082'),ja:t('patch.source.d519749289')}[getLanguage()];}
 export function sourceFactItem(c){
- const lang=getLanguage(),native=localizedSourceFact(c,lang),local=native??localizedSourceFact(c,'en'),row=node('div',undefined,'hero-patch-change');
+ const lang=getLanguage(),native=localizedSourceFact(c,lang),row=node('div',undefined,'hero-patch-change');
  row.dataset.changeId=c.id;row.dataset.verification='official-source';row.dataset.changeType=c.changeType;
- row.dataset.localization=native?'available':local?'official-english':c.localeStatus?.[lang]==='review'?'review':'awaiting';
- row.append(node('h3',local?.abilityName==='General'?t('기본 능력'):local?.abilityName??t('patch.source.ability')));
+ row.dataset.localization=native?'available':c.localeStatus?.[lang]==='review'?'review':'awaiting';
+ row.append(node('h3',native?.abilityName==='General'?t('기본 능력'):native?.abilityName??t('patch.source.ability')));
  const label=c.directionStatus==='pending'?t('patch.source.e33bdc1009'):{buff:t('버프'),nerf:t('너프'),bugfix:t('버그 수정')}[c.changeType]??t('patch.source.53ad628da0');
  row.append(node('span',label,'patch-change-tag patch-'+c.changeType));
  if(['new','rework','functional'].includes(c.category))row.append(node('small',({new:t('patch.source.6961ac31f4'),rework:t('patch.source.ed87c35025'),functional:t('patch.source.5ca0cc51c4')})[c.category]));
- if(Number.isFinite(c.before)&&Number.isFinite(c.after)){const unit=c.unit==='s'?t('초'):c.unit??'';row.append(node('strong',`${c.before}${unit} → ${c.after}${unit}`,'patch-values'));}
+ if(native&&Number.isFinite(c.before)&&Number.isFinite(c.after)){const unit=officialFactUnit(c.unit,lang);row.append(node('strong',`${c.before}${unit} → ${c.after}${unit}`,'patch-values'));}
  const meta=node('div',undefined,'patch-fact-meta');
- if(local){const text=node('p',excerpt(local.text),'patch-summary');text.lang=local.language;row.append(text);meta.append(node('small',native?factLanguageLabel(c):t('patch.source.c7ee925082'),'patch-source-language'),external(native?t('patch.source.localLink'):t('patch.source.englishLink'),local.sourceUrl));}
- else {row.append(node('p',c.localeStatus?.[lang]==='review'?t('patch.source.localeReview'):t('patch.source.awaiting'),'patch-summary'));meta.append(external(t('patch.source.englishLink'),c.texts?.en?.sourceUrl??c.sourceUrl));}
+ if(native){const text=node('p',excerpt(native.text),'patch-summary');text.lang=native.language;row.append(text);meta.append(node('small',factLanguageLabel(c),'patch-source-language'),external(t('patch.source.localLink'),native.sourceUrl));}
+ else {row.append(node('p',c.localeStatus?.[lang]==='review'?t('patch.source.localeReview'):t('patch.source.awaiting'),'patch-summary'));const english=localizedSourceFact(c,'en');if(english)meta.append(external(t('patch.source.englishLink'),english.sourceUrl));}
  const verifiedLocales=Object.values(c.texts??{}).filter(x=>x.language===x.sourceUrl?.split('/')[3]?.slice(0,2));
  meta.append(node('small',verifiedLocales.length>1?t('patch.source.cross'):t('patch.source.single')));row.append(meta);
  return row;

@@ -1,4 +1,5 @@
 import {validateOfficialHeroRegistry,validateOfficialHeroNames} from './officialHeroRegistryModel.js';
+import {validateOfficialPassiveClassification} from './officialPassiveModel.js';
 import {validateOfficialRecords,latestOfficialRecords,recordAsPatch,projectOfficialLocale} from './officialFactModel.js';
 export const PATCH_CHANGE_TYPES=['buff','nerf','mixed','adjustment','bugfix'];
 const date=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
@@ -10,7 +11,7 @@ export function normalizeOfficialPatches(raw){
   for(const a of raw.announcements){const key=a.patchId+':'+a.sourceHash+':'+(a.sourceHashEn??'');if(!date(a.publishedDate)||a.patchId!=='patch-'+a.publishedDate||!officialPatchUrl(a.sourceUrl,a.patchId)||a.locale!=='ko-kr'||!a.officialTitle||typeof a.officialTitle!=='string'||!['balance','hotfix','bugfix','adjustment'].includes(a.type)||a.verificationStatus!=='official-announcement'||!['pending','partial','complete'].includes(a.analysisStatus)||!/^[a-f0-9]{64}$/.test(a.sourceHash??'')||a.sourceUrlEn&&(!officialPatchUrl(a.sourceUrlEn,a.patchId)||!/^[a-f0-9]{64}$/.test(a.sourceHashEn??''))||seen.has(key))throw Error('Invalid official announcement');seen.add(key);}
  }
  if(raw.officialHeroNames!==undefined)validateOfficialHeroNames(raw.officialHeroNames);
- if(raw.heroRegistry!==undefined)validateOfficialHeroRegistry(raw.heroRegistry);
+ if(raw.heroRegistry!==undefined){validateOfficialHeroRegistry(raw.heroRegistry);validateOfficialPassiveClassification(raw.heroRegistry);}
  if(raw.officialRecords!==undefined)validateOfficialRecords(raw.officialRecords);
  const revisions=new Set();
  for(const p of raw.patches){

@@ -1815,6 +1815,7 @@
             {
               "name": "Stakeout",
               "description": "Enemies that are capturing or contesting the objective are revealed to you.",
+              "kind": "passive",
               "icon": "",
               "video": null
             },
@@ -1849,6 +1850,7 @@
               "video": null
             }
           ],
+          "passiveClassification": "verified",
           "perks": null,
           "story": null,
           "sourceUrl": "https://overwatch.blizzard.com/en-us/heroes/hudson/"
@@ -1861,6 +1863,7 @@
             {
               "name": "잠복 수사",
               "description": "거점을 점령 중이거나 격돌 중인 적이 드러납니다.",
+              "kind": "passive",
               "icon": "",
               "video": null
             },
@@ -1895,6 +1898,7 @@
               "video": null
             }
           ],
+          "passiveClassification": "verified",
           "perks": null,
           "story": null,
           "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/hudson/"
@@ -1907,6 +1911,7 @@
             {
               "name": "ステークアウト",
               "description": "目標を確保または争奪している敵の位置が明らかになる",
+              "kind": "passive",
               "icon": "",
               "video": null
             },
@@ -1941,6 +1946,7 @@
               "video": null
             }
           ],
+          "passiveClassification": "verified",
           "perks": null,
           "story": null,
           "sourceUrl": "https://overwatch.blizzard.com/ja-jp/heroes/hudson/"
