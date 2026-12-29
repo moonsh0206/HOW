@@ -37,6 +37,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: main
+      - name: Independently request a daily-rank repair during the morning window
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          hour=$(date -u +%H)
+          if [ "$hour" -ge 1 ] && [ "$hour" -le 3 ]; then
+            gh workflow run daily-ranks.yml --ref main
+          fi
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: '24'

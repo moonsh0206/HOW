@@ -63,9 +63,13 @@ test('gated operating publisher and all Pages builders preserve published ranks 
  const steps=proposed.jobs.publish.steps;assert(steps.find(s=>s.run?.includes('--restore-url')));const deploy=steps.findIndex(s=>s.id==='deployment'),receipt=steps.findIndex(s=>s.run?.includes('publishedAt'));assert(receipt>deploy);assert(!JSON.stringify(proposed).includes('git push'));
  for(const file of ['pages.yml','official-patch-notes.yml']){const data=await readFile('.github/workflows/'+file,'utf8');assert.match(data,/--restore-only --restore-url/);assert.doesNotMatch(data,/HOW_RANKS_ENABLED/);assert.match(data,/group: pages/);}
  const operating=YAML.parse(await readFile('.github/workflows/daily-ranks.yml','utf8'));
- assert.equal(operating.on.schedule[0].cron,'0 1 * * *');
+ assert.equal(operating.on.schedule[0].cron,'17,47 1 * * *');
  assert.equal(operating.concurrency.group,'pages');
- assert.equal(operating.jobs.publish.if,"github.ref == 'refs/heads/main'");assert.deepEqual(operating.on.schedule.map(s=>s.cron),['0 1 * * *','0 7,13 * * *']);
+ assert.equal(operating.jobs.publish.if,"github.ref == 'refs/heads/main'");assert.deepEqual(operating.on.schedule.map(s=>s.cron),['17,47 1 * * *','17 2,3,7,13 * * *']);
+ const graph=YAML.parse(await readFile('.github/workflows/graph-snapshots.yml','utf8'));
+ const backup=graph.jobs.publish.steps.find(s=>s.name?.includes('daily-rank repair'));
+ assert.match(backup.run,/gh workflow run daily-ranks\.yml --ref main/);
+ assert.match(backup.run,/\[ "\$hour" -ge 1 \] && \[ "\$hour" -le 3 \]/);
  const liveSteps=operating.jobs.publish.steps;
  assert(liveSteps.findIndex(s=>s.run==='node scripts/verify-rank-publication.js')>liveSteps.findIndex(s=>s.id==='deployment'));
  assert(!JSON.stringify(operating).includes('git push'));

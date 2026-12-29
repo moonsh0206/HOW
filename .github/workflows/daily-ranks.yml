@@ -8,8 +8,8 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '0 1 * * *' # 10:00 KST primary collection
-    - cron: '0 7,13 * * *' # Two bounded catch-up opportunities; stored days make no statistics calls.
+    - cron: '17,47 1 * * *' # 10:17 and 10:47 KST; avoid overloaded top of hour.
+    - cron: '17 2,3,7,13 * * *' # 11:17, 12:17, 16:17, 22:17 KST repair opportunities.
 permissions:
   actions: read
   contents: read
