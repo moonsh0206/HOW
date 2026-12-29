@@ -26,7 +26,7 @@ test('same-day rerun reuses the first seven derived identities despite later sou
  const bronzePlus=second.archive.daily.frames.find(f=>f.date==='2026-12-17'&&f.filters.division==='bronze_plus');
  assert.equal(typeof bronze.components[0].collection.sameRecordsAsPrevious,'boolean');
  assert.equal(bronzePlus.components[0].collection.sameRecordsAsPrevious,undefined);
- let saves=0;const rerun=await collectAllDailyV3({service:null,heroes,previous:second.archive,now:()=>nextAt+1000,saveArchive:async()=>saves++});
+ let saves=0;const rerun=await collectAllDailyV3({service:null,heroes,previous:second.archive,now:()=>nextAt+7*3600000,saveArchive:async()=>saves++});
  assert.equal(rerun.complete,true);assert.deepEqual(rerun.failures,[]);assert.equal(rerun.requests,0);assert.equal(rerun.updated,0);assert.equal(rerun.observations,0);assert.equal(saves,0);assert.deepEqual(rerun.archive,second.archive);
 });
 test('missing derived observation or rank cohort is restored only from durable originals without replacing saved identities',async()=>{

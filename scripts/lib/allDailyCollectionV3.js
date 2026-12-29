@@ -17,6 +17,21 @@ export async function collectAllDailyV3({service,heroes,previous,filters=DEFAULT
  // an earlier narrow batch with six newly fetched grades several hours later.
  const anchor=wideRows.length?Math.min(...wideRows.map(f=>Date.parse(f.collectedAt))):Infinity;
  const ready=row=>row?.date===reportDay&&row.policyId===RANK_POLICY_ID&&row.metaPolicyId===scorePolicyId()&&row.recommendationPolicyId===recommendationPolicyId()&&JSON.stringify(row.roster)===JSON.stringify(roster);
+ function verifyOriginalSaved(frame,current){
+  const savedMean=light.means.find(m=>m.id===frame.id&&m.rosterId===rid);
+  if(!savedMean)throw Error('Stored daily role mean missing');
+  const candidate=appendDailyLight(emptyDailyLight(),current,heroes,{now:now()}),next=candidate.frames[0],nextMean=candidate.means[0];
+  const byHero=f=>Object.fromEntries(f.heroes.map((key,i)=>[key,[f.rates[i],f.quality[i]]]).sort(([a],[b])=>a.localeCompare(b)));
+  const identity=f=>[f.id,f.rosterId,f.provenance,f.patch,f.patchVerification,f.statisticsWindow,f.observationStart,f.components.map(c=>[c.division,c.collectedAt])];
+  if(JSON.stringify(identity(frame))!==JSON.stringify(identity(next))||JSON.stringify(byHero(frame))!==JSON.stringify(byHero(next))||JSON.stringify(savedMean.roles)!==JSON.stringify(nextMean.roles))throw Error('Stored daily observation differs from original values');
+ }
+ async function restoreOriginalRank(frame){
+  const key=statisticsQuery(frame.filters),old=cohorts.get(key);
+  if(ready(old))return;
+  const current={...expandDailyLight(frame),components:frame.components.map(c=>({filters:{...frame.filters,division:c.division},fetchedAt:c.collectedAt,providerAgeSeconds:c.cacheAgeSeconds??null}))};
+  cohorts.set(key,buildRankFrame({heroes,current,previous:old}));updated++;
+  await saveArchive({schemaVersion:1,generatedAt:new Date(now()).toISOString(),cohorts:[...cohorts.values()],daily:light});
+ }
  async function preserve(current){
   const previousFrame=light.frames.filter(f=>statisticsQuery(f.filters)===statisticsQuery(current.filters)&&Date.parse(f.collectedAt)<Date.parse(current.fetchedAt)).at(-1);
   if(current.collection&&previousFrame){const old=previousFrame.components[0]?.collection;current={...current,collection:{...current.collection,sameRecordsAsPrevious:await observationHash(metricIdentity(expandDailyLight(previousFrame).records))===current.collection.recordsHash,sameResponseAsPrevious:old?.responseHash?old.responseHash===current.collection.responseHash:null,comparedObservationId:previousFrame.id}};}
@@ -38,7 +53,8 @@ export async function collectAllDailyV3({service,heroes,previous,filters=DEFAULT
     requests++;current=await service.getStatistics(scoped);
    }
    if(statisticsQuery(current.filters)!==statisticsQuery(scoped)||rankDay(current.fetchedAt)!==reportDay)throw Error('Original outside requested reporting cohort');
-   await preserve(current);originals.set(division,current);
+   if(prior){verifyOriginalSaved(prior,current);await restoreOriginalRank(prior);}else await preserve(current);
+   originals.set(division,current);
   }catch(error){failures.push({division,error:error.message,...(Number.isFinite(error.retryAt)?{retryAt:new Date(error.retryAt).toISOString()}:{})});
    if(/\b(?:429|503)\b/i.test(error.message)&&Number.isFinite(error.retryAt)){blockedUntil=error.retryAt;attempts.push({kind:'daily-wide',region:base.region,at:new Date(now()).toISOString(),retryAt:new Date(blockedUntil).toISOString(),targetPatch:'daily-wide:'+reportDay});await saveAttempts(attempts);}
   }
