@@ -45,7 +45,12 @@ export async function collectAllDailyV3({service,heroes,previous,filters=DEFAULT
  }
  // Recover only missing composite dependencies. Existing first daily ranks stay immutable.
  const composites=DAILY_ALL_DIVISIONS.filter(d=>d.endsWith('_plus'));
- const stored=d=>light.frames.some(f=>f.rosterId===rid&&rankDay(f.collectedAt)===reportDay&&statisticsQuery(f.filters)===statisticsQuery({...base,division:d})&&f.rates.every(r=>r.length===3));
+ const savedDerived=d=>light.frames.find(f=>f.rosterId===rid&&rankDay(f.collectedAt)===reportDay&&statisticsQuery(f.filters)===statisticsQuery({...base,division:d})&&f.rates.every(r=>r.length===3));
+ const stored=d=>{const frame=savedDerived(d);return !!frame&&light.means.some(m=>m.id===frame.id&&m.rosterId===rid);};
+ // An observation and its mean are one durable unit. Never recalculate a saved
+ // identity merely to repair a missing mean: appendDailyLight must still reject
+ // a genuinely different payload with that identity.
+ for(const division of composites){const frame=savedDerived(division);if(frame&&!stored(division))throw Error(`Incomplete saved derived observation: ${division}`);}
  const repairMembers=new Set(composites.filter(d=>!stored(d)).flatMap(divisionMembers));
  const incompatible=[...repairMembers].some(d=>{const c=originals.get(d);return c&&now()-Date.parse(c.fetchedAt)>OBSERVATION_TOLERANCE_MS;});
  const repairKey=`daily-wide-repair:${base.region}:${reportDay}`;
@@ -63,6 +68,26 @@ export async function collectAllDailyV3({service,heroes,previous,filters=DEFAULT
  }
  let current;
  for(const division of DAILY_ALL_DIVISIONS.filter(d=>d.endsWith('_plus'))){
+  const saved=savedDerived(division);
+  if(saved){
+   const savedMean=light.means.find(m=>m.id===saved.id&&m.rosterId===rid);
+   const sourceComponents=saved.components.map(component=>{
+    const source=light.frames.find(f=>f.id===statisticsQuery({...base,division:component.division})+'|'+component.collectedAt&&f.rosterId===rid);
+    if(!source||source.provenance?.kind!=='original'||component.cacheAgeSeconds!==source.components[0]?.cacheAgeSeconds||Object.entries(component.collection??{}).some(([key,value])=>JSON.stringify(source.components[0]?.collection?.[key])!==JSON.stringify(value)))throw Error(`Stored derived observation conflicts with saved originals: ${division}`);
+    return {...expandDailyLight(source),components:undefined,providerAgeSeconds:component.cacheAgeSeconds};
+   });
+   const sourceTimes=sourceComponents.map(c=>Date.parse(c.fetchedAt));
+   if(saved.observationStart!==new Date(Math.min(...sourceTimes)).toISOString()||saved.collectedAt!==new Date(Math.max(...sourceTimes)).toISOString()||sourceComponents.some(c=>c.patch!==saved.patch||c.statisticsWindow!==saved.statisticsWindow))throw Error(`Stored derived observation conflicts with saved originals: ${division}`);
+   const expected={filters:saved.filters,provenance:saved.provenance,components:sourceComponents,records:combineDivisionStatistics(saved.filters,sourceComponents),fetchedAt:saved.collectedAt,observationStart:saved.observationStart,source:saved.source,patch:saved.patch,patchVerification:saved.patchVerification,statisticsWindow:saved.statisticsWindow};
+   const orderedHeroes=saved.heroes.map(key=>heroes.find(h=>h.key===key));
+   const checked=appendDailyLight(emptyDailyLight(),expected,orderedHeroes,{now:Math.max(now(),Date.parse(saved.collectedAt))});
+   const checkFrame=checked.frames[0],checkMean=checked.means[0];
+   if(JSON.stringify(saved.rates)!==JSON.stringify(checkFrame.rates)||JSON.stringify(saved.quality)!==JSON.stringify(checkFrame.quality)||JSON.stringify(savedMean.roles)!==JSON.stringify(checkMean.roles))throw Error(`Stored derived observation conflicts with saved originals: ${division}`);
+   const key=statisticsQuery(saved.filters),old=cohorts.get(key);
+   if(!ready(old)){cohorts.set(key,buildRankFrame({heroes,current:expected,previous:old}));updated++;await saveArchive({schemaVersion:1,generatedAt:new Date(now()).toISOString(),cohorts:[...cohorts.values()],daily:light});}
+   if(division===filters.division)current=expected;
+   continue;
+  }
   const members=divisionMembers(division),components=members.map(d=>originals.get(d));
   if(components.some(c=>!c)){failures.push({division,error:'Missing original members'});continue;}
   const times=components.map(c=>Date.parse(c.fetchedAt));
@@ -73,6 +98,7 @@ export async function collectAllDailyV3({service,heroes,previous,filters=DEFAULT
  const archive=validateRankArchive({schemaVersion:1,generatedAt:updated||observations?new Date(now()).toISOString():previous.generatedAt,cohorts:[...cohorts.values()],daily:light});
  const missing=DAILY_ALL_DIVISIONS.filter(d=>!stored(d));
  const priorState=attempts.findLast(a=>a.kind==='daily-wide-state'&&a.region===base.region);
- attempts.push({kind:'daily-wide-state',region:base.region,at:new Date(now()).toISOString(),targetPatch:'daily-wide-state:'+reportDay,reportDay,status:missing.length?'partial':'complete',missing,requests,lastCompleteAt:missing.length?priorState?.lastCompleteAt??null:priorState?.reportDay===reportDay&&priorState.status==='complete'?priorState.lastCompleteAt:new Date(now()).toISOString()});await saveAttempts(attempts);
- return {archive,complete:missing.length===0,missing,updated,observations,requests,current,failures,failedAll:originals.size===0,reason:missing.length?'partial':updated||observations?'collected':'daily-already-preserved'};
+ const complete=missing.length===0&&failures.length===0;
+ attempts.push({kind:'daily-wide-state',region:base.region,at:new Date(now()).toISOString(),targetPatch:'daily-wide-state:'+reportDay,reportDay,status:complete?'complete':'partial',missing,requests,lastCompleteAt:complete?priorState?.reportDay===reportDay&&priorState.status==='complete'?priorState.lastCompleteAt:new Date(now()).toISOString():priorState?.lastCompleteAt??null});await saveAttempts(attempts);
+ return {archive,complete,missing,updated,observations,requests,current,failures,failedAll:originals.size===0,reason:!complete?'partial':updated||observations?'collected':'daily-already-preserved'};
 }

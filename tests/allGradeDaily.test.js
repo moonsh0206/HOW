@@ -4,6 +4,7 @@ import {collectAllDailyV3,DAILY_ALL_DIVISIONS,DAILY_ORIGINAL_DIVISIONS} from '..
 import {createStatisticsService} from '../src/services/statisticsService.js';
 import {DEFAULT_FILTERS,divisionMembers} from '../src/models/statisticsModel.js';
 import {dashboardAxis} from '../src/models/dashboardAxisModel.js';
+import {appendDailyLight,expandDailyLight} from '../src/models/dailyLightModel.js';
 const at=Date.parse('2026-12-16T01:00:00Z'),heroes=['tank','damage','support'].flatMap(role=>Array.from({length:5},(_,i)=>({key:role+'-'+i,role,name:role+i}))),empty=()=>({schemaVersion:1,generatedAt:null,cohorts:[]});
 function provider({clock=()=>at,fail=null,missing=false}={}){let calls=[];const service=createStatisticsService({now:clock,fetcher:async url=>{const division=new URL(url).searchParams.get('competitive_division')??'all';calls.push(division);if(division===fail)return new Response('',{status:500});return Response.json(heroes.map((h,i)=>({hero:h.key,winrate:missing===true&&i===6||missing===h.role?null:50+DAILY_ORIGINAL_DIVISIONS.indexOf(division)*.1,pickrate:10,banrate:1})));}});return {service,calls};}
 test('a wholly missing role never causes successful reporting-day ranks or deltas to be rewritten on cache reuse',async()=>{
@@ -13,7 +14,49 @@ test('a wholly missing role never causes successful reporting-day ranks or delta
 test('nine originals create all sixteen rank/rate/mean conditions; composites never call provider and reruns call nothing',async()=>{
  const p=provider(),result=await collectAllDailyV3({service:p.service,heroes,previous:empty(),now:()=>at});assert.equal(p.calls.length,9);assert.equal(result.requests,9);assert.equal(result.failures.length,0);assert.equal(result.archive.cohorts.length,16);assert.equal(result.archive.daily.frames.length,16);assert.equal(result.archive.daily.means.length,16);
  for(const division of DAILY_ALL_DIVISIONS){const mean=result.archive.daily.means.find(m=>m.filters.division===division);const expected=division.endsWith('_plus')?divisionMembers(division).reduce((sum,d)=>sum+50+DAILY_ORIGINAL_DIVISIONS.indexOf(d)*.1,0)/divisionMembers(division).length:50+DAILY_ORIGINAL_DIVISIONS.indexOf(division)*.1;assert(Math.abs(mean.roles.tank.value-expected)<1e-9);}
- const again=await collectAllDailyV3({service:{getStatistics(){throw Error('Must reuse persisted originals');}},heroes,previous:result.archive,now:()=>at+1000});assert.equal(again.requests,0);assert.equal(again.observations,0);assert.deepEqual(again.archive,result.archive);
+ let saves=0;const again=await collectAllDailyV3({service:{getStatistics(){throw Error('Must reuse persisted originals');}},heroes,previous:result.archive,now:()=>at+1000,saveArchive:async()=>saves++});assert.equal(again.requests,0);assert.equal(again.observations,0);assert.equal(again.updated,0);assert.equal(again.complete,true);assert.deepEqual(again.failures,[]);assert.equal(saves,0);assert.deepEqual(again.archive,result.archive);
+});
+test('same-day rerun reuses the first seven derived identities despite later source comparison metadata',async()=>{
+ const first=await collectAllDailyV3({service:provider().service,heroes,previous:empty(),now:()=>at});
+ const nextAt=at+86400000,p=provider({clock:()=>nextAt});
+ const service={async getStatistics(filters){return {...await p.service.getStatistics(filters),providerAgeSeconds:filters.division==='diamond'?2238:null};}};
+ const second=await collectAllDailyV3({service,heroes,previous:first.archive,now:()=>nextAt});
+ assert.equal(second.complete,true);assert.equal(second.archive.daily.frames.filter(f=>f.date==='2026-12-17').length,16);
+ const bronze=second.archive.daily.frames.find(f=>f.date==='2026-12-17'&&f.filters.division==='bronze');
+ const bronzePlus=second.archive.daily.frames.find(f=>f.date==='2026-12-17'&&f.filters.division==='bronze_plus');
+ assert.equal(typeof bronze.components[0].collection.sameRecordsAsPrevious,'boolean');
+ assert.equal(bronzePlus.components[0].collection.sameRecordsAsPrevious,undefined);
+ let saves=0;const rerun=await collectAllDailyV3({service:null,heroes,previous:second.archive,now:()=>nextAt+1000,saveArchive:async()=>saves++});
+ assert.equal(rerun.complete,true);assert.deepEqual(rerun.failures,[]);assert.equal(rerun.requests,0);assert.equal(rerun.updated,0);assert.equal(rerun.observations,0);assert.equal(saves,0);assert.deepEqual(rerun.archive,second.archive);
+});
+test('missing derived observation or rank cohort is restored only from durable originals without replacing saved identities',async()=>{
+ const first=await collectAllDailyV3({service:provider().service,heroes,previous:empty(),now:()=>at});
+ const deleted='bronze_plus',saved=first.archive.daily.frames.find(f=>f.filters.division===deleted);
+ const partial={...first.archive,cohorts:first.archive.cohorts.filter(c=>c.filters.division!==deleted),daily:{...first.archive.daily,frames:first.archive.daily.frames.filter(f=>f.id!==saved.id),means:first.archive.daily.means.filter(m=>m.id!==saved.id)}};
+ let saves=0;const restored=await collectAllDailyV3({service:null,heroes,previous:partial,now:()=>at+1000,saveArchive:async()=>saves++});
+ assert.equal(restored.complete,true);assert.deepEqual(restored.failures,[]);assert.equal(restored.requests,0);assert.equal(restored.observations,1);assert.equal(restored.updated,1);assert.equal(saves,1);assert.equal(restored.archive.daily.frames.length,16);assert.equal(restored.archive.daily.means.length,16);
+ for(const frame of partial.daily.frames)assert.deepEqual(restored.archive.daily.frames.find(f=>f.id===frame.id),frame);
+ const cohortOnly={...first.archive,cohorts:first.archive.cohorts.filter(c=>c.filters.division!==deleted)};
+ saves=0;const rankRestored=await collectAllDailyV3({service:null,heroes,previous:cohortOnly,now:()=>at+1000,saveArchive:async()=>saves++});
+ assert.equal(rankRestored.complete,true);assert.deepEqual(rankRestored.failures,[]);assert.equal(rankRestored.requests,0);assert.equal(rankRestored.observations,0);assert.equal(rankRestored.updated,1);assert.equal(saves,1);assert.deepEqual(rankRestored.archive.daily,first.archive.daily);assert.equal(rankRestored.archive.cohorts.length,16);
+});
+test('a genuinely different stored payload with the same identity remains blocked',async()=>{
+ const first=await collectAllDailyV3({service:provider().service,heroes,previous:empty(),now:()=>at});
+ const saved=first.archive.daily.frames.find(f=>f.filters.division==='bronze_plus');
+ const changed={...saved,rates:saved.rates.map((rate,i)=>i===0?[rate[0]+.01,...rate.slice(1)]:rate)};
+ const conflicted={...first.archive,daily:{...first.archive.daily,frames:first.archive.daily.frames.map(f=>f.id===saved.id?changed:f)}};
+ let saves=0;await assert.rejects(collectAllDailyV3({service:null,heroes,previous:conflicted,now:()=>at+1000,saveArchive:async()=>saves++}),/Stored derived observation conflicts with saved originals/);assert.equal(saves,0);
+ const original=first.archive.daily.frames.find(f=>f.filters.division==='bronze');
+ const modified={...expandDailyLight(original),components:undefined,records:expandDailyLight(original).records.map((r,i)=>i===0?{...r,winRate:r.winRate+.01}:r)};
+ assert.throws(()=>appendDailyLight(first.archive.daily,modified,heroes,{now:at+1000}),/Daily observation identity conflict/);
+});
+test('next reporting day stores new observations and retains the preceding day as the rank comparison baseline',async()=>{
+ const dec28=Date.parse('2026-12-28T01:00:00Z'),dec29=dec28+86400000;
+ const first=await collectAllDailyV3({service:provider({clock:()=>dec28}).service,heroes,previous:empty(),now:()=>dec28});
+ const second=await collectAllDailyV3({service:provider({clock:()=>dec29}).service,heroes,previous:first.archive,now:()=>dec29});
+ assert.equal(second.complete,true);assert.deepEqual(second.failures,[]);assert.equal(second.requests,9);assert.equal(second.archive.daily.frames.filter(f=>f.date==='2026-12-29').length,16);
+ assert(second.archive.cohorts.every(c=>c.date==='2026-12-29'&&c.comparison?.date==='2026-12-28'));
+ assert(second.archive.cohorts.every(c=>['tank','damage','support'].every(role=>c.comparison.deltas[role]!==null)));
 });
 test('all supported regions persist independent sixteen-grade histories and retry only a missing region',async()=>{
  const regions=['asia','europe','americas'],calls=[];
