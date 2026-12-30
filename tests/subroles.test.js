@@ -20,6 +20,7 @@ test('subroles: full 54 hero roster, valid parents, required changed/new heroes 
   for(const [key,role,subrole] of [['genji','damage','flanker'],['shion','damage','flanker'],['sombra','support','tactician'],['dmon','tank','stalwart'],['doctrine','support','survivor']])assert.equal(getHeroSubrole(key,role).subroleKey,subrole);
   assert.equal(data.effects.flanker.effectValue.bonusHealing,50);
   assert.equal(data.effects.initiator.effectValue.healing,40);
+  for(const [key,effect] of Object.entries(data.effects)) { assert.equal(effect.mark.url,`/assets/subroles/${key}.svg`);assert.equal(effect.mark.permission,'user-provided');assert.equal(effect.mark.displayAllowed,true);assert(fs.existsSync(new URL(`../public${effect.mark.url}`,import.meta.url))); }
   assert.match(getHeroSubrole('doomfist','tank').descriptionKo,/로켓 펀치.*40/);
   assert(data.effects.flanker.descriptionKo.includes('50'));assert(!/75|2배/.test(data.effects.flanker.descriptionKo));
   const evidence=JSON.parse(fs.readFileSync(new URL('../docs/research/subroles/official-review.json',import.meta.url)));
@@ -44,8 +45,10 @@ test('subroles DOM: role badges and separate passive; hero transitions clear old
     assert.equal(document.querySelector('.subrole-tag').textContent,'측면 공격가');
     assert(document.querySelector('#detail-passives').textContent.includes('50'));
     assert.equal(document.querySelectorAll('#detail-passives .ability-card').length,1);
+    assert.equal(document.querySelector('#detail-passives .subrole-mark')?.getAttribute('src'),'/assets/subroles/flanker.svg');
     render('sombra','support','tactician');
     assert.equal(document.querySelector('.subrole-tag').textContent,'전술가');
+    assert.equal(document.querySelector('#detail-passives .subrole-mark')?.getAttribute('src'),'/assets/subroles/tactician.svg');
     assert(!document.querySelector('#detail-passives').textContent.includes('50'));
     assert.equal(document.querySelector('.detail-role-badges .role-tag').textContent,'지원');
     render('unknown','damage',null);assert.equal(document.querySelector('.subrole-tag'),null);

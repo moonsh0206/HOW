@@ -7,8 +7,9 @@ export function validateSubroles(input = data) {
   for (const [key, effect] of Object.entries(input.effects)) {
     if (effect.subroleKey !== key || !roles.has(effect.parentRole) || !effect.subroleNameKo || !effect.descriptionKo || !source(effect.sourceUrl) || !/^\d{4}-\d{2}-\d{2}$/.test(effect.reviewedAt)) throw new Error('하위 역할 효과 검증 실패');
     if (effect.mark) {
-      const mark=effect.mark, url=new URL(mark.url);
-      if (url.protocol!=='https:' || url.hostname!=='blz-contentstack-images.akamaized.net' || url.pathname.split('/').at(-1).toLowerCase()!==`${key}.svg` || !source(mark.sourceUrl) || mark.displayAllowed && mark.permission!=='approved') throw new Error('하위 역할 마크 검증 실패');
+      const mark=effect.mark;
+      const localUrl=`/assets/subroles/${key}.svg`;
+      if (mark.url!==localUrl || !source(mark.sourceUrl) || mark.permission!=='user-provided' || mark.displayAllowed!==true) throw new Error('하위 역할 마크 검증 실패');
     }
   }
   for (const [key, hero] of Object.entries(input.heroes)) {

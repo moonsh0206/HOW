@@ -225,7 +225,7 @@ export function createHeroDetailView() {
       if(detail.officialSource){const info=node('p',t("patch.source.176d7ebf2e"),'hero-patch-status');const link=node('a',t("patch.source.cdebd4bc84"));link.href=detail.officialSource;link.target='_blank';link.rel='noopener noreferrer';info.append(document.createTextNode(" "),link);information.append(info);}
       const passive = section('detail-passives', t("지속 능력"), detail.subrole ? [{name:translateLabel(detail.subrole.subroleNameKo),description:translateLabel(detail.subrole.descriptionKo)}] : []);
       const mark = detail.subrole?.mark;
-      if (mark?.displayAllowed === true && mark.permission === 'approved' && mark.url?.startsWith('https://')) {
+      if (mark?.displayAllowed === true && mark.permission === 'user-provided' && mark.url === `/assets/subroles/${detail.subrole.subroleKey}.svg`) {
         const icon=image(mark.url,'subrole-mark'); icon.alt='';
         const heading=passive.querySelector('.ability-heading');heading.prepend(icon);
         icon.addEventListener('error',()=>icon.remove(),{once:true});
