@@ -10,6 +10,9 @@ export async function deriveRoleMeans({directory='public/data/snapshots',rosterF
  if(manifest.schemaVersion!==1||!Array.isArray(manifest.snapshots))throw Error('Invalid snapshot index');
  const rosterData=JSON.parse(await readFile(rosterFile,'utf8')),heroes=Object.entries(rosterData.heroes).map(([key,h])=>({key,role:h.parentRole}));
  if(!heroes.length||heroes.some(h=>!/^[a-z0-9-]+$/.test(h.key)||!['tank','damage','support'].includes(h.role)))throw Error('Invalid source role roster');
+ let previous;try{previous=await readFile(output,'utf8');}catch(error){if(error.code!=='ENOENT')throw error;}
+ const old=previous===undefined?null:normalizeRoleMeanArchive(JSON.parse(previous));
+ const oldRows=new Map((old?.observations??[]).map(row=>[statisticsQuery(row.filters)+':'+row.collectedAt,row]));
  const files=new Map();for(const entry of manifest.snapshots){if(!/^\d{4}-\d{2}-\d{2}T[\dZ.-]+\.json$/.test(entry.file))throw Error('Unsafe snapshot reference');if(!files.has(entry.file)){const bytes=await readFile(path.join(directory,entry.file));files.set(entry.file,{sha256:createHash('sha256').update(bytes).digest('hex'),frames:expandSnapshotFile(JSON.parse(bytes.toString('utf8')),{includeDerived:true})});}}
  const indexed=frame=>manifest.snapshots.some(e=>e.collectedAt===frame.collectedAt&&statisticsQuery(e.filters)===statisticsQuery(frame.filters)&&(e.patch===undefined||e.patch===frame.patch));
  for(const entry of manifest.snapshots)if(!files.get(entry.file).frames.some(frame=>!frame.composite&&frame.collectedAt===entry.collectedAt&&statisticsQuery(frame.filters)===statisticsQuery(entry.filters)&&(entry.patch===undefined||entry.patch===frame.patch)))throw Error('Snapshot index/original mismatch');
@@ -20,13 +23,17 @@ export async function deriveRoleMeans({directory='public/data/snapshots',rosterF
   const components=frame.composite?frame.components:[{division:frame.filters.division,collectedAt:frame.collectedAt}];
   const sources=components.map(c=>{const original=files.get(file).frames.find(f=>!f.composite&&f.filters.division===c.division&&f.collectedAt===c.collectedAt);if(!original||!indexed(original))throw Error('Composite original is not indexed');return {file,sha256,division:c.division,collectedAt:c.collectedAt};});
   const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(frame.collectedAt));
-  const roles=meanRoleRecords(frame.records,heroes),coverage={validCount:Object.values(roles).reduce((n,r)=>n+r.count,0),targetCount:Object.values(roles).reduce((n,r)=>n+r.targetCount,0)};
-  observations.push({date,collectedAt:frame.collectedAt,observationStart:frame.observationStart??frame.collectedAt,filters:frame.filters,source:frame.source,provenance:frame.provenance,patch:frame.patch??null,patchVerification:frame.patchVerification??null,statisticsWindow:frame.statisticsWindow??'unverified-patch-window',sources,roles,coverage,observationRoster:roleRoster(heroes)});
+  const prior=oldRows.get(key);
+  // Recompute retained source files with the roster observed at collection time.
+  // A later hero addition must not make a complete historical role incomplete.
+  const sameSources=prior?.sources?.length===sources.length&&sources.every(source=>prior.sources.some(item=>item.file===source.file&&item.sha256===source.sha256&&item.division===source.division&&item.collectedAt===source.collectedAt));
+  const observedRoster=sameSources?(prior.observationRoster??old.roster):roleRoster(heroes);
+  const observedHeroes=Object.entries(observedRoster).flatMap(([role,keys])=>keys.map(key=>({key,role})));
+  const roles=meanRoleRecords(frame.records,observedHeroes),coverage={validCount:Object.values(roles).reduce((n,r)=>n+r.count,0),targetCount:Object.values(roles).reduce((n,r)=>n+r.targetCount,0)};
+  observations.push({date,collectedAt:frame.collectedAt,observationStart:frame.observationStart??frame.collectedAt,filters:frame.filters,source:frame.source,provenance:frame.provenance,patch:frame.patch??null,patchVerification:frame.patchVerification??null,statisticsWindow:frame.statisticsWindow??'unverified-patch-window',sources,roles,coverage,observationRoster:observedRoster});
  }
- let previous;try{previous=await readFile(output,'utf8');}catch(error){if(error.code!=='ENOENT')throw error;}
  // Compact historical means survive rolling source-file retention. Never silently
  // replace an invalid archive or merge a different roster/calculation version.
- const old=previous===undefined?null:normalizeRoleMeanArchive(JSON.parse(previous));
  const currentRoster=roleRoster(heroes);
  // Preserve the roster used when older means were measured. A new hero must not
  // retroactively change historical target counts or invalidate the archive.

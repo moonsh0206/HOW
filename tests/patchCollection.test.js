@@ -21,12 +21,12 @@ test('patch timing: publication is not application; 24h and KST next day both re
  assert.deepEqual(patchMilestones(patch).map(row=>row.day),[1,3,7,14,21,28]);
  assert.deepEqual(patchMilestones({...patch,effectiveAt:null}),[]);
 });
-test('patch collector: skip unknown timing without API, save unverified 54 diamond rows, daily retry and atomic index',async t=>{
+test('patch collector: skip unknown timing without API, save current roster diamond rows, daily retry and atomic index',async t=>{
  const root=await temp(t);let calls=0;const fetcher=async()=>{calls++;return{ok:true,headers:new Headers(),json:async()=>raw};};
  assert.equal((await collectPatch({patch:{...patch,effectiveAt:null},root,fetcher})).collect,false);assert.equal(calls,0);
  const result=await collectPatch({heroKeys:Object.keys(roles.heroes),patch,root,fetcher,now:()=>due});assert.equal(result.verified,false);
  const index=JSON.parse(await readFile(join(root,'index.json'),'utf8')),snapshot=JSON.parse(await readFile(join(root,result.file),'utf8'));
- assert.equal(snapshot.filters.division,'diamond');assert.equal(snapshot.patch,null);assert.equal(snapshot.patchVerification.status,'unverified');assert.equal(snapshot.records.length,54);assert.equal(index.snapshots.length,1);
+ assert.equal(snapshot.filters.division,'diamond');assert.equal(snapshot.patch,null);assert.equal(snapshot.patchVerification.status,'unverified');assert.equal(snapshot.records.length,raw.length);assert.equal(index.snapshots.length,1);
  assert.equal((await collectPatch({heroKeys:Object.keys(roles.heroes),patch,root,fetcher,now:()=>due+1000})).reason,'daily-retry-limit');assert.equal(calls,1);
  const before=await readFile(join(root,'index.json'),'utf8');await assert.rejects(collectPatch({heroKeys:Object.keys(roles.heroes),patch,root,now:()=>due+86400000,fetcher:async()=>({ok:false,status:503})}));assert.equal(await readFile(join(root,'index.json'),'utf8'),before);
 });
