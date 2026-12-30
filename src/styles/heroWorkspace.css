@@ -209,6 +209,8 @@
  #heroes .hero-cards .hero-meta-trend{display:block;margin-top:7px;padding-top:5px;border-top:1px solid #334457;text-align:left}
  #heroes .hero-cards .hero-meta-trend:has(.meta-trend-details){display:flex;align-items:center;justify-content:space-between;gap:6px}
  #heroes .hero-cards .hero-meta-trend:has(.meta-trend-details)::before{content:'메타 추이';flex:0 0 auto;font-size:10px;color:#a9bed8}
+ html:lang(en) #heroes .hero-cards .hero-meta-trend:has(.meta-trend-details)::before{content:'Meta trend'}
+ html:lang(ja) #heroes .hero-cards .hero-meta-trend:has(.meta-trend-details)::before{content:'メタ推移'}
  #heroes .hero-cards .meta-trend-details{width:min(100%,195px);margin:0}
  #heroes .hero-cards .meta-trend-details>summary{min-height:44px}
  #heroes .hero-cards .meta-trend-history{max-width:min(180px,calc(100vw - 36px))}
