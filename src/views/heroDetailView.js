@@ -24,6 +24,11 @@ import { METRICS, metricValue, metricClass } from './statisticsUI.js';
 import {statisticsNeedsReview} from '../models/statisticsQuality.js';
 import { filterLabel,isCompositeDivision,divisionName } from '../models/statisticsModel.js';
 
+export function subroleMarkAssetUrl(mark, subroleKey, base = import.meta.env?.BASE_URL ?? '/') {
+  if (mark?.displayAllowed !== true || mark.permission !== 'user-provided' || mark.url !== `/assets/subroles/${subroleKey}.svg`) return null;
+  return `${base}${mark.url.slice(1)}`;
+}
+
 function itemCard(item, compact = false) {
   const card = node('article', undefined, 'ability-card'); const header = node('div', undefined, 'ability-heading');
   if (item.icon) header.append(image(item.icon));
@@ -234,8 +239,9 @@ export function createHeroDetailView() {
       if(detail.officialSource){const info=node('p',t("patch.source.176d7ebf2e"),'hero-patch-status');const link=node('a',t("patch.source.cdebd4bc84"));link.href=detail.officialSource;link.target='_blank';link.rel='noopener noreferrer';info.append(document.createTextNode(" "),link);information.append(info);}
       const passive = section('detail-passives', t("지속 능력"), detail.subrole ? [{name:translateLabel(detail.subrole.subroleNameKo),description:translateLabel(detail.subrole.descriptionKo)}] : []);
       const mark = detail.subrole?.mark;
-      if (mark?.displayAllowed === true && mark.permission === 'user-provided' && mark.url === `/assets/subroles/${detail.subrole.subroleKey}.svg`) {
-        const icon=image(mark.url,'subrole-mark'); icon.alt='';
+      const markUrl = subroleMarkAssetUrl(mark, detail.subrole?.subroleKey);
+      if (markUrl) {
+        const icon=image(markUrl,'subrole-mark'); icon.alt='';
         const heading=passive.querySelector('.ability-heading');heading.prepend(icon);
         icon.addEventListener('error',()=>icon.remove(),{once:true});
       }

@@ -6,7 +6,7 @@ import data from '../src/data/subroles.json' with { type: 'json' };
 import { COUNTER_HERO_KEYS } from '../src/data/counters/roster.js';
 import { getHeroSubrole, validateSubroles } from '../src/models/subroleModel.js';
 import { normalizeHeroDetail } from '../src/models/heroDetailModel.js';
-import { createHeroDetailView } from '../src/views/heroDetailView.js';
+import { createHeroDetailView, subroleMarkAssetUrl } from '../src/views/heroDetailView.js';
 import { createHeroModel } from '../src/models/heroModel.js';
 
 test('subroles: full 55 hero roster, valid parents, required changed/new heroes and current +50',()=>{
@@ -33,6 +33,13 @@ test('subroles: invalid parent, missing evidence, missing hero and API mismatch 
   assert.equal(getHeroSubrole('genji','damage','unknown'),null);
   const invalid=structuredClone(data);invalid.heroes.genji.parentRole='support';assert.throws(()=>validateSubroles(invalid));
   const unsafe=structuredClone(data);unsafe.effects.flanker.sourceUrl='javascript:bad';assert.throws(()=>validateSubroles(unsafe));
+});
+
+test('subrole icons use the deployed Pages base path without changing the supplied SVG',()=>{
+  const mark=data.effects.flanker.mark;
+  assert.equal(subroleMarkAssetUrl(mark,'flanker','/HOW/'),'/HOW/assets/subroles/flanker.svg');
+  assert.equal(subroleMarkAssetUrl(mark,'flanker','/'),'/assets/subroles/flanker.svg');
+  assert.equal(subroleMarkAssetUrl(mark,'tactician','/HOW/'),null);
 });
 
 test('subroles DOM: role badges and separate passive; hero transitions clear old content',()=>{
