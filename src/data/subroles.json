@@ -10,11 +10,11 @@
       "reviewedAt": "2026-11-03",
       "applicablePatch": null,
       "mark": {
-        "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt906428e0112461d2/69cc4288fe4fec0008a19052/Tactician.svg",
+        "url": "/assets/subroles/tactician.svg",
         "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/ana/",
-        "permission": "unverified",
-        "displayAllowed": false,
-        "reviewedAt": "2026-11-03"
+        "permission": "user-provided",
+        "displayAllowed": true,
+        "reviewedAt": "2026-12-30"
       }
     },
     "flanker": {
@@ -29,11 +29,11 @@
       "reviewedAt": "2026-11-03",
       "applicablePatch": null,
       "mark": {
-        "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt50cfb5504e16e801/69cc428880f5db0008566475/Flanker.svg",
+        "url": "/assets/subroles/flanker.svg",
         "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/anran/",
-        "permission": "unverified",
-        "displayAllowed": false,
-        "reviewedAt": "2026-11-03"
+        "permission": "user-provided",
+        "displayAllowed": true,
+        "reviewedAt": "2026-12-30"
       }
     },
     "sharpshooter": {
@@ -46,11 +46,11 @@
       "reviewedAt": "2026-11-03",
       "applicablePatch": null,
       "mark": {
-        "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt8caf99d96f16cb91/69cc42885d96c80008fac69c/Sharpshooter.svg",
+        "url": "/assets/subroles/sharpshooter.svg",
         "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/ashe/",
-        "permission": "unverified",
-        "displayAllowed": false,
-        "reviewedAt": "2026-11-03"
+        "permission": "user-provided",
+        "displayAllowed": true,
+        "reviewedAt": "2026-12-30"
       }
     },
     "specialist": {
@@ -63,11 +63,11 @@
       "reviewedAt": "2026-11-03",
       "applicablePatch": null,
       "mark": {
-        "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt289e9f8acb0b9479/69cc4288f66e9400087af437/Specialist.svg",
+        "url": "/assets/subroles/specialist.svg",
         "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/bastion/",
-        "permission": "unverified",
-        "displayAllowed": false,
-        "reviewedAt": "2026-11-03"
+        "permission": "user-provided",
+        "displayAllowed": true,
+        "reviewedAt": "2026-12-30"
       }
     },
     "survivor": {
@@ -80,11 +80,11 @@
       "reviewedAt": "2026-11-03",
       "applicablePatch": null,
       "mark": {
-        "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt041c4d83ae3287a0/69cc428843e962000864141a/Survivor.svg",
+        "url": "/assets/subroles/survivor.svg",
         "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/brigitte/",
-        "permission": "unverified",
-        "displayAllowed": false,
-        "reviewedAt": "2026-11-03"
+        "permission": "user-provided",
+        "displayAllowed": true,
+        "reviewedAt": "2026-12-30"
       }
     },
     "stalwart": {
@@ -97,11 +97,11 @@
       "reviewedAt": "2026-11-03",
       "applicablePatch": null,
       "mark": {
-        "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blta4c3e206ad8a74d4/69cc4288654060000881e549/Stalwart.svg",
+        "url": "/assets/subroles/stalwart.svg",
         "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/dmon/",
-        "permission": "unverified",
-        "displayAllowed": false,
-        "reviewedAt": "2026-11-03"
+        "permission": "user-provided",
+        "displayAllowed": true,
+        "reviewedAt": "2026-12-30"
       }
     },
     "initiator": {
@@ -116,11 +116,11 @@
       "reviewedAt": "2026-11-03",
       "applicablePatch": null,
       "mark": {
-        "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltbfcedaced54025d8/69cc4288f54857000812e819/Initiator.svg",
+        "url": "/assets/subroles/initiator.svg",
         "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/doomfist/",
-        "permission": "unverified",
-        "displayAllowed": false,
-        "reviewedAt": "2026-11-03"
+        "permission": "user-provided",
+        "displayAllowed": true,
+        "reviewedAt": "2026-12-30"
       }
     },
     "recon": {
@@ -133,11 +133,11 @@
       "reviewedAt": "2026-11-03",
       "applicablePatch": null,
       "mark": {
-        "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt29e4cb7dc666bbe4/69cc4288eb1d69000843727d/Recon.svg",
+        "url": "/assets/subroles/recon.svg",
         "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/echo/",
-        "permission": "unverified",
-        "displayAllowed": false,
-        "reviewedAt": "2026-11-03"
+        "permission": "user-provided",
+        "displayAllowed": true,
+        "reviewedAt": "2026-12-30"
       }
     },
     "medic": {
@@ -150,11 +150,11 @@
       "reviewedAt": "2026-11-03",
       "applicablePatch": null,
       "mark": {
-        "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt73ceffbef4364cb1/69cc4288f9e2070008cdd2ae/Medic.svg",
+        "url": "/assets/subroles/medic.svg",
         "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/kiriko/",
-        "permission": "unverified",
-        "displayAllowed": false,
-        "reviewedAt": "2026-11-03"
+        "permission": "user-provided",
+        "displayAllowed": true,
+        "reviewedAt": "2026-12-30"
       }
     },
     "bruiser": {
@@ -167,11 +167,11 @@
       "reviewedAt": "2026-11-03",
       "applicablePatch": null,
       "mark": {
-        "url": "https://blz-contentstack-images.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt8d23e7e22f53a72b/69cc4288f66e9400087af43b/Bruiser.svg",
+        "url": "/assets/subroles/bruiser.svg",
         "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/mauga/",
-        "permission": "unverified",
-        "displayAllowed": false,
-        "reviewedAt": "2026-11-03"
+        "permission": "user-provided",
+        "displayAllowed": true,
+        "reviewedAt": "2026-12-30"
       }
     }
   },
@@ -500,6 +500,12 @@
       "parentRole": "support",
       "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/zenyatta/",
       "reviewedAt": "2026-11-03"
+    },
+    "hudson": {
+      "subroleKey": "specialist",
+      "parentRole": "damage",
+      "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/hudson/",
+      "reviewedAt": "2026-12-30"
     }
   }
 }

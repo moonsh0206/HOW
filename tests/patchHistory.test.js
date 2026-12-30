@@ -35,15 +35,15 @@ test('retention dry-run: keeps two real representatives, HOT seven-day window an
  assert.equal(retentionPlan(entries,{now,catalog,currentPatch:'p1'}).candidates.length,0);
  assert.equal(retentionPlan(entries,{now,catalog}).candidates.length,0);
 });
-test('patch controls: accessible state and unknown data fallback; marks match all hero keys without unapproved requests',()=>{
+test('patch controls: accessible state and unknown data fallback; user-provided marks match all 55 hero keys',()=>{
  const dom=new JSDOM('<body></body>'),prior=globalThis.document;globalThis.document=dom.window.document;
  try {
   const panel=renderMetricHistory({scope:'compare',metric:'winRate',result:{points:[],segments:[]}});
   assert.equal(panel.querySelectorAll('[data-history-scope],[data-history-days]').length,0);
   assert.equal(panel.querySelector('h2').textContent,'승률 · 패치·관측 이력');assert(panel.textContent.includes('기록 수집 중'));
  }finally{globalThis.document=prior;dom.window.close();}
- validateSubroles();assert.equal(Object.keys(subroles.heroes).length,54);
- for(const row of Object.values(subroles.heroes)){const e=subroles.effects[row.subroleKey];assert.equal(e.mark.displayAllowed,false);assert.equal(e.mark.permission,'unverified');assert(e.mark.url.toLowerCase().endsWith(`/${row.subroleKey}.svg`));}
+ validateSubroles();assert.equal(Object.keys(subroles.heroes).length,55);
+ for(const row of Object.values(subroles.heroes)){const e=subroles.effects[row.subroleKey];assert.equal(e.mark.displayAllowed,true);assert.equal(e.mark.permission,'user-provided');assert.equal(e.mark.url,`/assets/subroles/${row.subroleKey}.svg`);assert(fs.existsSync(new URL(`../public${e.mark.url}`,import.meta.url)));}
  const css=fs.readFileSync(new URL('../src/styles/detail.css',import.meta.url),'utf8');assert(css.includes('prefers-reduced-motion:reduce'));assert(css.includes('box-shadow:inset 0 -2px 0 #f99e1a'));
 });
 test('public patch timeline: one latest real value per patch, unknown excluded and current patch marked ongoing',()=>{
