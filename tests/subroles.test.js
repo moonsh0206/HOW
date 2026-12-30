@@ -9,15 +9,15 @@ import { normalizeHeroDetail } from '../src/models/heroDetailModel.js';
 import { createHeroDetailView } from '../src/views/heroDetailView.js';
 import { createHeroModel } from '../src/models/heroModel.js';
 
-test('subroles: full 54 hero roster, valid parents, required changed/new heroes and current +50',()=>{
-  assert.deepEqual(Object.keys(data.heroes).sort(),[...COUNTER_HERO_KEYS].sort());
+test('subroles: full 55 hero roster, valid parents, required changed/new heroes and current +50',()=>{
+  assert.deepEqual(Object.keys(data.heroes).sort(),[...COUNTER_HERO_KEYS,'hudson'].sort());
   assert.equal(Object.keys(data.effects).length,10);
   validateSubroles();
   for(const [heroKey,row] of Object.entries(data.heroes)) {
     assert.equal(getHeroSubrole(heroKey,row.parentRole).subroleKey,row.subroleKey);
     assert.equal(getHeroSubrole(heroKey,row.parentRole==='tank'?'damage':'tank'),null);
   }
-  for(const [key,role,subrole] of [['genji','damage','flanker'],['shion','damage','flanker'],['sombra','support','tactician'],['dmon','tank','stalwart'],['doctrine','support','survivor']])assert.equal(getHeroSubrole(key,role).subroleKey,subrole);
+  for(const [key,role,subrole] of [['genji','damage','flanker'],['shion','damage','flanker'],['sombra','support','tactician'],['dmon','tank','stalwart'],['doctrine','support','survivor'],['hudson','damage','specialist']])assert.equal(getHeroSubrole(key,role).subroleKey,subrole);
   assert.equal(data.effects.flanker.effectValue.bonusHealing,50);
   assert.equal(data.effects.initiator.effectValue.healing,40);
   for(const [key,effect] of Object.entries(data.effects)) { assert.equal(effect.mark.url,`/assets/subroles/${key}.svg`);assert.equal(effect.mark.permission,'user-provided');assert.equal(effect.mark.displayAllowed,true);assert(fs.existsSync(new URL(`../public${effect.mark.url}`,import.meta.url))); }

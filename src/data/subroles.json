@@ -500,6 +500,12 @@
       "parentRole": "support",
       "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/zenyatta/",
       "reviewedAt": "2026-11-03"
+    },
+    "hudson": {
+      "subroleKey": "specialist",
+      "parentRole": "damage",
+      "sourceUrl": "https://overwatch.blizzard.com/ko-kr/heroes/hudson/",
+      "reviewedAt": "2026-12-30"
     }
   }
 }
