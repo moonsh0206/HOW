@@ -1,0 +1,125 @@
+/* Detail page: compact intelligence header and one continuous statistics workspace. */
+#hero-detail-page .detail-filter-host .statistics-filters{
+  margin:0 0 10px;padding:0;border:0;border-radius:0;background:none;
+}
+#hero-detail-page .detail-hero{
+  min-height:190px;padding:20px 28px;border-color:#304256;border-radius:11px;
+  background:#17283a;
+}
+#hero-detail-page .detail-hero::after{
+  background:linear-gradient(90deg,#0d1928f5 0%,#102037d9 48%,#1020374d 100%),linear-gradient(0deg,#101924a8,transparent 82%);
+}
+#hero-detail-page .detail-identity{gap:16px}
+#hero-detail-page .detail-portrait{width:76px;height:76px;border-radius:10px}
+#hero-detail-page .detail-identity h1{font-size:34px;line-height:1.17;margin:0 0 6px}
+#hero-detail-page .detail-description{max-width:85ch;margin:9px 0 0;font-size:12px;line-height:1.6;color:#b9cadb}
+#hero-detail-page .detail-tabs{
+  gap:26px;margin:12px 0 10px;padding:0;border:0;border-bottom:1px solid #304156;
+  border-radius:0;background:none;
+}
+#hero-detail-page .detail-tabs a{
+  flex:none;min-height:42px;padding:9px 2px 7px;border:0;border-bottom:2px solid transparent;
+  border-radius:0;background:none;color:#aabbd0;font-weight:650;
+}
+#hero-detail-page .detail-tabs a[aria-current]{border-bottom-color:var(--orange);background:none;color:#f2f5fa}
+@media(hover:hover){#hero-detail-page .detail-tabs a:not([aria-current]):hover{background:none;color:#e5eef8}}
+#hero-detail-page .detail-summary{
+  margin:0 0 14px;padding:14px 16px;border:1px solid #2d4055;
+  border-radius:9px;background:#172331;box-shadow:none;
+}
+#hero-detail-page .detail-overview-grid{gap:10px 16px}
+#hero-detail-page .detail-overview-grid>.detail-metrics{gap:9px;margin:0;padding:0 0 11px;border-bottom-color:#2e4053}
+#hero-detail-page .detail-metric-button{
+  min-height:66px;padding:9px 12px;gap:4px;border:1px solid #314255;
+  border-radius:7px;background:#111d2a;
+}
+#hero-detail-page .detail-metric-button[aria-pressed=true]{
+  border-color:#ad7835;background:#1b2228;box-shadow:inset 0 -2px 0 #d58e29;
+}
+#hero-detail-page .detail-metric-button .metric-label{font-size:11px;color:#9eb2c8}
+#hero-detail-page .detail-metric-button :is(.metric-value,.metric-review){font-size:19px;font-variant-numeric:tabular-nums}
+#hero-detail-page .detail-overview-grid>.detail-summary-main>.pick-history{margin:0;padding:0;border:0;background:none}
+#hero-detail-page .detail-overview-grid>.detail-relations{padding-top:2px}
+#hero-detail-page .detail-overview-grid>.hero-patch-panel{padding-top:4px}
+@media(max-width:700px){
+  #hero-detail-page .detail-hero{min-height:150px;padding:16px 18px}
+  #hero-detail-page .detail-identity h1{font-size:29px}
+  #hero-detail-page .detail-summary{padding:12px}
+  #hero-detail-page .detail-overview-grid>.detail-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #hero-detail-page .detail-overview-grid>.detail-relations{padding-top:8px}
+}
+@media(max-width:600px){
+  #hero-detail-page .detail-hero{min-height:0;padding:14px}
+  #hero-detail-page .detail-portrait{width:54px;height:54px}
+  #hero-detail-page .detail-identity h1{font-size:25px}
+  #hero-detail-page .detail-description{font-size:12px}
+  #hero-detail-page .detail-tabs{gap:14px;margin:8px 0}
+  #hero-detail-page .detail-tabs a{min-height:44px;padding-inline:2px;font-size:12px}
+  #hero-detail-page .detail-summary{padding:10px}
+  #hero-detail-page .detail-metric-button{min-height:54px;padding:7px 8px}
+  #hero-detail-page .detail-metric-button :is(.metric-value,.metric-review){font-size:17px}
+}
+
+/* Abilities read as a two-column field guide; passives are one quiet accent strip. */
+#hero-detail-page #detail-abilities{margin:14px 0 0}
+#hero-detail-page #detail-abilities>h2{margin:0 0 12px;font-size:19px;line-height:1.4}
+#hero-detail-page #detail-abilities>.ability-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+#hero-detail-page #detail-abilities .ability-column{display:flex;flex-direction:column;min-width:0}
+#hero-detail-page #detail-abilities .ability-column>.ability-card{
+  min-width:0;margin:0;padding:12px 0 14px;border:0;border-bottom:1px solid #33465a;
+  border-radius:0;background:none;box-shadow:none;align-self:stretch;
+}
+#hero-detail-page #detail-abilities .ability-column>.ability-card:hover{background:none;border-bottom-color:#536d87}
+#hero-detail-page #detail-abilities>.ability-grid .ability-heading{display:flex;align-items:center;gap:14px;flex-wrap:nowrap}
+#hero-detail-page #detail-abilities>.ability-grid .ability-heading img{
+  width:54px;height:54px;padding:9px;object-fit:contain;flex:0 0 54px;
+  border:0;border-radius:10px;background:#24394e;
+}
+#hero-detail-page #detail-abilities>.ability-grid .ability-heading h3{font-size:16px;line-height:1.35}
+#hero-detail-page #detail-abilities>.ability-grid .compact-text{margin:8px 0 0}
+#hero-detail-page #detail-abilities>.ability-grid .ability-description{margin:0;color:#b8c8d9;font-size:13px;line-height:1.65}
+#hero-detail-page #detail-abilities .ability-video summary{
+  display:inline-flex;align-items:center;min-height:36px;padding:5px 0;
+  color:#85c8f5;font-size:12px;
+}
+#hero-detail-page #detail-abilities>#detail-passives{
+  margin:16px 0 0;padding:12px 16px;border:0;border-left:2px solid var(--orange);
+  border-radius:0 7px 7px 0;background:#1e3042;
+}
+#hero-detail-page #detail-abilities>#detail-passives>h2{margin:0 0 5px;color:#f0b66a;font-size:12px}
+#hero-detail-page #detail-abilities>#detail-passives .ability-grid{display:block}
+#hero-detail-page #detail-abilities>#detail-passives .ability-card{padding:0;border:0;background:none}
+#hero-detail-page #detail-abilities>#detail-passives .ability-heading{gap:12px;flex-wrap:nowrap;align-items:center}
+#hero-detail-page #detail-abilities>#detail-passives .ability-heading img{width:44px;height:44px;padding:7px;border-radius:8px;background:#263d52}
+#hero-detail-page #detail-abilities>#detail-passives .ability-heading h3{font-size:15px}
+#hero-detail-page #detail-abilities>#detail-passives .ability-card p{margin:5px 0 0;color:#b8c8d9}
+#hero-detail-page #detail-unique-passives{margin:16px 0 0}
+#hero-detail-page #detail-unique-passives>h2{font-size:16px}
+@media(max-width:700px){
+  #hero-detail-page #detail-abilities>.ability-grid{display:flex;flex-direction:column;gap:0}
+  #hero-detail-page #detail-abilities .ability-column{display:contents}
+  #hero-detail-page #detail-abilities .ability-column>.ability-card{order:var(--ability-order);width:100%;padding:12px 0}
+  #hero-detail-page #detail-abilities>#detail-passives{padding:11px 12px}
+}
+
+/* Perk comparison retains the original measured bar while sharing the field-guide surface. */
+#hero-detail-page .perk-comparison-panel{
+  margin:8px 0 0;padding:16px 0 12px;border:0;border-top:1px solid #304156;
+  border-radius:0;background:none;box-shadow:none;
+}
+#hero-detail-page .perk-comparison-panel>h2{margin:0 0 13px;font-size:18px}
+#hero-detail-page .perk-comparison-panel>h2>span{color:#eaf1f8}
+#hero-detail-page :is(#detail-minor,#detail-major) .ability-grid{gap:12px 24px}
+#hero-detail-page :is(#detail-minor,#detail-major) .ability-card{padding:0;min-width:0}
+#hero-detail-page :is(#detail-minor,#detail-major) .ability-heading{gap:10px;align-items:center;flex-wrap:nowrap}
+#hero-detail-page :is(#detail-minor,#detail-major) .ability-heading img{width:48px;height:48px;padding:7px;flex:0 0 48px;border-radius:9px;background:#24394e}
+#hero-detail-page :is(#detail-minor,#detail-major) .ability-heading h3{font-size:15px;line-height:1.4}
+#hero-detail-page :is(#detail-minor,#detail-major) .ability-description{color:#b8c8d9;font-size:12px;line-height:1.6}
+#hero-detail-page :is(#detail-minor,#detail-major) .perk-selection{margin-top:auto;padding-top:10px}
+@media(max-width:600px){
+  #hero-detail-page .perk-comparison-panel{padding:13px 0 10px}
+  #hero-detail-page .perk-comparison-panel>h2{font-size:16px}
+  #hero-detail-page :is(#detail-minor,#detail-major) .ability-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  #hero-detail-page :is(#detail-minor,#detail-major) .ability-card{padding-bottom:10px;border-bottom:1px solid #304156}
+  #hero-detail-page :is(#detail-minor,#detail-major) .ability-card:nth-child(2){padding-bottom:0;border-bottom:0}
+}

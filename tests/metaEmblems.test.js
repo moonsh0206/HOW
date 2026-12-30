@@ -23,8 +23,8 @@ test('KO/EN role icons remain named; filters, favorites and card/table tier cont
   try{
    for(const role of ['tank','damage','support']){const badge=roleBadge(role);assert.equal(badge.getAttribute('role'),'img');assert.equal(badge.getAttribute('aria-label'),roleName(role));assert.equal(badge.title,roleName(role));assert.equal(badge.querySelector('.role-symbol').getAttribute('aria-hidden'),'true');}
    const model=createHeroModel(['ana']);Object.assign(model.state,{heroes:[{key:'ana',name:'Ana',role:'support'}],status:'ready',role:'support'});const view=createHeroView();view.render(model);
-   const filter=document.querySelector('[data-role=support]');assert.equal(filter.getAttribute('aria-pressed'),'true');assert.equal(filter.getAttribute('aria-label'),roleName('support'));assert(filter.textContent.includes(roleName('support')));
-   assert.equal(document.querySelector('.role-cell [role=img]').getAttribute('aria-label'),roleName('support'));assert(document.querySelector('#hero-cards [data-hero=ana]'));assert(document.querySelector('#favorite-preview [data-hero=ana]'));
+   const filter=document.querySelector('[data-role=support]');assert.equal(filter.getAttribute('aria-pressed'),'true');assert.equal(filter.getAttribute('aria-label'),`${roleName('support')} 1`);assert(filter.textContent.includes(roleName('support')));
+   assert.equal(document.querySelector('.role-cell [role=img]').getAttribute('aria-label'),roleName('support'));assert(document.querySelector('#hero-cards [data-hero=ana]'));assert.equal(document.querySelector('#favorite-preview'),null);
    assert.equal(document.querySelector('#hero-cards [data-favorite=ana]').getAttribute('aria-pressed'),'true');
   }finally{setLanguage('ko');Object.assign(globalThis,saved);dom.window.close();}
  }

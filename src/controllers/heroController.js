@@ -84,7 +84,7 @@ export function createHeroController({ model, view, service, statisticsService, 
       if (routeHash(location,import.meta.env?.BASE_URL??'/').startsWith('#/players/')||routeHash(location,import.meta.env?.BASE_URL??'/').startsWith('#/heroes/')||['#/meta','#/dashboard','#/player-search'].includes(routeHash(location,import.meta.env?.BASE_URL??'/'))) return;
     const favorites = routeHash(location,import.meta.env?.BASE_URL??'/') === '#favorites';
     if (model.state.favoritesOnly !== favorites) {
-      Object.assign(model.state, { favoritesOnly: favorites, role: 'all', query: '' });
+      Object.assign(model.state, { favoritesOnly: favorites, quickView: 'all', role: 'all', query: '' });
       document.querySelector('#hero-search').value = '';
     }
     render();
@@ -113,7 +113,19 @@ export function createHeroController({ model, view, service, statisticsService, 
         const button = event.target.closest('button');
         if (!button) return;
         if (button.dataset.tier) { const hero = model.heroByKey(button.dataset.tier); if (hero) view.showTierReason?.(hero, model.state); }
-        if (button.dataset.role) { model.state.role = button.dataset.role; render(); }
+        if (button.dataset.role) {
+          model.state.role = button.dataset.role;
+          model.state.quickView = 'all';
+          model.state.favoritesOnly = false;
+          if (routeHash(location, import.meta.env?.BASE_URL ?? '/') === '#favorites') location.hash = '#heroes';
+          render();
+        }
+        if (button.dataset.quickView) {
+          model.state.quickView=model.state.quickView===button.dataset.quickView?'all':button.dataset.quickView;
+          model.state.favoritesOnly=false;
+          if(routeHash(location,import.meta.env?.BASE_URL??'/')==='#favorites')location.hash='#heroes';
+          render();
+        }
         if (button.dataset.action === 'retry') load();
         if (button.dataset.action === 'stats-refresh') loadStatistics();
         if (button.dataset.favorite) {

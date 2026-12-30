@@ -30,7 +30,7 @@ test('390 -> 1440 -> 390 on meta route reuses dashboard/insight/filter nodes and
    media.matches=mobile;for(const fn of listeners)fn();
    assert.equal(document.querySelector('#list-page').hidden,mobile);assert.equal(document.querySelector('#meta-page').hidden,!mobile);
    assert.equal(root.closest('.sidebar')!==null,!mobile);assert.equal(filters.parentElement.id==='meta-filter-host',mobile);
-   assert.equal(patch.closest('.sidebar')!==null,!mobile);assert.equal(document.querySelector('.meta-insights'),root);
+   assert.equal(patch.parentElement.id,mobile?'meta-patch-host':'hero-rail-patch');assert.equal(document.querySelector('.meta-insights'),root);
    const ids=[...document.querySelectorAll('[id]')].map(el=>el.id);assert.equal(new Set(ids).size,ids.length);
   }
  }finally{router?.stop();insights?.destroy();assert.equal(listeners.size,0);dom.window.close();Object.assign(globalThis,prior);}
@@ -54,7 +54,7 @@ test('shared model/filter/insights survive three menus, delayed detail, legacy f
   await go('#/meta');assert(!document.querySelector('#meta-page').hidden);assert(document.querySelector('#list-page').hidden);assert.equal(filters.parentElement.id,'meta-filter-host');assert.equal(insight.parentElement.id,'meta-insights-host');assert.equal(patch.parentElement.id,'meta-patch-host');assert.equal(document.querySelector('[data-main-menu=dashboard]').getAttribute('aria-current'),'page');
   await go('#/heroes/genji');await go('#/player-search');finishDetail({detail,fetchedAt:'2026-11-06T00:00:00Z'});await flush();assert(document.querySelector('#hero-detail-page').hidden);assert(!document.querySelector('#player-search-page').hidden);assert.match(document.querySelector('#player-search-page').textContent,/플레이어 전적 검색/);assert(document.querySelector('#player-search-page input'));
   await go('#/meta');await go('#/heroes/genji');finishDetail({detail,fetchedAt:'2026-11-06T00:00:00Z'});await flush();assert.equal(document.querySelector('.detail-back').hash,'#/meta');
-  await go('#/tiers');assert.equal(filters.parentElement.className,'cohort-banner');assert.equal(model.state.statistics,stats);assert.equal(model.state.query,'겐지');assert.equal(model.state.role,'damage');assert.equal(model.state.sort,'name-asc');
+  await go('#/tiers');assert.equal(filters.parentElement.className,'hero-controls');assert.equal(model.state.statistics,stats);assert.equal(model.state.query,'겐지');assert.equal(model.state.role,'damage');assert.equal(model.state.sort,'name-asc');
   model.state.favorites.add('genji');await go('#favorites');assert(model.state.favoritesOnly);await go('#/meta');assert(model.state.favoritesOnly);await go('#/tiers');assert(!model.state.favoritesOnly);
   assert.equal(heroesCalls,1);assert.equal(statsCalls,1);assert.equal(document.querySelectorAll('#statistics-filters').length,1);assert.equal(document.querySelectorAll('.meta-insights').length,1);assert.equal(document.querySelectorAll('#current-patch-note').length,1);
  }finally{controller?.stop();router?.stop();insights?.destroy();dom.window.close();Object.assign(globalThis,prior);}

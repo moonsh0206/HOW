@@ -49,6 +49,8 @@ const messages={
  'ui.sourceTime':['OverFast API · 조회 {time}','OverFast API · Retrieved {time}','OverFast API · 取得 {time}'],
  'ui.independentPerks':['HOW 필터와 독립된 통계 · 선택 건수는 경기 수가 아닙니다.','Independent of HOW filters · selections are not matches.','HOWフィルターとは独立した統計 · 選択数は試合数ではありません。'],
  'perk.comparisonTitle':['특전 선택률','Perk selection rates','パーク選択率'],
+ 'perk.minorComparisonTitle':['일반 특전 선택률','Minor perk selection rates','一般パーク選択率'],
+ 'perk.majorComparisonTitle':['주요 특전 선택률','Major perk selection rates','メジャーパーク選択率'],
  'dashboard.singleObservation':['추이 데이터 수집 중','Collecting trend data','推移データを収集中'],
  'dashboard.graphRank':['그래프 경쟁전 등급','Graph competitive rank','グラフのランク'],
  'dashboard.patchBoundary':['패치 발표 표시는 통계 반영 확정이 아닙니다. 집계 구간이 다른 관측은 연결하지 않습니다.','Patch publication does not confirm statistical adoption. Different aggregation windows are not connected.','パッチ公開日は統計への反映確定ではありません。集計区間が異なる観測は接続しません。'],

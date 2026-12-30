@@ -1,0 +1,172 @@
+/* C-style roster workspace. The banner and shared dashboard components are untouched. */
+#list-page .workspace{grid-template-columns:210px minmax(0,1fr);gap:28px;align-items:start}
+#list-page .workspace>.hero-workspace-rail{grid-column:1;grid-row:1;min-width:0;padding:8px 16px 0 0;border-right:1px solid #354457}
+#list-page .workspace>#heroes{grid-column:2;grid-row:1;min-width:0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+#list-page .workspace>.sidebar{grid-column:1/-1;grid-row:2;min-width:0}
+.hero-workspace-rail .rail-heading{margin:0 0 12px;font-size:13px;color:#d7e3f2;font-weight:700}
+.hero-workspace-rail .rail-role-filters{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:0;background:none;border:0;border-radius:0}
+.hero-workspace-rail .rail-role-filters button{display:flex;align-items:center;min-height:44px;width:100%;padding:8px 12px;border:1px solid transparent;border-radius:6px;background:transparent;text-align:left;font-size:13px;color:#aec0da;transition:background-color 200ms ease-out,border-color 200ms ease-out,color 200ms ease-out}
+.hero-workspace-rail .rail-role-filters button .role-filter-label{margin-inline-start:8px}
+.hero-workspace-rail .rail-role-filters button[aria-pressed=true]{background:#f99e1a12;border-color:#f99e1a56;border-left:2px solid var(--orange);color:var(--orange);font-weight:700}
+.hero-workspace-rail .rail-role-filters button:hover,.hero-quick-views button:hover{background:#ffffff0b;color:#f1f6fb}
+#hero-rail-patch{margin:18px 0 16px;border-top:1px solid #354457;border-bottom:1px solid #354457;padding:16px 0}
+.hero-workspace-rail #current-patch-note{display:block;margin:0;padding:0;border:0;border-radius:0;background:none;background-image:none;box-shadow:none;min-width:0}
+.hero-workspace-rail #current-patch-note h2{position:static;width:auto;height:auto;clip-path:none;overflow:visible;margin:0 0 7px;font-size:15px}
+.hero-workspace-rail #current-patch-note .patch-note-date{display:block;margin:0 0 7px;color:var(--orange);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.hero-workspace-rail #current-patch-note .patch-note-summary{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 5px;font-size:11px;line-height:1.6;color:#afbed0}
+.hero-workspace-rail #current-patch-note details{min-width:0}
+.hero-workspace-rail #current-patch-note details[open] .patch-note-summary{display:block}
+.hero-workspace-rail #current-patch-note summary,.hero-workspace-rail #current-patch-note .patch-note-link,.hero-workspace-rail #current-patch-note .patch-latest-source{display:flex;align-items:center;min-height:38px;color:#8dc7f7;font-size:11px;overflow-wrap:anywhere}
+.hero-workspace-rail #current-patch-note .patch-note-link{margin-top:3px}
+.hero-workspace-rail #current-patch-note .patch-note-info{font-size:10px;line-height:1.45}
+.hero-workspace-rail #current-patch-note .hero-patch-change{min-width:0}
+.hero-workspace-rail #current-patch-note .hero-patch-change p,.hero-workspace-rail #current-patch-note .hero-patch-change strong{overflow-wrap:anywhere}
+.hero-quick-views{display:grid;gap:2px}
+.hero-quick-views .rail-heading{margin-bottom:7px}
+.hero-quick-views button{display:flex;gap:8px;align-items:center;width:100%;min-height:44px;padding:6px 10px;border:0;border-radius:6px;background:transparent;text-align:left;color:#adc2dc;font-size:13px;transition:background-color 200ms ease-out,color 200ms ease-out}
+.hero-quick-views button[aria-pressed=true]{color:var(--orange);background:#f99e1a12}
+#heroes .roster-heading{padding:0;margin:0 0 12px}
+#heroes>.cohort-banner{padding:0 0 12px;margin:0 0 8px;border-bottom:1px solid #354457}
+#heroes .cohort-banner .statistics-filters{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+#heroes .favorites-summary{margin:8px 0 0}
+#heroes .toolbar{padding:6px 0 10px;justify-content:flex-end}
+#heroes .toolbar .search-field{width:min(100%,260px);max-width:none}
+#heroes .list-meta{padding:0 0 9px;display:flex;align-items:center;gap:12px}
+#heroes .statistics-notice{padding:6px 0;margin:0;background:none;border-top:1px solid #28374b}
+#heroes .table-wrap{overflow:visible}
+#heroes .hero-tier-table{table-layout:fixed;white-space:normal}
+#heroes .hero-tier-table col.ordinal-col{width:46px}
+#heroes .hero-tier-table col.identity-col{width:24%}
+#heroes .hero-tier-table col.role-col{width:10%}
+#heroes .hero-tier-table col.tier-col{width:7%}
+#heroes .hero-tier-table col.rate-col{width:9%}
+#heroes .hero-tier-table col.trend-col{width:16%}
+#heroes .hero-tier-table col.favorite-col{width:46px}
+#heroes .hero-tier-table thead{background:transparent;border-block:1px solid #354457}
+#heroes .hero-tier-table th,#heroes .hero-tier-table td{padding:10px 7px;font-size:12px;border-bottom:1px solid #283446}
+#heroes .hero-tier-table th:first-child,#heroes .hero-tier-table td:first-child{width:46px;min-width:0;max-width:none;padding-left:4px;text-align:center}
+#heroes .hero-tier-table .hero-column{width:24%}
+#heroes .hero-tier-table th{font-weight:600;color:#a9bed8}
+#heroes .hero-tier-table td:nth-child(n+5):nth-child(-n+7){font-variant-numeric:tabular-nums;text-align:center;font-weight:650}
+#heroes .hero-tier-table th:nth-child(n+5):nth-child(-n+7){text-align:center}
+#heroes .hero-tier-table tbody tr{transition:background-color 180ms ease-out}
+#heroes .hero-tier-table tbody tr:hover,#heroes .hero-tier-table tbody tr:focus-within{background:#ffffff0b}
+#heroes .hero-tier-table .portrait{width:40px;height:40px}
+#heroes .hero-tier-table .hero-name>small:not(.meta-hint):not(.quality-note){display:none}
+#heroes .hero-tier-table .hero-name>.meta-hint{margin-top:2px;color:var(--orange);font-size:10px;font-weight:700;letter-spacing:0}
+#heroes .hero-tier-table .role-tag{border:0;background:none;padding:0;color:#a9c4e0}
+#heroes .hero-tier-table .favorite-button{font-size:19px}
+.hero-meta-trend{color:#8497ae;font-size:11px}
+.meta-trend-details{position:relative;display:block;width:min(100%,198px);margin-inline:auto}
+.meta-trend-details>summary{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:42px;cursor:pointer;list-style:none}
+.meta-trend-details>summary::-webkit-details-marker{display:none}
+.meta-trend-details svg{flex:1 1 0;min-width:58px;height:38px;overflow:visible}
+.meta-trend-baseline{stroke:#6d8298;stroke-width:.7;stroke-dasharray:2 3;opacity:.55}
+.meta-trend-line{stroke:#79c2fb;stroke-width:1.5;stroke-linecap:round}
+.meta-trend-last{fill:#a7dcff;stroke:#17334e;stroke-width:1}
+.meta-trend-comparison{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-start;justify-content:center;min-width:53px;padding-left:9px;border-left:1px solid #3c5169;font-variant-numeric:tabular-nums;text-align:left;line-height:1.2}
+.meta-trend-reference{color:#94a9bf;font-size:10px;white-space:nowrap}
+.meta-trend-delta{margin-top:3px;font-size:12px;font-weight:750;white-space:nowrap}
+.meta-trend-delta.is-up{color:#72dcb8}.meta-trend-delta.is-down{color:#f4ad7d}.meta-trend-delta.is-flat{color:#b0c4d6}
+.meta-trend-history{position:absolute;z-index:6;right:0;top:100%;width:max-content;max-width:180px;margin:4px 0 0;padding:8px 12px;list-style:none;border:1px solid #415a73;border-radius:6px;background:#112033;color:#d8e8fa;box-shadow:0 8px 24px #0006;font-size:11px;line-height:1.7;font-variant-numeric:tabular-nums}
+#heroes .hero-cards .hero-meta-trend{margin-top:6px;text-align:right}
+#heroes .hero-cards .meta-trend-details{margin-left:auto;margin-right:0}
+@media(max-width:1100px){#list-page .workspace{grid-template-columns:170px minmax(0,1fr);gap:16px}#heroes .hero-tier-table col.trend-col{width:14%}#heroes .hero-tier-table .role-tag{font-size:10px}}
+@media(max-width:950px){#list-page .workspace{grid-template-columns:minmax(0,1fr);gap:16px}#list-page .workspace>.hero-workspace-rail,#list-page .workspace>#heroes,#list-page .workspace>.sidebar{grid-column:1;grid-row:auto}#list-page .workspace>.hero-workspace-rail{padding:0;border:0}#list-page .workspace>.sidebar{grid-column:1}#list-page .hero-workspace-rail .rail-role-filters{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px}#list-page .hero-workspace-rail .rail-role-filters button{flex:0 0 auto;width:auto;min-width:70px;justify-content:center}#hero-rail-patch{margin:10px 0;padding:10px 0}.hero-quick-views{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}.hero-quick-views .rail-heading{flex:0 0 auto;margin:0 6px 0 0}.hero-quick-views button{flex:0 0 auto;width:auto;padding-inline:8px;font-size:12px}#heroes .cohort-banner .statistics-filters{grid-template-columns:repeat(2,minmax(0,1fr))}#heroes .toolbar{padding:6px 0}#heroes .toolbar .search-field{width:100%}#heroes .list-meta{display:flex;gap:8px}#heroes .hero-cards .hero-meta-trend{display:flex;justify-content:flex-end}}
+@media(max-width:600px){#list-page .workspace{gap:14px}#heroes .roster-heading{margin-bottom:8px}#heroes .hero-cards .meta-trend-details{width:min(100%,198px)}}
+@media(prefers-reduced-motion:reduce){.hero-workspace-rail .rail-role-filters button,.hero-quick-views button,#heroes .hero-tier-table tbody tr{transition:none}}
+
+/* Keep the roster close to the banner; the four statistics filters, sort and
+   search share a single workspace row when there is enough width. */
+#list-page>.page-shell{padding-top:0}
+#list-page .workspace{row-gap:14px}
+#list-page .workspace>.hero-workspace-rail{padding-top:8px}
+#heroes .roster-heading{margin:0 0 6px;padding:0}
+#heroes .roster-heading .eyebrow{margin-bottom:3px}
+#heroes .roster-heading h2{line-height:1.25}
+#heroes>.cohort-banner{margin:0;padding:0 0 9px}
+#heroes .cohort-banner h2{margin:0 0 2px;line-height:1.35}
+#heroes .cohort-banner #active-cohort-freshness{margin:0;line-height:1.45}
+#heroes .hero-controls{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.15fr) minmax(0,.85fr) minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1.25fr);gap:8px;align-items:end;margin-top:7px}
+#heroes .hero-controls>#statistics-filters{display:contents}
+#heroes .hero-controls>label,#heroes .hero-controls>#statistics-filters>label{display:grid;align-content:end;gap:4px;min-width:0;margin:0;color:#aeb9c9;font-size:11px}
+#heroes .hero-controls .filter-combobox-trigger,#heroes .hero-controls .hero-sort-control .filter-combobox-trigger{min-height:42px;padding-block:6px}
+#heroes .hero-controls .hero-sort-control select{width:100%;min-width:0;min-height:42px;border:1px solid #465267;border-radius:6px;background:#111722;color:#dce8f6;font-size:12px}
+#heroes .hero-controls .search-field{display:flex;align-items:center;align-self:end;width:100%;max-width:none;min-height:42px;height:42px;padding:4px 9px;gap:7px}
+#heroes .hero-controls .search-field>span:first-child{font-size:19px;line-height:1}
+#heroes .hero-controls .search-field input{min-height:0;height:30px;padding:0;font-size:12px;line-height:30px}
+#heroes .list-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;padding:7px 0;min-height:30px}
+#heroes .list-meta>p{flex:0 0 auto;margin:0}
+#heroes .list-meta>.statistics-notice{display:block;min-width:0;margin:0;padding:0;border:0;background:none;text-align:right}
+#heroes .list-meta>.statistics-notice p{margin:0;font-size:10px;line-height:1.4}
+#heroes .rank-comparison-note{padding:2px 0 5px}
+#heroes .data-state:not([hidden]){padding:26px 12px;min-height:0}
+@media(max-width:1250px){#heroes .hero-controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:950px){#list-page>.page-shell{padding-top:8px}#heroes .hero-controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#heroes .hero-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#heroes .hero-controls .compact-advanced{grid-column:1/-1}#heroes .hero-controls .search-field{grid-column:1/-1}#heroes .hero-controls .search-field input{font-size:16px}#heroes .list-meta{flex-wrap:wrap;gap:3px;padding:6px 0}#heroes .list-meta>.statistics-notice{flex:1 1 100%;text-align:left}#heroes .roster-heading{margin-bottom:5px}}
+
+/* The list route owns the workspace; meta insights retain their separate route. */
+#list-page .hero-banner{margin-top:0}
+#list-page .workspace>.sidebar{display:none}
+#list-page .workspace{grid-template-rows:auto}
+#hero-rail-patch{margin:0 0 14px;padding:0 0 14px;border-top:0}
+.hero-workspace-rail>.rail-heading{margin-top:0}
+.hero-workspace-rail .rail-role-filters button{justify-content:flex-start}
+.hero-workspace-rail .rail-role-count{margin-left:auto;padding-left:10px;color:#a7b9d0;font-size:11px;font-variant-numeric:tabular-nums;font-weight:500}
+.hero-workspace-rail .rail-role-filters button[aria-pressed=true] .rail-role-count{color:#ffbd69}
+#heroes .hero-tier-table col.identity-col{width:27%}
+#heroes .hero-tier-table col.trend-col{width:18%}
+.hot-workspace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:10px 0 20px}
+.hot-workspace[hidden]{display:none}
+.hot-workspace-card{display:block;min-width:0;padding:16px;border:1px solid #34475d;border-radius:8px;background:linear-gradient(145deg,#172436,#101a29);color:#e8f1fb;text-decoration:none;transition:background-color 180ms ease-out,border-color 180ms ease-out,transform 180ms ease-out}
+.hot-workspace-card:hover,.hot-workspace-card:focus-visible{border-color:#6e9abf;background:#1b2b3f;transform:translateY(-2px)}
+.hot-workspace-identity{display:flex;align-items:center;gap:10px}
+.hot-workspace-identity .portrait{width:46px;height:46px}
+.hot-workspace-identity strong,.hot-workspace-identity small{display:block}
+.hot-workspace-identity strong{font-size:16px}
+.hot-workspace-identity small{margin-top:2px;color:#a9bfd8;font-size:11px}
+.hot-workspace-dates{margin:8px 0;color:#a7b9d0;font-size:11px;font-variant-numeric:tabular-nums}
+.hot-workspace-body{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:9px;align-items:center}
+.hot-workspace-visual{min-width:0}
+.hot-workspace-visual svg{display:block;width:100%;height:auto;max-width:170px}
+.hot-axis,.hot-axis-frame{stroke:#40556c;stroke-width:1;fill:none}
+.hot-axis-label{fill:#a9bfd8;font-size:10px}
+.hot-before{fill:none;stroke:#8b9db2;stroke-width:1.5;stroke-linejoin:round}
+.hot-after{fill:#69b9f51b;stroke:#77c8ff;stroke-width:2;stroke-linejoin:round}
+.hot-current-point{fill:#a5deff}
+.hot-workspace-legend,.hot-workspace-scale{display:block;color:#91a8c2;font-size:9px;line-height:1.45}
+.hot-workspace-legend{margin-top:-8px}
+.hot-workspace-metrics{margin:0;min-width:0;font-size:11px;font-variant-numeric:tabular-nums}
+.hot-workspace-metrics>div{padding:4px 0;border-bottom:1px solid #ffffff12}
+.hot-workspace-metrics dt{color:#a8bdd5}
+.hot-workspace-metrics dd{margin:2px 0 0;color:#e7f2ff;white-space:normal}
+.hot-workspace-missing{margin:7px 0 0;color:#94a9c2;font-size:10px}
+@media(max-width:1450px){.hot-workspace{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.hot-workspace{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:950px){#hero-rail-patch{margin:0 0 10px;padding:0 0 10px}.hero-workspace-rail .rail-role-count{margin-left:7px;padding:0}}
+@media(max-width:600px){.hot-workspace-card{padding:12px}.hot-workspace-body{grid-template-columns:minmax(0,140px) minmax(0,1fr)}.hot-workspace-metrics{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.hot-workspace-card{transition:none}}
+
+/* Show the measured change on each radial axis and repeat it in readable numbers. */
+.hot-delta-band{stroke:none;opacity:.7}
+.hot-delta-band.is-up{fill:#59dcb8}
+.hot-delta-band.is-down{fill:#ff8a8a}
+.hot-current-point.is-up{fill:#88f1cf}
+.hot-current-point.is-down{fill:#ffaaa7}
+.hot-metric-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center}
+.hot-metric-row dt{font-weight:650}
+.hot-metric-row dd{display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:right}
+.hot-metric-delta{font-size:14px;line-height:1.25;letter-spacing:.01em}
+.hot-metric-row.is-up .hot-metric-delta{color:#7ce9c3}
+.hot-metric-row.is-down .hot-metric-delta{color:#ff9b9c}
+.hot-metric-row.is-flat .hot-metric-delta{color:#b7c8d8}
+.hot-metric-range{font-size:10px;color:#a9bed3;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+  #hot-workspace .hero-role-enter .hot-after{animation:hot-line-reveal 360ms ease-out both}
+  #hot-workspace .hero-role-enter .hot-delta-band{animation:hot-band-reveal 400ms ease-out both}
+  #hot-workspace .hero-role-enter .hot-metric-delta{animation:hot-number-reveal 360ms ease-out both}
+}
+@keyframes hot-line-reveal{from{opacity:.25}to{opacity:1}}
+@keyframes hot-band-reveal{from{opacity:0}to{opacity:.7}}
+@keyframes hot-number-reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.hot-metric-delta{font-size:12px}.hot-metric-range{font-size:9px}}

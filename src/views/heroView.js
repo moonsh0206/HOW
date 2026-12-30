@@ -15,6 +15,10 @@ import {statisticsNeedsReview,qualitySummary} from '../models/statisticsQuality.
 import {createFilterCombobox} from './filterCombobox.js';
 import {RANK_OPTIONS,mapDropdownOptions} from './filterOptions.js';
 import {rankEmblem} from './rankEmblem.js';
+import {heroMetaTrends} from '../models/heroMetaTrendModel.js';
+import {heroMetaTrendCell} from './heroMetaTrendView.js';
+import {renderHotWorkspace} from './hotWorkspaceView.js';
+import {hotTrend} from '../domain/hotTrend.js';
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -85,13 +89,14 @@ export function createHeroView() {
   const rows = document.querySelector('#hero-rows');
   const cards = document.querySelector('#hero-cards');
   const dialog = document.querySelector('#hero-dialog');
-  function syncRoleFilters(){for(const button of document.querySelectorAll('.role-filters [data-role]')){
-    const role=button.dataset.role;if(role==='all'){button.textContent=t('전체');continue;}
-    button.dataset.i18n=roleTranslationKey(role);let caption=button.querySelector('.role-filter-label');if(!caption){caption=element('span',undefined,'role-filter-label');button.replaceChildren(roleIcon(role),caption);}caption.textContent=roleName(role);button.title=roleName(role);button.setAttribute('aria-label',roleName(role));
+  function syncRoleFilters(roster=[]){for(const button of document.querySelectorAll('.role-filters [data-role]')){
+    const role=button.dataset.role;if(role==='all')button.textContent=t('전체');
+    else{button.dataset.i18n=roleTranslationKey(role);let caption=button.querySelector('.role-filter-label');if(!caption){caption=element('span',undefined,'role-filter-label');button.replaceChildren(roleIcon(role),caption);}caption.textContent=roleName(role);button.title=roleName(role);button.setAttribute('aria-label',roleName(role));}
+    if(roster.length&&button.closest('.hero-workspace-rail')){const count=role==='all'?roster.length:roster.filter(hero=>hero.role===role).length;let badge=button.querySelector('.rail-role-count');if(!badge){badge=element('span',undefined,'rail-role-count');button.append(badge);}badge.textContent=String(count);button.setAttribute('aria-label',`${role==='all'?t('전체'):roleName(role)} ${count}`);}
   }}
   syncRoleFilters();
   for(const legend of document.querySelectorAll('.tier-legend'))legend.replaceChildren(...['S','A','B','C','D'].map(tier=>metaTierEmblem(tier,{decorative:false})));
-  let detailKey,lastReadyRole=null;
+  let detailKey,lastReadySelection=null,lastTrendArchive,lastTrendHeroes,lastTrendFilters,lastTrendDay,cachedTrends=new Map();
   dialog.addEventListener('close', () => document.documentElement.classList.remove('detail-open'));
   const basicCombos=[];
   for (const [id, choices] of [['#stats-mode', MODES], ['#stats-region', REGIONS]]) {
@@ -133,17 +138,29 @@ export function createHeroView() {
       const selection=model.listSelection();
       let rankNote=document.querySelector('#rank-comparison-note');
       if(!rankNote){rankNote=element('p',undefined,'rank-comparison-note');rankNote.id='rank-comparison-note';rankNote.setAttribute('role','status');document.querySelector('#heroes .list-meta').after(rankNote);}
-      rankNote.hidden=state.sort!=='tier-desc';
+      rankNote.hidden=state.sort!=='tier-desc'||state.quickView==='hot';
       rankNote.textContent=rankDiagnosticText(selection.rankDiagnostic);
       for(const container of [rows,cards]){container.dataset.rankStatus=selection.rankDiagnostic??'unknown';container.dataset.rankError=state.dailyRankError??'';}
       const heroes = selection.heroes;
-      const animateRoleChange=state.status==='ready'&&lastReadyRole!==null&&state.role!==lastReadyRole;
-      if(state.status==='ready')lastReadyRole=state.role;
+      const trendFilters=JSON.stringify(state.statsFilters),trendDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+      if(lastTrendArchive!==state.dailyRankArchive||lastTrendHeroes!==state.heroes||lastTrendFilters!==trendFilters||lastTrendDay!==trendDay){cachedTrends=heroMetaTrends(model);lastTrendArchive=state.dailyRankArchive;lastTrendHeroes=state.heroes;lastTrendFilters=trendFilters;lastTrendDay=trendDay;}
+      const trends=cachedTrends;
+      const quick=state.favoritesOnly?'favorites':state.quickView;
+      for(const button of document.querySelectorAll('.hero-quick-views [data-quick-view]')){
+        const label=button.dataset.quickView==='favorites'?t('즐겨찾기'):button.dataset.quickView==='hot'?t('HOT 영웅'):t('숨은 꿀영웅');
+        button.querySelector('span').textContent=label;button.setAttribute('aria-pressed',String(quick===button.dataset.quickView));
+      }
+      document.querySelector('.hero-quick-views .rail-heading').textContent=t('빠른 보기');
+      document.querySelector('.hero-workspace-rail>.rail-heading').textContent=t('역할');
+      document.querySelector('[data-trend-heading]').textContent=t('메타스코어 추이 · 7일');
+      const selectionMode=`${state.role}:${quick}`;
+      const animateSelectionChange=state.status==='ready'&&lastReadySelection!==null&&selectionMode!==lastReadySelection;
+      if(state.status==='ready')lastReadySelection=selectionMode;
       document.querySelector('#ordinal-heading').title=selection.label;
       document.querySelector('#ordinal-heading').setAttribute('aria-label',t("message.e0a12a7fe593",{"0":(selection.label)}));
       document.querySelector('#sort').value = state.sort;
       sortCombo.sync();
-      document.querySelector('#list-title').firstChild.textContent = state.favoritesOnly ? t("내 즐겨찾기") : t("영웅 메타 티어");
+      document.querySelector('#list-title').firstChild.textContent = ({favorites:t('내 즐겨찾기'),hot:t('HOT 영웅'),gems:t('숨은 꿀영웅')})[quick]??t('영웅 메타 티어');
       document.querySelector('#stats-mode').value = state.statsFilters.gamemode;
       document.querySelector('#stats-region').value = state.statsFilters.region;
       document.querySelector('#stats-division').value = state.statsFilters.division;
@@ -172,7 +189,7 @@ export function createHeroView() {
         if(link.dataset.mainMenu)continue;
         if (current) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
       }
-      syncRoleFilters();document.querySelectorAll('[data-role]').forEach(button => button.setAttribute('aria-pressed', button.dataset.role === state.role));
+      syncRoleFilters(model.enrichedHeroes());document.querySelectorAll('[data-role]').forEach(button => button.setAttribute('aria-pressed', button.dataset.role === state.role));
       document.querySelector('#heroes').setAttribute('aria-busy', state.status === 'loading');
       const message = document.querySelector('#data-state');
       message.replaceChildren();
@@ -180,9 +197,13 @@ export function createHeroView() {
       else if (state.status === 'error') {
         message.append(element('h3', t("잠시 연결이 끊겼어요")), element('p', errorText(state.error)));
         const retry = element('button', t("다시 시도"), 'primary-button'); retry.dataset.action = 'retry'; message.append(retry);
-      } else if (!heroes.length) message.append(element('h3', state.favoritesOnly && !state.favorites.size ? t("첫 번째 영웅을 저장해 보세요") : t("일치하는 영웅이 없습니다")), element('p', t("검색어나 역할 필터를 바꾸거나 영웅 옆의 별을 눌러 보세요.")));
+      } else if (!heroes.length) message.append(element('h3', quick==='favorites' && !state.favorites.size ? t("첫 번째 영웅을 저장해 보세요") : quick==='hot'?t('hotv3.empty'):quick==='gems'?t('현재 조건에서 선정 기준을 충족한 영웅이 없습니다.'):t("일치하는 영웅이 없습니다")), element('p', t("검색어나 역할 필터를 바꾸거나 영웅 옆의 별을 눌러 보세요.")));
       message.hidden = state.status === 'ready' && heroes.length > 0;
-      document.querySelector('#table-wrap').hidden = !message.hidden;
+      const showHot=quick==='hot'&&message.hidden,hotHost=document.querySelector('#hot-workspace');
+      document.querySelector('#table-wrap').hidden = !message.hidden||showHot;
+      hotHost.hidden=!showHot;
+      if(showHot){const current=state.statsStatus==='ready'&&!state.statistics?.stale?state.statistics:null;renderHotWorkspace(hotHost,hotTrend(model.enrichedHeroes(),current,state.previousSnapshot),state.previousSnapshot,new Set(heroes.map(hero=>hero.key)));if(animateSelectionChange)for(const [index,card] of [...hotHost.querySelectorAll('.hot-workspace-card')].entries()){card.classList.add('hero-role-enter');card.style.setProperty('--hero-enter-delay',`${index*30}ms`);}}
+      else hotHost.replaceChildren();
       document.querySelector('#result-summary').textContent = state.status === 'ready' ? t("message.635044c51455",{"0":(heroes.length),"1":(heroes.filter(hero => hero.tier).length)}) : state.status === 'loading' ? t("영웅 정보 연결 중") : t("영웅 정보를 가져오지 못했습니다");
       document.querySelector('#updated-at').textContent = state.fetchedAt ? t("message.9708cc352b1d",{"0":(new Date(state.fetchedAt).toLocaleString(formatLocale(),{timeZone:'Asia/Seoul'}))}) : t("영웅 정보 조회 —");
       const fragment = document.createDocumentFragment();
@@ -194,11 +215,13 @@ export function createHeroView() {
         const role = element('td'); role.className='role-cell';role.append(roleBadge(hero.role,{showLabel:true}));
         row.append(ordinalNode('td',selection.ordinals.get(hero.key),selection.label,selection.changes?.get(hero.key)),identity, role);
         for (const [field, label] of METRICS) { const cell = element('td');if(field==='tier')cell.className='tier-cell'; const value = metricValue(hero, field); cell.append(field === 'tier' ? tierButton(hero) : element('span', value, metricClass(hero, field))); cell.setAttribute('aria-label', `${label} ${value}`); row.append(cell); }
-        if(animateRoleChange&&index<11){row.classList.add('hero-role-enter');row.style.setProperty('--hero-enter-delay',`${index*30}ms`);}
+        if(animateSelectionChange&&index<11){row.classList.add('hero-role-enter');row.style.setProperty('--hero-enter-delay',`${index*30}ms`);}
+        row.append(heroMetaTrendCell(trends.get(hero.key),hero.name));
         const favoriteCell = element('td');
         favoriteCell.append(favoriteButton(hero, state.favorites)); row.append(favoriteCell); fragment.append(row);
         const card=createHeroCard(hero, state.favorites,selection.ordinals.get(hero.key),selection.label,selection.changes?.get(hero.key));
-        if(animateRoleChange&&index<11){card.classList.add('hero-role-enter');card.style.setProperty('--hero-enter-delay',`${index*30}ms`);}
+        card.append(heroMetaTrendCell(trends.get(hero.key),hero.name,'div'));
+        if(animateSelectionChange&&index<11){card.classList.add('hero-role-enter');card.style.setProperty('--hero-enter-delay',`${index*30}ms`);}
         cardFragment.append(card);
       }
       const focused = document.activeElement;
@@ -212,18 +235,6 @@ export function createHeroView() {
         const target = remaining.find(button => button.dataset.favorite === active) ?? remaining[Math.min(focusIndex, remaining.length - 1)] ?? document.querySelector('#hero-search');
         target.focus({ preventScroll: true });
       }
-      const preview = document.querySelector('#favorite-preview');
-      const focusedPreview = preview.contains(document.activeElement) ? document.activeElement.dataset.hero : null;
-      preview.replaceChildren();
-      const favorites = model.enrichedHeroes().filter(hero => state.favorites.has(hero.key));
-      for (const hero of favorites) {
-        const button = element('button', undefined, 'preview-hero'); button.dataset.hero = hero.key;
-        button.setAttribute('aria-label', t("message.56f4c1cebe49",{"0":(hero.name),"1":(hero.tier ?? t("미분류"))}));
-        const tier=element('span',hero.tier?undefined:t("미분류"),hero.tier?`favorite-tier tier-${hero.tier.toLowerCase()}`:'favorite-tier unavailable');if(hero.tier)tier.append(metaTierEmblem(hero.tier));
-        button.append(portrait(hero), element('span', hero.name),tier); preview.append(button);
-      }
-      if (!favorites.length) preview.append(element('p', state.status === 'loading' ? t("목록을 불러오는 중입니다.") : t("즐겨찾기한 영웅이 여기에 표시됩니다."), 'favorite-empty'));
-      if (focusedPreview) [...preview.querySelectorAll('[data-hero]')].find(button => button.dataset.hero === focusedPreview)?.focus({ preventScroll: true });
     },
     showTierReason,
     closeTierReason: closeTierHelp,

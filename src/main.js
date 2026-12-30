@@ -30,6 +30,8 @@ import './styles/heroMatch.css';
 import './styles/heroMatchStage.css';
 import './styles/navigationPolish.css';
 import './styles/rankChanges.css';
+import './styles/heroWorkspace.css';
+import './styles/heroDetailPolish.css';
 import {createBrandIntro} from './controllers/brandIntro.js';
 import {createMetaDashboardController} from './controllers/metaDashboardController.js';
 import {createCounterService} from './services/counterService.js';

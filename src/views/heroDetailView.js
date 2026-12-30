@@ -50,10 +50,19 @@ export function createHeroDetailView() {
   function section(id, title, items) {
     const wrapper = node('section', undefined, 'detail-section'); wrapper.id = id;
     const heading=node('h2',title);
-    if(['detail-minor','detail-major'].includes(id)){wrapper.classList.add('perk-comparison-panel');heading.replaceChildren(node('span',t('perk.comparisonTitle')),node('small',title));}
+    if(['detail-minor','detail-major'].includes(id)){
+      wrapper.classList.add('perk-comparison-panel');
+      heading.replaceChildren(node('span',t(id==='detail-minor'?'perk.minorComparisonTitle':'perk.majorComparisonTitle')));
+    }
     wrapper.append(heading); const grid = node('div', undefined, 'ability-grid');
     const compact=['detail-minor','detail-major','detail-abilities','detail-unique-passives'].includes(id);
-    for (const item of items) {const card=itemCard(item,compact);card.dataset.itemName=item.name;grid.append(card);}
+    const columns=id==='detail-abilities'&&items.length?[node('div',undefined,'ability-column'),node('div',undefined,'ability-column')]:null;
+    for (const [index,item] of items.entries()) {
+      const card=itemCard(item,compact);card.dataset.itemName=item.name;
+      if(columns){card.style.setProperty('--ability-order',String(index));columns[index%2].append(card);}
+      else grid.append(card);
+    }
+    if(columns)grid.append(...columns);
     wrapper.append(items.length ? grid : node('p', t("현재 API에서 제공된 정보가 없습니다."), 'empty-note'));
     return wrapper;
   }

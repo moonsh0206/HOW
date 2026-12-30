@@ -49,25 +49,32 @@
     <div class="page-shell">
 
       <div class="workspace">
-        <section id="heroes" class="roster-panel" aria-labelledby="list-title"><div class="section-heading roster-heading"><div><p class="eyebrow">THE HERO ROSTER</p><h2 id="list-title">영웅 티어리스트<span id="result-count">—</span></h2></div><span class="directory-label">실제 통계 · HOW 자체 산정 티어</span></div><section class="cohort-banner" aria-labelledby="active-cohort"><p class="eyebrow">YOUR COMPETITIVE META</p><h2 id="active-cohort">아시아 / PC / 경쟁전 / 다이아몬드 / 전체 전장</h2><p id="active-cohort-freshness">현재 조회 조건을 확인하고 있습니다.</p><section class="favorites-summary"><div class="favorites-summary-heading"><h3>내 즐겨찾기 영웅</h3><a href="#favorites" class="text-link">모두 보기 →</a></div><div id="favorite-preview"></div></section>
+        <aside class="hero-workspace-rail" aria-label="영웅 빠른 탐색">
+          <div id="hero-rail-patch"></div>
+          <h2 class="rail-heading">역할</h2>
+          <div class="role-filters rail-role-filters" role="group" aria-label="역할 필터">
+            <button data-role="all" aria-pressed="true">전체</button><button data-role="tank" data-i18n="role.tank" aria-pressed="false">돌격</button><button data-role="damage" data-i18n="role.damage" aria-pressed="false">공격</button><button data-role="support" data-i18n="role.support" aria-pressed="false">지원</button>
+          </div>
+          <nav class="hero-quick-views" aria-label="빠른 보기"><h2 class="rail-heading">빠른 보기</h2>
+            <button type="button" data-quick-view="favorites">☆ <span>즐겨찾기</span></button>
+            <button type="button" data-quick-view="hot">♨ <span>HOT 영웅</span></button>
+            <button type="button" data-quick-view="gems">◇ <span>숨은 꿀영웅</span></button>
+          </nav>
+        </aside>
+        <section id="heroes" class="roster-panel" aria-labelledby="list-title"><div class="section-heading roster-heading"><div><p class="eyebrow">THE HERO ROSTER</p><h2 id="list-title">영웅 티어리스트<span id="result-count">—</span></h2></div><span class="directory-label">실제 통계 · HOW 자체 산정 티어</span></div><section class="cohort-banner" aria-labelledby="active-cohort"><h2 id="active-cohort">아시아 / PC / 경쟁전 / 다이아몬드 / 전체 전장</h2><p id="active-cohort-freshness">현재 조회 조건을 확인하고 있습니다.</p><div class="hero-controls">
         <div id="statistics-filters" class="statistics-filters" role="group" aria-label="통계 조회 조건">
 
-        <label>지역<select id="stats-region" data-stats-filter="region"></select></label><label>경쟁전 등급<select id="stats-division" data-stats-filter="division"></select></label><label>모드<select id="stats-mode" data-stats-filter="gamemode"></select></label><label>전장<select id="stats-map" data-stats-filter="map"></select></label></div>
+        <label>지역<select id="stats-region" data-stats-filter="region"></select></label><label>경쟁전 등급<select id="stats-division" data-stats-filter="division"></select></label><label>모드<select id="stats-mode" data-stats-filter="gamemode"></select></label><label>전장<select id="stats-map" data-stats-filter="map"></select></label></div><label class="hero-sort-control">정렬 <select id="sort"><option value="tier-desc">기본 (HOW 티어순)</option><option value="meta-desc">Meta Score 높은순</option><option value="winrate-desc">승률 높은순</option><option value="pickrate-desc">픽률 높은순</option><option value="banrate-desc">밴률 높은순</option><option value="name-asc">이름 오름차순</option><option value="name-desc">이름 내림차순</option></select></label><label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">영웅 이름 검색</span><input id="hero-search" type="search" placeholder="영웅 이름 검색" autocomplete="off"></label></div>
 
       </section><span id="favorites" aria-hidden="true"></span>
 
-          <div class="toolbar">
-            <div class="role-filters" role="group" aria-label="역할 필터">
-              <button data-role="all" aria-pressed="true">전체</button><button data-role="tank" data-i18n="role.tank" aria-pressed="false">돌격</button><button data-role="damage" data-i18n="role.damage" aria-pressed="false">공격</button><button data-role="support" data-i18n="role.support" aria-pressed="false">지원</button>
-            </div>
-            <label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">영웅 이름 검색</span><input id="hero-search" type="search" placeholder="영웅 이름 검색" autocomplete="off"></label>
-          </div>
-          <div class="list-meta"><p id="result-summary" role="status" aria-live="polite">영웅 정보를 불러옵니다.</p><label>정렬 <select id="sort"><option value="tier-desc">기본 (HOW 티어순)</option><option value="meta-desc">Meta Score 높은순</option><option value="winrate-desc">승률 높은순</option><option value="pickrate-desc">픽률 높은순</option><option value="banrate-desc">밴률 높은순</option><option value="name-asc">이름 오름차순</option><option value="name-desc">이름 내림차순</option></select></label></div><div class="statistics-notice"><p id="stats-status" role="status" aria-live="polite">통계 연결 준비 중</p></div>
+          <div class="list-meta"><p id="result-summary" role="status" aria-live="polite">영웅 정보를 불러옵니다.</p><div class="statistics-notice"><p id="stats-status" role="status" aria-live="polite">통계 연결 준비 중</p></div></div>
           <div id="data-state" class="data-state" role="status" aria-live="polite"></div>
           <div id="table-wrap" class="table-wrap" hidden="">
-            <table class="hero-tier-table"><caption class="sr-only">영웅별 실제 승률·픽률·밴률과 HOW 메타 티어. 결측값은 미제공.</caption><colgroup><col class="ordinal-col"><col class="identity-col"><col class="role-col"><col class="tier-col"><col class="rate-col"><col class="rate-col"><col class="rate-col"><col class="favorite-col"></colgroup><thead><tr><th scope="col" id="ordinal-heading" class="ordinal-heading">순위</th><th scope="col" class="hero-column">영웅</th><th scope="col" class="role-heading">역할</th><th scope="col" class="tier-heading">티어</th><th scope="col">승률</th><th scope="col">픽률</th><th scope="col">밴률</th><th scope="col"><span class="sr-only">즐겨찾기</span>☆</th></tr></thead><tbody id="hero-rows"></tbody></table>
+            <table class="hero-tier-table"><caption class="sr-only">영웅별 실제 승률·픽률·밴률과 HOW 메타 티어. 결측값은 미제공.</caption><colgroup><col class="ordinal-col"><col class="identity-col"><col class="role-col"><col class="tier-col"><col class="rate-col"><col class="rate-col"><col class="rate-col"><col class="trend-col"><col class="favorite-col"></colgroup><thead><tr><th scope="col" id="ordinal-heading" class="ordinal-heading">순위</th><th scope="col" class="hero-column">영웅</th><th scope="col" class="role-heading">역할</th><th scope="col" class="tier-heading">티어</th><th scope="col">승률</th><th scope="col">픽률</th><th scope="col">밴률</th><th scope="col" data-trend-heading>메타스코어 추이 · 7일</th><th scope="col"><span class="sr-only">즐겨찾기</span>☆</th></tr></thead><tbody id="hero-rows"></tbody></table>
             <ul id="hero-cards" class="hero-cards" aria-label="영웅 목록"></ul>
           </div>
+          <div id="hot-workspace" class="hot-workspace" hidden></div>
           <div class="source-bar"><span><span class="source-dot"></span> 영웅 정보 · <a href="https://overfast-api.tekrop.fr/" target="_blank" rel="noreferrer">OverFast API ↗</a></span><span id="updated-at">마지막 조회 —</span></div>
           <div class="stats-provenance"><p id="stats-cohort"></p><p id="stats-timestamp"></p><p>통계 원본 집계 시각·표본 수: API 미제공. 픽률을 표본 수나 신뢰도로 환산하지 않습니다.</p></div>
         </section>

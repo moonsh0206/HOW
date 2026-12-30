@@ -37,7 +37,7 @@ test('responsive insight DOM: one shared section moves between filter/roster and
       assert.equal(app.model.state.statistics,originalStats);
       if(width<=767){
         assert.equal(section.parentElement.id,'meta-insights-host');
-        assert.equal(document.querySelector('#current-patch-note').previousElementSibling,document.querySelector('#heroes > .cohort-banner'));assert(document.querySelector('#current-patch-note').compareDocumentPosition(document.querySelector('#heroes .toolbar'))&4);
+        assert.equal(document.querySelector('#current-patch-note').parentElement.id,'hero-rail-patch');assert(document.querySelector('#current-patch-note').compareDocumentPosition(document.querySelector('.hero-quick-views'))&4);
         assert.equal(document.querySelector('#heroes > .meta-insights'),null);
         assert([...section.querySelectorAll('.insight-details')].every(d=>!d.open));
         for(const [category,field,label] of [['highWinRate','winRate','승률'],['popularPicks','pickRate','픽률'],['contestedPicks','banRate','밴률']]){
@@ -60,8 +60,8 @@ test('patch resize: original single node/link, open state and focus survive mobi
   details.open=true;summary.focus();
   for(const width of [390,601,320,768,600,1440]){
    app.resize(width);assert.equal(document.querySelectorAll('#current-patch-note').length,1);assert.equal(document.querySelector('#current-patch-note'),patch);assert(details.open);assert.equal(document.activeElement,summary);assert.equal(link.href,href);assert.equal(patch.querySelector('a'),link);assert.equal(app.listenerCount(),1);
-   if(width<=767){assert.equal(patch.parentElement.id,'heroes');assert.equal(link.parentElement,details);assert.equal(patch.previousElementSibling.className,'cohort-banner');assert(patch.compareDocumentPosition(document.querySelector('#heroes .toolbar'))&4);}
-   else{assert(patch.closest('.sidebar'));assert.equal(link.parentElement,patch);}
+   assert.equal(patch.parentElement.id,'hero-rail-patch');assert.equal(link.parentElement,patch);
+   assert(patch.compareDocumentPosition(document.querySelector('.hero-quick-views'))&4);
   }
   app.resize(390);const insight=document.querySelector('#gems-content details');insight.open=true;insight.querySelector('summary').focus();app.view.render(app.model);assert.equal(document.activeElement,document.querySelector('#gems-content summary'));assert(document.querySelector('#gems-content details').open);
   app.resize(768);app.resize(390);assert(document.querySelector('#gems-content details').open);

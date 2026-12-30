@@ -6,6 +6,14 @@ import {ja as dashboard} from './dashboard.js';
 import {ja as counterDb} from './counterDb.js';
 import {ja as synergyDb} from './synergyDb.js';
 export default {
+  '빠른 보기':'クイック表示',
+  '메타 추이 · 7일':'メタ推移 · 7日間',
+  '메타스코어 추이 · 7일':'メタスコア推移 · 7日間',
+  '기록 부족':'記録不足',
+  '축 최대치':'各軸の上限',
+  '이전 관측':'前回の観測',
+  '현재 관측':'現在の観測',
+  '밴률 비교 기록 없음':'比較可能なBAN率の記録がありません',
   ...counterDb,
   ...synergyDb,
   ...trendMessages,

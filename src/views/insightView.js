@@ -19,7 +19,7 @@ function recommendation(hero, hot = false, category = '', mobile = false) {
 }
 export function createInsightView({patchModel}={}) {
   const root = document.querySelector('.meta-insights');
-  if(!document.querySelector('#current-patch-note'))root.closest('.sidebar')?.prepend(renderPatchNote(patchModel?.current()));
+  if(!document.querySelector('#current-patch-note'))document.querySelector('#hero-rail-patch')?.append(renderPatchNote(patchModel?.current()));
   const patch=document.querySelector('#current-patch-note'),patchHome=document.createComment('Patch note desktop position');patch.before(patchHome);
   const home = document.createComment('Meta insights desktop position'); root.before(home);
   const media = window.matchMedia?.('(max-width: 767px)');
@@ -28,10 +28,10 @@ export function createInsightView({patchModel}={}) {
   function place() {
     const focused=document.activeElement,restore=root.contains(focused)||patch.contains(focused);
     const metaHost=document.querySelector('#meta-insights-host'),metaPatch=document.querySelector('#meta-patch-host');
-    if(metaHost){if(mobile){if(root.parentElement!==metaHost)metaHost.append(root);if(routeHash(window.location,import.meta.env?.BASE_URL??'/')==='#/meta'&&metaPatch){if(patch.parentElement!==metaPatch)metaPatch.append(patch);}else document.querySelector('#heroes > .cohort-banner').after(patch);}else{patchHome.after(patch);home.after(root);}}
-    else if (mobile) {document.querySelector('#heroes > .cohort-banner').after(root);root.after(patch);}
+    if(metaHost){if(mobile){if(root.parentElement!==metaHost)metaHost.append(root);if(routeHash(window.location,import.meta.env?.BASE_URL??'/')==='#/meta'&&metaPatch){if(patch.parentElement!==metaPatch)metaPatch.append(patch);}else patchHome.after(patch);}else{patchHome.after(patch);home.after(root);}}
+    else if (mobile) {document.querySelector('#heroes > .cohort-banner').after(root);patchHome.after(patch);}
     else {patchHome.after(patch);home.after(root);}
-    setPatchNoteMobile(patch,mobile);
+    setPatchNoteMobile(patch,mobile&&patch.parentElement!==document.querySelector('#hero-rail-patch'));
     if(restore&&focused.isConnected)focused.focus({preventScroll:true});
   }
   function content(container, items, notes, empty, hot = false, category = '', compactEmpty=t("통계 미제공")) {

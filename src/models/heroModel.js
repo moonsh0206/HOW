@@ -8,6 +8,8 @@ import {recommendationOrder} from '../domain/recommendationPolicy.js';
 import {applyMetaRecommendation} from '../domain/metaV22Policy.js';
 import {DEFAULT_META_POLICY} from '../domain/metaPolicies.js';
 import { DEFAULT_FILTERS, statisticsQuery,isCompositeDivision,divisionMembers } from './statisticsModel.js';
+import {hotTrend} from '../domain/hotTrend.js';
+import {hiddenGems} from '../domain/insights.js';
 export {ROLES};
 // Shared ordering for the full roster and dashboard, without changing filter state.
 export function compareHowTier(a,b) {
@@ -44,7 +46,7 @@ export function normalizeHeroes(data) {
 }
 
 export function createHeroModel(favorites = [],{metaPolicy=DEFAULT_META_POLICY}={}) {
-  const state = { heroes: [], favorites: new Set(favorites), query: '', role: 'all', sort: 'tier-desc', favoritesOnly: false, status: 'loading', error: '', fetchedAt: null, statistics: null, statsStatus: 'idle', statsError: '', statsFilters: { ...DEFAULT_FILTERS }, previousSnapshot: null, snapshotStatus: 'idle', snapshotError: '' };
+  const state = { heroes: [], favorites: new Set(favorites), query: '', role: 'all', sort: 'tier-desc', favoritesOnly: false, quickView: 'all', status: 'loading', error: '', fetchedAt: null, statistics: null, statsStatus: 'idle', statsError: '', statsFilters: { ...DEFAULT_FILTERS }, previousSnapshot: null, snapshotStatus: 'idle', snapshotError: '' };
   state.metaPolicy=metaPolicy;
   const enriched = (statistics=state.statistics, filters=state.statsFilters) => {
     // Production Service always supplies cohort metadata. Never score a different cohort.
@@ -62,6 +64,13 @@ export function createHeroModel(favorites = [],{metaPolicy=DEFAULT_META_POLICY}=
     visibleHeroes() { return this.listSelection().heroes; },
     listSelection() {
       const selection=buildListSelection(this.sortedHeroes(),state);
+      const quick=state.favoritesOnly?'favorites':state.quickView;
+      if(quick==='favorites')selection.heroes=selection.heroes.filter(hero=>state.favorites.has(hero.key));
+      else if(quick==='hot'||quick==='gems'){
+        const all=enriched(),current=state.statsStatus==='ready'&&!state.statistics?.stale?state.statistics:null;
+        const chosen=quick==='hot'?hotTrend(all,current,state.previousSnapshot).heroes:current?hiddenGems(all):[];
+        const keys=new Set(chosen.map(hero=>hero.key));selection.heroes=selection.heroes.filter(hero=>keys.has(hero.key));
+      }
       const eligible=metaPolicy.version===DEFAULT_META_POLICY.version&&state.sort==='tier-desc';
       selection.rankDiagnostic=state.sort!=='tier-desc'?'sort-ineligible':metaPolicy.version!==DEFAULT_META_POLICY.version?'policy-mismatch':state.statsStatus==='loading'?'statistics-loading':['stale','error'].includes(state.statsStatus)?'statistics-unavailable':state.dailyRankStatus&&state.dailyRankStatus!=='ready'?state.dailyRankStatus:rankSelectionDiagnostic({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role:state.role,sorted:this.sortedHeroes()});
       const changes=eligible&&state.dailyRankArchive?storedSelectionRankChanges({archive:state.dailyRankArchive,heroes:state.heroes,filters:state.statsFilters,role:state.role,sorted:this.sortedHeroes()}):eligible&&state.role!=='all'?dailyRankChanges({snapshots:state.dailyRankSnapshots??[],heroes:state.heroes,filters:state.statsFilters,role:state.role}):new Map();
